@@ -5,6 +5,7 @@
  */
 #include "levels/trigs.h"
 
+#include <algorithm>
 #include <cstdint>
 
 #include <fmt/format.h>
@@ -14,6 +15,8 @@
 #include "cursor.h"
 #include "error.h"
 #include "init.h"
+#include "portal.h"
+#include "quests.h"
 #include "utils/language.h"
 #include "utils/utf8.hpp"
 
@@ -934,6 +937,15 @@ bool EntranceBoundaryContains(Point entrance, Point position)
 	    std::begin(entranceOffsets),
 	    std::end(entranceOffsets),
 	    [&](auto offset) { return entrance + offset == position; });
+}
+
+bool LeadsAway(Point position)
+{
+	return std::any_of(trigs, trigs + numtrigs, [&](const TriggerStruct &trigger) { return trigger.position == position; })
+	    || (!setlevel && std::any_of(std::begin(Quests), std::end(Quests), [&](const Quest &quest) {
+		       return quest._qslvl != 0 && quest._qactive != QUEST_NOTAVAIL && quest._qlevel == currlevel && quest.position == position;
+	       }))
+	    || PosOkPortal(currlevel, position);
 }
 
 } // namespace devilution

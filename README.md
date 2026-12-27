@@ -31,7 +31,8 @@ class to play, the **Warlock**.
 ### The Warlock
 
 * **He fights with demons and pays with life.** One demon of his own goes with him to every level but Town and grows with him (new shapes at
-  levels 15 and 30). With *Bind* he takes weakened demons of the level into his service. Every demon locks a part of his life while it lives.
+  levels 15 and 30). With *Bind* he takes weakened demons of the level into his service. They hunt
+  over your whole screen by themselves; on a phone a demon's head at the top left counts the bound ones. Every demon locks a part of his life while it lives.
 * **His spells cost life, not mana:** Blood Arrow from the start; Drain Life, Demonic Fury, Trade Places, Blood Ritual and Doom Serpents from
   his own five books. He gets life back from his blows and from those of his demons.
 * **He holds** staves and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs.

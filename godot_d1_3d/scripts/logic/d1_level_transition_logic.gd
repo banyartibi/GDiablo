@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Native Godot owner of the level-transition state machine.
 ## Mirrors the C++ safety contract (IsBridgeSafeToRead) plus Rule #2: special CEL archways
-## only exist on Cathedral levels (1..4).
+## exist in Cathedral, Catacombs and Crypt only.
 ## No C++ state is mutated here; this is the decision layer that the bridge calls.
 
 const STATE_IDLE := 0
@@ -13,6 +13,7 @@ const STATE_LOADED := 3
 
 const MAX_LEVEL := 20          # Diablo I; Hellfire extends to 24
 const CATHEDRAL_LEVELS := [1, 2, 3, 4]
+const SPECIAL_PIECE_LEVELS := [1, 2, 3, 4, 5, 6, 7, 8, 21, 22, 23, 24]   # Cathedral, Catacombs, Crypt
 const PM_NEWLVL := 10          # Source/player.h PLR_MODE
 
 var state := STATE_IDLE
@@ -110,7 +111,7 @@ func invalidated_caches() -> Array:
 
 func special_cel_gate(special_id: int, level_idx: int) -> bool:
 	## Rule #2.
-	return special_id > 0 and is_cathedral_level(level_idx)
+	return special_id > 0 and level_idx in SPECIAL_PIECE_LEVELS
 
 
 func snapshot() -> Dictionary:

@@ -839,7 +839,7 @@ func _break(type: int, kind: StringName, at: Vector3) -> void:
 		return
 	fx_host.call("play", BREAKS[kind], at)
 	if type in Objects.EXPLOSIVE:
-		fx_host.call("play", FxHost.MissileFx.GFX_BIG_EXPLOSION, at)
+		fx_host.call("play", FxHost.MissileFx.GFX_POWDER_BLAST, at)
 
 func _drop_prop(id: int) -> void:
 	if not _props.has(id):

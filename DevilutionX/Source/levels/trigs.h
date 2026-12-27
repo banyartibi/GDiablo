@@ -48,4 +48,7 @@ void CheckTriggers();
  */
 bool EntranceBoundaryContains(Point entrance, Point position);
 
+/** Whoever plays and steps on this cell leaves the level: stairs, a quest's entrance, a portal. */
+bool LeadsAway(Point position);
+
 } // namespace devilution

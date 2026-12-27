@@ -5,9 +5,10 @@ Engine-pictures-only gate for the game view (Rules #1 and #2).
 Reads the source of godot_d1_3d/scripts/native_25d_view.gd (standard library only) and checks:
   1. get_piece_texture() takes the engine's own lit picture of the piece
      (diablo_bridge.get_dungeon_piece_lit_texture(piece_id)).
-  2. get_special_texture() returns null unless is_cathedral_level() (first statement), and
+  2. get_special_texture() returns null unless has_special_pieces() (first statement), and
      rebuild_dungeon_tiles() builds special sprites only under
-     "special_id > 0 and is_cathedral_level()".
+     "special_id > 0 and has_special_pieces()"; has_special_pieces() begins by saying no to Town
+     and names no other kinds than Cathedral (1), Catacombs (2) and Crypt (6).
   3. The view reads no picture from a file: no Image.load_from_file, no Image.load(, no
      FileAccess.open( for reading, and no load()/preload() of res://assets/ except the allow list.
 
@@ -27,7 +28,7 @@ VIEW = Path(__file__).resolve().parent.parent / "godot_d1_3d" / "scripts" / "nat
 
 CHECK_NAMES = (
     "piece is the engine's own picture",
-    "specials only on Cathedral levels",
+    "specials only in Cathedral, Catacombs and Crypt",
     "no picture read from a file",
 )
 
@@ -84,17 +85,24 @@ def check(source: str) -> list[str]:
     elif not any("diablo_bridge.get_dungeon_piece_lit_texture(piece_id)" in l for l in body):
         faults.append("get_piece_texture() does not take diablo_bridge.get_dungeon_piece_lit_texture(piece_id)")
 
-    # 2. Specials only on Cathedral levels.
+    # 2. Specials only in Cathedral, Catacombs and Crypt, never in Town.
     body = _body(lines, "get_special_texture")
     if body is None:
         faults.append("get_special_texture() not found")
-    elif len(body) < 2 or body[0].strip() != "if not is_cathedral_level():" or body[1].strip() != "return null":
-        faults.append("get_special_texture() must start with 'if not is_cathedral_level(): return null'")
+    elif len(body) < 2 or body[0].strip() != "if not has_special_pieces():" or body[1].strip() != "return null":
+        faults.append("get_special_texture() must start with 'if not has_special_pieces(): return null'")
     body = _body(lines, "rebuild_dungeon_tiles")
     if body is None:
         faults.append("rebuild_dungeon_tiles() not found")
-    elif not any("special_id > 0 and is_cathedral_level()" in l for l in body):
-        faults.append("rebuild_dungeon_tiles() lacks the condition 'special_id > 0 and is_cathedral_level()'")
+    elif not any("special_id > 0 and has_special_pieces()" in l for l in body):
+        faults.append("rebuild_dungeon_tiles() lacks the condition 'special_id > 0 and has_special_pieces()'")
+    body = _body(lines, "has_special_pieces")
+    if body is None:
+        faults.append("has_special_pieces() not found")
+    elif len(body) < 2 or body[0].strip() != "if last_level_idx <= 0:" or body[1].strip() != "return false":
+        faults.append("has_special_pieces() must start with 'if last_level_idx <= 0: return false' (Town)")
+    elif body[-1].strip() != "return kind in [1, 2, 6]":
+        faults.append("has_special_pieces() must end with 'return kind in [1, 2, 6]'")
 
     # 3. No picture read from a file.
     for n, l in enumerate(lines, 1):
@@ -126,17 +134,21 @@ def self_test() -> int:
     else:
         print("OK   self-test: the real source is clean")
 
-    # (a) get_special_texture() without its Cathedral guard.
-    guard = re.compile(r"(func get_special_texture\([^)]*\)[^\n]*\n)[ \t]+if not is_cathedral_level\(\):\n[ \t]+return null\n")
+    # (a) get_special_texture() without its guard.
+    guard = re.compile(r"(func get_special_texture\([^)]*\)[^\n]*\n)[ \t]+if not has_special_pieces\(\):\n[ \t]+return null\n")
     broken_a = guard.sub(r"\1", original, count=1)
     # (b) a piece read from a file.
     marker = "diablo_bridge.get_dungeon_piece_lit_texture(piece_id)"
     broken_b = original.replace(
         marker, 'Image.load_from_file("res://assets/dungeon_pbr_town_4x/albedo/piece_1.png")', 1)
 
+    # (c) Town gets them.
+    broken_c = original.replace("	if last_level_idx <= 0:\n		return false\n", "", 1)
+
     cases = (
-        ("(a) no Cathedral guard", broken_a, "get_special_texture"),
+        ("(a) no guard", broken_a, "get_special_texture"),
         ("(b) piece read from a file", broken_b, "load_from_file"),
+        ("(c) specials in Town", broken_c, "has_special_pieces"),
     )
     for name, broken, expect in cases:
         if broken == original:
@@ -162,7 +174,7 @@ def main(argv: list[str]) -> int:
     # One line per check: a fault belongs to the check named by its wording.
     groups = (
         (CHECK_NAMES[0], ("get_piece_texture",)),
-        (CHECK_NAMES[1], ("get_special_texture", "rebuild_dungeon_tiles")),
+        (CHECK_NAMES[1], ("get_special_texture", "rebuild_dungeon_tiles", "has_special_pieces")),
         (CHECK_NAMES[2], ("line ",)),
     )
     for name, keys in groups:

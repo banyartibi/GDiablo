@@ -9,7 +9,7 @@ const Fx = preload("res://scripts/remake/fx/missile_fx.gd")
 const GLOW := preload("res://shaders/remake/remake_fx_parts.gdshader")
 const SOLID := preload("res://shaders/remake/remake_fx_solid.gdshader")
 
-enum Kind { STILL, PULSE, TRAIL, SHELL, SPARK, FLAME, BOLT, CRACKLE, BLADE, BUBBLE, FLAT, STRAND, RING, WIND }
+enum Kind { STILL, PULSE, TRAIL, SHELL, SPARK, FLAME, BOLT, CRACKLE, BLADE, BUBBLE, FLAT, STRAND, RING, WIND, PUFF, STREAK }
 enum Solid { STILL, THROWN, DRIP, BURN, WIND, TUMBLE }
 
 const CORNERS: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, -1), Vector2(1, 1), Vector2(-1, 1)]
@@ -104,6 +104,8 @@ func _make(graphic: int) -> ArrayMesh:
 			for i in 14:
 				var v := Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.8, 2.0), _rng.randf_range(-1.0, 1.0)) * 1.5
 				_drop(Vector3(0, 0.25, 0), _rng.randf_range(0.025, 0.05), Color(0.46, 0.42, 0.05), Solid.THROWN, Vector4(v.x, v.y, v.z, 4.9))
+		Fx.GFX_POWDER_BLAST:
+			_powder(graphic)
 		_ when Fx.STARS.has(graphic):
 			_star(Fx.STARS[graphic])
 		_ when Fx.star_of_burst(graphic) >= 0:
@@ -199,6 +201,26 @@ func _burst(graphic: int, size: float, core := Color(1.0, 0.92, 0.65), shell := 
 		var r := _rng.randf_range(0.02, 0.04) * sqrt(size)
 		var v := Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.3, 1.4), _rng.randf_range(-1.0, 1.0)) * 1.6 * size
 		_ball(Vector3.ZERO, r, spark, 4.0, 0.6, 0.3, Kind.SPARK, float(i), Vector4(v.x, v.y, v.z, float((Fx.BURST[graphic] as Array)[0])))
+
+
+# A keg of powder: a white flash that is gone in a tenth of a second, ragged fire thrown out to the next cells and eaten away
+# from its edge, sparks far beyond it, a gust over the floor.
+func _powder(graphic: int) -> void:
+	var seconds: float = Fx.BURST[graphic][0]
+	var keg := Vector3(0, 0.4, 0)
+	_ball(keg, 0.55, Color(1.0, 0.88, 0.58), 4.0, 1.8, 0.0, Kind.SHELL, 0.0, Vector4(0.09, 1.0, 1.0, 0))
+	for i in 27:
+		var a := TAU * (float(i) + _rng.randf_range(-0.4, 0.4)) / 27.0 * 3.0       # three times round, higher and shorter each time
+		var up := float(i / 9) / 2.0
+		var way := Vector3(cos(a), 0.10 + up * _rng.randf_range(1.0, 1.6), sin(a)).normalized() * (_rng.randf_range(1.50, 1.90) if i % 3 == 0 else _rng.randf_range(0.92, 1.25))
+		_ball(keg, _rng.randf_range(0.34, 0.58), Color(1.0, _rng.randf_range(0.30, 0.42), 0.05), 0.85, 1.0, 0.1, Kind.PUFF, _rng.randf() * 40.0,
+				Vector4(way.x, way.y, way.z, seconds * _rng.randf_range(0.70, 1.0)))
+	for i in 34:
+		var a := _rng.randf() * TAU
+		var v := Vector3(cos(a), _rng.randf_range(0.15, 1.5), sin(a)).normalized() * _rng.randf_range(5.0, 11.0)
+		_quad(keg, Vector3(_rng.randf_range(0.010, 0.020), 0.035, 0), Kind.STREAK, Color(1.0, 0.72, 0.28), 4.5, 0.8, 0.3, float(i),
+				func(_c: Vector2) -> Vector4: return Vector4(v.x, v.y, v.z, seconds * 0.95))
+	_ring(1.5, 0.42, Color(1.0, 0.42, 0.12), 0.55, seconds * 0.5)
 
 
 # Standing flames: tongues on the floor `spread` m across, `tall` times a 1 m flame, a bright core low in the middle.

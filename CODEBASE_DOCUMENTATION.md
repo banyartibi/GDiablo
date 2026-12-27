@@ -144,7 +144,7 @@ The former Legacy display mode showed DevilutionX's own 2560x1440 frame on a `Qu
 * **Implementation:** `scenes/views/native_25d_view.tscn` and `scripts/native_25d_view.gd`.
 * **How it works:** Godot does not display one continuous video image; instead it **builds the world piece by piece from Godot Node2D elements**:
   * **Dungeon DPieces (level pieces):** based on `diablo_bridge.get_dungeon_grid()`, it extracts the elements of the 56x56 / 112x112 level grid directly and places them, cached (`get_dungeon_piece_texture()`), on an isometric diamond grid ($X_{screen} = (X - Y) \cdot 32$, $Y_{screen} = (X + Y) \cdot 16$).
-  * **Arches and columns (Special CELs):** automatic masking and overlaying of column tops, door frames and arches (`get_dungeon_special_grid()`).
+  * **Arches and columns (Special CELs):** automatic masking and overlaying of column tops, door frames and arches (`get_dungeon_special_grid()`) in Cathedral, Catacombs and Crypt. `_watch_specials()` brings only the changed cells up to date.
   * **Front-wall transparency (Wall Transparency):** walls/arches now take per-pixel alpha from their own texture ("blend_mix") — the flat 0.65 ghost-tile hack was removed; the native-mode textures do not bake in the authentic TRN transparency, so transparency is purely texture-driven alpha.
   * **Organic lighting (Smooth Per-Tile Lighting):** the 112x112 `dLight` grid is smoothed by averaging neighbouring tiles and Hermite smoothstep interpolation, eliminating blocky lighting boundaries.
   * **Entities and Y-sorting:**
@@ -258,7 +258,7 @@ The class is the engine's (Rule #8); Godot only shows what it says.
 | `pact/pact_rules` | every number of his, plain arithmetic without the engine (host tests). **Tuning happens here only** |
 | `pact/pact_life` | the life his demons lock, paying, stealing |
 | `pact/pact_spells` | *Bind* and his six spells; `PactLook`: which of them a missile belongs to, for the picture |
-| `pact/pact_demons` | his own demon (monster place 0, the Golem's), binding (`MFLAG_BOUND`), who can be bound, the pack for a level without a demon |
+| `pact/pact_demons` | his own demon (monster place 0, the Golem's), binding (`MFLAG_BOUND`), who can be bound, the pack for a level without a demon; `FindPrey()` and `Ways` (steps over free cells within his screen): how they hunt, roam and come home |
 | `pact/pact_books` | his five books, items 168 to 172 |
 | `pact/pact_weapons` | what he may hold and what counts towards its needs |
 | `pact/pact_save` | the file `pact` in his save: his spells' levels, his demon, the bound ones |
@@ -400,7 +400,8 @@ the same pictures (`icon_provider.gd`). Run it after changing a model.
 **Tile pictures (engine invariants #1 and #2).** `native_25d_view.gd` has two functions:
 `get_piece_texture(piece_id)` takes the engine's lit picture of a piece (`get_dungeon_piece_lit_texture`), and
 `get_special_texture(special_id)` takes the lit picture of an archway or column top
-(`get_special_cel_lit_texture`). The second returns null outside Cathedral levels, because Town's `dSpecial`
+(`get_special_cel_lit_texture`). The second returns null where `has_special_pieces()` says no:
+only Cathedral, Catacombs and Crypt have them (the level's kind decides, so quest levels too); Town's `dSpecial`
 values are tree leaves. The light maps (normal and specular) are computed by the core when a level loads
 (`DevilutionX/Source/engine/light_maps.{hpp,cpp}`), from the piece's own pixels. No file is read.
 `tools/verify_pbr_invariants.py` checks this (see 9.2a).
@@ -655,6 +656,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   * `touch_stick.gd` feeds the engine's own gamepad play (`joypad_forwarder.gd`), so the hero walks and finds targets as with a pad.
   * `touch_main.gd` asks `get_touch_target()` what a press would do now and shows that; `touch_main(pressed)` does it and goes on while held.
   * `touch_way.gd`: while that button shows the stairs, where they lead, at the top in the middle: the engine's own words, or the same made from the level's triggers while a monster's name has the engine's line. (On the PC `hud_root.gd` shows them over the stairs, `_place_hover()`.)
+  * `touch_demons.gd` (item 122): a Warlock's demons beside the hero's button, "bound/limit" at a demon's head, faded at 0; the ring is his own demon's life. Nobody else has it.
   * The tag beside the portal (item 110) turns the engine's "Show Item Labels", the option of the menu; struck out while the names are off.
   * `touch_skill.gd`: `cast_at_nearest(slot)`, `cast_at_cell(slot, cell)` with `touch_aim_mark.gd` in the world. Slots are the spell hotkeys 1 to 4.
   * `touch_label_room.gd` keeps the names of the things on the floor and of the townsmen out from under the controls and on the glass; the game view asks it in
@@ -750,7 +752,7 @@ Each of these was learned from a real fault. Comments in the code cite them by n
 | Rule | What it says |
 |---|---|
 | #1 | Every level piece comes from the engine, for the level that is shown. Piece numbers mean something else in every theme, so no piece picture is kept over a level change or read from a disk. |
-| #2 | `dSpecial` means stone archways in the Cathedral only (in Town it orders tree leaves). `get_special_texture()` returns null elsewhere. `tools/verify_pbr_invariants.py` checks #1 and #2. |
+| #2 | `dSpecial` means archways, open doorways and column tops in Cathedral, Catacombs and Crypt only (in Town it orders tree leaves). `get_special_texture()` returns null elsewhere. `tools/verify_pbr_invariants.py` checks #1 and #2. |
 | #3 | Cathedral pieces 180 and 185 to 188 (the Butcher's room) are 4-row walls, 64x128 px. |
 | #4 | The engine's pictures carry the gamma already; the project's own art gets it once. A gamma change goes to the Godot post-process and to the engine. Characters are lit like the floor under them, with no tint and no lift, and have one ground shadow. |
 | #5 | One game view, two looks (Legacy and Indie). Both keep working. |

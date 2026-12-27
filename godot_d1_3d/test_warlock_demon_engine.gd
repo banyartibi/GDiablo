@@ -39,6 +39,7 @@ func _init() -> void:
 		match part:
 			"with him":
 				_there()
+				_nobody_to_hunt()
 				bridge.bind_spell_hotkey(BIND, SKILL, 0)
 				_lets_him_pass()
 				_not_his_target()
@@ -133,22 +134,36 @@ func _named() -> void:
 	_check(_monsters().filter(func(m): return m["is_own"]).map(func(m): return m["id"]) == [0], "the list says which one is his")
 
 
-## In a narrow place it must not lock him in: he can walk where it stands, and it takes the cell he leaves.
+## In a narrow place it must not lock him in: he can walk where it stands, and it takes the cell he leaves. It roams, so only the
+## moments count when both stand side by side; without one for two seconds he calls it.
 func _lets_him_pass() -> void:
 	dev(GOD, 0)
+	var asked := 0
 	var passed := 0
-	for n in 4:
-		if not _until(func(): return _near(1) and _demon()["mode"] == 0, 4000):
+	for n in 16:
+		if asked == 5:
+			break
+		if not _until(func(): return bridge.get_player_continuous_pos()["mode"] == 0 and _near(1) and _demon()["mode"] == 0, 2000):
 			bridge.cast_at_cell(0, hero() + Vector2i(1, 0))
-			OS.delay_msec(700)
+			OS.delay_msec(300)
 			continue
 		var there := _at(_demon())
 		bridge.walk_to_tile(there.x, there.y)
+		asked += 1
 		if _until(func(): return hero() == there, 1500):
 			passed += 1
-	_check(passed >= 2, "he can go where his demon stands (%d of 4)" % passed)
+	_check(asked >= 3 and passed >= asked - 1, "he can go where his demon stands (%d of %d)" % [passed, asked]) # one: it may set out in that very moment
+	_until(func(): return _near(3), 4000)
 	_check(_near(3) and _monsters().filter(func(m): return m["type"] in SHAPES).size() == 1, "it is beside him, one")
 	dev(GOD, 0)
+
+
+## Else it is off after the level's own monsters, farther away than he walks.
+func _nobody_to_hunt() -> void:
+	for m in _monsters():
+		if not m["is_own"]:
+			dev(MONSTER_LIFE, m["id"] * 10000)
+	OS.delay_msec(300)
 
 
 func _follows() -> void:
@@ -176,7 +191,7 @@ func _travels() -> void:
 	_check(int(_demon().get("hp", 0)) in [9, 10, 11], "with the life it had: %s" % _demon().get("hp"))
 	dev(MONSTER_LIFE, 9)
 	_check(warp(0) and _pact()["demon_id"] == -1 and _demon().is_empty(), "Town: it stays outside %s %s" % [_pact(), _demon()])
-	_check(_life()[1] == 81, "but holds his life all the same %s" % [_life()])
+	_check(_life()[1] == int(_pact()["full_max_life"]) - int(_pact()["held_life"]) and int(_pact()["held_life"]) >= 9, "but holds his life all the same %s" % [_life()])
 	_check(warp(1) and _until(func(): return _near(4), 1000) and int(_demon().get("hp", 0)) in [9, 10, 11], "back in the Cathedral: there again %s" % [_demon().get("hp")])
 	_check(warp(2) and _monsters().filter(func(m): return m["type"] in SHAPES).size() == 1, "a level seen before: one demon, not two")
 
@@ -227,6 +242,7 @@ func _no_golem() -> void:
 	_check(now.call("warlock/golem") == [0, 0, 0, 0, 0], "no Golem for him: spell, scroll, staff, book, staff's spell in the list %s" % [now.call("warlock/golem")])
 	_check(now.call("warlock/demon") == [0, 0, 5], "it neither feels his own weapon nor staggers under a blow, a Zombie does %s" % [now.call("warlock/demon")])
 	_check(now.call("warlock/prey") == [1, 1, 0, 0], "it goes for what he sees, awake or asleep, not for what is behind a wall %s" % [now.call("warlock/prey")])
+	_check(now.call("warlock/hunt") == [1, 0, 1, 1], "it hunts to the edge of his screen and no farther, takes what only it can see, and leaves one nobody can reach for the next %s" % [now.call("warlock/hunt")])
 	_check(now.call("sorcerer/golem") == [1, 1, 1, 1, 1], "a Sorcerer has them all %s" % [now.call("sorcerer/golem")])
 
 
@@ -284,7 +300,7 @@ func _saved() -> void:
 	OS.delay_msec(300)
 	var at := _at(_demon())
 	_check(save_and_load() and not _demon().is_empty(), "saved and loaded")
-	_check(steps(_at(_demon()), at) <= 2, "where it was: %s, %s" % [at, _at(_demon())])
+	_check(steps(_at(_demon()), at) <= 4, "about where it was (it roams): %s, %s" % [at, _at(_demon())])
 	_check(absi(int(_demon()["hp"]) - 30) <= 6, "with the life it had: %s" % _demon()["hp"])
 	_check(_monsters().filter(func(m): return m["type"] in SHAPES).size() == 1, "one, not two")
 	dev(MONSTER_LIFE, 0)

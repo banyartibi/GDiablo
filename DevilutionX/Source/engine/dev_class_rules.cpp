@@ -9,10 +9,13 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstring>
 #include <initializer_list>
 #include <optional>
 #include <utility>
 #include <vector>
+
+#include <function_ref.hpp>
 
 #include "classtraits.hpp"
 #include "cursor.h"
@@ -786,6 +789,7 @@ void PreyRules(Json &json)
 						minion.position.tile = here;
 						UseMonsterType(MT_NZOMBIE);
 						Monsters[MonsterSlot].position.tile = there;
+						Monsters[MonsterSlot].position.future = there;
 						return true;
 					}
 				}
@@ -801,6 +805,114 @@ void PreyRules(Json &json)
 	ActiveMonsterCount = count;
 	ActiveMonsters[0] = first;
 	json.put("warlock/prey", seen);
+}
+
+/** Two cells of the level that is loaded, the second at most 25 to each side of the first. */
+std::optional<std::pair<Point, Point>> TwoCells(tl::function_ref<bool(Point here, Point there)> fit)
+{
+	for (int x = 16; x < 96; x++) {
+		for (int y = 16; y < 96; y++) {
+			if (!IsTileWalkable({ x, y }))
+				continue;
+			for (int dx = -25; dx <= 25; dx++) {
+				for (int dy = -25; dy <= 25; dy++) {
+					const Point there { x + dx, y + dy };
+					if (InDungeonBounds(there) && IsTileWalkable(there) && fit({ x, y }, there))
+						return std::pair { Point { x, y }, there };
+				}
+			}
+		}
+	}
+	return {};
+}
+
+/**
+ * How far his demons hunt; -1 where the level has no such place. All of them asleep: at the edge of what a phone shows of his
+ * surroundings, beyond it, behind a wall for him but not for the demon, one that nobody can reach with another one behind it.
+ */
+void HuntRules(Json &json)
+{
+	constexpr size_t OtherSlot = MonsterSlot + 1;
+	const auto onFoot = [](Point here, Point there) { return LineClear([](Point cell) { return IsTileWalkable(cell); }, here, there); };
+	const auto cellsOff = [](Point here, Point there) { return std::abs(here.x - there.x) + std::abs(here.y - there.y); };
+	MakeHero(static_cast<int>(HeroClass::Warlock), 1);
+	Monster minion {};
+	UseMonsterType(MT_NZOMBIE);
+	Monster &prey = Monsters[MonsterSlot];
+	Monster &other = Monsters[OtherSlot];
+	Monster kept = std::move(other);
+	const std::vector<int8_t> heroOn(&dPlayer[0][0], &dPlayer[0][0] + sizeof(dPlayer) / sizeof(dPlayer[0][0]));
+	const std::vector<int16_t> monstersOn(&dMonster[0][0], &dMonster[0][0] + sizeof(dMonster) / sizeof(dMonster[0][0]));
+	memset(dPlayer, 0, sizeof(dPlayer));
+	memset(dMonster, 0, sizeof(dMonster));
+	const size_t count = std::exchange(ActiveMonsterCount, 1);
+	const std::array<int, 2> first { ActiveMonsters[0], ActiveMonsters[1] };
+	ActiveMonsters[0] = static_cast<int>(MonsterSlot);
+	ActiveMonsters[1] = static_cast<int>(OtherSlot);
+	Numbers seen;
+	const auto look = [&](std::optional<std::pair<Point, Point>> cells, Point his) {
+		if (!cells) {
+			seen.push_back(-1);
+			return;
+		}
+		MyPlayer->position.tile = his;
+		minion.position.tile = cells->first;
+		prey.position.tile = cells->second;
+		prey.position.future = cells->second;
+		seen.push_back(FindPrey(minion, *MyPlayer) == &prey ? 1 : 0);
+	};
+	const auto edge = TwoCells([&](Point here, Point there) { return here.WalkingDistance(there) >= 12 && cellsOff(here, there) <= 18 && onFoot(here, there); });
+	look(edge, edge ? edge->first : Point {});
+	const auto beyond = TwoCells([&](Point here, Point there) { return cellsOff(here, there) >= 22 && cellsOff(here, there) <= 24 && LineClearMissile(here, there); });
+	look(beyond, beyond ? beyond->first : Point {});
+
+	Point his {};
+	look(TwoCells([&](Point here, Point there) {
+		if (here.WalkingDistance(there) != 5 || !onFoot(here, there))
+			return false;
+		for (const Displacement aside : { Displacement { 6, 0 }, Displacement { 0, 6 }, Displacement { -6, 0 }, Displacement { 0, -6 } }) {
+			his = here + aside;
+			if (IsTileWalkable(his) && !LineClearMissile(his, there))
+				return true;
+		}
+		return false;
+	}),
+	    his);
+
+	Point near {};
+	const auto fenced = TwoCells([&](Point here, Point there) {
+		near = here + Displacement { 3, 0 };
+		if (here.WalkingDistance(there) != 8 || !onFoot(here, there) || !onFoot(here, near) || there.WalkingDistance(near) < 4)
+			return false;
+		bool open = true;
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dy = -2; dy <= 2; dy++)
+				open = open && IsTileWalkable(near + Displacement { dx, dy });
+		}
+		return open;
+	});
+	if (fenced) {
+		other = {};
+		other.uniqueType = UniqueMonsterType::None;
+		other.talkMsg = TEXT_NONE;
+		other.hitPoints = prey.hitPoints;
+		other.position.tile = near;
+		other.position.future = near;
+		ActiveMonsterCount = 2;
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dy = -1; dy <= 1; dy++)
+				dMonster[near.x + dx][near.y + dy] = static_cast<int16_t>(OtherSlot + 1);
+		}
+	}
+	look(fenced, fenced ? fenced->first : Point {});
+
+	std::copy(heroOn.begin(), heroOn.end(), &dPlayer[0][0]);
+	std::copy(monstersOn.begin(), monstersOn.end(), &dMonster[0][0]);
+	other = std::move(kept);
+	ActiveMonsterCount = count;
+	ActiveMonsters[0] = first[0];
+	ActiveMonsters[1] = first[1];
+	json.put("warlock/hunt", seen);
 }
 
 /** How many cells of the map say that he is there, is he on one of them; the same for his own demon. */
@@ -1153,6 +1265,7 @@ std::string DumpClassRules()
 	GolemRules(json);
 	DemonRules(json);
 	PreyRules(json);
+	HuntRules(json);
 	BindRules(json);
 	HarmlessRules(json);
 	DemonsToHim(json);

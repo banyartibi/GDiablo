@@ -142,8 +142,8 @@ bool ChangePlaces(Player &player);
 void AddDemonPack(bool place);
 
 /**
- * The enemy it goes for: the nearest of those close to him; nullptr if there is none. One that he could bind is left alone for
- * a few seconds.
+ * The enemy it goes for, on what a phone shows of his surroundings: seen by him or by itself, and the nearest of those it can get at;
+ * nullptr if there is none. One that he could bind is left alone for a few seconds.
  */
 Monster *FindPrey(const Monster &minion, const Player &owner);
 

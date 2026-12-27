@@ -497,8 +497,10 @@ void M_UpdateRelations(const Monster &monster);
 void DoEnding();
 void PrepDoEnding();
 bool Walk(Monster &monster, Direction md);
-/** One step of the shortest way to `goal`, through doors if it can open them. In a hurry it is as fast as a hero. */
-bool WalkTowards(Monster &monster, Point goal, bool hurry);
+/** One step of the shortest way to `goal`, through doors if it can open them and may. In a hurry it is as fast as a hero. */
+bool WalkTowards(Monster &monster, Point goal, bool hurry, bool doors = true);
+/** One of those that run at their enemies does so from here, unless the way is not free or it does not feel like it. */
+bool ChargeAtEnemy(Monster &monster);
 /** One that stands goes for its enemy the way its kind does, but without flight, fading and war cries. */
 void FightLikeItsKind(Monster &monster);
 /** A blow at a monster beside it, which wakes up. */

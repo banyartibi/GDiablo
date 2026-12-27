@@ -5,6 +5,7 @@ extends "res://scripts/ui/touch/touch_page.gd"
 
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Card = preload("res://scripts/ui/touch/touch_item_card.gd")
+const List = preload("res://scripts/ui/touch/touch_list.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 
 const CELL := 9.0          # mm
@@ -12,11 +13,13 @@ const LEAST := 5.0         # where very many spells have to fit
 const GAP := 1.0
 const PLACE := 9.0
 const PICTURE := 13.0
+const SIDE := 1.25         # the words' room at both sides: the list keeps 2.5 mm at its right for its bar
 
 var cells: Array[Button_] = []
 var places: Array[Button_] = []
 var chosen := []           # [id, type]
 var lines: Array = []
+var words := List.new()    # `lines`; the finger scrolls what is longer than its place
 
 var _spells: Array = []
 
@@ -28,6 +31,11 @@ func setup(p_bridge: Object, p_hud: Node) -> void:
 		b.pressed.connect(_on_place.bind(i))
 		places.append(b)
 		add_child(b)
+	words.plain = true
+	words.centred = true
+	words.row_mm = HEAD + 0.8
+	words.visible = false
+	add_child(words)
 	hud.model.skills_changed.connect(_on_skills)
 
 
@@ -78,6 +86,7 @@ func _on_place(slot: int) -> void:
 
 
 func _show() -> void:
+	var before := lines
 	lines = []
 	if not chosen.is_empty():
 		var info: Dictionary = bridge.get_spell_info(chosen[0], chosen[1])
@@ -87,9 +96,11 @@ func _show() -> void:
 		if int(info.get("mana", 0)) > 0:
 			lines.append(tr("%d mana") % int(info["mana"]))
 		if str(info.get("detail", "")) != "":
-			lines.append_array(wrapped(str(info["detail"]).replace(" - ", "-"), TEXT, layout["left"].size.x - 3.0 * mm))
+			lines.append_array(wrapped(str(info["detail"]).replace(" - ", "-"), TEXT, layout["left"].size.x - (3.0 + 2.0 * SIDE) * mm))
 		if not bool(info.get("can_cast", true)):
 			lines.append("Not here and now")
+	words.visible = not lines.is_empty()
+	words.set_rows(lines.map(func(l): return {"text": l}), lines != before)
 	for i in mini(cells.size(), _spells.size()):
 		cells[i].lit = not chosen.is_empty() and int(_spells[i]["id"]) == chosen[0] and int(_spells[i]["type"]) == chosen[1]
 	for place in places:
@@ -103,6 +114,8 @@ func _arrange() -> void:
 	var from := left.get_center().x - (place * 4.0 + GAP * mm * 3.0) / 2.0
 	for i in 4:
 		places[i].put(Rect2(from + i * (place + GAP * mm), left.end.y - place, place, place), mm)
+	var top := left.position.y + (PICTURE + HEAD + 2.1) * mm
+	words.put(Rect2(left.position.x + SIDE * mm, top, left.size.x, places[0].position.y - 4.6 * mm - top), mm)
 	var right: Rect2 = layout["right"].grow_individual(-1.5 * mm, -1.5 * mm, -9.0 * mm, -1.5 * mm)      # clear of the cross
 	var cell := CELL
 	var columns := 1
@@ -134,6 +147,3 @@ func _draw() -> void:
 	draw_fitted(IconProvider.spell_icon(bridge, chosen[0], chosen[1]), Rect2(middle - PICTURE * mm / 2.0, left.position.y + 0.5 * mm, PICTURE * mm, PICTURE * mm))
 	var y := left.position.y + (PICTURE + 3.0) * mm
 	write(str(spell["name"]), Vector2(middle, y), HEAD, UiTheme.GOLD_ACTIVE, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
-	for line in lines:
-		y += (HEAD + 0.8) * mm
-		write(line, Vector2(middle, y), TEXT, UiTheme.TEXT, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)

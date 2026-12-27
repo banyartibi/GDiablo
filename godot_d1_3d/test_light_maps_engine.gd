@@ -75,8 +75,8 @@ func _check_view(piece: int, archway: int) -> void:
 	view.last_level_idx = 1
 	_check(view.get_piece_texture(piece) == _bridge.get_dungeon_piece_lit_texture(piece), "the view draws the piece the bridge lit")
 	_check(view.get_special_texture(archway) == _bridge.get_special_cel_lit_texture(archway), "and the archway")
-	view.last_level_idx = 5
-	_check(view.get_special_texture(archway) == null, "only Cathedral levels have archways")
+	view.last_level_idx = 0
+	_check(view.get_special_texture(archway) == null, "Town has no archways")
 	view.free()
 
 

@@ -4,6 +4,7 @@
 #include <array>
 #include <climits>
 #include <cstdint>
+#include <cstdlib>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -15,6 +16,7 @@
 #include "engine/render/clx_render.hpp"
 #include "error.h"
 #include "levels/gendung.h"
+#include "levels/trigs.h"
 #include "lighting.h"
 #include "missiles.h"
 #include "pact/pact_life.hpp"
@@ -28,9 +30,13 @@ namespace devilution {
 namespace {
 
 constexpr int Reach = 10;       // cells from him where it may appear
-constexpr int GuardedCells = 8; // around him: whoever comes nearer is its enemy
-constexpr int LeftBehind = 15;  // farther than this it does not walk any more
+constexpr int ScreenCells = 20; // along the two axes of the floor together: so far a phone shows his surroundings, that is where they hunt
+constexpr int HuntSteps = 16;   // a longer way to an enemy leads through other rooms, away from him
+constexpr int RoamCells = 8;    // around him, while there is nobody to fight
+constexpr int LeftBehind = 22;  // farther than this it does not walk any more
 constexpr int CloseBy = 2;
+constexpr int RestTicks = 40;   // it stands where it has just appeared before it strolls off
+constexpr int Patience = 4;     // ticks a bound one hesitates at most; as an enemy it did so for up to a second
 constexpr int LostTicks = 100;  // no way to him for so long: it appears beside him
 constexpr int RetryTicks = 20;
 constexpr int SparedTicks = 60; // three seconds for him to bind a weak one before the others go for it
@@ -48,6 +54,13 @@ struct BindAim {
 BindAim Pressed; // see AimBind()
 BindAim Casting; // see StartBind()
 std::array<uint8_t, MaxMonsters> Lost;      // by minion: ticks without a way to him
+struct Stroll {
+	bool comingHome = false;
+	bool going = false;
+	Point goal {};
+	int rest = 0; // ticks until the next one
+};
+std::array<Stroll, MaxMonsters> Strolls;    // by minion: while there is nobody to fight
 std::array<uint8_t, MaxMonsters> WeakSince; // by enemy: ticks in his sight while he could bind it
 
 Monster &Slot()
@@ -90,7 +103,7 @@ std::optional<Point> FreeCell(const Monster &minion, Point goal, int leastDistan
 {
 	const Point start = MyPlayer->position.tile;
 	return FindClosestValidPosition([&minion, start](Point cell) {
-		if (!InDungeonBounds(cell) || !IsTileAvailable(minion, cell))
+		if (!InDungeonBounds(cell) || !IsTileAvailable(minion, cell) || LeadsAway(cell))
 			return false;
 		int8_t path[MaxPathLength];
 		return FindPath([](Point step) { return IsTileWalkable(step, true); }, start, cell, path) != 0;
@@ -124,6 +137,8 @@ void StandUp(Point cell)
 	demon.position.old = cell;
 	dMonster[cell.x][cell.y] = demon.getId() + 1;
 	M_StartStand(demon, GetDirection(cell, MyPlayer->position.tile));
+	Strolls[MyPlayerId] = {};
+	Strolls[MyPlayerId].rest = RestTicks;
 	Waited = 0;
 }
 
@@ -173,8 +188,11 @@ void ComeBeside(Monster &minion, Point home)
 		Appear(home, 1);
 		return;
 	}
-	if (const std::optional<Point> cell = FreeCell(minion, home, 1); cell)
+	if (const std::optional<Point> cell = FreeCell(minion, home, 1); cell) {
 		PutOn(minion, *cell, GetDirection(*cell, home));
+		Strolls[minion.getId()] = {};
+		Strolls[minion.getId()].rest = RestTicks;
+	}
 }
 
 bool IsBound(const Monster &monster)
@@ -206,13 +224,85 @@ void Unbind(Monster &monster)
 	PutOn(monster, monster.position.old, monster.direction);
 }
 
-/** A straight way for its feet, or for what it throws. */
-bool HasClearWay(const Monster &minion, Point goal)
+/** Where a minion can walk from its cell and in how many steps, over his screen, past no closed door. */
+class Ways {
+public:
+	Ways(const Monster &minion, const Player &owner)
+	    : corner_(Point { minion.position.tile } - Displacement { HuntSteps, HuntSteps })
+	{
+		steps_.fill(-1);
+		cells_.reserve(256);
+		visit(minion.position.tile, 0);
+		for (size_t i = 0; i < cells_.size(); i++) {
+			const Point from = cells_[i];
+			const int next = stepsTo(from) + 1;
+			if (next > HuntSteps)
+				break;
+			for (const Displacement step : PathDirs) {
+				const Point to = from + step;
+				if (InDungeonBounds(to) && stepsTo(to) < 0 && IsOnHisScreen(owner, to) && IsTileAvailable(minion, to) && !LeadsAway(to) && path_solid_pieces(from, to))
+					visit(to, next);
+			}
+		}
+	}
+
+	/** All it can reach, the nearest first. */
+	const std::vector<Point> &cells() const
+	{
+		return cells_;
+	}
+
+	/** -1: it cannot get there. */
+	int stepsTo(Point cell) const
+	{
+		const Displacement at = cell - corner_;
+		if (at.deltaX < 0 || at.deltaY < 0 || at.deltaX >= Side || at.deltaY >= Side)
+			return -1;
+		return steps_[at.deltaY * Side + at.deltaX];
+	}
+
+	/** Until it stands beside the one on `cell`; -1: it cannot get there. */
+	int stepsBeside(Point cell) const
+	{
+		int least = -1;
+		for (const Displacement side : PathDirs) {
+			const int steps = stepsTo(cell + side);
+			if (steps >= 0 && (least < 0 || steps < least))
+				least = steps;
+		}
+		return least;
+	}
+
+	static bool IsOnHisScreen(const Player &owner, Point cell)
+	{
+		const Displacement off = cell - Point { owner.position.tile };
+		return std::abs(off.deltaX) + std::abs(off.deltaY) <= ScreenCells;
+	}
+
+private:
+	static constexpr int Side = 2 * HuntSteps + 1;
+
+	void visit(Point cell, int steps)
+	{
+		const Displacement at = cell - corner_;
+		steps_[at.deltaY * Side + at.deltaX] = static_cast<int8_t>(steps);
+		cells_.push_back(cell);
+	}
+
+	Point corner_;
+	std::array<int8_t, static_cast<size_t>(Side) * Side> steps_;
+	std::vector<Point> cells_;
+};
+
+/** It fights from where it stands, if what it throws gets there. */
+bool CanShootAt(const Monster &minion, Point goal)
 {
-	if (IsAnyOf(minion.ai, MonsterAIID::GoatRanged, MonsterAIID::Succubus, MonsterAIID::FireBat, MonsterAIID::Torchant, MonsterAIID::Necromorb,
+	if (IsNoneOf(minion.ai, MonsterAIID::GoatRanged, MonsterAIID::Succubus, MonsterAIID::FireBat, MonsterAIID::Torchant, MonsterAIID::Necromorb,
 	        MonsterAIID::Counselor, MonsterAIID::Magma, MonsterAIID::Storm, MonsterAIID::Mega))
-		return LineClearMissile(minion.position.tile, goal);
-	return LineClear([&minion](Point cell) { return IsTileAvailable(minion, cell); }, minion.position.tile, goal);
+		return false;
+	const int cells = minion.position.tile.WalkingDistance(goal);
+	return (minion.ai != MonsterAIID::Mega || cells < 5) // its fire is short
+	    && LineClearMissile(minion.position.tile, goal);
 }
 
 void FightBound(Monster &minion, Monster &prey)
@@ -227,9 +317,72 @@ void FightBound(Monster &minion, Monster &prey)
 		prey.activeForTicks = UINT8_MAX;
 		prey.position.last = minion.position.tile;
 	}
-	if (minion.distanceToEnemy() >= 2 && !HasClearWay(minion, goal) && WalkTowards(minion, goal, false))
-		return;
+	const unsigned cells = minion.distanceToEnemy();
+	if (!CanShootAt(minion, goal)) {
+		// as an enemy it circles, waits and backs away; as his it goes straight for them
+		minion.goal = MonsterGoal::Normal;
+		if (cells >= 5 && minion.ai == MonsterAIID::Rhino && ChargeAtEnemy(minion))
+			return;
+		const bool leaps = cells == 2 && minion.ai == MonsterAIID::Snake;
+		if (cells >= 2 && !leaps && WalkTowards(minion, goal, false))
+			return;
+	}
 	FightLikeItsKind(minion);
+	if (minion.mode == MonsterMode::Delay)
+		minion.var2 = std::min<int>(minion.var2, Patience);
+}
+
+/** Back to him, all the way. */
+void ComeHome(Monster &minion, Point home)
+{
+	uint8_t &lost = Lost[minion.getId()];
+	if (lost % 5 == 0 && WalkTowards(minion, home, true)) {
+		lost = 0;
+		return;
+	}
+	if (++lost >= LostTicks) {
+		lost = 0;
+		ComeBeside(minion, home);
+	}
+}
+
+/** Nobody to fight: it looks for some where he sees it, and comes along when he walks on. */
+void Roam(Monster &minion, const Player &owner)
+{
+	const Point home = owner.position.future;
+	const int away = minion.position.tile.WalkingDistance(home);
+	Stroll &stroll = Strolls[minion.getId()];
+	if (owner.isWalking() || away > RoamCells) {
+		stroll.comingHome = true;
+		stroll.going = false;
+	}
+	if (stroll.comingHome) {
+		if (away > CloseBy) {
+			ComeHome(minion, home);
+			return;
+		}
+		stroll.comingHome = false;
+		stroll.rest = GenerateRnd(20) + 10;
+	}
+	Lost[minion.getId()] = 0;
+	if (stroll.rest > 0) {
+		stroll.rest--;
+		return;
+	}
+	if (!stroll.going) {
+		std::vector<Point> goals = Ways(minion, owner).cells();
+		goals.erase(std::remove_if(goals.begin(), goals.end(), [&](Point cell) {
+			return cell.WalkingDistance(home) > RoamCells || cell.WalkingDistance(minion.position.tile) < 3 || !IsTileVisible(cell);
+		}),
+		    goals.end());
+		stroll.going = !goals.empty();
+		if (stroll.going)
+			stroll.goal = goals[GenerateRnd(static_cast<int>(goals.size()))];
+	}
+	if (!stroll.going || minion.position.tile == stroll.goal || !WalkTowards(minion, stroll.goal, false, false)) {
+		stroll.going = false;
+		stroll.rest = GenerateRnd(40) + 10;
+	}
 }
 
 /** For how long he has seen each of those that he could bind now. */
@@ -333,6 +486,7 @@ void DemonEntersLevel(bool fromSave)
 	Pressed = {};
 	Casting = {};
 	Lost = {};
+	Strolls = {};
 	WeakSince = {};
 	if (!IsWarlockGame())
 		return;
@@ -491,6 +645,7 @@ void BindMonster(Player &player, Monster &monster)
 	PutOn(monster, monster.position.old, monster.direction);
 	const size_t id = monster.getId();
 	Lost[id] = 0;
+	Strolls[id] = {};
 	Bound.push_back(static_cast<int>(id));
 	UpdateHeldLife(player);
 }
@@ -702,8 +857,9 @@ bool IsLeftToBind(const Monster &monster, const Player &owner)
 
 Monster *FindPrey(const Monster &minion, const Player &owner)
 {
-	Monster *prey = nullptr;
-	int nearest = INT_MAX;
+	Monster *nearest = nullptr;
+	int distance = INT_MAX;
+	std::vector<Monster *> onFoot;
 	for (size_t i = 0; i < ActiveMonsterCount; i++) {
 		Monster &monster = Monsters[ActiveMonsters[i]];
 		const Point cell = monster.position.tile;
@@ -711,21 +867,32 @@ Monster *FindPrey(const Monster &minion, const Player &owner)
 			continue;
 		if (monster.ai == MonsterAIID::Gargoyle && (monster.flags & MFLAG_ALLOW_SPECIAL) != 0)
 			continue; // still a statue
-		if (cell.WalkingDistance(owner.position.tile) > GuardedCells)
+		if (!Ways::IsOnHisScreen(owner, cell))
 			continue;
-		const bool asleep = monster.activeForTicks == 0;
-		const bool heSeesIt = LineClearMissile(owner.position.tile, cell);
-		if (!heSeesIt && (asleep || !LineClearMissile(minion.position.tile, cell)))
-			continue; // behind a wall: the way there may lead through other rooms, away from him
+		if (!LineClearMissile(owner.position.tile, cell) && !LineClearMissile(minion.position.tile, cell))
+			continue; // neither of them sees it
 		if (IsLeftToBind(monster, owner))
 			continue;
-		const int distance = cell.WalkingDistance(minion.position.tile);
-		if (distance < nearest) {
-			nearest = distance;
-			prey = &monster;
+		const int cells = cell.WalkingDistance(minion.position.tile);
+		if (cells >= 2 && !CanShootAt(minion, monster.position.future))
+			onFoot.push_back(&monster);
+		else if (cells < distance) {
+			distance = cells;
+			nearest = &monster;
 		}
 	}
-	return prey;
+	if (nearest != nullptr || onFoot.empty())
+		return nearest;
+	// the nearest may stand beyond a river of lava, or in the middle of its pack
+	const Ways ways(minion, owner);
+	for (Monster *monster : onFoot) {
+		const int steps = ways.stepsBeside(monster->position.future);
+		if (steps >= 0 && steps < distance) {
+			distance = steps;
+			nearest = monster;
+		}
+	}
+	return nearest;
 }
 
 void MinionAi(Monster &minion)
@@ -734,43 +901,28 @@ void MinionAi(Monster &minion)
 		return;
 	const Player &owner = MinionOwner(minion);
 	const Point home = owner.position.future;
-	uint8_t &lost = Lost[minion.getId()];
 	minion.activeForTicks = UINT8_MAX;
 
 	if (minion.position.tile.WalkingDistance(home) > LeftBehind) {
 		ComeBeside(minion, home);
 		return;
 	}
-	Monster *prey = FindPrey(minion, owner);
-	if (prey != nullptr && IsBound(minion)) {
-		lost = 0;
-		FightBound(minion, *prey);
-		return;
-	}
-	minion.goal = MonsterGoal::Normal;
-	if (prey != nullptr) {
+	if (Monster *prey = FindPrey(minion, owner); prey != nullptr) {
+		Lost[minion.getId()] = 0;
+		Strolls[minion.getId()] = {};
+		if (IsBound(minion)) {
+			FightBound(minion, *prey);
+			return;
+		}
 		if (minion.position.tile.WalkingDistance(prey->position.future) < 2) {
-			lost = 0;
 			AttackMonster(minion, *prey);
 			return;
 		}
-		if (WalkTowards(minion, prey->position.future, false)) {
-			lost = 0;
+		if (WalkTowards(minion, prey->position.future, false))
 			return;
-		}
 	}
-	if (minion.position.tile.WalkingDistance(home) <= CloseBy) {
-		lost = 0;
-		return;
-	}
-	if (lost % 5 == 0 && WalkTowards(minion, home, true)) {
-		lost = 0;
-		return;
-	}
-	if (++lost >= LostTicks) {
-		lost = 0;
-		ComeBeside(minion, home);
-	}
+	minion.goal = MonsterGoal::Normal;
+	Roam(minion, owner);
 }
 
 void MinionStrikes(const Monster &minion, int damage)

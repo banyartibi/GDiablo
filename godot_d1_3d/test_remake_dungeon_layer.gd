@@ -266,8 +266,8 @@ func _check_objects() -> void:
 func _breaking(layer) -> void:
 	const FX = RemakeDungeonLayer.FxHost.MissileFx
 	layer.fx_host.focus = Vector3(13, 0, 13)
-	for row: Array in [[57, [FX.GFX_BREAK_BARREL]], [58, [FX.GFX_BREAK_BARREL, FX.GFX_BIG_EXPLOSION]], [99, [FX.GFX_BREAK_POD]],
-			[100, [FX.GFX_BREAK_POD, FX.GFX_BIG_EXPLOSION]], [101, [FX.GFX_BREAK_URN]], [102, [FX.GFX_BREAK_URN, FX.GFX_BIG_EXPLOSION]]]:
+	for row: Array in [[57, [FX.GFX_BREAK_BARREL]], [58, [FX.GFX_BREAK_BARREL, FX.GFX_POWDER_BLAST]], [99, [FX.GFX_BREAK_POD]],
+			[100, [FX.GFX_BREAK_POD, FX.GFX_POWDER_BLAST]], [101, [FX.GFX_BREAK_URN]], [102, [FX.GFX_BREAK_URN, FX.GFX_POWDER_BLAST]]]:
 		layer.update_objects([])
 		layer.fx_host.clear()
 		var thing := _obj(60, row[0], 13, 13)

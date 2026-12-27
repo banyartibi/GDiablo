@@ -377,7 +377,7 @@ func test_way() -> void:
 		_after(16)
 		var box: Rect2 = touch.way.box()
 		var l: Dictionary = touch.layout
-		var under: Array = ["menu", "bag", "hero", "portal"].filter(func(part): return l[part]["at"].distance_to(l[part]["at"].clamp(box.position, box.end)) < l[part]["r"])
+		var under: Array = ["menu", "bag", "hero", "demons", "portal"].filter(func(part): return l[part]["at"].distance_to(l[part]["at"].clamp(box.position, box.end)) < l[part]["r"])
 		_check(absf(box.get_center().x - screen.x / 2.0) < 1.0 and box.position.y >= 0.0 and box.end.y < 8.0 * l["mm"], "%s: at the top in the middle (%s)" % [name, box])
 		_check(under.is_empty() and not l["map"].intersects(box), "%s: under no control (%s)" % [name, under])
 	touch.place(SCREEN, PX_MM, Rect2(Vector2.ZERO, SCREEN))

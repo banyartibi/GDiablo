@@ -1,6 +1,12 @@
 @tool
 extends SceneTree
 
+# A failed assert ends _init() before its quit(): the first frame ends the suite then, not the time limit.
+var _done := false
+func _process(_delta: float) -> bool:
+	quit(0 if _done else 1)
+	return true
+
 func _init():
 	print("--- Testing Real-Time 2.5D Door Opening & Closing Tile Synchronization ---")
 
@@ -8,6 +14,7 @@ func _init():
 	bridge_script.source_code = """
 extends RefCounted
 var cur_level: int = 1 # Cathedral
+var dungeon_type: int = 1
 var sol = PackedByteArray()
 var grid = PackedInt32Array()
 var special = PackedInt32Array()
@@ -38,12 +45,13 @@ func _init():
 	}]
 
 func get_current_level(): return cur_level
+func get_dungeon_type(): return dungeon_type
 func is_level_loading(): return false
 func is_game_running(): return true
 func get_dungeon_solidity_grid(): return sol
 func get_dungeon_grid(): return grid
 func get_dungeon_tile(x, y): return grid[y * 112 + x]
-func get_dungeon_special_grid(): return special
+func get_dungeon_special_grid(): return special.duplicate() # the engine hands out a new one each time
 func get_dungeon_light_grid(): return light
 func get_dungeon_flags_grid(): return PackedByteArray()
 func get_dungeon_trans_grid(): return PackedByteArray()
@@ -135,6 +143,39 @@ func get_special_cel_texture(sid):
 	assert(not view.special_sprites.has(door_pos), "ERROR: Special archway must be removed when door closes!")
 	print("  [PASS] Closed door verified: floor sprite removed, wall sprite 43 restored, archway removed!")
 
+	print("\n[State 4: which levels have arches and column tops]")
+	# Plan item 120: the levels whose own special pieces are arches (Cathedral, Catacombs, Crypt), a quest level by its own kind.
+	# Town's are the order of its leaves (Rule #2), the Caves, Hell and the Hive have none.
+	var column := Vector2i(30, 31)
+	view.art_style = view.ArtStyle.LEGACY
+	for row in [["Town", 0, 0, false], ["Cathedral", 3, 1, true], ["Catacombs", 6, 2, true], ["Caves", 10, 3, false], ["Hell", 14, 4, false], ["Hive", 18, 5, false],
+			["Crypt", 22, 6, true], ["Chamber of Bone", 6, 2, true], ["Poisoned Water", 2, 3, false], ["Lazarus' lair", 15, 1, true]]:
+		bridge.cur_level = row[1]
+		bridge.dungeon_type = row[2]
+		bridge.special.fill(0)
+		bridge.special[column.y * 112 + column.x] = 3
+		view.rebuild_dungeon_tiles()
+		assert(view.special_sprites.has(column) == row[3], "ERROR: %s: a special piece is drawn: %s" % [row[0], not row[3]])
+		assert((view.get_special_texture(3) != null) == row[3], "ERROR: %s: a special piece has a picture: %s" % [row[0], not row[3]])
+	print("  [PASS] Cathedral, Catacombs and Crypt have them, Town and the rest do not")
+
+	print("\n[State 5: a door of the Catacombs opens]")
+	bridge.cur_level = 6
+	bridge.dungeon_type = 2
+	bridge.special.fill(0)
+	view.rebuild_dungeon_tiles()
+	var floor_before = view.tile_sprites[Vector2i(40, 40)]
+	bridge.special[25 * 112 + 25] = 5
+	bridge.special[column.y * 112 + column.x] = 3
+	view._watch_specials()
+	assert(view.special_sprites.has(door_pos) and view.special_sprites.has(column), "ERROR: the arch over an open door, and one that came late")
+	assert(view.tile_sprites[Vector2i(40, 40)] == floor_before, "ERROR: nothing else is built anew for it")
+	bridge.special[25 * 112 + 25] = 0
+	view._watch_specials()
+	assert(not view.special_sprites.has(door_pos) and view.special_sprites.has(column), "ERROR: the arch goes with the open door")
+	print("  [PASS] its arch comes and goes, and the level is not built anew")
+
 	view.queue_free()
 	print("\n--- All Real-Time 2.5D Door Synchronization Tests Passed 100%! ---")
+	_done = true
 	quit(0)

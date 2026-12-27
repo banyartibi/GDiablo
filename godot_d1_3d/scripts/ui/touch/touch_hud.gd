@@ -21,6 +21,7 @@ const ViewPref = preload("res://scripts/art_style_pref.gd")
 const PanelManager = preload("res://scripts/ui/panel_manager.gd")
 const Sheet = preload("res://scripts/ui/touch/touch_sheet.gd")
 const Bag = preload("res://scripts/ui/touch/touch_bag.gd")
+const Demons = preload("res://scripts/ui/touch/touch_demons.gd")
 const Stash = preload("res://scripts/ui/touch/touch_stash.gd")
 const Character = preload("res://scripts/ui/touch/touch_character.gd")
 const Spells = preload("res://scripts/ui/touch/touch_spells.gd")
@@ -66,6 +67,7 @@ var names: Small = null         # the names of the things on the floor, on and o
 var menu: Small = null
 var bag: Small = null
 var hero: Small = null
+var demons := Demons.new()       # only a Warlock has it
 var minimap: Minimap = null
 var world: World = null
 var target := Target.new()      # a scroll or a skill asks for a place
@@ -147,6 +149,10 @@ func setup(p_bridge: Object, p_hud: Node, engine_turn: Callable, view := Callabl
 	hero = _small("hero", func(): hud.panels.show_both(PanelManager.LEFT_CHARACTER, PanelManager.RIGHT_NONE))
 	for corner: Small in [menu, bag, hero]:
 		corner.glyph = corner.name
+	demons.name = "demons"
+	demons.bridge = bridge
+	demons.act = hero.act
+	add_part(demons)
 	minimap = Minimap.new()
 	minimap.setup(bridge)
 	minimap.clock = clock
@@ -215,7 +221,7 @@ func place(screen: Vector2, px_mm: float, safe: Rect2) -> void:
 	main.put(layout["main"], layout["mm"])
 	for skill in skills:
 		skill.put(layout["skill%d" % skill.slot], layout["mm"])
-	for small: Small in [life, rejuv, mana, portal, names, menu, bag, hero]:
+	for small: Small in [life, rejuv, mana, portal, names, menu, bag, hero, demons]:
 		small.put(layout[String(small.name)], layout["mm"])
 	choice.fit(screen, layout["mm"])
 	sheet.place(screen, px_mm, safe)
@@ -285,7 +291,7 @@ func tick() -> void:
 		if part == choice:
 			continue
 		var there: bool = asked if part == target else (part in [stick, minimap] or (not _pad and (not asked or part in [world, world.second])))
-		part.visible = now == Turn.FIGHT and there
+		part.visible = now == Turn.FIGHT and there and (part != demons or demons.there())
 		if part.visible:
 			part.tick()
 	fingers.release_hidden()

@@ -5,11 +5,15 @@ extends "res://touch_test_kit.gd"
 const Icons = preload("res://scripts/ui/icon_provider.gd")
 
 
+const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
+
+
 func _tests() -> void:
 	await _test_character()
 	await _test_points()
 	await _test_spells()
 	await _test_spell_to_slot()
+	await _test_long_card()
 	await _test_quests()
 	await _test_list_scrolls()
 	await _test_shapes()
@@ -78,11 +82,10 @@ func _test_spell_to_slot() -> void:
 	bridge.info_extra = {"life_cost": 2, "mana": 0}
 	page._show()
 	_check(page.lines == ["Level 3", "2 life", "Damage: 4-9"], "a price in life (%s)" % [page.lines])
-	var card := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
-	bridge.info_extra = {"type_text": "Skill", "mana": 0, "detail": card}
+	bridge.info_extra = {"type_text": "Skill", "mana": 0, "detail": CARD}
 	page._show()
 	var wide: float = page.layout["left"].size.x
-	_check(" ".join(page.lines) == "Skill " + card and page.lines.size() >= 5, "a skill's long text on several lines (%s)" % [page.lines])
+	_check(" ".join(page.lines) == "Skill " + CARD and page.lines.size() >= 5, "a skill's long text on several lines (%s)" % [page.lines])
 	_check(page.lines.all(func(l): return page.letters.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, page.text_px(l, page.TEXT)).x <= wide), "each as wide as its place at most")
 	bridge.info_extra = {}
 	bridge.spells[2]["hotkey"] = "F4"
@@ -95,6 +98,39 @@ func _test_spell_to_slot() -> void:
 	_check(page.chosen.is_empty() and page.lines.is_empty() and page.places.all(func(p): return not p.lit), "a spell he no longer has is not chosen any more")
 	await _tap(page.places[2].get_global_rect().get_center())
 	_check(bridge.take().is_empty(), "a place without a spell: nothing")
+
+
+# Owner, 2026-12-27 (0.2.5 on his phone): Bind's words ran on over "Skills" and the four places, and no finger moved them.
+func _test_long_card() -> void:
+	bridge.spells = [_spell(26, 0, "Bind"), _spell(1, 1, "Firebolt", 6, "F1")]
+	bridge.seq += 1
+	for shape in [[Vector2(2000, 923), 14.4], [Vector2(1920, 1080), 17.4], [Vector2(2048, 1536), 10.4], [SCREEN, PX_MM]]:
+		await _glass(shape[0], shape[1])
+		await _open(PanelManager.LEFT_SPELLBOOK, 0)
+		var page = touch.sheet.pages[&"book"]
+		bridge.info_extra = {"type_text": "Skill", "mana": 0, "detail": " ".join([CARD, CARD, CARD, CARD])}
+		await _tap(page.cells[0].get_global_rect().get_center())
+		var words = page.words
+		var box: Rect2 = words.get_global_rect()
+		_check(words.visible and words.rows.map(func(r): return r["text"]) == page.lines, "%s: the words are a list" % shape[0])
+		_check(box.end.y <= page.places[0].get_global_rect().position.y - 4.0 * shape[1] and touch.sheet.layout["left"].encloses(box), "%s: it ends above the four places and their heading" % shape[0])
+		_check(page.lines.all(func(l): return page.letters.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, page.text_px(l, page.TEXT)).x <= box.size.x - 2.5 * shape[1]), "%s: no line is made smaller to fit" % shape[0])
+		var last: int = words.rows.size() - 1
+		_check(words.row_rect(last).end.y > box.end.y, "%s: four times the card is more than fits" % shape[0])
+		await _pull(box.get_center(), box.get_center() - Vector2(0, 200 * shape[1]))
+		_finger(box.get_center() - Vector2(0, 200 * shape[1]), false)
+		await _frames(20)
+		_check(words.row_rect(last).end.y <= box.end.y + 1.0, "%s: the finger brings its end" % shape[0])
+		bridge.seq += 1
+		await _frames()
+		_check(words.scrolled > 0.0, "%s: and it stays there when the engine tells its spells again" % shape[0])
+		bridge.info_extra = {}
+		await _tap(page.cells[1].get_global_rect().get_center())
+		_check(words.scrolled == 0.0 and words.row_rect(words.rows.size() - 1).end.y <= words.get_global_rect().end.y, "%s: a short one begins at its top and is whole" % shape[0])
+	bridge.spells = []
+	bridge.seq += 1
+	await _frames()
+	_check(not touch.sheet.pages[&"book"].words.visible, "no spell, no words")
 
 
 func _test_quests() -> void:

@@ -2176,6 +2176,18 @@ void ScavengerAi(Monster &monster)
 		SkeletonAi(monster);
 }
 
+bool StartCharge(Monster &monster, Direction md)
+{
+	size_t monsterId = monster.getId();
+	if (AddMissile(monster.position.tile, monster.enemyPosition, md, MissileID::Rhino, TARGET_PLAYERS, monsterId, 0, 0) == nullptr)
+		return false;
+	if (monster.data().hasSpecialSound)
+		PlayEffect(monster, MonsterSound::Special);
+	dMonster[monster.position.tile.x][monster.position.tile.y] = -(monsterId + 1);
+	monster.mode = MonsterMode::Charge;
+	return true;
+}
+
 void RhinoAi(Monster &monster)
 {
 	if (monster.mode != MonsterMode::Stand || monster.activeForTicks == 0) {
@@ -2207,13 +2219,7 @@ void RhinoAi(Monster &monster)
 		if (distanceToEnemy >= 5
 		    && v < 2 * monster.intelligence + 43
 		    && LineClear([&monster](Point position) { return IsTileAvailable(monster, position); }, monster.position.tile, monster.enemyPosition)) {
-			size_t monsterId = monster.getId();
-			if (AddMissile(monster.position.tile, monster.enemyPosition, md, MissileID::Rhino, TARGET_PLAYERS, monsterId, 0, 0) != nullptr) {
-				if (monster.data().hasSpecialSound)
-					PlayEffect(monster, MonsterSound::Special);
-				dMonster[monster.position.tile.x][monster.position.tile.y] = -(monsterId + 1);
-				monster.mode = MonsterMode::Charge;
-			}
+			StartCharge(monster, md);
 		} else {
 			if (distanceToEnemy >= 2) {
 				v = GenerateRnd(100);
@@ -3961,15 +3967,25 @@ void FightLikeItsKind(Monster &monster)
 	}
 }
 
-bool WalkTowards(Monster &monster, Point goal, bool hurry)
+bool ChargeAtEnemy(Monster &monster)
+{
+	return GenerateRnd(100) < 2 * monster.intelligence + 43
+	    && LineClear([&monster](Point position) { return IsTileAvailable(monster, position); }, monster.position.tile, monster.enemyPosition)
+	    && StartCharge(monster, GetDirection(monster.position.tile, monster.enemyPosition));
+}
+
+bool WalkTowards(Monster &monster, Point goal, bool hurry, bool doors)
 {
 	constexpr Direction WayOfStep[] = { Direction::South, Direction::NorthEast, Direction::NorthWest, Direction::SouthEast, Direction::SouthWest, Direction::North, Direction::East, Direction::South, Direction::West };
 	constexpr int HeroTicks = 8; // his step
 
-	if ((monster.flags & MFLAG_CAN_OPEN_DOOR) != 0)
+	if (doors && (monster.flags & MFLAG_CAN_OPEN_DOOR) != 0)
 		MonstCheckDoors(monster);
 	int8_t path[MaxPathLength];
-	if (FindPath([&monster](Point position) { return IsTileAccessible(monster, position); }, monster.position.tile, goal, path) == 0)
+	const auto canStep = [&monster, doors](Point position) {
+		return (doors ? IsTileAccessible(monster, position) : IsTileAvailable(monster, position)) && !LeadsAway(position); // he may change places with it
+	};
+	if (FindPath(canStep, monster.position.tile, goal, path) == 0)
 		return false;
 	const Direction direction = WayOfStep[path[0]];
 	if (!Walk(monster, direction) && !RandomWalk(monster, direction))

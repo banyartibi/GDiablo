@@ -122,7 +122,7 @@ func _init() -> void:
 	check("reads blocked during transition", tr2.reads_blocked, true)
 	check("complete learns the loaded level", tr2.complete(1)["level"], 1)
 	check("reads unblocked after complete", tr2.reads_blocked, false)
-	check("special CEL gate cathedral only (Rule #2)", tr.special_cel_gate(3, 1), true)
+	check("special CEL gate: Cathedral, Catacombs, Crypt (Rule #2)", [1, 5, 9, 13, 17, 21].map(func(l): return tr.special_cel_gate(3, l)), [true, true, false, false, false, true])
 	check("special CEL gate rejects town", tr.special_cel_gate(3, 0), false)
 
 	# --- 4. Authority registry ---

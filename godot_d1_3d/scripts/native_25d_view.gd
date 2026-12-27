@@ -167,6 +167,7 @@ func _init_bridge_caps():
 		return
 	_has_light_grid = diablo_bridge.has_method("get_dungeon_light_grid")
 	_has_set_level_num = diablo_bridge.has_method("get_set_level_num")
+	_has_dungeon_type = diablo_bridge.has_method("get_dungeon_type")
 	_has_solidity_grid = diablo_bridge.has_method("get_dungeon_solidity_grid")
 	_has_flags_grid = diablo_bridge.has_method("get_dungeon_flags_grid")
 	_has_trans_grid = diablo_bridge.has_method("get_dungeon_trans_grid")
@@ -557,6 +558,7 @@ func _remake_dungeon_type_is_cathedral() -> bool:
 # never searched for in it. A bridge without the getter keeps the plain level number.
 const SET_LEVEL_KEY_BASE := 100
 var _has_set_level_num := false
+var _has_dungeon_type := false
 # The engine's set-level number (0 regular level, -1 unreadable or no getter).
 const SL_POISONWATER := 4
 const Q_PWATER := 13            # its quest (objdat.h, quest_id)
@@ -888,7 +890,7 @@ func activate():
 
 	# Rebuild only if level changed, grid/special geometry changed, or tile sprites are not yet created.
 	# Preserves cached tile sprites on fast-path mode switches (e.g. 3D -> Blit -> 2.5D) for 0ms instant switching!
-	var needs_rebuild = (cur_lvl != last_level_idx) or (cur_hash != last_dungeon_hash) or (cur_lvl >= 1 and cur_lvl <= 4 and cur_spec_hash != last_special_hash) or tile_sprites.is_empty()
+	var needs_rebuild = (cur_lvl != last_level_idx) or (cur_hash != last_dungeon_hash) or (has_special_pieces() and cur_spec_hash != last_special_hash) or tile_sprites.is_empty()
 	if needs_rebuild:
 		var level_changed = (cur_lvl != last_level_idx)
 		last_level_idx = cur_lvl
@@ -1023,19 +1025,12 @@ func _process(delta: float):
 			var inline_pos = diablo_bridge.get_player_continuous_pos() if _has_player_pos else {}
 			update_lighting_and_transparency(inline_light, inline_solid, inline_pos)
 			print("[Native 2.5D View] Post-load stabilization rebuild completed (100% assets verified)")
-	elif is_cathedral_level() and _has_special_grid and not pending_dungeon_rebuild:
+	elif has_special_pieces() and _has_special_grid and not pending_dungeon_rebuild:
 		if special_sync_countdown > 0:
 			special_sync_countdown -= 1
 		else:
 			special_sync_countdown = 20
-			var cur_spec = diablo_bridge.get_dungeon_special_grid()
-			if cur_spec.size() >= 112 * 112 and hash(cur_spec) != last_special_hash:
-				rebuild_dungeon_tiles()
-				var inline_light = diablo_bridge.get_dungeon_light_grid() if _has_light_grid else PackedByteArray()
-				var inline_solid = diablo_bridge.get_dungeon_solidity_grid() if _has_solidity_grid else PackedByteArray()
-				var inline_pos = diablo_bridge.get_player_continuous_pos() if _has_player_pos else {}
-				update_lighting_and_transparency(inline_light, inline_solid, inline_pos)
-				print("[Native 2.5D View] Late-arriving Cathedral special archways rebuilt")
+			_watch_specials()
 
 	_watch_map(delta)
 
@@ -1190,6 +1185,16 @@ func _perf_report(delta: float) -> void:
 func is_cathedral_level() -> bool:
 	return last_level_idx >= 1 and last_level_idx <= 4
 
+# The levels whose special pieces are archways, open doors and column tops (Rule #2): Cathedral, Catacombs and Crypt. The kind of the
+# level decides, as it does in the core (LoadLvlGFX()): a quest level keeps the number of the level it was entered from.
+func has_special_pieces() -> bool:
+	if last_level_idx <= 0:
+		return false
+	var kind: int = diablo_bridge.get_dungeon_type() if diablo_bridge and _has_dungeon_type else -1
+	if kind < 0:
+		return last_level_idx <= 8 or last_level_idx >= 21
+	return kind in [1, 2, 6]
+
 func is_town_level() -> bool:
 	return last_level_idx == 0
 
@@ -1210,10 +1215,10 @@ func get_piece_texture(piece_id: int) -> Texture2D:
 		pbr_texture_cache[piece_id] = tex
 	return tex
 
-# An archway or column top, the same way. Only Cathedral levels have them (null elsewhere): Town's dSpecial values are
+# An archway or column top, the same way, on the levels that have them (null elsewhere): Town's dSpecial values are
 # tree leaves (Rules #1 and #2).
 func get_special_texture(special_id: int) -> Texture2D:
-	if not is_cathedral_level():
+	if not has_special_pieces():
 		return null
 	if pbr_special_cache.has(special_id):
 		return pbr_special_cache[special_id]
@@ -1357,8 +1362,8 @@ func rebuild_dungeon_tiles():
 					tile_piece_ids[Vector2i(x, y)] = piece_id
 					count += 1
 
-			# 2. Milestone 1: Special CELs (Archways, Column Tops, Doorways) - PBR (Cathedral only)
-			if special_id > 0 and is_cathedral_level() and (solidity_grid.size() < 112 * 112 or solidity_grid[idx] != 0):
+			# 2. Milestone 1: Special CELs (Archways, Column Tops, Doorways) of Cathedral, Catacombs and Crypt
+			if special_id > 0 and has_special_pieces() and (solidity_grid.size() < 112 * 112 or solidity_grid[idx] != 0):
 				tile_special_ids[Vector2i(x, y)] = special_id
 				var arch_tex: Texture2D = get_special_texture(special_id)
 				if arch_tex != null:
@@ -1387,6 +1392,7 @@ func rebuild_dungeon_tiles():
 
 	last_dungeon_hash = hash(grid)
 	last_special_hash = hash(special_grid) if special_grid.size() >= 112 * 112 else 0
+	_special_seen = special_grid
 	_map_seen = grid
 	_cover_map = PackedByteArray()
 	if _has_current_level and diablo_bridge:
@@ -2830,6 +2836,21 @@ func _watch_map(delta: float) -> void:
 		_sync_remake_layer(grid, solidity)
 		_sync_remake_dungeon_layer(grid, solidity)
 
+# The special pieces as this view last saw them. A door that opens gets its arch, and after a load the grid can come late: only the
+# cells that changed are brought up to date (until 0.2.6 the whole level was built anew for each door of the Cathedral).
+var _special_seen := PackedInt32Array()
+
+func _watch_specials() -> void:
+	var special: PackedInt32Array = diablo_bridge.get_dungeon_special_grid()
+	if special.size() < 112 * 112 or special == _special_seen:
+		return
+	var before := _special_seen
+	_special_seen = special
+	last_special_hash = hash(special)
+	for i in special.size():
+		if (before[i] if i < before.size() else 0) != special[i]:
+			_sync_door_tile_if_changed(i % 112, i / 112, special)
+
 func _sync_door_tile_if_changed(x: int, y: int, spec_grid: PackedInt32Array = PackedInt32Array()):
 	if x < 0 or x >= 112 or y < 0 or y >= 112 or not diablo_bridge:
 		return
@@ -2902,7 +2923,7 @@ func _sync_door_tile_if_changed(x: int, y: int, spec_grid: PackedInt32Array = Pa
 		spr.visible = not _remake_draws_tiles()
 
 	# Update special cel archway if present
-	if cur_spec > 0 and is_cathedral_level():
+	if cur_spec > 0 and has_special_pieces():
 		var arch_tex = get_special_texture(cur_spec)
 		if arch_tex != null:
 			var arch_spr = special_sprites.get(pos_key, null)

@@ -209,11 +209,12 @@ func _trades() -> void:
 	for n in 50:
 		if n % 10 == 9:
 			walk(2)
-		_until(_still, 4000)
+		_until(func(): return bridge.get_player_continuous_pos()["mode"] == 0 and monster(0).get("mode", -1) == 0, 2000)
 		dev(HERO_LIFE, 80)
 		var before := _places()
 		bridge.cast_at_cell(0, before[0] + Vector2i(1, 0))
-		if _until(func(): return hero() == before[1], 1500) and _until(func(): return _places() == [before[1], before[0]], 300):
+		# it roams: until the spell comes it may have gone on for a step or two
+		if _until(func(): return hero() != before[0] and steps(hero(), before[1]) <= 3, 1500) and _until(func(): return steps(_places()[1], before[0]) <= 3, 300):
 			traded += 1
 			if n == 0:
 				_check(_until(func(): return _looks() == [5, 5], 300), "a burst on each side: %s" % [_looks()])
@@ -276,7 +277,12 @@ func _gives_up() -> void:
 	clear_the_room()
 	var two := [_bind_one(FLESH_CLAN), _bind_one(FLESH_CLAN)]
 	_check(holds(30), "two of them hold 30%")
-	_until(func(): return monster(two[0])["mode"] == 0 and monster(two[1])["mode"] == 0, 3000)
+	for id in two: # they roam: else the other one can be nearer to that place when the spell comes
+		dev(STONE, id)
+	OS.delay_msec(1000) # a step they had begun
+	var where := two.map(func(id): return at(monster(id)))
+	OS.delay_msec(500)
+	_check(two.map(func(id): return at(monster(id))) == where and where[0] != where[1], "both stand %s" % [where])
 	var aim := at(monster(two[1]))
 	bridge.cast_at_cell(0, aim)
 	_check(_until(func(): return pact()["bound"].size() == 1, 2000), "one cast, one demon")

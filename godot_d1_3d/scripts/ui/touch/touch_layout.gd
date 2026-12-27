@@ -111,7 +111,7 @@ static func make(screen: Vector2, px_mm: float, safe: Rect2) -> Dictionary:
 		beside = Vector2(0, PORTAL_R * 2.0 + GAP * 1.5) * mm
 	circle.call("names", l["portal"]["at"] + beside, PORTAL_R)
 	x = room.position.x + (CORNER_R + EDGE) * mm
-	for button in ["menu", "bag", "hero"]:
+	for button in ["menu", "bag", "hero", "demons"]:
 		circle.call(button, Vector2(x, room.position.y + (CORNER_R + EDGE) * mm), CORNER_R)
 		x += (CORNER_R * 2.0 + GAP * 1.5) * mm
 	l["mm"] = mm

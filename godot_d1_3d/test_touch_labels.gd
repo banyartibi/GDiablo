@@ -21,7 +21,7 @@ const SCREENS := {
 	"owner's phone": [Vector2(2772, 1280), 17.6], "small": [Vector2(1280, 720), 11.6], "20:9": [Vector2(2400, 1080), 16.0],
 	"tablet, 4:3": [Vector2(2048, 1536), 10.4],
 }
-const CIRCLES := ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana", "portal", "names", "menu", "bag", "hero"]
+const CIRCLES := ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana", "portal", "names", "menu", "bag", "hero", "demons"]
 const NAMES_MM := [Vector2(9, 3.4), Vector2(17, 3.4), Vector2(38, 3.4)]      # "Cap", "Broad Axe", a magic item's long name
 
 var _fails := 0

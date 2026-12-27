@@ -111,17 +111,18 @@ func _initialize() -> void:
 	# plan item 116: what is no missile of the engine (a barrel that breaks) plays once and is gone, whatever the engine lists
 	h.update(0.016, [])
 	h.play(Fx.GFX_BREAK_BARREL, Vector3(10, 0, 10))
-	h.play(Fx.GFX_BIG_EXPLOSION, Vector3(10, 0, 10))
+	h.play(Fx.GFX_POWDER_BLAST, Vector3(10, 0, 10))
 	h.play(Fx.GFX_BREAK_URN, Vector3(500, 0, 500))
 	h.update(0.1, [])
 	if h.effects.size() != 2 or h.lit_count() != 1 or h.drawn_ids().size() != 0:
 		_fail("a barrel that blows up: its pieces and a lit fire, and nothing far away: %d, %d lit" % [h.effects.size(), h.lit_count()])
-	h.update(0.8, [])
+	h.update(0.45, [])
 	if h.effects.size() != 1:
-		_fail("the fire is over before the pieces are")
-	h.update(1.0, [])
+		_fail("a keg of powder: the fire is over in half a second, long before the pieces are")
+	h.update(1.35, [])
 	if h.effects.size() != 0:
 		_fail("and then they are gone")
+	_powder()
 	# plan item 54: the fire family. A Fireball that bursts (the engine turns the same missile into BigExplosion) is
 	# rebuilt as the burst; every fire graphic lights; a burst fades out (shells and light) after its time.
 	h.update(0.016, [{"id": 7, "type": Fx.GFX_FIREBALL, "world": Vector3(10, 0, 10)}])
@@ -249,6 +250,30 @@ func _drops(mesh: ArrayMesh, kind: int) -> int:
 	return n / 24
 
 # Does every glowing part of a burst end within `seconds`?
+# Plan item 123 (owner, 2026-12-27: "a slowed sphere is a joke, it should be fiery like a keg of powder"): a flash that is gone
+# at once, ragged puffs of fire flung out to the next cells, many sparks, and no shell that swells.
+func _powder() -> void:
+	var arrays := Parts.mesh_of(Fx.GFX_POWDER_BLAST).surface_get_arrays(0)
+	var about: PackedFloat32Array = arrays[Mesh.ARRAY_CUSTOM0]
+	var more: PackedFloat32Array = arrays[Mesh.ARRAY_CUSTOM2]
+	var many := {}
+	var flash := 0.0
+	var slowest := INF
+	for i in range(0, about.size() / 4, 6):       # a part is six corners
+		var kind := int(about[i * 4 + 3])
+		many[kind] = many.get(kind, 0) + 1
+		if kind == Parts.Kind.SHELL:
+			flash = maxf(flash, more[i * 4])
+		elif kind == Parts.Kind.PUFF:
+			slowest = minf(slowest, Vector3(more[i * 4], more[i * 4 + 1], more[i * 4 + 2]).length())
+	if many.get(Parts.Kind.PUFF, 0) < 14 or many.get(Parts.Kind.STREAK, 0) < 20 or slowest < 0.9:
+		_fail("puffs of fire and sparks fly out of a keg (%s, the slowest puff %.1f)" % [many, slowest])
+	if flash <= 0.0 or flash > 0.15:
+		_fail("its flash is gone at once (%.2f s)" % flash)
+	if float(Fx.BURST[Fx.GFX_POWDER_BLAST][0]) > 0.5 or float(Fx.LAMPS[Fx.GFX_POWDER_BLAST][1]) <= float(Fx.LAMPS[Fx.GFX_BIG_EXPLOSION][1]):
+		_fail("shorter than a Fireball's impact, and brighter")
+
+
 func _all_end(mesh: ArrayMesh, seconds: float) -> bool:
 	var a := mesh.surface_get_arrays(0)
 	var about: PackedFloat32Array = a[Mesh.ARRAY_CUSTOM0]
@@ -258,7 +283,7 @@ func _all_end(mesh: ArrayMesh, seconds: float) -> bool:
 		match int(about[i * 4 + 3]):
 			Parts.Kind.SHELL:
 				end = more[i * 4]
-			Parts.Kind.SPARK, Parts.Kind.BLADE, Parts.Kind.STRAND, Parts.Kind.RING:
+			Parts.Kind.SPARK, Parts.Kind.BLADE, Parts.Kind.STRAND, Parts.Kind.RING, Parts.Kind.PUFF, Parts.Kind.STREAK:
 				end = more[i * 4 + 3]
 		if end <= 0.0 or end > seconds:
 			return false

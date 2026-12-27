@@ -112,7 +112,7 @@ func _what_it_does() -> void:
 	for n in 100:
 		OS.delay_msec(100)
 		most = maxi(most, away(monster(goat)))
-	_check(bridge.get_player_hp_raw() >= life and most <= 5, "ten seconds beside him: he is not hurt, it stays near (%d cells at most)" % most)
+	_check(bridge.get_player_hp_raw() >= life and most <= 10, "ten seconds with him: he is not hurt, it roams not far from him (%d cells at most)" % most)
 
 	var zombie: int = spawn(ZOMBIE)[0]
 	var before: int = bridge.get_player_xp()

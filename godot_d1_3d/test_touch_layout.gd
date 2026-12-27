@@ -9,7 +9,7 @@ const SCREENS := {
 	"tablet, 4:3": [Vector2(2048, 1536), 10.4],
 }
 const DIAMETERS := {"stick": 21.0, "main": 15.0, "skill0": 9.0, "skill1": 9.0, "skill2": 9.0, "skill3": 9.0, "life": 7.5, "rejuv": 7.5,
-	"mana": 7.5, "portal": 7.0, "names": 7.0, "menu": 6.5, "bag": 6.5, "hero": 6.5}
+	"mana": 7.5, "portal": 7.0, "names": 7.0, "menu": 6.5, "bag": 6.5, "hero": 6.5, "demons": 6.5}
 
 var _fails := 0
 
@@ -77,7 +77,7 @@ func _test_inside(name: String, l: Dictionary, safe: Rect2) -> void:
 # The enemy's name and bar have the top's middle (touch_status.gd: 34 mm wide, down to 10 mm).
 func _test_top(name: String, l: Dictionary, screen: Vector2, mm: float) -> void:
 	var enemy := Rect2(screen.x / 2.0 - 17.5 * mm, 0, 35.0 * mm, 10.0 * mm)
-	var under := ["names", "portal", "hero"].filter(func(p): return l[p]["at"].distance_to(l[p]["at"].clamp(enemy.position, enemy.end)) < l[p]["r"])
+	var under := ["names", "portal", "hero", "demons"].filter(func(p): return l[p]["at"].distance_to(l[p]["at"].clamp(enemy.position, enemy.end)) < l[p]["r"])
 	_ok(under.is_empty(), "%s: room for the enemy's bar at the top (in its way: %s)" % [name, under])
 	_ok(l["names"]["at"].distance_to(l["portal"]["at"]) < 8.6 * mm, "%s: the names' switch beside the portal" % name)
 
@@ -97,6 +97,7 @@ func _test_order() -> void:
 	_ok(l["skill0"]["at"].y > l["skill1"]["at"].y and l["skill1"]["at"].y > l["skill2"]["at"].y and l["skill2"]["at"].y > l["skill3"]["at"].y, "skill 1 lowest, 4 on top")
 	_ok(l["map"].end.x > 2772 - 60 and l["map"].position.y < 60 and l["portal"]["at"].x < l["map"].position.x, "map in the top right corner, the portal left of it")
 	_ok(l["menu"]["at"].x < l["bag"]["at"].x and l["bag"]["at"].x < l["hero"]["at"].x, "menu, bag, hero top left")
+	_ok(l["demons"]["at"].x > l["hero"]["at"].x and l["demons"]["at"].y == l["hero"]["at"].y, "a Warlock's demons right beside them")
 
 
 # A screen too low for the sizes shrinks everything alike, but never below three quarters.

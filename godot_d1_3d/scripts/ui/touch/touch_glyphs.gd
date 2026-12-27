@@ -73,6 +73,18 @@ static func _shapes(on: CanvasItem, glyph: String, dim: float, shadow: bool) -> 
 			if not shadow:
 				fill.call([Vector2(-0.36, -0.30), Vector2(0.36, -0.30), Vector2(0.34, -0.12), Vector2(0.09, -0.10), Vector2(0.09, 0.30), Vector2(-0.09, 0.30), Vector2(-0.09, -0.10), Vector2(-0.34, -0.12)], Color(0.10, 0.09, 0.09))
 				fill.call([Vector2(-0.05, -0.98), Vector2(0.05, -0.98), Vector2(0.05, -0.32), Vector2(-0.05, -0.32)], STEEL_DARK)
+		"demon":                       # horns, a narrow face, burning eyes
+			for to in [-1.0, 1.0]:
+				fill.call([Vector2(0.20 * to, -0.42), Vector2(0.44 * to, -0.62), Vector2(0.62 * to, -0.98), Vector2(0.98 * to, -0.66), Vector2(0.92 * to, -0.22), Vector2(0.52 * to, 0.06)], Color("d9cdb4"))
+				fill.call([Vector2(0.46 * to, -0.08), Vector2(0.96 * to, -0.02), Vector2(0.50 * to, 0.32)], Color("7d1a14"))
+			fill.call([Vector2(0, -0.52), Vector2(0.42, -0.42), Vector2(0.60, -0.04), Vector2(0.46, 0.44), Vector2(0.16, 0.98), Vector2(-0.16, 0.98), Vector2(-0.46, 0.44), Vector2(-0.60, -0.04), Vector2(-0.42, -0.42)], Color("b22a1e"))
+			if not shadow:
+				fill.call([Vector2(0, -0.52), Vector2(0.10, 0.20), Vector2(0, 0.44), Vector2(-0.10, 0.20)], Color("d8503a"))
+				for to in [-1.0, 1.0]:
+					fill.call([Vector2(0.10 * to, 0.10), Vector2(0.46 * to, -0.16), Vector2(0.38 * to, 0.12), Vector2(0.18 * to, 0.20)], Color("ffd75a"))
+					fill.call([Vector2(0.04 * to, 0.06), Vector2(0.50 * to, -0.26), Vector2(0.52 * to, -0.12), Vector2(0.10 * to, 0.16)], Color("5a100c"))
+					fill.call([Vector2(0.10 * to, 0.58), Vector2(0.26 * to, 0.56), Vector2(0.18 * to, 0.80)], Color("efe3c6"))
+				fill.call([Vector2(-0.32, 0.50), Vector2(0.32, 0.50), Vector2(0.26, 0.60), Vector2(-0.26, 0.60)], Color("3a0a08"))
 		"tag", "tag_off":              # a name on the floor, and struck out
 			fill.call([Vector2(-0.98, 0), Vector2(-0.56, -0.50), Vector2(0.98, -0.50), Vector2(0.98, 0.50), Vector2(-0.56, 0.50)], Color("efe3c6"))
 			if not shadow:
