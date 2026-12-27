@@ -1,11 +1,12 @@
 shader_type spatial;
-render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 // The Town Portal and the red one (plan item 116, scripts/remake/fx/missile_fx.gd _build_portal). Of the original it keeps
 // what makes it a portal: an oval taller than a man that the floor cuts off, clots of light running round its rim, and a middle
 // one can look through; it opens from an upright slit of white light. New is all the rest: the rim licks and crackles, its
 // light winds inwards like water down a drain, sparks rise from it and the floor before it is lit. HDR on purpose: the layer's
-// glow makes bloom of what is above 1. ALBEDO is added as it is, ALPHA darkens what lies behind.
+// glow makes bloom of what is above 1. ALBEDO is added as it is, ALPHA darkens what lies behind. No fog on it: Town's fog would
+// add its grey over the whole mesh, a square frame round the portal and another on the floor (the owner's picture, 2026-12-27).
 
 #include "res://shaders/remake/remake_noise.gdshaderinc"
 

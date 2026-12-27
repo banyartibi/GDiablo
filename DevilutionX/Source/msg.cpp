@@ -1382,12 +1382,21 @@ size_t OnSyncPutItem(const TCmd *pCmd, size_t pnum)
 	return sizeof(message);
 }
 
+/**
+ * An order to strike or shoot counts on the level the player is on, and never in Town: one that was given as he left the dungeon
+ * is read after Town is loaded, where there are no monsters and no pictures of a strike (plan item 133).
+ */
+bool IsFightAllowed(const Player &player)
+{
+	return player.isOnActiveLevel() && leveltype != DTYPE_TOWN;
+}
+
 size_t OnAttackTile(const TCmd *pCmd, Player &player)
 {
 	const auto &message = *reinterpret_cast<const TCmdLoc *>(pCmd);
 	const Point position { message.x, message.y };
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && InDungeonBounds(position)) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && InDungeonBounds(position)) {
 		MakePlrPath(player, position, false);
 		player.destAction = ACTION_ATTACK;
 		player.destParam1 = position.x;
@@ -1402,7 +1411,7 @@ size_t OnStandingAttackTile(const TCmd *pCmd, Player &player)
 	const auto &message = *reinterpret_cast<const TCmdLoc *>(pCmd);
 	const Point position { message.x, message.y };
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && InDungeonBounds(position)) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && InDungeonBounds(position)) {
 		ClrPlrPath(player);
 		player.destAction = ACTION_ATTACK;
 		player.destParam1 = position.x;
@@ -1417,7 +1426,7 @@ size_t OnRangedAttackTile(const TCmd *pCmd, Player &player)
 	const auto &message = *reinterpret_cast<const TCmdLoc *>(pCmd);
 	const Point position { message.x, message.y };
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && InDungeonBounds(position)) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && InDungeonBounds(position)) {
 		ClrPlrPath(player);
 		player.destAction = ACTION_RATTACK;
 		player.destParam1 = position.x;
@@ -1535,7 +1544,7 @@ size_t OnAttackMonster(const TCmd *pCmd, Player &player)
 	const auto &message = *reinterpret_cast<const TCmdParam1 *>(pCmd);
 	const uint16_t monsterIdx = SwapLE16(message.wParam1);
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && monsterIdx < MaxMonsters) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && monsterIdx < MaxMonsters) {
 		Point position = Monsters[monsterIdx].position.future;
 		if (player.position.tile.WalkingDistance(position) > 1)
 			MakePlrPath(player, position, false);
@@ -1551,7 +1560,7 @@ size_t OnAttackPlayer(const TCmd *pCmd, Player &player)
 	const auto &message = *reinterpret_cast<const TCmdParam1 *>(pCmd);
 	const uint16_t playerIdx = SwapLE16(message.wParam1);
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && playerIdx < Players.size()) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && playerIdx < Players.size()) {
 		MakePlrPath(player, Players[playerIdx].position.future, false);
 		player.destAction = ACTION_ATTACKPLR;
 		player.destParam1 = playerIdx;
@@ -1565,7 +1574,7 @@ size_t OnRangedAttackMonster(const TCmd *pCmd, Player &player)
 	const auto &message = *reinterpret_cast<const TCmdParam1 *>(pCmd);
 	const uint16_t monsterIdx = SwapLE16(message.wParam1);
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && monsterIdx < MaxMonsters) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && monsterIdx < MaxMonsters) {
 		ClrPlrPath(player);
 		player.destAction = ACTION_RATTACKMON;
 		player.destParam1 = monsterIdx;
@@ -1579,7 +1588,7 @@ size_t OnRangedAttackPlayer(const TCmd *pCmd, Player &player)
 	const auto &message = *reinterpret_cast<const TCmdParam1 *>(pCmd);
 	const uint16_t playerIdx = SwapLE16(message.wParam1);
 
-	if (gbBufferMsgs != 1 && player.isOnActiveLevel() && playerIdx < Players.size()) {
+	if (gbBufferMsgs != 1 && IsFightAllowed(player) && playerIdx < Players.size()) {
 		ClrPlrPath(player);
 		player.destAction = ACTION_RATTACKPLR;
 		player.destParam1 = playerIdx;

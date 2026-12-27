@@ -670,19 +670,21 @@ def water_pool():
 
 # ---- the magic circles -----------------------------------------------------------------------------------------------------------
 def circle(name, lines, pictures):
+    """The lines shine and light the stone beside them: gold while the circle waits (the lock of Lazarus' quest has to be found),
+    red under the hero, as the original's."""
     T = Thing(name, 'none', .0125, 5200)
     R0 = .88
     for st in (0, 1):
         T.part('Cold' if st == 0 else 'Lit', only=[st])
-        P = Shape('disc', 'stone', .8 if st == 0 else .6, glow=0.0 if st == 0 else 1.0)
+        P = Shape('disc', 'stone', .7 if st == 0 else .6, glow=1.0)
+        shine = np.array([(.98, .74, .30), (.72, .10, .07)][st])
         P.fn(lambda p: np.maximum(np.maximum(np.hypot(p[..., 0], p[..., 2]) - R0, np.abs(p[..., 1] - .006) - .012),
                                   p[..., 1] - .018 + .012 * step(.017, .009, lines(p[..., 0], p[..., 2]))), (.26, .26, .265), (-R0, -.01, -R0), (R0, .03, R0), .001)
         m = lambda v: step(.022, .012, lines(v[:, 0], v[:, 2])) * (.55 + .6 * fbm(v * 15))
-        if st == 0:
-            P.paint = lambda v, n, c, a: c * (1 - .62 * np.clip(m(v), 0, 1))[:, None]
-        else:
-            P.paint = lambda v, n, c, a: c * (1 - np.clip(m(v), 0, 1))[:, None] + np.array([.58, .10, .085]) * np.clip(m(v), 0, 1)[:, None]
-            P.glowmap = lambda v: np.clip(m(v), 0, 1) * .45
+        halo = lambda v: .34 * step(.085, .012, lines(v[:, 0], v[:, 2])) ** 1.5
+        full = lambda v: np.clip(np.maximum(m(v), halo(v)), 0, 1)
+        P.paint = lambda v, n, c, a, shine=shine: c * (1 - full(v))[:, None] + shine * full(v)[:, None]
+        P.glowmap = lambda v: full(v) * .62
         T.bake(P, ao=False)
     T.raw = ('mcirl', pictures)
     return T

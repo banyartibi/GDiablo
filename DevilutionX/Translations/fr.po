@@ -11730,3 +11730,100 @@ msgstr "Descendre vers Diablo"
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "Retourner au Niveau {:d}"
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Démoniste"
+
+msgid "The Warlock cannot hold this"
+msgstr "Le Démoniste ne peut pas tenir ceci"
+
+msgid "Warlock only"
+msgstr "Démoniste uniquement"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Le démon personnel du Démoniste ne tolère aucun golem à ses côtés"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Asservit un démon affaibli. Sur un sol vide : appelle votre propre démon. Sur un démon asservi : le libère. Vous pouvez en avoir 1, 2 dès le niveau 15, 3 dès le niveau 30. Tant qu'ils vivent, votre propre démon verrouille {:d}% de votre vie et chaque démon asservi {:d}%. Vous récupérez en vie {:d}% des dégâts de vos coups et {:d}% de ceux de vos démons. Vous ne maniez que des bâtons et des armes uniques à deux mains ; la moitié de votre vitalité (actuellement +{:d}) compte pour les prérequis des armes, mais pas pour ceux des armures."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Ne rate jamais. Vous recevez {:d}% de la vie prise."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} serpents, chacun frappe un ennemi. Vous récupérez {:d}% de leurs dégâts en vie."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Pendant {:d} secondes, vos démons sont plus rapides et infligent {:d}% de dégâts en plus, et au lieu de {:d}% vous en récupérez {:d}% en vie."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Vous et votre propre démon échangez vos places. Ne rend pas de vie."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Tue un démon asservi et frappe tous les ennemis autour de lui. Vous recevez {:d}% de la vie qui lui restait."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Vous récupérez {:d}% de ses dégâts en vie."
+
+msgid "Warlock class"
+msgstr "Classe Démoniste"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Le Démoniste peut être choisi pour un nouveau héros."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Engeance infernale"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Asservissement"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Flèche de sang"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Drain de vie"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Fureur démoniaque"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Échange de places"
+
+msgid "Not enough life"
+msgstr "Pas assez de vie"
+
+msgid "No enemy in sight"
+msgstr "Aucun ennemi en vue"
+
+msgid "You have no demon here"
+msgstr "Vous n'avez pas de démon ici"
+
+msgid "You have no bound demon"
+msgstr "Vous n'avez pas de démon asservi"
+
+msgid "Your own demon is not here"
+msgstr "Votre propre démon n'est pas ici"
+
+msgid "Only demons can be bound"
+msgstr "Seuls les démons peuvent être asservis"
+
+msgid "This demon is still too strong"
+msgstr "Ce démon est encore trop fort"
+
+msgid "You cannot bind any more demons"
+msgstr "Vous ne pouvez pas asservir plus de démons"
+
+msgid "This demon cannot be bound"
+msgstr "Ce démon ne peut pas être asservi"
+
+msgid "Broken: {:s}"
+msgstr "Brisé : {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Presque usé : {:s}"

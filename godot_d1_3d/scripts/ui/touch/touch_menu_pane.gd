@@ -14,7 +14,7 @@ const GAP := 0.8
 const DIM := Color("9a8f78")
 const SHADE := Color(0.02, 0.018, 0.024, 0.9)
 const STAT_KEYS := ["strength", "magic", "dexterity", "vitality"]
-const STAT_NAMES := [["Str", "Mag", "Dex", "Vit"], ["Erő", "Mág", "Ügy", "Vit"]]
+const STAT_NAMES := [["Str", "Mag", "Dex", "Vit"], ["Erő", "Mág", "Ügy", "Egészség"]]
 
 var bridge: Object = null
 var hungarian := false

@@ -56,18 +56,21 @@ func set_spells(spells: Array, active_spell: int, active_type: int) -> void:
 			var life_cost := int(sp.get("life_cost", 0))
 			slot.set_price(mana_cost, life_cost)
 			slot.set_highlight(spell_id == active_spell and spell_type == active_type)
-			var card := _card(spell_id, spell_type)
-			slot.tooltip_text = "%s\n%s" % [str(sp.get("name", "")), card if card != "" else "%s: %d" % [tr("Life") if life_cost > 0 else tr("Mana"), maxi(life_cost, mana_cost)]]
+			var tip: Array[String] = [str(sp.get("name", ""))]
+			if spell_type != 0 or _card(spell_id, spell_type) == "":
+				tip.append("%s: %d" % [tr("Life") if life_cost > 0 else tr("Mana"), maxi(life_cost, mana_cost)])
+			tip.append(_card(spell_id, spell_type))
+			slot.tooltip_text = "\n".join(tip.filter(func(t): return t != ""))
 	if hovered_index >= 0 and not (slots[hovered_index] as UiSlot).visible:
 		hovered_index = -1
 	reset_size()
 
-## What a skill does, in lines of at most 60 letters; a spell's tip has its price instead.
+## What a skill does, or what a Warlock's spell does and gives back to him, in lines of at most 60 letters.
 func _card(spell_id: int, spell_type: int) -> String:
-	if spell_type != 0 or bridge == null or not bridge.has_method("get_spell_info"):
+	if bridge == null or not bridge.has_method("get_spell_info"):
 		return ""
 	var out: Array[String] = []
-	for word in str(bridge.get_spell_info(spell_id, spell_type).get("detail", "")).split(" ", false):
+	for word in str(bridge.get_spell_info(spell_id, spell_type).get("detail" if spell_type == 0 else "note", "")).split(" ", false):
 		if out.is_empty() or out[-1].length() + 1 + word.length() > 60:
 			out.append(word)
 		else:

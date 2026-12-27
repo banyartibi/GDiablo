@@ -33,6 +33,8 @@ const META_STATES := Shared.META_STATES
 const META_POSES := Shared.META_POSES
 const FLAME_COLOR := Shared.FLAME_COLOR
 const FLAME_ENERGY := Shared.FLAME_ENERGY
+const CIRCLES: Array[StringName] = [&"circle_star", &"circle_rings"]
+const CIRCLE_COLOR := Color(1.0, 0.76, 0.36)
 const RUSTED_IRON := Shared.RUSTED_IRON
 const IRON_RUST := Shared.IRON_RUST
 const BARREL_OAK := Shared.BARREL_OAK
@@ -59,8 +61,22 @@ static func build(kind: StringName, seed: int, state: int = 0) -> Node3D:
 			root.add_child(into)
 		if not Store.fill(into, kind):
 			push_error("RemakeCathedralProps: no baked object %s (scripts/bake_figures.sh)" % kind)
+		if kind in CIRCLES:
+			_shine(root)
 	apply_state(root, kind, state)
 	return root
+
+
+# The light of a magic circle (plan item 127): on the walls round it, for one of them may hide the circle itself.
+static func _shine(root: Node3D) -> void:
+	var l := OmniLight3D.new()
+	l.name = "Flame"             # the layer lets it live as a torch's
+	l.light_color = CIRCLE_COLOR
+	l.light_energy = FLAME_ENERGY * 0.55
+	l.omni_range = 3.2
+	l.omni_attenuation = 1.0
+	l.position = Vector3(0.0, 0.45, 0.0)
+	root.add_child(l)
 
 
 # Shows a state on a node build() made for this kind. Instant; the layer animates by blending between the poses itself.

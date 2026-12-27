@@ -10854,6 +10854,104 @@ msgstr "Diablo Strike Team"
 msgid "Back to Level {:d}"
 msgstr "Understøttede spillere: {:d}"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Heksemester"
+
+msgid "The Warlock cannot hold this"
+msgstr "Heksemesteren kan ikke holde dette"
+
+msgid "Warlock only"
+msgstr "Kun for heksemestre"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Heksemesterens egen dæmon tåler ingen golem ved sin side"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Binder en svækket dæmon. På tom jord: kalder din egen dæmon. På en bundet: slipper den fri. Du kan have 1 bundet, 2 fra niveau 15, 3 fra niveau 30. Mens de lever, låser din egen dæmon {:d}% af dit liv og hver bundet {:d}%. Du får {:d}% af dine slags skade tilbage som liv og {:d}% af dine dæmoners. Du bærer kun stave og unikke tohåndsvåben; halvdelen af din vitalitet (nu +{:d}) tæller med i våbnenes krav, men ikke i rustningers."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Rammer altid. Du får {:d}% af det liv, den tager."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} slanger, der hver rammer én fjende. Du får {:d}% af deres skade tilbage som liv."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "I {:d} sekunder er dine dæmoner hurtigere og gør {:d}% mere skade, og i stedet for {:d}% får du {:d}% af den tilbage som liv."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Du og din egen dæmon bytter plads. Det giver intet liv tilbage."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Dræber en bundet dæmon og rammer alle fjender omkring den. Du får {:d}% af det liv, den havde tilbage."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Du får {:d}% af skaden tilbage som liv."
+
+msgid "Warlock class"
+msgstr "Klassen heksemester"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Heksemesteren kan vælges til en ny helt."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Helvedesyngel"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Bind"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Blodpil"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Dræn liv"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Dæmonisk raseri"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Byt plads"
+
+msgid "Not enough life"
+msgstr "Ikke nok liv"
+
+msgid "No enemy in sight"
+msgstr "Ingen fjende i syne"
+
+msgid "You have no demon here"
+msgstr "Du har ingen dæmon her"
+
+msgid "You have no bound demon"
+msgstr "Du har ingen bundet dæmon"
+
+msgid "Your own demon is not here"
+msgstr "Din egen dæmon er her ikke"
+
+msgid "Only demons can be bound"
+msgstr "Kun dæmoner kan bindes"
+
+msgid "This demon is still too strong"
+msgstr "Denne dæmon er stadig for stærk"
+
+msgid "You cannot bind any more demons"
+msgstr "Du kan ikke binde flere dæmoner"
+
+msgid "This demon cannot be bound"
+msgstr "Denne dæmon kan ikke bindes"
+
+msgid "Broken: {:s}"
+msgstr "Ødelagt: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Næsten slidt op: {:s}"
+
+
 #, fuzzy
 #~ msgid "Right click to read"
 #~ msgstr "Skrivebeskyttet mappe fejl"

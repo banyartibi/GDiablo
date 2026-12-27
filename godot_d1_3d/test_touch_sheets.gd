@@ -5,7 +5,7 @@ extends "res://touch_test_kit.gd"
 const Icons = preload("res://scripts/ui/icon_provider.gd")
 
 
-const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
+const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks 20% of your life and each bound one 10%. You get 5% of the damage of your blows back as life, and 10% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need, but not towards what armor needs."
 
 
 func _tests() -> void:
@@ -82,6 +82,9 @@ func _test_spell_to_slot() -> void:
 	bridge.info_extra = {"life_cost": 2, "mana": 0}
 	page._show()
 	_check(page.lines == ["Level 3", "2 life", "Damage: 4-9"], "a price in life (%s)" % [page.lines])
+	bridge.info_extra = {"life_cost": 2, "mana": 0, "note": "You get 15% of its damage back as life."}
+	page._show()
+	_check(" ".join(page.lines) == "Level 3 2 life Damage: 4-9 You get 15% of its damage back as life." and page.lines[2] == "Damage: 4-9", "what comes back, under its damage (%s)" % [page.lines])
 	bridge.info_extra = {"type_text": "Skill", "mana": 0, "detail": CARD}
 	page._show()
 	var wide: float = page.layout["left"].size.x
@@ -117,8 +120,8 @@ func _test_long_card() -> void:
 		_check(page.lines.all(func(l): return page.letters.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, page.text_px(l, page.TEXT)).x <= box.size.x - 2.5 * shape[1]), "%s: no line is made smaller to fit" % shape[0])
 		var last: int = words.rows.size() - 1
 		_check(words.row_rect(last).end.y > box.end.y, "%s: four times the card is more than fits" % shape[0])
-		await _pull(box.get_center(), box.get_center() - Vector2(0, 200 * shape[1]))
-		_finger(box.get_center() - Vector2(0, 200 * shape[1]), false)
+		await _pull(box.get_center(), box.get_center() - Vector2(0, 400 * shape[1]))
+		_finger(box.get_center() - Vector2(0, 400 * shape[1]), false)
 		await _frames(20)
 		_check(words.row_rect(last).end.y <= box.end.y + 1.0, "%s: the finger brings its end" % shape[0])
 		bridge.seq += 1

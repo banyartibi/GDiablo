@@ -44,7 +44,7 @@ const CLASS_DATA_HU = [
 		"name": "Boszorkánymester",
 		"role": "Démonok ura, aki az életével fizet",
 		"lore": "Tiltott szerződések embere, aki a mélységbe nem harcolni, hanem szolgákért jött. Az élete az ára mindennek, és az ellenségeitől szerzi vissza.",
-		"perk": "Fegyverei: bot és kétkezes egyedi fegyver, pajzs és íj nélkül. Életerejének fele beleszámít abba, amit a fegyverei kérnek."
+		"perk": "Fegyverei: bot és kétkezes egyedi fegyver, pajzs és íj nélkül. Egészségének fele beleszámít a fegyverei követelményeibe, a páncélokéba nem."
 	}
 ]
 
@@ -89,6 +89,6 @@ const CLASS_DATA_EN = [
 		"name": "Warlock",
 		"role": "Master of Demons who pays with his Life",
 		"lore": "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies.",
-		"perk": "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what his weapons need."
+		"perk": "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
 	}
 ]

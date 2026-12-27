@@ -12087,3 +12087,100 @@ msgstr "Cittadino Morto"
 #: Source/utils/format_int.cpp:26
 msgid ","
 msgstr "."
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Warlock"
+
+msgid "The Warlock cannot hold this"
+msgstr "Il Warlock non può impugnare questo"
+
+msgid "Warlock only"
+msgstr "Solo per Warlock"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Il demone personale del Warlock non tollera un golem accanto a sé"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Soggioga un demone indebolito. Su terreno vuoto: chiama il tuo demone personale. Su uno soggiogato: lo libera. Puoi averne 1 soggiogato, 2 dal livello 15, 3 dal livello 30. Finché vivono, il tuo demone personale blocca il {:d}% della tua vita e ogni soggiogato il {:d}%. Recuperi come vita il {:d}% del danno dei tuoi colpi e il {:d}% di quello dei tuoi demoni. Impugni solo verghe e armi uniche a due mani; metà della tua vitalità (ora +{:d}) conta per i requisiti delle armi, ma non per quelli delle armature."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Non manca mai. Ottieni il {:d}% della vita sottratta."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} serpenti, ognuno colpisce un nemico. Recuperi il {:d}% del loro danno come vita."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Per {:d} secondi i tuoi demoni sono più veloci e fanno il {:d}% di danno in più, e invece del {:d}% ne recuperi il {:d}% come vita."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Tu e il tuo demone personale vi scambiate di posto. Non restituisce vita."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Uccide un demone soggiogato e colpisce tutti i nemici intorno. Ottieni il {:d}% della vita che gli restava."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Recuperi il {:d}% del suo danno come vita."
+
+msgid "Warlock class"
+msgstr "Classe Warlock"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Il Warlock può essere scelto per un nuovo eroe."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Progenie infernale"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Soggiogare"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Freccia di sangue"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Risucchio vitale"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Furia demoniaca"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Scambio di posto"
+
+msgid "Not enough life"
+msgstr "Vita insufficiente"
+
+msgid "No enemy in sight"
+msgstr "Nessun nemico in vista"
+
+msgid "You have no demon here"
+msgstr "Non hai demoni qui"
+
+msgid "You have no bound demon"
+msgstr "Non hai demoni soggiogati"
+
+msgid "Your own demon is not here"
+msgstr "Il tuo demone personale non è qui"
+
+msgid "Only demons can be bound"
+msgstr "Solo i demoni possono essere soggiogati"
+
+msgid "This demon is still too strong"
+msgstr "Questo demone è ancora troppo forte"
+
+msgid "You cannot bind any more demons"
+msgstr "Non puoi soggiogare altri demoni"
+
+msgid "This demon cannot be bound"
+msgstr "Questo demone non può essere soggiogato"
+
+msgid "Broken: {:s}"
+msgstr "Rotto: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Quasi consumato: {:s}"

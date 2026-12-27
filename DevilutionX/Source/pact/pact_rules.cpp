@@ -18,10 +18,12 @@ int SpellHitBonus(int vitality)
 namespace {
 
 // To be tuned in play (item 105, task 14). Percent.
-constexpr int OwnDemonHolds = 10;
-constexpr int BoundDemonHolds = 15;
+constexpr int OwnDemonHolds = 20;
+constexpr int BoundDemonHolds = 10;
 constexpr int HeroSteals = 5;
+constexpr int PactMissileSteals = 15;
 constexpr int DemonSteals = 10;
+constexpr int FurySteals = 5; // more, while Demonic Fury lasts
 constexpr int Costs[] = { 2, 3, 8, 5, 3, 10, 10 }; // in the order of PactSpell
 
 constexpr int PactBookLevels[PactBookCount] = { 2, 4, 7, 8, 13 };
@@ -60,9 +62,14 @@ int StolenByHero(int damage)
 	return std::max(damage, 0) * HeroSteals / 100;
 }
 
-int StolenByDemon(int damage)
+int StolenByPactMissile(int damage)
 {
-	return std::max(damage, 0) * DemonSteals / 100;
+	return std::max(damage, 0) * PactMissileSteals / 100;
+}
+
+int StolenByDemon(int damage, bool furious)
+{
+	return std::max(damage, 0) * (DemonSteals + (furious ? FurySteals : 0)) / 100;
 }
 
 std::pair<int, int> BloodArrowDamage(int vitality, int heroLevel, int spellLevel)

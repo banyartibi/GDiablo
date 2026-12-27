@@ -199,7 +199,7 @@ func _layout_panels(s: Vector2) -> void:
 			UiScale.fit(p, k)
 	inventory_panel.place_items(k)
 	stash_panel.place_items(k)
-	# Panels size to their content (height 0 = minimum), the quest log and spellbook up to the space above the bar.
+	# Panels size to their content (height 0 = minimum); the quest log and the spellbook scroll, the book has all the space above the bar.
 	for p in [character_panel, stash_panel]:
 		if p:
 			p.position = Vector2(m, top)
@@ -207,7 +207,7 @@ func _layout_panels(s: Vector2) -> void:
 	for p in [spellbook_panel, quest_panel]:
 		if p:
 			p.position = Vector2(m, top)
-			p.size = Vector2(p.custom_minimum_size.x, minf(h, 620.0 * k))
+			p.size = Vector2(p.custom_minimum_size.x, maxf(320.0, bar.hud_top() - 8.0 - top) if p == spellbook_panel else minf(h, 620.0 * k))
 	if inventory_panel:
 		var w: float = inventory_panel.custom_minimum_size.x
 		inventory_panel.position = Vector2(s.x - m - w, top)

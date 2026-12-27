@@ -11913,6 +11913,104 @@ msgstr "Σέλια"
 msgid "Slain Townsman"
 msgstr "Σφαγμένος Κάτοικός"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Δαιμονολόγος"
+
+msgid "The Warlock cannot hold this"
+msgstr "Ο Δαιμονολόγος δεν μπορεί να το κρατήσει"
+
+msgid "Warlock only"
+msgstr "Μόνο για Δαιμονολόγο"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Ο δικός του δαίμονας δεν ανέχεται Γκόλεμ δίπλα του"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Δεσμεύει έναν εξασθενημένο δαίμονα. Σε άδειο έδαφος: καλεί τον δικό σου δαίμονα. Σε δεσμευμένο: τον αφήνει ελεύθερο. Μπορείς να έχεις 1 δεσμευμένο, 2 από το επίπεδο 15, 3 από το επίπεδο 30. Όσο ζουν, ο δικός σου δαίμονας κλειδώνει {:d}% της ζωής σου και κάθε δεσμευμένος {:d}%. Παίρνεις πίσω ως ζωή {:d}% της ζημιάς των χτυπημάτων σου και {:d}% της ζημιάς των δαιμόνων σου. Κρατάς μόνο ράβδους και μοναδικά δίχειρα όπλα· η μισή ζωτικότητά σου (τώρα +{:d}) μετράει στις απαιτήσεις των όπλων, αλλά όχι της πανοπλίας."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Δεν αστοχεί ποτέ. Παίρνεις {:d}% της ζωής που αφαιρεί."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} φίδια, το καθένα χτυπά έναν εχθρό. Παίρνεις πίσω {:d}% της ζημιάς τους ως ζωή."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Για {:d} δευτερόλεπτα οι δαίμονές σου είναι ταχύτεροι και κάνουν {:d}% περισσότερη ζημιά, και αντί για {:d}% παίρνεις πίσω {:d}% της ως ζωή."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Εσύ και ο δικός σου δαίμονας αλλάζετε θέσεις. Δεν δίνει πίσω ζωή."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Σκοτώνει έναν δεσμευμένο δαίμονα και χτυπά όλους τους εχθρούς γύρω του. Παίρνεις {:d}% της ζωής που του είχε μείνει."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Παίρνεις πίσω {:d}% της ζημιάς του ως ζωή."
+
+msgid "Warlock class"
+msgstr "Κλάση Δαιμονολόγος"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Ο Δαιμονολόγος μπορεί να επιλεγεί για νέο ήρωα."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Γέννημα της Κόλασης"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Δέσμευση"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Βέλος Αίματος"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Απομύζηση Ζωής"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Δαιμονική Οργή"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Αλλαγή Θέσεων"
+
+msgid "Not enough life"
+msgstr "Δεν έχεις αρκετή ζωή"
+
+msgid "No enemy in sight"
+msgstr "Κανένας εχθρός κοντά"
+
+msgid "You have no demon here"
+msgstr "Δεν έχεις δαίμονα εδώ"
+
+msgid "You have no bound demon"
+msgstr "Δεν έχεις δεσμευμένο δαίμονα"
+
+msgid "Your own demon is not here"
+msgstr "Ο δικός σου δαίμονας δεν είναι εδώ"
+
+msgid "Only demons can be bound"
+msgstr "Μόνο δαίμονες μπορούν να δεσμευτούν"
+
+msgid "This demon is still too strong"
+msgstr "Αυτός ο δαίμονας είναι ακόμα πολύ δυνατός"
+
+msgid "You cannot bind any more demons"
+msgstr "Δεν μπορείς να δεσμεύσεις άλλους δαίμονες"
+
+msgid "This demon cannot be bound"
+msgstr "Αυτός ο δαίμονας δεν μπορεί να δεσμευτεί"
+
+msgid "Broken: {:s}"
+msgstr "Έσπασε: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Σχεδόν φθαρμένο: {:s}"
+
+
 #. TRANSLATORS: Thousands separator
 #: Source/utils/format_int.cpp:26
 msgid ","

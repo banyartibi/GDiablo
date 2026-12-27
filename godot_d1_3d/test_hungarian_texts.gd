@@ -17,8 +17,32 @@ func _init() -> void:
 			missing.append(text)
 	_check(written.size() > 2000, "%d texts in hu.po" % written.size())
 	_check(missing.is_empty(), "all of them in hu.gmo; not there: %d %s" % [missing.size(), missing.slice(0, 20)])
+	_test_vitality(made)
 	print("ALL PASS" if fails == 0 else "FAILED: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+
+## What half of a Warlock's Vitality counts for: weapons, not armor (the owner, 2026-12-27, before a Full Plate Mail he could
+## not wear). In Hungarian Vitality is "Egészség", as on the character sheet; "Életerő" is Life.
+func _test_vitality(made: Dictionary) -> void:
+	var said := {}
+	for text: String in made:
+		if text.begins_with("Binds a weakened demon."):
+			said["Bind's card"] = made[text]
+	var classes = load("res://scenes/menu/remake/remake_class_texts.gd")
+	said["the class"] = classes.CLASS_DATA_HU[-1]["perk"]
+	_check(made.get("Vitality") == "Egészség" and said.size() == 2, "both texts found")
+	for where in said:
+		_check("Egészség" in said[where] and "Életer" not in said[where], "%s calls it Egészség: %s" % [where, said[where]])
+		_check("páncél" in said[where], "%s says that armor is not in it" % where)
+	# the menus call the four as the character sheet does, or nobody finds what the text speaks of
+	var four := ["Strength", "Magic", "Dexterity", "Vitality"].map(func(n): return made.get(n))
+	for page in ["create", "select"]:
+		var names: Array = load("res://scenes/menu/remake/remake_character_%s.gd" % page).STAT_NAMES_HU
+		_check(names == four, "the PC's page to %s a hero: %s" % [page, names])
+	var pane = load("res://scripts/ui/touch/touch_menu_pane.gd")
+	_check(range(4).all(func(i): return str(four[i]).begins_with(pane.STAT_NAMES[1][i])), "and the phone's, shorter: %s" % [pane.STAT_NAMES[1]])
+	_check("armor" in classes.CLASS_DATA_EN[-1]["perk"], "the class in English too: %s" % classes.CLASS_DATA_EN[-1]["perk"])
 
 
 func _check(ok: bool, what: String) -> void:

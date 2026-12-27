@@ -213,6 +213,9 @@ void ClearStateVariables(Player &player)
 
 void StartAttack(Player &player, Direction d, bool includesFirstFrame)
 {
+	if (leveltype == DTYPE_TOWN)
+		return; // no pictures of it are loaded there (LoadPlrGFX), whatever order he still has
+
 	if (player._pInvincible && player._pHitPoints == 0 && &player == MyPlayer) {
 		SyncPlrKill(player, DeathReason::Unknown);
 		return;
@@ -261,6 +264,9 @@ void StartAttack(Player &player, Direction d, bool includesFirstFrame)
 
 void StartRangeAttack(Player &player, Direction d, WorldTileCoord cx, WorldTileCoord cy, bool includesFirstFrame)
 {
+	if (leveltype == DTYPE_TOWN)
+		return; // no pictures of it are loaded there (LoadPlrGFX), whatever order he still has
+
 	if (player._pInvincible && player._pHitPoints == 0 && &player == MyPlayer) {
 		SyncPlrKill(player, DeathReason::Unknown);
 		return;

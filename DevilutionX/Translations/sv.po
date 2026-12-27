@@ -11556,6 +11556,104 @@ msgstr "Upp till Nästets nivå {:d}"
 msgid "Down to Diablo"
 msgstr "Ned till Diablo"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Häxmästare"
+
+msgid "The Warlock cannot hold this"
+msgstr "Häxmästaren kan inte hålla detta"
+
+msgid "Warlock only"
+msgstr "Endast för häxmästare"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Häxmästarens egen demon tål ingen golem vid sin sida"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Binder en försvagad demon. På tom mark: kallar på din egen demon. På en bunden: släpper den fri. Du kan ha 1 bunden, 2 från nivå 15, 3 från nivå 30. Medan de lever låser din egen demon {:d}% av ditt liv och varje bunden {:d}%. Du får tillbaka {:d}% av dina slags skada som liv och {:d}% av dina demoners. Du bär bara stavar och unika tvåhandsvapen; hälften av din kropp (nu +{:d}) räknas in i vapnens krav, men inte i rustningars."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Missar aldrig. Du får {:d}% av livet den tar."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} ormar, var och en träffar en fiende. Du får tillbaka {:d}% av deras skada som liv."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "I {:d} sekunder är dina demoner snabbare och gör {:d}% mer skada, och i stället för {:d}% får du tillbaka {:d}% av den som liv."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Du och din egen demon byter plats. Det ger inget liv tillbaka."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Dödar en bunden demon och träffar alla fiender runt den. Du får {:d}% av livet den hade kvar."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Du får tillbaka {:d}% av skadan som liv."
+
+msgid "Warlock class"
+msgstr "Klassen häxmästare"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Häxmästaren kan väljas till en ny hjälte."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Helvetesyngel"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Bind"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Blodpil"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Livsdränering"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Demoniskt raseri"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Platsbyte"
+
+msgid "Not enough life"
+msgstr "Inte tillräckligt med liv"
+
+msgid "No enemy in sight"
+msgstr "Ingen fiende i sikte"
+
+msgid "You have no demon here"
+msgstr "Du har ingen demon här"
+
+msgid "You have no bound demon"
+msgstr "Du har ingen bunden demon"
+
+msgid "Your own demon is not here"
+msgstr "Din egen demon är inte här"
+
+msgid "Only demons can be bound"
+msgstr "Bara demoner kan bindas"
+
+msgid "This demon is still too strong"
+msgstr "Den här demonen är fortfarande för stark"
+
+msgid "You cannot bind any more demons"
+msgstr "Du kan inte binda fler demoner"
+
+msgid "This demon cannot be bound"
+msgstr "Den här demonen kan inte bindas"
+
+msgid "Broken: {:s}"
+msgstr "Trasig: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Nästan utsliten: {:s}"
+
+
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "Tillbaka till nivå {:d}"

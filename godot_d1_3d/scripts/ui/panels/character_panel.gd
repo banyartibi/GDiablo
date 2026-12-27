@@ -54,7 +54,7 @@ func _init() -> void:
 	var stats := GridContainer.new()
 	stats.columns = 3
 	stats.add_theme_constant_override("h_separation", 10)
-	stats.add_theme_constant_override("v_separation", 4)
+	stats.add_theme_constant_override("v_separation", 3)
 	stats.focus_mode = Control.FOCUS_NONE
 	content.add_child(stats)
 	for i in 4:
@@ -94,36 +94,49 @@ func _init() -> void:
 	separator.focus_mode = Control.FOCUS_NONE
 	content.add_child(separator)
 
+	# two columns and the resistances in one line: with a Warlock's demons below, one under the other reached into the life orb
 	var info := GridContainer.new()
-	info.columns = 2
+	info.columns = 5
 	info.add_theme_constant_override("h_separation", 10)
-	info.add_theme_constant_override("v_separation", 4)
+	info.add_theme_constant_override("v_separation", 3)
 	info.focus_mode = Control.FOCUS_NONE
 	content.add_child(info)
 	damage_label = _add_pair(info, "Damage")
-	to_hit_label = _add_pair(info, "To hit")
-	armor_label = _add_pair(info, "Armor")
+	_add_gap(info)
 	life_label = _add_pair(info, "Life")
+	to_hit_label = _add_pair(info, "To hit")
+	_add_gap(info)
 	mana_label = _add_pair(info, "Mana")
-	res_magic_label = _add_pair(info, "Resist magic")
-	res_fire_label = _add_pair(info, "Resist fire")
-	res_lightning_label = _add_pair(info, "Resist lightning")
+	armor_label = _add_pair(info, "Armor")
+	_add_gap(info)
+	gold_label = _add_pair(info, "Gold")
+	gold_label.add_theme_color_override("font_color", UiTheme.COUNT_TEXT)
+	var resist := HBoxContainer.new()
+	resist.add_theme_constant_override("separation", 6)
+	resist.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(resist)
+	var word := _make_label(13)
+	word.text = "Resist"
+	resist.add_child(word)
+	_add_gap(resist)
+	res_magic_label = _add_pair(resist, "magic")
+	_add_gap(resist)
+	res_fire_label = _add_pair(resist, "fire")
+	_add_gap(resist)
+	res_lightning_label = _add_pair(resist, "lightning")
 
 	xp_label = _make_label(13)
 	xp_label.add_theme_color_override("font_color", UiTheme.COUNT_TEXT)
 	content.add_child(xp_label)
 
-	gold_label = _make_label(13)
-	gold_label.add_theme_color_override("font_color", UiTheme.COUNT_TEXT)
-	content.add_child(gold_label)
-
 	_build_demons()
 	visibility_changed.connect(_on_visibility_changed)
+	minimum_size_changed.connect(func(): size = Vector2(custom_minimum_size.x, 0))   # it ends where its content ends, also when that gets less
 
 func _build_demons() -> void:
 	demon_box = VBoxContainer.new()
 	demon_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	demon_box.add_theme_constant_override("separation", 4)
+	demon_box.add_theme_constant_override("separation", 3)
 	demon_box.visible = false
 	content.add_child(demon_box)
 	var line := ColorRect.new()
@@ -137,19 +150,28 @@ func _build_demons() -> void:
 	demon_state = _make_label(12)
 	demon_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	demon_box.add_child(demon_state)
-	demon_numbers = _demon_grid(4)
-	for pair in [["life", "Life"], ["damage", "Damage"], ["armor", "Armor"], ["to_hit", "To hit"]]:
-		demon_labels[pair[0]] = _add_pair(demon_numbers, pair[1])
+	demon_numbers = _demon_grid(5)
+	demon_labels["life"] = _add_pair(demon_numbers, "Life")
+	_add_gap(demon_numbers)
+	demon_labels["damage"] = _add_pair(demon_numbers, "Damage")
+	demon_labels["armor"] = _add_pair(demon_numbers, "Armor")
+	_add_gap(demon_numbers)
+	demon_labels["to_hit"] = _add_pair(demon_numbers, "To hit")
+	var bound := _demon_grid(5)
+	bound.add_theme_constant_override("h_separation", 6)   # long words in Hungarian
+	demon_labels["bound"] = _add_pair(bound, "Bound demons")
+	_add_gap(bound)
+	demon_labels["held"] = _add_pair(bound, "Life they hold")
 	bound_grid = _demon_grid(2)
-	for n in 5:                    # how many are bound, three of them, the life they hold: made here, so that they grow with the panel
-		_add_pair(bound_grid, "")
+	for n in 3:                    # made here, so that they grow with the panel
+		_add_pair(bound_grid, "").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func _demon_grid(columns: int) -> GridContainer:
 	var grid := GridContainer.new()
 	grid.columns = columns
 	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 4)
+	grid.add_theme_constant_override("v_separation", 3)
 	demon_box.add_child(grid)
 	return grid
 
@@ -166,11 +188,9 @@ func apply_demons(pact: Dictionary) -> void:
 	demon_labels["damage"].text = "%d - %d" % [pact.get("demon_dmg_min", 0), pact.get("demon_dmg_max", 0)]
 	demon_labels["to_hit"].text = "%d%%" % pact.get("demon_to_hit", 0)
 	demon_labels["armor"].text = str(pact.get("demon_armor", 0))
-	var rows := [[tr("Bound demons"), "%d / %d" % [pact.get("bound_ones", []).size(), pact.get("limit", 0)]]]
-	for one in pact.get("bound_ones", []):
-		rows.append([str(one["name"]), "%d / %d" % [one["hp"], one["max_hp"]]])
-	if int(pact.get("held_life", 0)) > 0:
-		rows.append([tr("Life they hold"), str(pact["held_life"])])
+	var rows: Array = pact.get("bound_ones", []).map(func(one): return [str(one["name"]), "%d / %d" % [one["hp"], one["max_hp"]]])
+	demon_labels["bound"].text = "%d / %d" % [rows.size(), pact.get("limit", 0)]
+	demon_labels["held"].text = str(pact.get("held_life", 0))
 	for i in bound_grid.get_child_count():
 		var label: Label = bound_grid.get_child(i)
 		label.visible = i < rows.size() * 2
@@ -202,6 +222,13 @@ func _add_pair(parent: Container, caption: String) -> Label:
 	parent.add_child(value)
 	return value
 
+## Takes the room that is left, so that the second column stands at the right edge.
+func _add_gap(parent: Container) -> void:
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(gap)
+
 func bind(m, b) -> void:
 	model = m
 	bridge = b
@@ -228,7 +255,7 @@ func apply(info: Dictionary) -> void:
 	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	name_label.text = str(info.get("name", "Hero"))
 	class_label.text = tr("Level %d %s") % [level, GameLanguage.of_class(CLASS_NAMES.get(class_id, "Adventurer"))]
-	gold_label.text = tr("Gold") + ": " + _fmt(gold)
+	gold_label.text = _fmt(gold)
 	xp_label.text = tr("XP") + ": %s / %s" % [_fmt(exp), _fmt(next_exp)]
 
 	points_label.visible = pts > 0

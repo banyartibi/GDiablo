@@ -32,9 +32,10 @@ int LifeCost(PactSpell spell, int fullMaxLife);
 /** One point is always left to him: no spell kills him. */
 bool CanPay(int life, int cost);
 
-/** What his own hits and spells, and the hits of his demons, give back to him. */
+/** What his blows and common spells give back to him, what Blood Arrow and Doom Serpents, which he pays with life, and what the hits of his demons, more in their fury. */
 int StolenByHero(int damage);
-int StolenByDemon(int damage);
+int StolenByPactMissile(int damage);
+int StolenByDemon(int damage, bool furious);
 
 /** Least and most damage of a Blood Arrow, in whole points. */
 std::pair<int, int> BloodArrowDamage(int vitality, int heroLevel, int spellLevel);

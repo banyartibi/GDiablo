@@ -12115,3 +12115,99 @@ msgstr "Taş Rünü"
 msgid ","
 msgstr ","
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Karabüyücü"
+
+msgid "The Warlock cannot hold this"
+msgstr "Karabüyücü bunu tutamaz"
+
+msgid "Warlock only"
+msgstr "Yalnızca Karabüyücü"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Karabüyücünün kendi iblisi yanında Golem istemez"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Zayıflamış bir iblisi bağlar. Boş zeminde: kendi iblisini çağırır. Bağlı birinde: onu serbest bırakır. 1 bağlı iblisin olabilir, 15. seviyeden itibaren 2, 30. seviyeden itibaren 3. Yaşadıkları sürece kendi iblisin canının %{:d} kadarını, bağlı her iblis %{:d} kadarını kilitler. Kendi vuruşlarının hasarının %{:d} kadarı, iblislerinin hasarının %{:d} kadarı can olarak geri döner. Yalnızca asa ve çift elli eşsiz silah taşırsın; yaşamının yarısı (şu an +{:d}) silahların gereksinimlerine sayılır, zırhlarınkine sayılmaz."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Asla ıskalamaz. Aldığı canın %{:d} kadarını kazanırsın."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} yılan, her biri bir düşmana vurur. Hasarlarının %{:d} kadarı can olarak geri döner."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "{:d} saniye boyunca iblislerin daha hızlıdır ve %{:d} daha fazla hasar verir; bu hasarın %{:d} yerine %{:d} kadarı can olarak geri döner."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Sen ve kendi iblisin yer değiştirirsiniz. Can geri vermez."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Bağlı bir iblisi öldürür ve çevresindeki tüm düşmanlara vurur. Kalan canının %{:d} kadarını kazanırsın."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Hasarının %{:d} kadarı can olarak geri döner."
+
+msgid "Warlock class"
+msgstr "Karabüyücü sınıfı"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Yeni kahraman için Karabüyücü seçilebilir."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Cehennem Dölü"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Bağlama"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Kan Oku"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Can Emme"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "İblis Öfkesi"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Yer Değiştirme"
+
+msgid "Not enough life"
+msgstr "Yeterli can yok"
+
+msgid "No enemy in sight"
+msgstr "Görünürde düşman yok"
+
+msgid "You have no demon here"
+msgstr "Burada iblisin yok"
+
+msgid "You have no bound demon"
+msgstr "Bağlı iblisin yok"
+
+msgid "Your own demon is not here"
+msgstr "Kendi iblisin burada değil"
+
+msgid "Only demons can be bound"
+msgstr "Yalnızca iblisler bağlanabilir"
+
+msgid "This demon is still too strong"
+msgstr "Bu iblis hâlâ çok güçlü"
+
+msgid "You cannot bind any more demons"
+msgstr "Daha fazla iblis bağlayamazsın"
+
+msgid "This demon cannot be bound"
+msgstr "Bu iblis bağlanamaz"
+
+msgid "Broken: {:s}"
+msgstr "Kırıldı: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Neredeyse yıprandı: {:s}"

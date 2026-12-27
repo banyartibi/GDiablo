@@ -50,9 +50,9 @@ HOST_TEST(pact_books_by_the_level_and_the_seed)
 HOST_TEST(pact_life_that_demons_hold)
 {
 	CHECK(HeldLife(100 * 64, false, 0) == 0);
-	CHECK(HeldLife(100 * 64, true, 0) == 10 * 64);
-	CHECK(HeldLife(100 * 64, true, 1) == 25 * 64);
-	CHECK(HeldLife(100 * 64, true, 3) == 55 * 64);
+	CHECK(HeldLife(100 * 64, true, 0) == 20 * 64); // owner, 2026-12-27: 20% and 10%, before that 10% and 15%
+	CHECK(HeldLife(100 * 64, true, 1) == 30 * 64);
+	CHECK(HeldLife(100 * 64, true, 3) == 50 * 64);
 	CHECK(BindLimit(1) == 1 && BindLimit(14) == 1 && BindLimit(15) == 2 && BindLimit(29) == 2 && BindLimit(30) == 3 && BindLimit(50) == 3); // owner, 2026-12-27
 	CHECK(DemonStage(1) == 0 && DemonStage(14) == 0 && DemonStage(15) == 1 && DemonStage(29) == 1 && DemonStage(30) == 2);
 }
@@ -70,8 +70,9 @@ HOST_TEST(pact_spells_cost_a_share_of_the_life)
 
 HOST_TEST(pact_life_that_is_stolen)
 {
-	CHECK(StolenByHero(100 * 64) == 5 * 64 && StolenByDemon(100 * 64) == 10 * 64);
-	CHECK(StolenByHero(0) == 0 && StolenByHero(-64) == 0 && StolenByDemon(-64) == 0);
+	CHECK(StolenByHero(100 * 64) == 5 * 64 && StolenByDemon(100 * 64, false) == 10 * 64);
+	CHECK(StolenByPactMissile(100 * 64) == 15 * 64 && StolenByDemon(100 * 64, true) == 15 * 64); // owner, 2026-12-27
+	CHECK(StolenByHero(0) == 0 && StolenByHero(-64) == 0 && StolenByDemon(-64, false) == 0 && StolenByDemon(-64, true) == 0 && StolenByPactMissile(-64) == 0);
 }
 
 HOST_TEST(pact_a_weak_demon)

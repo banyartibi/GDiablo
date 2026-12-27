@@ -662,7 +662,7 @@ void WarlockLife(Json &json)
 	const int full = FullMaxLife(player);
 	NextPlrLevel(player);
 	seen.push_back(player._pHitPoints == player._pMaxHP ? 1 : 0);
-	seen.push_back(FullMaxLife(player) == full + (2 << 6) && player._pMaxHP == FullMaxLife(player) - FullMaxLife(player) * 15 / 100 ? 1 : 0);
+	seen.push_back(FullMaxLife(player) == full + (2 << 6) && player._pMaxHP == FullMaxLife(player) - HeldLife(FullMaxLife(player), false, 1) ? 1 : 0);
 	put("level");
 
 	fresh(HeroClass::Warlock);

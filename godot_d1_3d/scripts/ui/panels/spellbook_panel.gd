@@ -12,6 +12,7 @@ const ROWS := 8
 var model = null
 var bridge = null
 
+var scroll: ScrollContainer    # the rows: a Warlock's page is higher than the screen
 var page_buttons: Array = []   # PAGES Buttons (page tabs)
 var entry_rows: Array = []     # ROWS UiSlots, the row's clickable icon
 var entry_names: Array = []    # ROWS Labels
@@ -25,6 +26,7 @@ func _init() -> void:
 	super()   # builds the side panel frame (title row, content box) first
 	title = "Spellbook"
 	custom_minimum_size = Vector2(380, 0)
+	mouse_force_pass_scroll_events = false   # the wheel at the end of the page is not for the map behind it
 
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
@@ -40,12 +42,21 @@ func _init() -> void:
 		tabs.add_child(btn)
 		page_buttons.append(btn)
 
+	scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.focus_mode = Control.FOCUS_NONE
+	content.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 6)
+	scroll.add_child(list)
 	for i in ROWS:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
 		row.focus_mode = Control.FOCUS_NONE
 		row.visible = false
-		content.add_child(row)
+		list.add_child(row)
 
 		var slot: UiSlot = UiSlot.new()
 		slot.custom_minimum_size = Vector2(40, 40)
@@ -95,6 +106,8 @@ func _on_visibility_changed() -> void:
 
 func apply(page: int, entries: Array) -> void:
 	apply_count += 1
+	if page != current_page:
+		scroll.scroll_vertical = 0
 	current_page = page
 	var pages: int = bridge.get_spell_book_pages() if bridge != null and bridge.has_method("get_spell_book_pages") else 5
 	for i in PAGES:
@@ -126,6 +139,8 @@ func apply(page: int, entries: Array) -> void:
 		var detail: String = str(e.get("detail", ""))
 		var detail_lbl: Label = entry_details[i]
 		detail_lbl.text = "  ·  ".join([type_text, tr("%d life") % life if life > 0 else "", detail].filter(func(t): return t != ""))
+		if str(e.get("note", "")) != "":
+			detail_lbl.text += "\n" + str(e["note"])
 		var alpha := 1.0 if bool(e.get("can_cast", true)) else 0.5
 		var c := Color(1.0, 1.0, 1.0, alpha)
 		row.modulate = c

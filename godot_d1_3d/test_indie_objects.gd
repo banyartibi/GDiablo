@@ -205,6 +205,38 @@ func _test_states() -> void:
 		n.free()
 
 
+# Plan item 127: Lazarus' circles shine, gold while nobody stands on them and red under the hero (the original's lines turn red).
+func _test_circles() -> void:
+	for kind: StringName in [&"circle_star", &"circle_rings"]:
+		for state in 2:
+			var n := Props.build(kind, 7, state)
+			var parts: Array[MeshInstance3D] = []
+			_meshes(n, parts)
+			var sum := Vector3.ZERO
+			var shining := 0
+			var all := 0
+			for mi in parts:
+				var arrays := mi.mesh.surface_get_arrays(0)
+				var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+				var surface: PackedByteArray = arrays[Mesh.ARRAY_CUSTOM0]
+				all += colours.size()
+				for i in colours.size():
+					if surface[i * 4 + 2] > 60:
+						shining += 1
+						sum += Vector3(colours[i].r, colours[i].g, colours[i].b)
+			var mean := sum / maxf(shining, 1.0)
+			if shining < all * 0.15:
+				_fail("%s, state %d: %d of %d points shine" % [kind, state, shining, all])
+			elif state == 0 and not (mean.x > 0.7 and mean.y > mean.x * 0.55 and mean.z < mean.y * 0.7):
+				_fail("%s waits in gold: %s" % [kind, mean])
+			elif state == 1 and not mean.x > mean.y * 2.5:
+				_fail("%s is red under the hero: %s" % [kind, mean])
+			var lamp := n.find_child("Flame", true, false) as OmniLight3D
+			if lamp == null or not lamp.light_color.g > lamp.light_color.b * 1.5:
+				_fail("%s gives a golden light: a wall may hide the circle itself" % kind)
+			n.free()
+
+
 func _test_fires() -> void:
 	for kind: StringName in [&"brazier", &"skull_fire", &"candle_stand", &"burning_cross", &"torch_wall", &"torch_bracket", &"crypt_lamp"]:
 		if Store.data(kind) == null:
@@ -271,6 +303,7 @@ func _initialize() -> void:
 	_test_models()
 	_test_in_walls()
 	_test_states()
+	_test_circles()
 	_test_fires()
 	_test_places()
 	_test_gone()

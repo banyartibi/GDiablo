@@ -12137,3 +12137,100 @@ msgstr "Getöteter Dorfbewohner"
 #: Source/utils/format_int.cpp:26
 msgid ","
 msgstr ","
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Hexenmeister"
+
+msgid "The Warlock cannot hold this"
+msgstr "Der Hexenmeister kann das nicht halten"
+
+msgid "Warlock only"
+msgstr "Nur für Hexenmeister"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Der eigene Dämon des Hexenmeisters duldet keinen Golem neben sich"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Bindet einen geschwächten Dämon. Auf leerem Boden: ruft deinen eigenen Dämon. Auf einem gebundenen: lässt ihn frei. Du kannst 1 gebundenen haben, ab Level 15 zwei, ab Level 30 drei. Solange sie leben, sperrt dein eigener Dämon {:d}% deines Lebens und jeder gebundene {:d}%. Du erhältst {:d}% des Schadens deiner Schläge als Leben zurück und {:d}% des Schadens deiner Dämonen. Du trägst nur Stäbe und einzigartige Zweihandwaffen; die Hälfte deiner Vitalität (jetzt +{:d}) zählt für die Anforderungen von Waffen, nicht aber für die von Rüstungen."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Verfehlt nie. Du erhältst {:d}% des entzogenen Lebens."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} Schlangen, jede trifft einen Feind. Du erhältst {:d}% ihres Schadens als Leben zurück."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "{:d} Sekunden lang sind deine Dämonen schneller und richten {:d}% mehr Schaden an, und statt {:d}% erhältst du {:d}% davon als Leben zurück."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Du und dein eigener Dämon tauscht die Plätze. Gibt kein Leben zurück."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Tötet einen gebundenen Dämon und trifft alle Feinde um ihn herum. Du erhältst {:d}% des Lebens, das er noch hatte."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Du erhältst {:d}% des Schadens als Leben zurück."
+
+msgid "Warlock class"
+msgstr "Klasse Hexenmeister"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Der Hexenmeister kann für einen neuen Helden gewählt werden."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Höllenbrut"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Binden"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Blutpfeil"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Leben entziehen"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Dämonische Raserei"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Platztausch"
+
+msgid "Not enough life"
+msgstr "Nicht genug Leben"
+
+msgid "No enemy in sight"
+msgstr "Kein Feind in Sicht"
+
+msgid "You have no demon here"
+msgstr "Du hast hier keinen Dämon"
+
+msgid "You have no bound demon"
+msgstr "Du hast keinen gebundenen Dämon"
+
+msgid "Your own demon is not here"
+msgstr "Dein eigener Dämon ist nicht hier"
+
+msgid "Only demons can be bound"
+msgstr "Nur Dämonen können gebunden werden"
+
+msgid "This demon is still too strong"
+msgstr "Dieser Dämon ist noch zu stark"
+
+msgid "You cannot bind any more demons"
+msgstr "Du kannst keine weiteren Dämonen binden"
+
+msgid "This demon cannot be bound"
+msgstr "Dieser Dämon kann nicht gebunden werden"
+
+msgid "Broken: {:s}"
+msgstr "Zerbrochen: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Fast verschlissen: {:s}"

@@ -258,7 +258,8 @@ func _test_healer_and_witch() -> void:
 	var before := _buys(0, "a potion")
 	_check(_names() == before, "Pepin never runs out of the first one")
 	_open(ADRIA, "uy")
-	var portal: Array = _goods()["goods"].filter(func(g): return g["spell_id"] == TOWN_PORTAL)
+	# scrolls only (13 is the common one's picture): some days she has a book or a staff of it too
+	var portal: Array = _goods()["goods"].filter(func(g): return g["spell_id"] == TOWN_PORTAL and g["curs_id"] in [13, 242])
 	_check(portal.size() >= 1 and portal.all(func(g): return g["curs_id"] == 242), "the scroll of Town Portal has a picture of its own")
 	_check(_goods()["goods"].all(func(g): return g["curs_id"] != 242 or g["spell_id"] == TOWN_PORTAL), "and no other scroll has it")
 	_buys(3, "at the witch's")

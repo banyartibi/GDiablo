@@ -107,6 +107,19 @@ static func item_icon(bridge, item: Dictionary) -> Texture2D:
 			return tex2
 	return null
 
+## The same picture in dark grey: a two-handed weapon in the place of the other hand.
+static func grey(tex: Texture2D) -> Texture2D:
+	if tex == null:
+		return null
+	var key := "grey_%d" % tex.get_instance_id()
+	if not _cache.has(key):
+		var img: Image = tex.get_image().duplicate()      # without a screen it is the picture's own
+		if img.is_compressed():
+			img.decompress()
+		img.adjust_bcs(0.5, 1.0, 0.0)
+		_cache[key] = ImageTexture.create_from_image(img)
+	return _cache[key]
+
 ## Spell icon by id: project PNG, then bridge.get_spell_icon_texture() for an unknown id.
 static func spell_icon(bridge, spell_id: int, spell_type: int) -> Texture2D:
 	var key := "spell_%d_%d" % [spell_id, spell_type]

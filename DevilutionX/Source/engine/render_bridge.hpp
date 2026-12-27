@@ -934,6 +934,7 @@ struct D1SpellBookEntry {
 	int mana = 0;
 	int life = 0; // whole points; what a Warlock pays instead
 	std::string detail;
+	std::string note; // what a Warlock's spell does and gives back to him (item 134); a skill says it in `detail`
 	bool isEquipped = false;
 	bool canCast = true;
 };

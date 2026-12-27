@@ -225,6 +225,13 @@ func _portals(h: Host) -> void:
 		h.update(0.016, [])
 	if not (colours[0].b > colours[0].r * 2.0 and colours[1].r > colours[1].b * 2.0):
 		_fail("a blue one and a red one: %s" % [colours])
+	# The owner's picture, 2026-12-27: square frames round the portal in Town. What is added as it is, whatever ALPHA says, must
+	# not be given the fog's colour, or its whole mesh shows.
+	for dir: String in ["res://shaders/", "res://shaders/remake/"]:
+		for file in DirAccess.get_files_at(dir):
+			var code := FileAccess.get_file_as_string(dir + file) if file.ends_with(".gdshader") else ""
+			if "blend_premul_alpha" in code and not "fog_disabled" in code:
+				_fail("%s would show its mesh in the fog" % file)
 
 
 func _m(base: Dictionary, id: int, frame: int) -> Dictionary:

@@ -32,6 +32,7 @@ func _init() -> void:
 		var spell: int = {"Drain Life": DRAIN_LIFE, "Demonic Fury": DEMONIC_FURY, "Trade Places": TRADE_PLACES, "Blood Ritual": BLOOD_RITUAL,
 				"Doom Serpents": DOOM_SERPENTS, "Deep down": BLOOD_ARROW}[part]
 		dev(LEARN, spell * 100 + 1)
+		_says(spell)
 		bridge.bind_spell_hotkey(spell, SPELL, 0)
 		clear_the_room()
 		match part:
@@ -48,6 +49,13 @@ func _init() -> void:
 			"Deep down":
 				_hits_deep_down()
 	finish()
+
+
+## Item 134 (owner, 2026-12-27): every card says what comes back to him as life.
+func _says(spell: int) -> void:
+	var note: String = bridge.get_spell_info(spell, SPELL).get("note", "")
+	var numbers: Array = {DRAIN_LIFE: ["50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%"], DOOM_SERPENTS: ["3 ", "15%"], BLOOD_ARROW: ["15%"]}.get(spell, [])
+	_check(note.length() > 20 and numbers.all(func(n): return note.contains(n)), "its card says what it does and gives back: %s" % note)
 
 
 func _raw() -> int:
@@ -133,10 +141,14 @@ func _drains() -> void:
 	_check(_cast_with(50, at(monster(goat))) == 50 * 64 and hp(goat) > 0, "nothing is taken from a bound one")
 
 
+var _came := 0 # what came to him as life while _blows() counted, in 1/64 points
+
 ## Blows of his demon on it in ten seconds: what each of them took.
 func _blows(id: int) -> Array:
 	var blows := []
 	var life := hp(id)
+	var his := _raw()
+	_came = 0
 	var end := Time.get_ticks_msec() + 10000
 	while Time.get_ticks_msec() < end:
 		var now := hp(id)
@@ -144,6 +156,10 @@ func _blows(id: int) -> Array:
 			blows.append(life - now)
 		if now > 0:
 			life = now
+		_came += maxi(_raw() - his, 0)
+		his = _raw()
+		if his > 50 * 64: # never full: what does not fit would be missing
+			dev(HERO_LIFE, 20)
 		OS.delay_msec(10)
 	return blows
 
@@ -160,7 +176,11 @@ func _rages() -> void:
 	dev(STONE, zombie)
 	set_life(zombie, 9999)
 	_until(func(): return hp(zombie) < 9950, 5000)
+	var total := func(blows: Array) -> int: return blows.reduce(func(a, b): return a + b, 0)
+	dev(HERO_LIFE, 20)
 	var calm := _blows(zombie)
+	var part: float = _came / 64.0 / total.call(calm)
+	_check(part > 0.085 and part < 0.115, "a tenth of what it does comes to him: %.3f" % part)
 	set_life(zombie, 9999)
 	dev(HERO_LIFE, 40)
 	var before := _raw()
@@ -170,7 +190,10 @@ func _rages() -> void:
 	_check(_fury() > 200 and _fury() <= 220, "eleven seconds at level 1 (%d ticks)" % _fury())
 	var price := _price(8)
 	_check(before - _raw() > price - 64 * 8 and _raw() < before, "for 8%% of his life (%d of %d)" % [before - _raw(), price])
+	dev(HERO_LIFE, 20)
 	var wild := _blows(zombie)
+	part = _came / 64.0 / total.call(wild)
+	_check(part > 0.13 and part < 0.165, "in its fury 15%% (owner, 2026-12-27): %.3f" % part)
 	print("PASS: calm ", calm, " wild ", wild)
 	_check(wild.size() >= calm.size() * 1.3 and calm.size() >= 8, "it strikes oftener: %d times instead of %d" % [wild.size(), calm.size()])
 	_check(calm.min() >= 15 and calm.max() <= 43 and wild.min() >= 23 and wild.max() > 43 and wild.max() <= 64, "and half as hard again")
@@ -210,7 +233,7 @@ func _trades() -> void:
 		if n % 10 == 9:
 			walk(2)
 		_until(func(): return bridge.get_player_continuous_pos()["mode"] == 0 and monster(0).get("mode", -1) == 0, 2000)
-		dev(HERO_LIFE, 80)
+		dev(HERO_LIFE, 70) # 72 are free: his demon locks 18 of 90
 		var before := _places()
 		bridge.cast_at_cell(0, before[0] + Vector2i(1, 0))
 		# it roams: until the spell comes it may have gone on for a step or two
@@ -221,7 +244,7 @@ func _trades() -> void:
 		else:
 			wrong.append([before, _places(), message()])
 	_check(traded == 50, "fifty times beside the stairs they have changed places: %d %s" % [traded, wrong])
-	_check(80 * 64 - _raw() == _price(5), "for 5%% of his life (%d)" % (80 * 64 - _raw()))
+	_check(70 * 64 - _raw() == _price(5), "for 5%% of his life (%d)" % (70 * 64 - _raw()))
 	_check(walk(4) >= 4, "he can walk on")
 	_until(_still, 4000)
 	_until(func(): return bridge.dev_class_rules() != "", 60000)
@@ -246,7 +269,7 @@ func _gives_up() -> void:
 	_check(message() in ["You have no bound demon", "Nincs leigázott démonod"], "he is told why: %s" % message())
 	dev(NO_DEMON, 0) # its blows would be counted too
 	var goat := _bind_one(FLESH_CLAN)
-	_check(holds(15), "it holds 15% of his life")
+	_check(holds(10), "it holds 10% of his life")
 
 	# three Zombies round the goat, where it stands when the spell comes
 	var zombies: Array = spawn(ZOMBIE, 3)
@@ -276,7 +299,7 @@ func _gives_up() -> void:
 	dev(HERO_LEVEL, 15)
 	clear_the_room()
 	var two := [_bind_one(FLESH_CLAN), _bind_one(FLESH_CLAN)]
-	_check(holds(30), "two of them hold 30%")
+	_check(holds(20), "two of them hold 20%")
 	for id in two: # they roam: else the other one can be nearer to that place when the spell comes
 		dev(STONE, id)
 	OS.delay_msec(1000) # a step they had begun
@@ -287,8 +310,8 @@ func _gives_up() -> void:
 	bridge.cast_at_cell(0, aim)
 	_check(_until(func(): return pact()["bound"].size() == 1, 2000), "one cast, one demon")
 	OS.delay_msec(800)
-	_check(pact()["bound"] == [two[0]] and holds(15) and hp(two[0]) > 0, "the one he aimed at, and the other one is not hurt %s" % [pact()])
-	_check(save_and_load() and pact()["bound"].size() == 1 and holds(15), "saved and loaded: the other one is still his")
+	_check(pact()["bound"] == [two[0]] and holds(10) and hp(two[0]) > 0, "the one he aimed at, and the other one is not hurt %s" % [pact()])
+	_check(save_and_load() and pact()["bound"].size() == 1 and holds(10), "saved and loaded: the other one is still his")
 
 
 func _serpents() -> int:

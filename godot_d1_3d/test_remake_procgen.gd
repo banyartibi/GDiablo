@@ -429,7 +429,9 @@ func _test_entrances() -> void:
 				_fail("%s: the bars stand only while it is closed" % label)
 			if kind == "hive" and (parts["Worms"] as MeshInstance3D).get_aabb().position.x < -0.1:
 				_fail("%s: the ring reaches over the bridge" % label)
-			for name in ["Lava", "Blocks", "Pit", "Band", "PitBricks", "DoorGlow", "Scrolls"]:
+			if kind == "hell":
+				_check_crack(label, parts, sizes[kind][1])
+			for name in ["Lava", "Walls", "HotWalls", "Pit", "Band", "PitBricks", "DoorGlow", "Scrolls"]:
 				if parts.has(name):
 					var box: AABB = (parts[name] as MeshInstance3D).get_aabb()
 					if box.position.y < 0.0 or box.end.y > 0.12:
@@ -444,6 +446,33 @@ func _test_entrances() -> void:
 			e.free()
 	if not _failed:
 		print("  PASS: the Town's entrances, open and closed")
+
+# Plan item 132 (owner 2026-12-27: "the way down to Hell is a bit odd"): a flat red patch with dark patches on it. It is a ravine now:
+# rock walls go down on the far side and Hell's lava runs at the foot of them, wide enough to be seen and not over all of it.
+func _check_crack(label: String, parts: Dictionary, trigger: Vector2i) -> void:
+	for name in ["Lava", "Walls", "HotWalls", "Shards", "Dirt"]:
+		if not parts.has(name):
+			return _fail("%s: no %s" % [label, name])
+	if not str((parts["Lava"].material_override as ShaderMaterial).shader.resource_path).ends_with("remake_lava.gdshader"):
+		_fail("%s: its lava does not move" % label)
+	var area := {}
+	for name in ["Lava", "Walls", "HotWalls"]:
+		area[name] = 0.0
+		var v: PackedVector3Array = parts[name].mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for i in range(0, v.size() - 2, 3):
+			area[name] += absf(Vector2(v[i + 1].x - v[i].x, v[i + 1].z - v[i].z).cross(Vector2(v[i + 2].x - v[i].x, v[i + 2].z - v[i].z))) * 0.5
+	var rock: float = (area["Walls"] + area["HotWalls"]) / area["Lava"]     # the lava lies under all of it
+	if rock < 0.35 or rock > 0.85:
+		_fail("%s: %.2f of what is seen in the crack are its walls" % [label, rock])
+	var tones := {}
+	for n in (parts["Walls"].mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL] as PackedVector3Array):
+		tones[n.snapped(Vector3.ONE * 0.1)] = true
+	if tones.size() < 12:
+		_fail("%s: the walls are %d flat faces, not broken rock" % [label, tones.size()])
+	var stones: AABB = parts["Shards"].get_aabb()
+	if stones.end.y < 0.12 or stones.end.y > 0.5 or stones.position.z < -0.15 or stones.end.z > float(trigger.y) + 0.25:
+		_fail("%s: broken stones on its lip, none in the hero's way %s" % [label, stones])
+
 
 func _initialize() -> void:
 	_test_bevel_box()

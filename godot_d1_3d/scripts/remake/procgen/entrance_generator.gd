@@ -4,7 +4,7 @@ extends RefCounted
 # R-7, rebuilt for item 92: the Town's dungeon entrances as code-drawn set pieces after the original, closed and open:
 #  - Catacombs: a low brick tomb under a tiled roof, writhing bodies carved on its walls; bars while closed;
 #  - Caves: a heap of the same blue boulders that lie all round it, with a black mouth on its right;
-#  - Hell: plain grass while closed, then a crack across the meadow with embers in it;
+#  - Hell: plain grass while closed, then a ravine across the meadow, broken rock down to the lava;
 #  - Hive: a ring of worms' ends sticking out of the grass, then a torn hole of flesh and slime in its middle;
 #  - Crypt: a carved lid between four stone cones, a winged statue behind it; then the open grave.
 # build() returns a root at the entrance zone's corner (x = cells east, z = cells south). Walkability and the warp trigger
@@ -17,6 +17,7 @@ const RemakePropGenerator = preload("res://scripts/remake/procgen/prop_generator
 const RemakeTreeGenerator = preload("res://scripts/remake/procgen/tree_generator.gd")
 const Kit = preload("res://scripts/remake/dungeon/cathedral_kit.gd")
 const SH_CARVED := preload("res://shaders/remake/remake_carved.gdshader")
+const SH_LAVA := preload("res://shaders/remake/remake_lava.gdshader")
 
 const RAY := Vector3(1.2247449, 1.0, 1.2247449)   # along a line of sight, per unit of height (RemakeProjection: 45, 30 deg)
 const PIT_LIFT := 0.055     # a pressed pit's rim over the ground
@@ -120,7 +121,7 @@ static func _dirt_rim(root: Node3D, rim: PackedVector2Array, wide: float, c: Col
 
 # One flat convex face of a pit (heights below 0), as the camera sees it through the rim: every corner slides along its line
 # of sight until the pit is a skin on the ground, and what the ground in front would hide is cut off.
-static func _press(st: SurfaceTool, rim: PackedVector2Array, pts: Array, n: Vector3, c: Color) -> void:
+static func _press(st: SurfaceTool, rim: PackedVector2Array, pts: Array, n: Vector3, c: Color, tones: Array = []) -> void:   # tones: a colour for each corner instead of c
 	st.set_color(Color(c, 1.0))
 	n = n.normalized()
 	for i in range(1, pts.size() - 1):
@@ -138,6 +139,7 @@ static func _press(st: SurfaceTool, rim: PackedVector2Array, pts: Array, n: Vect
 			for k in range(0, idx.size(), 3):
 				var v: Array[Vector3] = []
 				var uv: Array[Vector2] = []
+				var tone: Array[Color] = []
 				for j in 3:
 					var q: Vector2 = piece[idx[k + j]]
 					var a := (q - flat[0]).cross(e2) / area
@@ -146,6 +148,15 @@ static func _press(st: SurfaceTool, rim: PackedVector2Array, pts: Array, n: Vect
 					var y := PIT_LIFT + PIT_SQUASH * solid.y
 					v.append(Vector3(q.x, 0.0, q.y) + RAY * y)
 					uv.append(RemakeMeshKit.planar_uv(solid, n))
+					if not tones.is_empty():
+						tone.append(tones[0] + (tones[i] - tones[0]) * a + (tones[i + 1] - tones[0]) * b)
+				if not tone.is_empty():
+					for j in ([0, 2, 1] if (v[1] - v[0]).cross(v[2] - v[0]).y > 0.0 else [0, 1, 2]):
+						st.set_color(Color(tone[j], 1.0))
+						st.set_normal(n)
+						st.set_uv(uv[j])
+						st.add_vertex(v[j])
+					continue
 				RemakeMeshKit._tri(st, v[0], v[1], v[2], n, n, n, Vector3.UP, uv[0], uv[1], uv[2])
 
 static func build(kind: String, open: bool, _zone_size: Vector2i, trigger: Vector2i, seed: int) -> Node3D:
@@ -312,40 +323,114 @@ static func _caves(root: Node3D, open: bool, seed: int) -> void:
 		_part(root, "Mouth", dark, _carved({"rough": 1.0}))
 		_dirt_rim(root, PackedVector2Array([Vector2(1.95, 0.95), Vector2(2.25, 1.05), Vector2(2.40, 1.5), Vector2(2.25, 1.95), Vector2(1.95, 2.05)]), 0.4, Color(0.09, 0.06, 0.05), rng)
 
-# ---- Hell: the crack's outline and the dark blocks in it, measured off the original (zone 10 x 3 cells).
+# ---- Hell: a ravine torn across the meadow (plan item 132), its outline measured off the original (zone 10 x 3 cells) and drawn
+# wider across, so that both its rock and the lava at its foot are seen.
 const CRACK := [Vector2(1.29, 0.94), Vector2(1.61, 1.07), Vector2(2.10, 1.21), Vector2(2.49, 0.92), Vector2(2.81, 1.00), Vector2(3.03, 0.86), Vector2(3.24, 0.52), Vector2(3.62, 0.71), Vector2(3.99, 0.69), Vector2(4.30, 0.38), Vector2(4.73, 0.74), Vector2(4.89, 0.58), Vector2(5.22, 0.62), Vector2(5.81, 0.42), Vector2(6.45, 0.60), Vector2(6.67, 0.56), Vector2(7.15, 0.74), Vector2(7.42, 0.39), Vector2(7.58, 0.52), Vector2(7.92, 0.54), Vector2(8.12, 0.69), Vector2(8.53, 0.81), Vector2(8.91, 1.27), Vector2(8.48, 1.12), Vector2(7.99, 1.16), Vector2(7.55, 1.31), Vector2(7.36, 1.32), Vector2(6.89, 1.57), Vector2(6.73, 1.74), Vector2(6.31, 1.71), Vector2(5.99, 1.42), Vector2(5.74, 1.67), Vector2(5.23, 1.82), Vector2(4.79, 1.52), Vector2(4.49, 1.55), Vector2(4.35, 1.49), Vector2(3.71, 1.68), Vector2(3.47, 1.66), Vector2(3.15, 1.45), Vector2(2.98, 1.44), Vector2(2.68, 1.21), Vector2(2.45, 1.38), Vector2(2.16, 1.44), Vector2(1.72, 1.30)]
-const CRACK_BLOCKS := [   # tone, how much its face looks to the light, outline
-	[1.0, 0.4, [Vector2(1.29, 0.94), Vector2(1.61, 1.07), Vector2(2.10, 1.21), Vector2(2.16, 1.44), Vector2(1.72, 1.30)]],
-	[1.1, 0.6, [Vector2(2.20, 1.13), Vector2(2.49, 0.92), Vector2(2.81, 1.00), Vector2(3.08, 0.92), Vector2(3.35, 1.38), Vector2(3.15, 1.45), Vector2(2.82, 1.17), Vector2(2.68, 1.21), Vector2(2.45, 1.38)]],
-	[1.35, 0.9, [Vector2(3.35, 1.38), Vector2(3.08, 0.92), Vector2(3.24, 0.52), Vector2(3.58, 0.76), Vector2(3.64, 1.22)]],
-	[0.8, 0.2, [Vector2(3.35, 1.38), Vector2(3.64, 1.22), Vector2(3.58, 0.76), Vector2(3.82, 0.91), Vector2(4.35, 1.49), Vector2(3.71, 1.68)]],
-	[0.75, 0.2, [Vector2(4.53, 0.73), Vector2(4.73, 0.74), Vector2(4.83, 0.63), Vector2(5.72, 1.65), Vector2(5.33, 1.63)]],
-	[1.2, 0.9, [Vector2(4.83, 0.63), Vector2(4.89, 0.58), Vector2(5.33, 0.71), Vector2(6.00, 1.41), Vector2(5.72, 1.65)]],
-	[0.9, 0.4, [Vector2(3.99, 0.69), Vector2(4.30, 0.38), Vector2(4.47, 0.66), Vector2(4.21, 0.73)]],
-	[0.6, 0.1, [Vector2(5.77, 0.48), Vector2(5.91, 0.40), Vector2(6.49, 1.00), Vector2(6.85, 1.56)]],
-	[1.25, 0.8, [Vector2(6.49, 1.00), Vector2(6.07, 0.56), Vector2(6.45, 0.60), Vector2(6.67, 0.56), Vector2(7.13, 0.89), Vector2(6.89, 1.05)]],
-	[1.0, 0.5, [Vector2(7.55, 1.31), Vector2(7.23, 0.92), Vector2(7.15, 0.74), Vector2(7.42, 0.39), Vector2(7.67, 0.69), Vector2(8.15, 0.79), Vector2(8.48, 1.12), Vector2(7.99, 1.16)]],
-	[1.2, 0.8, [Vector2(8.15, 0.79), Vector2(8.05, 0.63), Vector2(8.53, 0.81), Vector2(8.91, 1.27), Vector2(8.48, 1.12)]],
-]
+const CRACK_WIDER := 1.28
+const CRACK_LEDGES := [   # how deep, how far in from the rim (from, to): torn earth, rock, a ledge, rock down into the lava
+	[0.0, 0.0, 0.0], [0.07, 0.01, 0.04], [0.25, 0.05, 0.14], [0.29, 0.10, 0.27], [0.52, 0.15, 0.40]]
+const HELL_MELT := {"melt_dark": Vector3(0.42, 0.025, 0.0), "melt_hot": Vector3(0.90, 0.16, 0.01), "melt_core": Vector3(1.0, 0.50, 0.06),
+	"crust_color": Vector3(0.10, 0.02, 0.012), "veins": 0.45, "glow": 1.5}
+const ROCK := Color(0.30, 0.225, 0.205)
+const HOT_ROCK := Color(0.62, 0.13, 0.05)
+
+static func _crack_rim() -> PackedVector2Array:
+	var rim := PackedVector2Array()
+	for p: Vector2 in CRACK:
+		rim.append(Vector2(p.x, 0.98 + (p.y - 0.98) * CRACK_WIDER))
+	return rim
 
 static func _hell(root: Node3D, open: bool, seed: int) -> void:
 	if not open:
 		return   # the meadow shows nothing before Hell opens
 	var rng := _rng(seed, 31)
-	var rim := PackedVector2Array(CRACK)
-	_dirt_rim(root, rim, 0.36, DIRT, rng)
-	var ember := _new_st()
-	_flat(ember, rim, 0.02, EMBER)
-	_part(root, "Lava", ember, _carved({"glow": 0.8, "grain": 6.0})).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var blocks := _new_st()
-	for k in CRACK_BLOCKS.size():
-		var b: Array = CRACK_BLOCKS[k]
-		for grown in Geometry2D.offset_polygon(PackedVector2Array(b[2]), 0.05):   # up to the lip, not beyond it
-			for piece in Geometry2D.intersect_polygons(grown, rim):
-				_flat(blocks, piece, 0.03 + 0.001 * float(k), SCORCH * float(b[0]), Vector3(1.0, 0.5, float(b[1])).normalized())
-	_part(root, "Blocks", blocks, _carved({"grain": 11.0, "spread": 0.8})).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_heat_light(root, Vector3(3.4, 0.5, 1.2), Color(1.0, 0.22, 0.08), 0.3, 2.2)
-	_heat_light(root, Vector3(6.4, 0.5, 1.2), Color(1.0, 0.22, 0.08), 0.3, 2.2)
+	var rim := _crack_rim()
+	var turn := -1.0 if Geometry2D.is_polygon_clockwise(rim) else 1.0
+	_dirt_rim(root, rim, 0.42, DIRT * 0.8, rng)
+	var lava := _new_st()
+	var melted := PackedVector2Array()
+	for p in rim:
+		melted.append(p + Vector2(RAY.x, RAY.z) * 0.02)      # as the camera sees it, under the rim and not beside it
+	_flat(lava, melted, 0.02, Color.WHITE)
+	var melt := ShaderMaterial.new()
+	melt.shader = SH_LAVA
+	for k in HELL_MELT:
+		melt.set_shader_parameter(k, HELL_MELT[k])
+	_part(root, "Lava", lava, melt).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# the walls: points down from the rim, closer than its corners, each a little elsewhere
+	var columns: Array = []
+	var way_down := FastNoiseLite.new()      # here the rock goes down steep and dark, there the lava stands high
+	way_down.seed = seed
+	way_down.frequency = 0.55
+	for i in rim.size():
+		var a := rim[i]
+		var b := rim[(i + 1) % rim.size()]
+		var steps := maxi(roundi(a.distance_to(b) / 0.24), 1)
+		for k in steps:
+			var at := a.lerp(b, float(k) / float(steps))
+			var along := (b - a).normalized()
+			if k == 0:
+				along = (along + (a - rim[(i + rim.size() - 1) % rim.size()]).normalized()).normalized()
+			var in_ := Vector2(-along.y, along.x) * turn
+			var spur := rng.randf_range(0.10, 0.26) if rng.randf() < 0.22 else 0.0   # rock that juts out over the lava
+			var column: Array = []
+			var deep := clampf(0.66 + 0.75 * way_down.get_noise_2d(at.x, 0.0), 0.34, 1.0)
+			for l in CRACK_LEDGES.size():
+				var ledge: Array = CRACK_LEDGES[l]
+				var p := at + in_ * (rng.randf_range(ledge[1], ledge[2]) * deep + spur * float(l) / 4.0) + along * (rng.randf_range(-0.06, 0.06) if l > 0 else 0.0)
+				column.append(Vector3(p.x, -float(ledge[0]) * deep * rng.randf_range(0.88, 1.12), p.y))
+			columns.append(column)
+	var walls := _new_st()
+	var hot := _new_st()
+	for i in columns.size():
+		var left: Array = columns[i]
+		var right: Array = columns[(i + 1) % columns.size()]
+		for l in CRACK_LEDGES.size() - 1:
+			var last := l == CRACK_LEDGES.size() - 2
+			var shade := rng.randf_range(0.6, 1.4)
+			var top: Color = (DIRT * 0.75 if l == 0 else ROCK * (1.0 if l != 2 else 1.15)) * shade
+			var low: Color = HOT_ROCK * shade if last else ROCK * 0.8 * shade
+			for t in [[left[l], right[l], right[l + 1], top, top, low], [left[l], right[l + 1], left[l + 1], top, low, low]]:
+				var n: Vector3 = (t[1] - t[0]).cross(t[2] - t[0])
+				if n.length() < 1e-6:
+					continue
+				n = n.normalized()
+				var mid2 := Vector2(4.9, 1.05) - Vector2(left[l].x, left[l].z)
+				if n.dot(Vector3(0.0, 0.35, signf(mid2.y))) < 0.0:
+					n = -n
+				_press(hot if last else walls, rim, [t[0], t[1], t[2]], n, Color.WHITE, [t[3], t[4], t[5]])
+	_part(root, "Walls", walls, _carved({"grain": 13.0, "spread": 0.75})).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_part(root, "HotWalls", hot, _carved({"grain": 13.0, "spread": 0.75, "glow": 0.45})).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# the meadow round it: thin cracks that run out, and what it threw up, high behind it and low in front, where it would hide it
+	var cracks := _new_st()
+	var shards := _new_st()
+	for i in rim.size():
+		var out := (rim[(i + 1) % rim.size()] - rim[(i + rim.size() - 1) % rim.size()]).normalized()
+		out = Vector2(out.y, -out.x) * turn
+		if rng.randf() < 0.45:
+			var way := out.rotated(rng.randf_range(-0.5, 0.5))
+			var p := rim[i] - out * 0.05
+			var wide := rng.randf_range(0.035, 0.06)
+			for k in 4:
+				var q := p + way * rng.randf_range(0.12, 0.22)
+				var side := Vector2(-way.y, way.x) * wide
+				var next := side * (0.72 if k < 3 else 0.02)
+				_flat(cracks, PackedVector2Array([p - side, q - next, q + next, p + side]), 0.016, SCORCH * 0.22)
+				p = q
+				wide *= 0.72
+				way = way.rotated(rng.randf_range(-0.6, 0.6))
+		var behind := out.y < 0.1
+		for k in rng.randi_range(0, 2) if behind else rng.randi_range(0, 1):
+			var r := rng.randf_range(0.07, 0.17) if behind else rng.randf_range(0.04, 0.08)
+			var foot := rim[i] + out * (r * 0.55 + rng.randf_range(0.0, 0.12)) + Vector2(rng.randf_range(-0.2, 0.2), 0.0)
+			if Geometry2D.is_point_in_polygon(foot, rim):
+				continue
+			shards.set_color(Color(ROCK * rng.randf_range(0.6, 0.95), 1.0))
+			RemakePropGenerator._cut_stone(shards, Vector3(foot.x, -0.02, foot.y), Vector3(r, r * rng.randf_range(0.5, 1.5), r * rng.randf_range(0.5, 0.9)), rng, 1)
+	_part(root, "Cracks", cracks, _carved({"rough": 1.0})).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_part(root, "Shards", shards, _carved({"grain": 10.0, "spread": 0.7}))
+	for x in [2.9, 5.0, 7.2]:
+		_heat_light(root, Vector3(x, 0.45, 1.25), Color(1.0, 0.34, 0.13), 0.8, 2.6)
 
 # ---- Hive: places relative to the trigger's cell (Town 80, 62), measured off the original. The river and the plank bridge
 # west of the ring stay free.

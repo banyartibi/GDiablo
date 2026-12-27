@@ -11472,3 +11472,100 @@ msgstr "Dolů do Hnízda úrovně {:d}"
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "Zpět do Patra {:d}"
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Černokněžník"
+
+msgid "The Warlock cannot hold this"
+msgstr "Černokněžník tohle nemůže držet"
+
+msgid "Warlock only"
+msgstr "Jen pro černokněžníka"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Vlastní démon černokněžníka vedle sebe golema nesnese"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Spoutá oslabeného démona. Na prázdné zemi: přivolá tvého vlastního démona. Na spoutaném: propustí ho. Můžeš mít 1 spoutaného, od úrovně 15 dva, od úrovně 30 tři. Dokud žijí, tvůj vlastní démon uzamyká {:d}% tvých životů a každý spoutaný {:d}%. Jako životy se ti vrací {:d}% poškození tvých úderů a {:d}% poškození tvých démonů. Držíš jen hole a obouruční unikátní zbraně; polovina tvé vitality (nyní +{:d}) se počítá do požadavků zbraní, ale ne do požadavků zbroje."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Nikdy nemine. Získáš {:d}% odebraných životů."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "Počet hadů: {:d}, každý zasáhne jednoho nepřítele. {:d}% jejich poškození se ti vrátí jako životy."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Po {:d} sekund jsou tvoji démoni rychlejší a působí o {:d}% větší poškození a místo {:d}% se ti z něj vrací {:d}% jako životy."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Ty a tvůj vlastní démon si vyměníte místa. Žádné životy nevrací."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Zabije spoutaného démona a zasáhne všechny nepřátele kolem něj. Získáš {:d}% životů, které mu zbývaly."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "{:d}% poškození se ti vrátí jako životy."
+
+msgid "Warlock class"
+msgstr "Povolání černokněžník"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Pro nového hrdinu lze zvolit černokněžníka."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Pekelný zplozenec"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Spoutání"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Krvavý šíp"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Vysátí života"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Démonická zuřivost"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Výměna míst"
+
+msgid "Not enough life"
+msgstr "Nedostatek životů"
+
+msgid "No enemy in sight"
+msgstr "Žádný nepřítel v dohledu"
+
+msgid "You have no demon here"
+msgstr "Nemáš tu žádného démona"
+
+msgid "You have no bound demon"
+msgstr "Nemáš žádného spoutaného démona"
+
+msgid "Your own demon is not here"
+msgstr "Tvůj vlastní démon tu není"
+
+msgid "Only demons can be bound"
+msgstr "Spoutat lze jen démony"
+
+msgid "This demon is still too strong"
+msgstr "Tento démon je ještě příliš silný"
+
+msgid "You cannot bind any more demons"
+msgstr "Víc démonů už spoutat nemůžeš"
+
+msgid "This demon cannot be bound"
+msgstr "Tohoto démona nelze spoutat"
+
+msgid "Broken: {:s}"
+msgstr "Rozbito: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Téměř zničeno: {:s}"

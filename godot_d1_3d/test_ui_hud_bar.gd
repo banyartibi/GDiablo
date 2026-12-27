@@ -155,7 +155,10 @@ func _demons(hud, bridge) -> void:
 		hud.model.poll(0.001)
 	check("twenty frames ask the engine once at most (%d)" % bridge.pact_reads, bridge.pact_reads <= 1)
 	bridge.pact = one.merged({"bound": [7]}, true)
-	await create_timer(0.3).timeout
+	# by the clock the model goes by: a timer of 0.3 s takes the time of long frames too and is over after 0.2 s (red on GitHub)
+	var end: int = Time.get_ticks_msec() + hud.model.PACT_MS + 20
+	while Time.get_ticks_msec() < end:
+		await process_frame
 	hud.model.poll(0.001)
 	check("a new one shows in a moment", sign_.picture.words == "1/1")
 	hud.set_touch(true)

@@ -11661,6 +11661,104 @@ msgstr "セリア"
 msgid "Slain Townsman"
 msgstr "住人​の​遺体"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "ウォーロック"
+
+msgid "The Warlock cannot hold this"
+msgstr "ウォーロックはこれを持てない"
+
+msgid "Warlock only"
+msgstr "ウォーロック専用"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "ウォーロック自身の悪魔はゴーレムと並び立たない"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "弱った悪魔を束縛する。何もない地面では自分の悪魔を呼び、束縛した悪魔に使うと解放する。束縛できるのは1体、レベル15から2体、レベル30から3体。生きている間、自分の悪魔はライフの{:d}%、束縛した悪魔は1体につき{:d}%を封じる。自分の攻撃ダメージの{:d}%、悪魔のダメージの{:d}%がライフとして戻る。持てるのはスタッフと両手持ちのユニーク武器のみ。VITの半分（現在+{:d}）が武器の必要能力に加算されるが、防具には加算されない。"
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "必ず命中する。奪ったライフの{:d}%を得る。"
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d}匹の蛇がそれぞれ敵1体を襲う。ダメージの{:d}%がライフとして戻る。"
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "{:d}秒間、悪魔が速くなり、ダメージが{:d}%増える。その{:d}%ではなく{:d}%がライフとして戻る。"
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "自分の悪魔と場所を入れ替わる。ライフは戻らない。"
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "束縛した悪魔を殺し、周囲のすべての敵を攻撃する。残っていたライフの{:d}%を得る。"
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "ダメージの{:d}%がライフとして戻る。"
+
+msgid "Warlock class"
+msgstr "ウォーロックのクラス"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "新しいヒーローにウォーロックを選べる。"
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "地獄の落とし子"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "束縛"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "ブラッドアロー"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "ライフドレイン"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "悪魔の激怒"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "位置交換"
+
+msgid "Not enough life"
+msgstr "ライフが足りない"
+
+msgid "No enemy in sight"
+msgstr "敵が見えない"
+
+msgid "You have no demon here"
+msgstr "ここに悪魔はいない"
+
+msgid "You have no bound demon"
+msgstr "束縛した悪魔がいない"
+
+msgid "Your own demon is not here"
+msgstr "自分の悪魔はここにいない"
+
+msgid "Only demons can be bound"
+msgstr "束縛できるのは悪魔だけだ"
+
+msgid "This demon is still too strong"
+msgstr "この悪魔はまだ強すぎる"
+
+msgid "You cannot bind any more demons"
+msgstr "これ以上悪魔を束縛できない"
+
+msgid "This demon cannot be bound"
+msgstr "この悪魔は束縛できない"
+
+msgid "Broken: {:s}"
+msgstr "壊れた: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "壊れかけ: {:s}"
+
+
 #. TRANSLATORS: Thousands separator
 #: Source/utils/format_int.cpp:26
 msgid ","

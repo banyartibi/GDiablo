@@ -12009,3 +12009,100 @@ msgstr "Вбитий Житель"
 #: Source/utils/format_int.cpp:26
 msgid ","
 msgstr ","
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Чорнокнижник"
+
+msgid "The Warlock cannot hold this"
+msgstr "Чорнокнижник не може це тримати"
+
+msgid "Warlock only"
+msgstr "Лише для чорнокнижника"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Власний демон чорнокнижника не терпить поруч голема"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Підкорює ослабленого демона. На порожній землі: викликає вашого власного демона. На підкореному: відпускає його. Можна підкорити 1, з 15 рівня 2, з 30 рівня 3. Доки вони живі, власний демон блокує {:d}% вашого життя, а кожен підкорений {:d}%. Вам повертається як життя {:d}% шкоди ваших ударів і {:d}% шкоди ваших демонів. Ви тримаєте лише посохи та унікальну дворучну зброю; половина вашої живучості (зараз +{:d}) зараховується до вимог зброї, але не обладунків."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Ніколи не схибить. Ви отримуєте {:d}% відібраного життя."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "Змій: {:d}, кожна вражає одного ворога. {:d}% їхньої шкоди повертається як життя."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "На {:d} с ваші демони швидші й завдають на {:d}% більше шкоди, а замість {:d}% вам повертається {:d}% її як життя."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Ви і ваш власний демон міняєтеся місцями. Життя не повертається."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Вбиває підкореного демона і вражає всіх ворогів навколо нього. Ви отримуєте {:d}% життя, що в нього лишалося."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "{:d}% шкоди повертається як життя."
+
+msgid "Warlock class"
+msgstr "Клас чорнокнижник"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Для нового героя можна обрати чорнокнижника."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Пекельне поріддя"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Підкорення"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Кривава стріла"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Висмоктування життя"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Демонічна лють"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Обмін місцями"
+
+msgid "Not enough life"
+msgstr "Недостатньо життя"
+
+msgid "No enemy in sight"
+msgstr "Ворогів не видно"
+
+msgid "You have no demon here"
+msgstr "У вас тут немає демона"
+
+msgid "You have no bound demon"
+msgstr "У вас немає підкореного демона"
+
+msgid "Your own demon is not here"
+msgstr "Вашого власного демона тут немає"
+
+msgid "Only demons can be bound"
+msgstr "Підкорити можна лише демонів"
+
+msgid "This demon is still too strong"
+msgstr "Цей демон ще надто сильний"
+
+msgid "You cannot bind any more demons"
+msgstr "Ви не можете підкорити більше демонів"
+
+msgid "This demon cannot be bound"
+msgstr "Цього демона не можна підкорити"
+
+msgid "Broken: {:s}"
+msgstr "Зламано: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Майже зношено: {:s}"

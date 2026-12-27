@@ -2618,6 +2618,7 @@ static Dictionary SpellEntryToDict(const devilution::D1SpellBookEntry &e) {
 	d["mana"] = e.mana;
 	d["life_cost"] = e.life;
 	d["detail"] = String::utf8(e.detail.c_str());
+	d["note"] = String::utf8(e.note.c_str());
 	d["is_equipped"] = e.isEquipped;
 	d["can_cast"] = e.canCast;
 	return d;

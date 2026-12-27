@@ -19,6 +19,7 @@ const FITS_NOT := Color(0.50, 0.08, 0.08, 0.9)
 var bridge: Object = null
 var rects: Array[Rect2] = []
 var items := {}             # place (top left cell) -> item
+var shades := {}            # place -> place of the item that fills it too (a two-handed weapon): drawn in grey, the finger means the item
 var columns := 0            # 0: the body's places
 var rows := 0
 var cell := 0.0
@@ -71,10 +72,11 @@ func set_items(list: Array, p_columns: int, p_rows: int, cell_px: float) -> void
 
 
 ## The body: places of different sizes, items by the engine's number of the place.
-func set_slots(places: Array[Rect2], by_slot: Dictionary) -> void:
+func set_slots(places: Array[Rect2], by_slot: Dictionary, p_shades := {}) -> void:
 	rects = places
 	items = by_slot
-	_owner.clear()
+	shades = p_shades
+	_owner = shades.duplicate()
 	for i in items:
 		_owner[i] = i
 	queue_redraw()
@@ -151,6 +153,8 @@ func _draw() -> void:
 		if marks.has(i):
 			fill = FITS if marks[i] else FITS_NOT
 		frame(rects[i].grow(-0.12 * mm), marks.has(i) and columns == 0, fill)
+	for i: int in shades:
+		draw_fitted(IconProvider.grey(IconProvider.item_icon(bridge, items[shades[i]])), rects[i].grow(-0.57 * mm), Color(1, 1, 1, 0.25) if shades[i] == lifted else Color.WHITE)
 	for i: int in items:
 		var it: Dictionary = items[i]
 		var box := rect_of(i).grow(-0.12 * mm)

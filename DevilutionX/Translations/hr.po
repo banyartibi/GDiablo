@@ -10816,6 +10816,104 @@ msgstr ""
 msgid "Slain Townsman"
 msgstr "Ubijeni mještanin"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Vještac"
+
+msgid "The Warlock cannot hold this"
+msgstr "Vještac ovo ne može držati"
+
+msgid "Warlock only"
+msgstr "Samo za vješca"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Vješčev vlastiti demon ne trpi golema pokraj sebe"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Veže oslabljenog demona. Na praznom tlu: doziva tvog vlastitog demona. Na vezanom: pušta ga. Možeš imati 1 vezanog, od razine 15 dva, od razine 30 tri. Dok žive, tvoj vlastiti demon zaključava {:d}% tvog života, a svaki vezani {:d}%. Kao život ti se vraća {:d}% štete tvojih udaraca i {:d}% štete tvojih demona. Držiš samo štapove i dvoručna jedinstvena oružja; pola tvoje vitalnosti (sada +{:d}) računa se u zahtjeve oružja, ali ne i oklopa."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Nikad ne promašuje. Dobivaš {:d}% oduzetog života."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "Broj zmija: {:d}, svaka pogađa jednog neprijatelja. {:d}% njihove štete vraća ti se kao život."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Tijekom {:d} sekundi tvoji su demoni brži i nanose {:d}% više štete, a umjesto {:d}% vraća ti se {:d}% kao život."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Ti i tvoj vlastiti demon zamjenjujete mjesta. Ne vraća život."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Ubija vezanog demona i pogađa sve neprijatelje oko njega. Dobivaš {:d}% života koji mu je preostao."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "{:d}% štete vraća ti se kao život."
+
+msgid "Warlock class"
+msgstr "Klasa vještac"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Vještac se može odabrati za novog junaka."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Pakleni izrod"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Vezanje"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Krvava strijela"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Isisavanje života"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Demonski bijes"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Zamjena mjesta"
+
+msgid "Not enough life"
+msgstr "Nedovoljno života"
+
+msgid "No enemy in sight"
+msgstr "Nema neprijatelja na vidiku"
+
+msgid "You have no demon here"
+msgstr "Ovdje nemaš demona"
+
+msgid "You have no bound demon"
+msgstr "Nemaš vezanog demona"
+
+msgid "Your own demon is not here"
+msgstr "Tvoj vlastiti demon nije ovdje"
+
+msgid "Only demons can be bound"
+msgstr "Samo se demoni mogu vezati"
+
+msgid "This demon is still too strong"
+msgstr "Ovaj je demon još prejak"
+
+msgid "You cannot bind any more demons"
+msgstr "Ne možeš vezati više demona"
+
+msgid "This demon cannot be bound"
+msgstr "Ovaj se demon ne može vezati"
+
+msgid "Broken: {:s}"
+msgstr "Slomljeno: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Gotovo istrošeno: {:s}"
+
+
 #. TRANSLATORS: Thousands separator
 #: Source/utils/format_int.cpp:28
 msgid ","

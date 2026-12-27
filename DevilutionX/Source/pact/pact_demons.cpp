@@ -928,7 +928,7 @@ void MinionAi(Monster &minion)
 void MinionStrikes(const Monster &minion, int damage)
 {
 	if (IsPactMinion(minion))
-		GiveLife(MinionOwner(minion), StolenByDemon(damage));
+		GiveLife(MinionOwner(minion), StolenByDemon(damage, Fury > 0));
 }
 
 } // namespace devilution

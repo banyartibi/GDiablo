@@ -10514,6 +10514,104 @@ msgstr "Urcă la nivelul {:d} în Cuib"
 msgid "Down to Diablo"
 msgstr "Coboară la Diablo"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Ocultist"
+
+msgid "The Warlock cannot hold this"
+msgstr "Ocultistul nu poate ține asta"
+
+msgid "Warlock only"
+msgstr "Doar pentru Ocultist"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Demonul propriu al Ocultistului nu suportă un golem lângă el"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Leagă un demon slăbit. Pe pământ gol: îți cheamă propriul demon. Pe unul legat: îl eliberează. Poți avea 1 legat, 2 de la nivelul 15, 3 de la nivelul 30. Cât trăiesc, propriul tău demon îți blochează {:d}% din viață, iar fiecare demon legat {:d}%. Primești înapoi ca viață {:d}% din daunele loviturilor tale și {:d}% din cele ale demonilor tăi. Ții doar toiege și arme unice de două mâini; jumătate din vitalitatea ta (acum +{:d}) contează la cerințele armelor, dar nu și la cele ale armurilor."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Nu ratează niciodată. Primești {:d}% din viața luată."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} șerpi, fiecare lovește un dușman. Primești înapoi ca viață {:d}% din daunele lor."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Timp de {:d} secunde demonii tăi sunt mai rapizi și fac cu {:d}% mai multe daune, iar în loc de {:d}% primești înapoi {:d}% din ele ca viață."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Tu și propriul tău demon faceți schimb de locuri. Nu dă viață înapoi."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Ucide un demon legat și lovește toți dușmanii din jurul lui. Primești {:d}% din viața care îi rămăsese."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Primești înapoi ca viață {:d}% din daune."
+
+msgid "Warlock class"
+msgstr "Clasa Ocultist"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Ocultistul poate fi ales pentru un erou nou."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Odraslă a Iadului"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Legare"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Săgeată de sânge"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Sorbirea vieții"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Furie demonică"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Schimb de locuri"
+
+msgid "Not enough life"
+msgstr "Viață insuficientă"
+
+msgid "No enemy in sight"
+msgstr "Niciun dușman la vedere"
+
+msgid "You have no demon here"
+msgstr "Nu ai niciun demon aici"
+
+msgid "You have no bound demon"
+msgstr "Nu ai niciun demon legat"
+
+msgid "Your own demon is not here"
+msgstr "Propriul tău demon nu este aici"
+
+msgid "Only demons can be bound"
+msgstr "Doar demonii pot fi legați"
+
+msgid "This demon is still too strong"
+msgstr "Acest demon este încă prea puternic"
+
+msgid "You cannot bind any more demons"
+msgstr "Nu mai poți lega alți demoni"
+
+msgid "This demon cannot be bound"
+msgstr "Acest demon nu poate fi legat"
+
+msgid "Broken: {:s}"
+msgstr "Stricat: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Aproape uzat: {:s}"
+
+
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "Înapoi la Nivelul {:d}"

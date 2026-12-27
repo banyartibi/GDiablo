@@ -11895,6 +11895,104 @@ msgstr "上​到​巢穴{:d}​層"
 msgid "Down to Diablo"
 msgstr "下​到​迪亞波羅"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "術士"
+
+msgid "The Warlock cannot hold this"
+msgstr "術士無法持有此物"
+
+msgid "Warlock only"
+msgstr "術士專用"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "術士自己的惡魔不容魔像在旁"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "束縛一隻虛弱的惡魔。對空地使用：召喚自己的惡魔。對已束縛的惡魔使用：將其釋放。可束縛1隻，15級起2隻，30級起3隻。牠們存活時，自己的惡魔鎖定你{:d}%的生命，每隻被束縛的惡魔鎖定{:d}%。你自身攻擊傷害的{:d}%和惡魔傷害的{:d}%會轉為生命返還。你只能持有法杖和雙手獨特武器；活力的一半（現在+{:d}）計入武器的需求，但不計入護甲的需求。"
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "必定命中。你獲得所吸取生命的{:d}%。"
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d}條毒蛇，各攻擊一名敵人。其傷害的{:d}%轉為生命返還。"
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "{:d}秒內，你的惡魔速度更快，傷害提高{:d}%，且其中轉為生命返還的比例由{:d}%變為{:d}%。"
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "你與自己的惡魔交換位置。不返還生命。"
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "殺死一隻被束縛的惡魔，攻擊其周圍所有敵人。你獲得牠剩餘生命的{:d}%。"
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "其傷害的{:d}%轉為生命返還。"
+
+msgid "Warlock class"
+msgstr "術士職業"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "新英雄可以選擇術士。"
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "地獄之裔"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "束縛"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "鮮血之箭"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "吸取生命"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "惡魔之怒"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "交換位置"
+
+msgid "Not enough life"
+msgstr "生命不足"
+
+msgid "No enemy in sight"
+msgstr "視野內沒有敵人"
+
+msgid "You have no demon here"
+msgstr "你在這裡沒有惡魔"
+
+msgid "You have no bound demon"
+msgstr "你沒有被束縛的惡魔"
+
+msgid "Your own demon is not here"
+msgstr "你自己的惡魔不在這裡"
+
+msgid "Only demons can be bound"
+msgstr "只能束縛惡魔"
+
+msgid "This demon is still too strong"
+msgstr "這隻惡魔仍然太強"
+
+msgid "You cannot bind any more demons"
+msgstr "你無法束縛更多惡魔"
+
+msgid "This demon cannot be bound"
+msgstr "這隻惡魔無法被束縛"
+
+msgid "Broken: {:s}"
+msgstr "已損壞：{:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "即將損壞：{:s}"
+
+
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "返回​到​{:d}​層"

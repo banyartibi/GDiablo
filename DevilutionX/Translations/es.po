@@ -11860,6 +11860,104 @@ msgstr "Celia"
 msgid "Slain Townsman"
 msgstr "Aldeano Asesinado"
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Brujo"
+
+msgid "The Warlock cannot hold this"
+msgstr "El Brujo no puede empuñar esto"
+
+msgid "Warlock only"
+msgstr "Solo para Brujo"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "El demonio propio del Brujo no tolera un gólem a su lado"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Somete a un demonio debilitado. En suelo vacío: llama a tu propio demonio. Sobre uno sometido: lo libera. Puedes tener 1 sometido, 2 desde el nivel 15 y 3 desde el nivel 30. Mientras viven, tu propio demonio bloquea el {:d}% de tu vida y cada sometido el {:d}%. Recuperas como vida el {:d}% del daño de tus golpes y el {:d}% del de tus demonios. Solo empuñas bastones y armas únicas a dos manos; la mitad de tu vitalidad (ahora +{:d}) cuenta para los requisitos de las armas, pero no para los de las armaduras."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Nunca falla. Obtienes el {:d}% de la vida que quita."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} serpientes, cada una golpea a un enemigo. Recuperas el {:d}% de su daño como vida."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "Durante {:d} segundos tus demonios son más rápidos y hacen un {:d}% más de daño, y en vez del {:d}% recuperas el {:d}% como vida."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Tú y tu propio demonio cambiáis de lugar. No devuelve vida."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Mata a un demonio sometido y golpea a todos los enemigos a su alrededor. Obtienes el {:d}% de la vida que le quedaba."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "Recuperas el {:d}% de su daño como vida."
+
+msgid "Warlock class"
+msgstr "Clase Brujo"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "El Brujo se puede elegir para un nuevo héroe."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Engendro infernal"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Someter"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Flecha de sangre"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Drenar vida"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Furia demoníaca"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Cambiar de lugar"
+
+msgid "Not enough life"
+msgstr "No tienes suficiente vida"
+
+msgid "No enemy in sight"
+msgstr "Ningún enemigo a la vista"
+
+msgid "You have no demon here"
+msgstr "No tienes ningún demonio aquí"
+
+msgid "You have no bound demon"
+msgstr "No tienes ningún demonio sometido"
+
+msgid "Your own demon is not here"
+msgstr "Tu propio demonio no está aquí"
+
+msgid "Only demons can be bound"
+msgstr "Solo se puede someter a demonios"
+
+msgid "This demon is still too strong"
+msgstr "Este demonio aún es demasiado fuerte"
+
+msgid "You cannot bind any more demons"
+msgstr "No puedes someter a más demonios"
+
+msgid "This demon cannot be bound"
+msgstr "Este demonio no se puede someter"
+
+msgid "Broken: {:s}"
+msgstr "Roto: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Casi desgastado: {:s}"
+
+
 #. TRANSLATORS: Thousands separator
 #: Source/utils/format_int.cpp:29
 msgid ","

@@ -5305,6 +5305,8 @@ D1SpellBookEntry GetSpellInfo(int spellId, int spellType)
 		entry.detail = SpellCard(player, sn);
 	else if (entry.level > 0)
 		entry.detail = SpellEffectText(sn);
+	if (type != SpellType::Skill)
+		entry.note = SpellCard(player, sn);
 	return entry;
 }
 
@@ -5346,6 +5348,7 @@ std::vector<D1SpellBookEntry> GetSpellBookEntries()
 					entry.detail = _("Unusable");
 				} else {
 					entry.detail = SpellEffectText(sn);
+					entry.note = SpellCard(player, sn);
 				}
 				break;
 			}

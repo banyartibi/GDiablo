@@ -12149,6 +12149,104 @@ msgstr "Убитый горожанин"
 msgid ","
 msgstr ","
 
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Чернокнижник"
+
+msgid "The Warlock cannot hold this"
+msgstr "Чернокнижник не может это держать"
+
+msgid "Warlock only"
+msgstr "Только для чернокнижника"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Собственный демон чернокнижника не терпит рядом голема"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Подчиняет ослабленного демона. На пустой земле: призывает вашего собственного демона. На подчинённом: отпускает его. Можно подчинить 1, с 15 уровня 2, с 30 уровня 3. Пока они живы, собственный демон блокирует {:d}% вашего здоровья, а каждый подчинённый {:d}%. Вам возвращается в виде здоровья {:d}% урона ваших ударов и {:d}% урона ваших демонов. Вы держите только посохи и уникальное двуручное оружие; половина вашей живучести (сейчас +{:d}) идёт в счёт требований оружия, но не доспехов."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Никогда не промахивается. Вы получаете {:d}% отнятого здоровья."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "Змей: {:d}, каждая поражает одного врага. {:d}% их урона возвращается в виде здоровья."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "На {:d} сек. ваши демоны быстрее и наносят на {:d}% больше урона, и вместо {:d}% вам возвращается {:d}% его в виде здоровья."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Вы и ваш собственный демон меняетесь местами. Здоровье не возвращается."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Убивает подчинённого демона и поражает всех врагов вокруг него. Вы получаете {:d}% оставшегося у него здоровья."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "{:d}% урона возвращается в виде здоровья."
+
+msgid "Warlock class"
+msgstr "Класс чернокнижник"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "Для нового героя можно выбрать чернокнижника."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Исчадие ада"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Подчинение"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Кровавая стрела"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Похищение жизни"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Демоническая ярость"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Обмен местами"
+
+msgid "Not enough life"
+msgstr "Недостаточно здоровья"
+
+msgid "No enemy in sight"
+msgstr "Врагов не видно"
+
+msgid "You have no demon here"
+msgstr "У вас здесь нет демона"
+
+msgid "You have no bound demon"
+msgstr "У вас нет подчинённого демона"
+
+msgid "Your own demon is not here"
+msgstr "Вашего собственного демона здесь нет"
+
+msgid "Only demons can be bound"
+msgstr "Подчинить можно только демонов"
+
+msgid "This demon is still too strong"
+msgstr "Этот демон ещё слишком силён"
+
+msgid "You cannot bind any more demons"
+msgstr "Вы не можете подчинить больше демонов"
+
+msgid "This demon cannot be bound"
+msgstr "Этого демона нельзя подчинить"
+
+msgid "Broken: {:s}"
+msgstr "Сломано: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Почти изношено: {:s}"
+
+
 #, c++-format
 #~ msgid "Unable to load data from file {0}"
 #~ msgstr "Не удаётся загрузить данные из файла {0}"

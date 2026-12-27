@@ -26,6 +26,7 @@ func _tests() -> void:
 	await _test_selection_follows()
 	await _test_belt_row()
 	await _test_unusable_red()
+	await _test_both_hands()
 	await _test_shapes()
 
 
@@ -281,6 +282,23 @@ func _test_unusable_red() -> void:
 	_check(not _button(bag.card, "Equip").enabled and bag.card.red_lines == ["Required: 75 str"], "Equip is grey, the reason is red (%s)" % [bag.card.red_lines])
 	await _tap(_button(bag.card, "Equip").get_global_rect().get_center())
 	_check(bridge.take().is_empty(), "and does nothing")
+
+
+# Owner, 2026-12-27: a two-handed weapon is drawn in the other hand's place too, in grey.
+func _test_both_hands() -> void:
+	var worn: Array = bridge.equipment
+	var great := sword(0, {"name": "Great Sword", "slot_id": 4, "place": "hands", "curs_id": 110})
+	bridge.equipment = [great]
+	await _frames()
+	var body = bag.grids[BODY]
+	_check(body.shades == {5: 4} and body.items.keys() == [4], "a two-handed sword fills both places (%s)" % [body.shades])
+	await _tap(_place(BODY, 5))
+	_check(_chosen() == "Great Sword" and body.chosen == 4, "a tap on its shade is a tap on it")
+	bridge.equipment = [sword(0, {"name": "Sabre", "slot_id": 4, "place": "hand"})]
+	await _frames()
+	_check(body.shades.is_empty(), "a one-handed one leaves the other free")
+	bridge.equipment = worn
+	await _frames()
 
 
 # Review focus 5: on the smallest and the widest screen every button and every line has room.

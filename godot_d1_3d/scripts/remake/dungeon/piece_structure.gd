@@ -28,6 +28,8 @@ const THRONE := {"wall_thing": &"throne_demon", "wall_variant": &"plain"}
 const PLAIN := {"wall_variant": &"plain"}
 const ROCKS := {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"crypt_rocks", "stands_at": Vector2(1.1, 0.95)}
 const POUR := {"stands": &"lava_pour", "stands_at": Vector2.ZERO}   # on the pillar, which stands on the cell's corner
+const BONES := {"nw": &"", "ne": &"", "floor": &"stone", "tusks": 2}
+const BONE_SPIKE := {"nw": &"", "ne": &"", "floor": &"stone", "tusks": 1}
 const THINGS := {&"catacombs": {
 	417: {"ne": &""}, 419: {"wall_thing": &"broken_scaffold"}, 414: STANDS, 416: STANDS, 420: STANDS,
 	421: {"nw": &""}, 422: {"wall_thing": &"scaffold"}, 424: STANDS, 427: STANDS, 428: STANDS},
@@ -37,7 +39,10 @@ const THINGS := {&"catacombs": {
 	&"crypt": {602: THRONE, 604: PLAIN, 605: STANDS, 606: THRONE, 607: PLAIN, 609: STANDS, 610: {"wall_variant": &"statue"}, 614: {"wall_variant": &"statue"},
 	464: STANDS, 480: STANDS, 512: ROCKS, 513: STANDS, 515: STANDS, 516: ROCKS, 517: STANDS, 519: STANDS, 520: ROCKS, 523: STANDS,
 	434: POUR, 483: POUR, 479: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"lava_stump"},
-	575: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"pillar_stump"}}}
+	575: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"pillar_stump"}},
+	# Hell's free-standing bones (megatiles 95 to 97). By the rule for lone pieces (_hell_tusks()) they were bits of wall wherever
+	# two of them touch or one a wall (plan item 131, owner 2026-12-27).
+	&"hell": {304: BONES, 308: BONES, 314: BONE_SPIKE}}
 
 # The Catacombs' arcades (plan item 118): the piece beside a column in which an arch begins -> the edge it runs along. It reaches over this
 # cell and the two after it to the next column or wall. The engine draws those two from a picture of its own

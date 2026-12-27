@@ -59,7 +59,7 @@ func max_life() -> int:
 	return int(info()["max_hp"])
 
 
-## His demons hold so many percent of his whole life: 10 his own, 15 every bound one.
+## His demons hold so many percent of his whole life: 20 his own, 10 every bound one (owner, 2026-12-27).
 func holds(percent: int) -> bool:
 	var whole: int = pact()["full_max_life"]
 	return absf(max_life() - whole * (100 - percent) / 100.0) <= 1.0

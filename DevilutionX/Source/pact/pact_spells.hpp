@@ -46,11 +46,14 @@ bool MayCast(const Player &player, SpellID spell);
 /** Why this hero cannot hold or use the item, in his language; empty if nothing forbids it. */
 std::string WhyNot(const Player &player, const Item &item);
 
-/** The text on the card of his skill; empty for other spells. */
+/** What a Warlock's skill or spell does and what of its damage comes back to him as life; empty for other heroes and for spells that do neither. */
 std::string SpellCard(const Player &player, SpellID spell);
 
 /** He knows Blood Arrow from the start, and always. */
 void KnowFirstSpell(Player &player);
+
+/** Those of his spells that fly and can miss: Blood Arrow and Doom Serpents. */
+bool IsPactMissile(MissileID missile);
 
 /** A pact spell hurts what is immune or resistant to magic too, but only half as much. */
 bool PiercesImmunity(MissileID missile);

@@ -4,7 +4,9 @@ extends SceneTree
 
 const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
 
-const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
+const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks 20% of your life and each bound one 10%. You get 5% of the damage of your blows back as life, and 10% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need, but not towards what armor needs."
+
+const NOTE := "3 serpents, each strikes one enemy. You get 15% of their damage back as life."
 
 var failures := 0
 
@@ -51,13 +53,14 @@ class MockBridge extends RefCounted:
 		if card != "":
 			return [{"spell_id": 52, "spell_type": 0, "name": "Bind", "level": 0, "mana": 0, "life_cost": 0, "type_text": "Skill", "can_cast": true, "is_equipped": false, "detail": card}]
 		if life_price > 0:
-			return [{"spell_id": 53, "spell_type": 1, "name": "Blood Arrow", "level": 1, "mana": 0, "life_cost": life_price, "type_text": "Level 1", "can_cast": true, "is_equipped": false, "detail": "Damage: 6 - 11"}]
+			return [{"spell_id": 53, "spell_type": 1, "name": "Blood Arrow", "level": 1, "mana": 0, "life_cost": life_price, "type_text": "Level 1", "can_cast": true, "is_equipped": false, "detail": "Damage: 6 - 11", "note": NOTE}]
 		return [
 			{"spell_id": 1, "spell_type": 1, "name": "Firebolt", "level": 3, "mana": 6, "type_text": "Spell", "can_cast": true, "is_equipped": true, "detail": "Damage 4-12"},
 			{"spell_id": 2, "spell_type": 1, "name": "Healing", "level": 1, "mana": 5, "type_text": "Spell", "can_cast": false, "is_equipped": false, "detail": "Heals 10"},
 		]
 	var card := ""
-	func get_spell_info(_id: int, type: int) -> Dictionary: return {"detail": card if type == 0 else "Damage"}
+	func get_spell_info(_id: int, type: int) -> Dictionary: return {"detail": card if type == 0 else "Damage: 6 - 11", "note": note}
+	var note := ""
 	var life_price := 0
 	var pages := 5
 	func get_spell_book_pages() -> int: return pages
@@ -115,6 +118,7 @@ func _initialize() -> void:
 	hud.model.poll()
 	check("his book has one page more", book.page_buttons.filter(func(b): return b.visible).size() == 6)
 	check("a price in life", book.entry_rows[0].badge_label.text == "2" and book.entry_details[0].text.contains("2 life"))
+	check("what comes back to him, on a line of its own", book.entry_details[0].text.ends_with("Damage: 6 - 11\n" + NOTE))
 	check("in the colour of life", book.entry_rows[0].badge_label.get_theme_color("font_color") == book.UiTheme.LIFE_TEXT)
 	mb.card = CARD
 	mb.hashes[3] = 80
@@ -153,6 +157,11 @@ func _initialize() -> void:
 	var tip: String = sp.slots[3].tooltip_text
 	check("a skill's tip has its text, in short lines", tip.replace("\n", " ").contains(CARD) and Array(tip.split("\n")).all(func(l): return l.length() <= 60))
 	check("and no price", not tip.contains("Mana"))
+	mb.note = NOTE
+	sp.set_spells(mb.spells, 1, 1)
+	var lines: PackedStringArray = sp.slots[0].tooltip_text.split("\n")
+	check("a spell's tip: price, then what comes back", lines.size() >= 3 and lines[1].contains("Mana") and " ".join(lines.slice(2)) == NOTE)
+	mb.note = ""
 	mb.spells.pop_back()
 	mb.card = ""
 	_key(hud, KEY_S)

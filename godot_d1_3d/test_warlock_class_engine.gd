@@ -40,7 +40,7 @@ func _is_he(when: String) -> void:
 	_check(int(i.get("class", -1)) == WARLOCK and i["name"] == HERO, "%s: a Warlock" % when)
 	_check([i["str_now"], i["mag_now"], i["dex_now"], i["vit_now"]].map(func(v): return int(v)) == [20, 10, 20, 35], "%s: 20 / 10 / 20 / 35" % when)
 	_check([i["str_max"], i["mag_max"], i["dex_max"], i["vit_max"]].map(func(v): return int(v)) == [120, 50, 90, 200], "%s: at most 120 / 50 / 90 / 200" % when)
-	_check(int(i["max_hp"]) == 81 and int(i["max_mana"]) == 5, "%s: 90 life, 9 of them held by his demon, 5 mana (%s, %s)" % [when, i["max_hp"], i["max_mana"]])
+	_check(int(i["max_hp"]) == 72 and int(i["max_mana"]) == 5, "%s: 90 life, 18 of them held by his demon, 5 mana (%s, %s)" % [when, i["max_hp"], i["max_mana"]])
 	var staff := worn(HAND_LEFT)
 	_check(int(staff.get("type", -1)) == STAFF_TYPE and bool(staff.get("can_use")), "%s: his staff in his hands (%s)" % [when, staff.get("name", "nothing")])
 

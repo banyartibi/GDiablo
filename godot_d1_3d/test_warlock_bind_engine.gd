@@ -53,12 +53,12 @@ func _one_goat() -> void:
 	_check(not pact()["bindable"].has(goat), "at full life it is no candidate")
 	bridge.cast_at_cell(0, at(monster(goat)))
 	_check(_until(func(): return message() in ["This demon is still too strong", "Ez a démon még túl erős"], 2500), "too strong yet: %s" % message())
-	_check(pact()["bound"].is_empty() and holds(10), "nothing happened")
+	_check(pact()["bound"].is_empty() and holds(20), "nothing happened")
 	set_life(goat, 5)
 	_check(_until(func(): return pact()["bindable"].has(goat), 200), "weak: a ring %s" % [pact()])
 	_check(bind(goat), "bound")
 	var p := pact()
-	_check(p["bound"] == [goat] and p["bindable"].is_empty() and p["limit"] == 1 and holds(25), "it holds 15%% of his life, his own demon 10%% %s, %d" % [p, max_life()])
+	_check(p["bound"] == [goat] and p["bindable"].is_empty() and p["limit"] == 1 and holds(30), "it holds 10%% of his life, his own demon 20%% %s, %d" % [p, max_life()])
 	_check(monster(goat)["is_own"] and bridge.get_target_monster_summary(goat)["is_own"], "it is his in the list and under the mouse")
 
 	var second: int = spawn(FLESH_CLAN)[0]
@@ -71,7 +71,7 @@ func _one_goat() -> void:
 		if _until(func(): return message() in ["You cannot bind any more demons", "Több démont nem tudsz leigázni"], 900):
 			break
 	_check(message() in ["You cannot bind any more demons", "Több démont nem tudsz leigázni"], "he is told so: %s" % message())
-	_check(pact()["bound"] == [goat] and holds(25) and bridge.get_player_hp_raw() >= life, "it cost nothing")
+	_check(pact()["bound"] == [goat] and holds(30) and bridge.get_player_hp_raw() >= life, "it cost nothing")
 	set_life(second, 0)
 
 	var zombie: int = spawn(ZOMBIE)[0]
@@ -85,7 +85,7 @@ func _one_goat() -> void:
 
 	clear_the_room()
 	dev(GOD, 0)
-	_check(let_go(goat) and holds(10), "Bind on it once more: his life is free %d" % max_life())
+	_check(let_go(goat) and holds(20), "Bind on it once more: his life is free %d" % max_life())
 	_check(not monster(goat)["is_own"], "it is nobody's")
 	life = bridge.get_player_hp_raw()
 	_check(_until(func(): return bridge.get_player_hp_raw() < life, 30000), "and his enemy again")
@@ -203,15 +203,15 @@ func _stairs() -> void:
 	var id: int = _of_the_level(1)[0]
 	set_life(id, 3)                 # weak before his own demon sees it
 	dev(BRING, id)
-	_check(bind(id) and holds(25), "bound on level 1")
-	_check(warp(2) and pact()["bound"].is_empty() and holds(10), "level 2: the bond is over, his life is free %d" % max_life())
+	_check(bind(id) and holds(30), "bound on level 1")
+	_check(warp(2) and pact()["bound"].is_empty() and holds(20), "level 2: the bond is over, his life is free %d" % max_life())
 	_check(monsters().all(func(m): return not m["is_own"] or m["type"] in OWN_DEMON), "nobody came along but his own")
 	_check(warp(1) and not monster(id).is_empty(), "back up: it is there")
 	_check(not monster(id)["is_own"] and pact()["bound"].is_empty(), "as an enemy")
 	set_life(id, 3)
 	dev(BRING, id)
-	_check(bind(id) and holds(25), "it can be bound again")
-	_check(warp(0) and pact()["bound"].is_empty() and holds(10), "Town ends it as well")
+	_check(bind(id) and holds(30), "it can be bound again")
+	_check(warp(0) and pact()["bound"].is_empty() and holds(20), "Town ends it as well")
 	_check(save_and_load(), "saved without one") # after save() alone the game stands still
 	_check(warp(1), "back")
 	set_life(id, 3)
@@ -221,11 +221,11 @@ func _stairs() -> void:
 	bridge.dev_load_save_slot(int(bridge.get_hero_list()[0]["save_num"]) if not bridge.get_hero_list().is_empty() else 0)
 	_until(func(): return bridge.get_last_action_seq() > before, 5000)
 	OS.delay_msec(500)
-	_check(_in_game() and pact()["bound"].is_empty() and holds(10), "the older save knows nothing of it %s %d" % [pact()["bound"], max_life()])
+	_check(_in_game() and pact()["bound"].is_empty() and holds(20), "the older save knows nothing of it %s %d" % [pact()["bound"], max_life()])
 
 
 func _free(why: String) -> void:
-	_check(_until(func(): return pact()["bound"].is_empty(), 1000) and holds(10 if pact()["demon_hp"] > 0 else 0), "%s: nobody is bound, his life is free %s %d" % [why, pact()["bound"], max_life()])
+	_check(_until(func(): return pact()["bound"].is_empty(), 1000) and holds(20 if pact()["demon_hp"] > 0 else 0), "%s: nobody is bound, his life is free %s %d" % [why, pact()["bound"], max_life()])
 
 
 func _the_end() -> void:
@@ -392,11 +392,11 @@ func _older_save() -> void:
 	dev(GOD, 0)
 	var them := _of_the_level(2).slice(0, 2)
 	dev(HERO_LIFE, max_life() - 2)
-	_check(save_and_load() and holds(10), "saved with nobody bound")
+	_check(save_and_load() and holds(20), "saved with nobody bound")
 	var life: int = bridge.get_player_hp_raw()
 	_bind_all(them)
 	_check(max_life() * 64 < life, "two bound: now he cannot have the life of the save")
-	_check(load_last() and pact()["bound"].is_empty() and holds(10), "loaded")
+	_check(load_last() and pact()["bound"].is_empty() and holds(20), "loaded")
 	_check(bridge.get_player_hp_raw() == life, "the life of the save (%d, %d)" % [bridge.get_player_hp_raw(), life])
 
 	_bind_all(them)

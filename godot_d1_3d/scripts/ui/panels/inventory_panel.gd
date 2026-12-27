@@ -9,6 +9,8 @@ const UiSlot = preload("res://scripts/ui/components/ui_slot.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 
 const EQUIP_NAMES := ["Head", "Left ring", "Right ring", "Amulet", "Left hand", "Right hand", "Chest"]
+const HAND_LEFT := 4
+const HAND_RIGHT := 5
 const CELL := 34.0
 
 signal item_hovered(item: Dictionary, at: Vector2)
@@ -141,6 +143,10 @@ func _place(top: int) -> void:
 	overlays[top].position = Vector2(top % 10, top / 10) * (CELL + 2.0) * _k
 	overlays[top].size = (room * (CELL + 2.0) - Vector2(2.0, 2.0)) * _k
 
+## A two-handed weapon is seen in the other hand's place too, in grey (owner, 2026-12-27).
+func _in_both_hands() -> bool:
+	return equip_items[HAND_RIGHT].is_empty() and str(equip_items[HAND_LEFT].get("place", "")) == "hands"
+
 func apply(equipment: Array, backpack: Array, gold: int) -> void:
 	apply_count += 1
 
@@ -160,6 +166,8 @@ func apply(equipment: Array, backpack: Array, gold: int) -> void:
 			icon = IconProvider.item_icon(bridge, eq)
 		equip_slots[i].set_icon(icon)
 		equip_slots[i].set_usable(bool(eq.get("can_use", true)))
+	if _in_both_hands():
+		equip_slots[HAND_RIGHT].set_icon(IconProvider.grey(equip_slots[HAND_LEFT].icon_rect.texture))
 
 	# Backpack: map every covered cell to its item's top-left cell, then position one overlay
 	# per item across its footprint.
@@ -264,7 +272,7 @@ func _on_cell_hovered(inside: bool, i: int) -> void:
 		item_unhovered.emit()
 
 func _on_equip_hovered(inside: bool, i: int) -> void:
-	var eq: Dictionary = equip_items[i]
+	var eq: Dictionary = equip_items[HAND_LEFT if i == HAND_RIGHT and _in_both_hands() else i]
 	if inside and not eq.is_empty():
 		item_hovered.emit(eq, equip_slots[i].global_position)
 	else:

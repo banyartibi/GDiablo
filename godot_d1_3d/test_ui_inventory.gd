@@ -57,6 +57,19 @@ func _count_children(n: Node) -> int:
 		c += 1 + _count_children(ch)
 	return c
 
+## (how colourful, how bright) a picture is.
+func _colour(t: Texture2D) -> Vector2:
+	var im := t.get_image()
+	var sum := Vector2.ZERO
+	var weight := 0.0
+	for y in im.get_height():
+		for x in im.get_width():
+			var c := im.get_pixel(x, y)
+			sum += Vector2(maxf(c.r, maxf(c.g, c.b)) - minf(c.r, minf(c.g, c.b)), c.get_luminance()) * c.a
+			weight += c.a
+	return sum / maxf(weight, 1.0)
+
+
 func _initialize() -> void:
 	var mb := MockBridge.new()
 	var model = HudModel.new()
@@ -125,6 +138,25 @@ func _initialize() -> void:
 	inv.cells[13].pressed.emit(MOUSE_BUTTON_RIGHT)
 	check("right click while targeting cancels instead of using", mb.called("cancel_targeting_cursor").size() == 1 and hud.used.size() == 1)
 	mb.cursor = 1
+
+	# owner, 2026-12-27: a two-handed weapon is drawn in the other hand's place too, in grey
+	var worn: Array = mb.equipment
+	mb.equipment = [{"slot_id": 4, "name": "Great Sword", "curs_id": 110, "quality": 0, "place": "hands", "can_use": true, "stats": ""}]
+	mb.hashes[0] = 13
+	model.poll()
+	var shade: Texture2D = inv.equip_slots[5].icon_rect.texture
+	var own: Texture2D = inv.equip_slots[4].icon_rect.texture
+	check("a two-handed weapon is seen in both hands", shade != null and own != null and shade != own and inv.equip_slots[5].icon_rect.visible)
+	check("the second is grey and darker %s %s" % [_colour(shade), _colour(own)], shade != null and _colour(shade).x < 0.02 and _colour(own).x > 0.02 and _colour(shade).y < _colour(own).y * 0.8)
+	var told := []
+	inv.item_hovered.connect(func(it, _at): told.append(it["name"]))
+	inv.equip_slots[5].hovered.emit(true)
+	check("the mouse on it tells of the weapon", told == ["Great Sword"])
+	mb.equipment[0]["place"] = "hand"
+	mb.hashes[0] = 14
+	model.poll()
+	check("a one-handed one leaves the other place empty", not inv.equip_slots[5].icon_rect.visible and inv.equip_slots[4].icon_rect.visible)
+	mb.equipment = worn
 
 	# tooltip
 	var tip = UiItemTooltip.new()

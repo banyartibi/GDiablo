@@ -7,6 +7,9 @@ extends "res://warlock_play.gd"
 const BIND := 52
 const BLOOD_ARROW := 53
 const SPELL := 1
+const SKILL := 0
+const FIREBOLT := 1
+const HEALING := 2
 const ZOMBIE := 0
 
 
@@ -84,6 +87,12 @@ func _known() -> void:
 	_check(a["name"] != "" and a["level"] == 1 and a["can_cast"], "Blood Arrow at level 1 %s" % [a])
 	_check(a.get("life_cost") == 2 and a["mana"] == 0, "its price: 2 life, no mana")
 	_check(a["detail"] == "Damage: 6 - 11" or hungarian(), "what it does: %s" % a["detail"])
+	_check(a.get("note", "").contains("15%"), "and what comes back to him (item 134): %s" % a.get("note"))
+	_check(bridge.get_spell_info(BIND, SKILL)["detail"].contains("5%") and bridge.get_spell_info(BIND, SKILL)["detail"].contains("10%"), "Bind says it of his blows and his demons'")
+	dev(LEARN, 100 + FIREBOLT)
+	_check(bridge.get_spell_info(FIREBOLT, SPELL).get("note", "") == a.get("note").replace("15%", "5%"), "of a Firebolt a third of that: every spell of his that hurts gives life back")
+	dev(LEARN, 100 + HEALING)
+	_check(bridge.get_spell_info(HEALING, SPELL).get("note", "x") == "", "nothing of Healing")
 	var listed: Array = bridge.get_available_spells().filter(func(s): return s["id"] == BLOOD_ARROW)
 	_check(listed.size() == 1 and listed[0].get("life_cost") == 2 and listed[0]["mana_cost"] == 0, "in the list of what he can cast %s" % [listed])
 	var pages := 6 if bridge.is_hellfire() else 5
@@ -126,8 +135,10 @@ func _paid() -> void:
 	var zombie := func() -> Dictionary: return bridge.get_target_monster_summary(id)
 	var looks := {}
 	var hurt := []
+	var back := []                    # what came back to him, in 1/64 points
+	dev(29, id)                       # it stands still: no blow of its own in between
 	for i in 20:
-		dev(HERO_LIFE, 90)
+		dev(HERO_LIFE, 50)
 		dev(MONSTER_LIFE, id * 10000 + 200)
 		bridge.cast_at_nearest(0)
 		if _until(func():
@@ -135,10 +146,13 @@ func _paid() -> void:
 					looks[m.get("pact", -1)] = true
 				return looks.has(2) and int(zombie.call().get("hp", 200)) < 200, 900):
 			hurt.append(200 - int(zombie.call()["hp"]))
+			back.append(_raw() - (50 * 64 - 90 * 64 * 2 / 100))
 		if hurt.size() == 4:
 			break
 	_check(looks.has(1) and looks.has(2) and looks.size() == 2, "the picture knows the arrow and where it struck: %s" % [looks.keys()])
 	_check(hurt.size() == 4 and hurt.all(func(h): return h >= 3 and h <= 6), "magic does nothing to it, Blood Arrow half of 6 - 11, a half point counted as one: %s" % [hurt])
+	# 15% of 3 to 5.5 points, not the 5% of a common spell (owner, 2026-12-27)
+	_check(back.size() == 4 and back.all(func(b): return b >= 28 and b <= 53), "and 15%% of it comes back to him: %s" % [back])
 
 
 func _learnt() -> void:

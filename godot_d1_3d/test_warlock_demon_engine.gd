@@ -94,10 +94,10 @@ func _life() -> Array:
 
 func _there() -> void:
 	var p := _pact()
-	_check(p["demon_id"] == 0 and p["demon_stage"] == 0 and p["held_life"] == 9 and p["full_max_life"] == 90, "his demon is there from the start %s" % [p])
+	_check(p["demon_id"] == 0 and p["demon_stage"] == 0 and p["held_life"] == 18 and p["full_max_life"] == 90, "his demon is there from the start %s" % [p])
 	_check([p["demon_name"], p["demon_alive"], p["demon_to_hit"], p["demon_dmg_min"], p["demon_dmg_max"], p["demon_armor"]] == ["Hellspawn", true, 51, 2, 6, 6]
 		and p["bound_ones"] == [], "and its numbers can be read")
-	_check(_life() == [81, 81], "it holds 9 of his 90 life %s" % [_life()])
+	_check(_life() == [72, 72], "it holds 18 of his 90 life %s" % [_life()])
 	_check(_near(3) and _demon()["type"] == SHAPES[0], "beside him, in its first shape %s" % [_demon()])
 
 
@@ -213,7 +213,7 @@ func _travels() -> void:
 	_check(int(_demon().get("hp", 0)) in [9, 10, 11], "with the life it had: %s" % _demon().get("hp"))
 	dev(MONSTER_LIFE, 9)
 	_check(warp(0) and _pact()["demon_id"] == -1 and _demon().is_empty(), "Town: it stays outside %s %s" % [_pact(), _demon()])
-	_check(_life()[1] == int(_pact()["full_max_life"]) - int(_pact()["held_life"]) and int(_pact()["held_life"]) >= 9, "but holds his life all the same %s" % [_life()])
+	_check(_life()[1] == int(_pact()["full_max_life"]) - int(_pact()["held_life"]) and int(_pact()["held_life"]) >= 18, "but holds his life all the same %s" % [_life()])
 	_check(warp(1) and _until(func(): return _near(4), 1000) and int(_demon().get("hp", 0)) in [9, 10, 11], "back in the Cathedral: there again %s" % [_demon().get("hp")])
 	_check(warp(2) and _monsters().filter(func(m): return m["type"] in SHAPES).size() == 1, "a level seen before: one demon, not two")
 
@@ -227,7 +227,7 @@ func _called_back() -> void:
 	_check(_demon().is_empty(), "it does not come back by itself")
 	bridge.cast_at_cell(0, hero() + Vector2i(2, 0))
 	_check(_until(func(): return _pact()["demon_id"] == 0, 3000) and _near(5), "Bind on a free cell: it stands there again %s" % [_pact()])
-	_check(_life() == [41, 81], "that took a tenth of his life, and it holds the rest %s" % [_life()])
+	_check(_life() == [41, 72], "that took a tenth of his life, and it holds the rest %s" % [_life()])
 	var p := _pact()
 	_check(int(p["demon_hp"]) <= int(p["demon_max_hp"]) / 2 + 1 and int(p["demon_hp"]) > 0, "with half of its own %s" % [p])
 	OS.delay_msec(800)
@@ -240,13 +240,16 @@ func _called_back() -> void:
 	dev(HERO_LIFE, 9)
 	bridge.cast_at_cell(0, hero() + Vector2i(2, 0))
 	OS.delay_msec(1200)
-	_check(_pact()["demon_id"] == -1 and _life()[0] == 9, "with 9 life he cannot pay for it %s" % [_life()])
+	# its price is 9: paid, nothing would be left. Less than 9 is a monster's blow, for he stands there without his demon
+	_check(_pact()["demon_id"] == -1 and _life()[0] > 0, "with 9 life he cannot pay for it %s" % [_life()])
 	dev(HERO_LIFE, 90)
 
 
 func _card() -> void:
 	var card := func() -> String: return bridge.get_spell_info(BIND, SKILL)["detail"]
 	_check(card.call().contains("+17"), "the card of Bind has the rule of his weapons with his number: %s" % card.call())
+	_check(card.call().contains("20%") and card.call().count("10%") == 2, "what his demons lock and give back")
+	_check(card.call().contains("not towards what armor needs") or hungarian(), "and says that armor is not in it")
 	bridge.set_spell_book_page(0)
 	OS.delay_msec(200)
 	var listed: Array = bridge.get_spell_book_entries().filter(func(e): return e["spell_id"] == BIND)

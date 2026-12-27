@@ -100,6 +100,7 @@ func _initialize() -> void:
 	var bad := Builder.verify_walkability(cells, solidity)
 	_check(bad.is_empty(), "the builder's walkability gate passes on the derived structure (%d mismatches)" % bad.size())
 	_test_hell(h, sol)
+	_test_hell_bones_side_by_side(h, sol)
 	_test_things()
 	_test_engine_sol()
 
@@ -184,6 +185,39 @@ func _test_hell(h: PackedByteArray, sol: PackedByteArray) -> void:
 		if int(c.get("tusks", 0)) > 0:
 			any_tusks = true
 	_check(not any_tusks and (cat[20 * GRID + 20] as Dictionary)["ne"] == &"wall", "outside Hell nothing becomes tusks and corners keep their walls")
+
+# Plan item 131 (owner 2026-12-27, both looks of one place: "a few bones are walls in Hell"): the free-standing bones are pieces of their
+# own (304, 308 tall, 314 small). Where two of them touch, or one a wall, the rule for lone pieces took them for a bit of wall.
+func _test_hell_bones_side_by_side(h: PackedByteArray, sol: PackedByteArray) -> void:
+	var heights := PackedByteArray()
+	heights.resize(315 * 2)
+	var solid := PackedByteArray()
+	solid.resize(315)
+	for real in [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [304, 3], [308, 3], [314, 6]]:      # number -> which of this suite's shapes it has
+		solid[real[0]] = sol[real[1]]
+		for side in 2:
+			heights[real[0] * 2 + side] = h[real[1] * 2 + side]
+	var grid := PackedInt32Array()
+	grid.resize(GRID * GRID)
+	grid.fill(4)
+	for y in range(10, 31):
+		for x in range(10, 31):
+			grid[y * GRID + x] = 0
+	for x in range(10, 20):
+		grid[20 * GRID + x] = 2                         # a wall
+	var bones := {Vector2i(15, 14): 304, Vector2i(15, 15): 308, Vector2i(25, 25): 304, Vector2i(26, 25): 314, Vector2i(25, 26): 314,
+			Vector2i(20, 20): 308, Vector2i(14, 21): 314}   # two in a column, three in a corner, one at the wall's end, one before it
+	for c: Vector2i in bones:
+		grid[c.y * GRID + c.x] = bones[c]
+	var cells := PS.cell_structure(grid, heights, solid, {}, true, false, &"lava", true, false, PS.THINGS.get(&"hell", {}))
+	var wrong := []
+	for c: Vector2i in bones:
+		var d: Dictionary = cells[c.y * GRID + c.x]
+		if int(d.get("tusks", 0)) != (1 if bones[c] == 314 else 2) or d["nw"] != &"" or d["ne"] != &"" or d.get("column", false) or d["floor"] != &"stone":
+			wrong.append([c, bones[c], d])
+	_check(wrong.is_empty(), "Hell: bones are bones, whatever stands beside them %s" % [wrong])
+	_check(range(10, 20).all(func(x): return cells[20 * GRID + x]["ne"] == &"wall") and bool(cells[20 * GRID + 20].get("cap", false)), "Hell: the wall beside them stays whole, with its column at the end")
+
 
 # Item 82 (2026-12-21): DevilutionX corrects a few pieces right after loading a level's .sol (gendung.cpp
 # LoadLevelSOLData); the raw MPQ file lacks those fixes. Hell's piece 210 is walkable to the engine, but the raw

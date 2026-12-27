@@ -152,10 +152,36 @@ std::string WhyNot(const Player &player, const Item &item)
 
 std::string SpellCard(const Player &player, SpellID spell)
 {
-	if (spell != SpellID::Bind)
+	if (player._pClass != HeroClass::Warlock)
 		return {};
-	return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need.")),
-	    WeaponNeedBonus(player._pVitality));
+	const int level = player.GetSpellLevel(spell);
+	const int back = StolenByHero(100); // percent
+	const int demonsBack = StolenByDemon(100, false);
+	const int missilesBack = StolenByPactMissile(100);
+	switch (spell) {
+	case SpellID::Bind:
+		return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs.")),
+		    HeldLife(100, true, 0), HeldLife(100, false, 1), back, demonsBack, WeaponNeedBonus(player._pVitality));
+	case SpellID::DrainLife:
+		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes.")), DrainedByHero(100));
+	case SpellID::DoomSerpents:
+		return fmt::format(fmt::runtime(_("{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life.")), SerpentCount(level), missilesBack);
+	case SpellID::DemonicFury:
+		return fmt::format(fmt::runtime(_("For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life.")),
+		    FuryTicks(level) / 20, FuriousDamage(100) - 100, demonsBack, StolenByDemon(100, true));
+	case SpellID::TradePlaces:
+		return std::string(_("You and your own demon change places. It gives no life back."));
+	case SpellID::BloodRitual:
+		return fmt::format(fmt::runtime(_("Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left.")), RitualLife(100));
+	default:
+		break;
+	}
+	int least = -1;
+	int most = -1;
+	GetDamageAmt(spell, &least, &most);
+	if (spell != SpellID::BoneSpirit && (least == -1 || IsAnyOf(spell, SpellID::Healing, SpellID::HealOther)))
+		return {};
+	return fmt::format(fmt::runtime(_("You get {:d}% of its damage back as life.")), spell == SpellID::BloodArrow ? missilesBack : back);
 }
 
 void KnowFirstSpell(Player &player)
@@ -165,8 +191,7 @@ void KnowFirstSpell(Player &player)
 	level = std::max<uint8_t>(level, 1);
 }
 
-/** Those of his spells that fly and can miss. */
-static bool IsPactMissile(MissileID missile)
+bool IsPactMissile(MissileID missile)
 {
 	return missile == MissileID::BloodArrow || missile == MissileID::DoomSerpents;
 }

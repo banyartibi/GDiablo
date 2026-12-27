@@ -17,7 +17,7 @@ const HeroSaves = preload("res://scenes/menu/remake/hero_saves.gd")
 const CLASS_NAMES_HU = ["Harcos", "Íjásznő", "Varázsló", "Szerzetes", "Bárd", "Barbár", "Boszorkánymester"]
 const CLASS_NAMES_EN = ["Warrior", "Rogue", "Sorcerer", "Monk", "Bard", "Barbarian", "Warlock"]
 const STAT_KEYS = ["strength", "magic", "dexterity", "vitality"]
-const STAT_NAMES_HU = ["Erő", "Mágia", "Ügyesség", "Vitalitás"]
+const STAT_NAMES_HU = ["Erősség", "Mágia", "Ügyesség", "Egészség"]   # as on the character sheet (hu.po)
 const STAT_NAMES_EN = ["Strength", "Magic", "Dexterity", "Vitality"]
 const PANEL_W := 470.0
 

@@ -14,7 +14,7 @@ const Style = preload("res://scenes/menu/remake/remake_menu_style.gd")
 const ClassTexts = preload("res://scenes/menu/remake/remake_class_texts.gd")
 
 const STAT_KEYS = ["strength", "magic", "dexterity", "vitality"]
-const STAT_NAMES_HU = ["Erő", "Mágia", "Ügyesség", "Vitalitás"]
+const STAT_NAMES_HU = ["Erősség", "Mágia", "Ügyesség", "Egészség"]   # as on the character sheet (hu.po)
 const STAT_NAMES_EN = ["Strength", "Magic", "Dexterity", "Vitality"]
 const NAME_MAX := 15
 const PANEL_W := 470.0

@@ -32,10 +32,10 @@ class to play, the **Warlock**.
 
 * **He fights with demons and pays with life.** One demon of his own goes with him to every level but Town and grows with him (new shapes at
   levels 15 and 30). With *Bind* he takes weakened demons of the level into his service. They hunt
-  over your whole screen by themselves; a demon's head counts the bound ones (beside the life orb, on a phone at the top left). Every demon locks a part of his life while it lives.
+  over your whole screen by themselves; a demon's head counts the bound ones (beside the life orb, on a phone at the top left). His own demon locks 20% of his life while it lives, every bound one 10%.
 * **His spells cost life, not mana:** Blood Arrow from the start; Drain Life, Demonic Fury, Trade Places, Blood Ritual and Doom Serpents from
   his own five books. He gets life back from his blows and from those of his demons.
-* **He holds** staves and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs.
+* **He holds** staves and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs, but not towards what armor needs.
 * **He cannot bind** animals and undead, the Butcher, Diablo, Na-Krul, or any monster that has a name or talks. A monster weak enough wears a
   red ring that beats. On leaving the level the bound ones stay behind. He can have one bound, two from level 15 and three from level 30.
 * Single player, with Diablo alone or with Hellfire. *Warlock Class* in the settings takes him out of the list of new heroes.

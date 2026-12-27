@@ -72,5 +72,6 @@ static func _apply(c: Control, k: float) -> void:
 			(base[what][0] as StyleBoxFlat).set_content_margin_all(base[what][1] * k)
 		elif what in FONT_SIZES:
 			c.add_theme_font_size_override(what, roundi(base[what] * k))
+			c.update_minimum_size()   # a label that also got a new text in this frame would keep the room of its old letters
 		else:
 			c.add_theme_constant_override(what, roundi(base[what] * k))

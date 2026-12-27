@@ -2983,14 +2983,57 @@ msgstr "A boszorkánymester démonja nem tűr meg maga mellett gólemet"
 #: Source/pact/pact_spells.cpp
 msgid ""
 "Binds a weakened demon. On empty ground: calls your own demon. On a bound "
-"one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You "
-"hold only staves and two-handed unique weapons; half of your Vitality (now "
-"+{:d}) counts towards what they need."
+"one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. "
+"While they live, your own demon locks {:d}% of your life and each bound one "
+"{:d}%. You "
+"get {:d}% of the damage of your blows back as life, and {:d}% of your "
+"demons'. You hold only staves and two-handed unique weapons; half of your "
+"Vitality (now +{:d}) counts towards what they need, but not towards what "
+"armor needs."
 msgstr ""
 "Leigázza a legyengített démont. Üres földön a saját démonodat hívja, "
 "leigázott démonodat elengedi. Egyszerre 1 leigázottad lehet, a 15. szinttől "
-"2, a 30. szinttől 3. Csak botot és kétkezes egyedi fegyvert forgatsz; "
-"Életerőd fele (most +{:d}) beleszámít a követelményeikbe."
+"2, a 30. szinttől 3. Amíg élnek, saját démonod az életed {:d}%-át, minden "
+"leigázott {:d}%-át zárolja. Ütéseid sebzésének {:d}%-át, démonaid sebzésének "
+"{:d}%-át életként visszakapod. Csak botot és kétkezes egyedi fegyvert "
+"forgatsz; Egészséged fele (most +{:d}) beleszámít a fegyverek "
+"követelményeibe, a páncélokéba nem."
+
+#: Source/pact/pact_spells.cpp
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Mindig talál. A levett élet {:d}%-át megkapod."
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as "
+"life."
+msgstr ""
+"{:d} kígyó, mindegyik egy ellenségre csap le. Sebzésük {:d}%-át életként "
+"visszakapod."
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"For {:d} seconds your demons are faster and do {:d}% more damage, and instead "
+"of {:d}% you get {:d}% of it back as life."
+msgstr ""
+"Démonaid {:d} másodpercig gyorsabbak, {:d}%-kal többet sebeznek, és a "
+"sebzésük {:d}% helyett {:d}%-át kapod vissza életként."
+
+#: Source/pact/pact_spells.cpp
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Helyet cserélsz a saját démonoddal. Életet nem ad vissza."
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Kills a bound demon and strikes all enemies around it. You get {:d}% of the "
+"life it had left."
+msgstr ""
+"Megöli egy leigázott démonodat, és lecsap minden ellenségre körülötte. A "
+"démon maradék életének {:d}%-át megkapod."
+
+#: Source/pact/pact_spells.cpp
+msgid "You get {:d}% of its damage back as life."
+msgstr "A sebzés {:d}%-át életként visszakapod."
 
 #: Source/items.cpp:1925 Source/stores.cpp:327
 #, c++-format

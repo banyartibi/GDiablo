@@ -11604,3 +11604,100 @@ msgstr "Надолу към Диабло"
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "Нагоре към Ниво {:d}"
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "Чернокнижник"
+
+msgid "The Warlock cannot hold this"
+msgstr "Чернокнижникът не може да държи това"
+
+msgid "Warlock only"
+msgstr "Само за чернокнижник"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "Собственият демон на чернокнижника не търпи голем до себе си"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "Подчинява отслабен демон. На празно място: призовава собствения ти демон. Върху подчинен: освобождава го. Можеш да имаш 1 подчинен, от ниво 15 двама, от ниво 30 трима. Докато са живи, собственият ти демон заключва {:d}% от живота ти, а всеки подчинен {:d}%. Връщат ти се като живот {:d}% от щетите на ударите ти и {:d}% от щетите на демоните ти. Държиш само жезли и двуръчни уникални оръжия; половината от жизнеността ти (сега +{:d}) се брои към изискванията на оръжията, но не и на броните."
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "Никога не пропуска. Получаваш {:d}% от отнетия живот."
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d} змии, всяка поразява по един враг. {:d}% от щетите им се връщат като живот."
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "За {:d} секунди демоните ти са по-бързи и нанасят {:d}% повече щети, а вместо {:d}% от тях ти се връщат {:d}% като живот."
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "Ти и собственият ти демон си разменяте местата. Не връща живот."
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "Убива подчинен демон и поразява всички врагове около него. Получаваш {:d}% от живота, който му е оставал."
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "{:d}% от щетите се връщат като живот."
+
+msgid "Warlock class"
+msgstr "Клас чернокнижник"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "За нов герой може да се избере чернокнижник."
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "Адско изчадие"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "Подчиняване"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "Кървава стрела"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "Изсмукване на живот"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "Демонична ярост"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "Размяна на местата"
+
+msgid "Not enough life"
+msgstr "Недостатъчно живот"
+
+msgid "No enemy in sight"
+msgstr "Няма враг наоколо"
+
+msgid "You have no demon here"
+msgstr "Тук нямаш демон"
+
+msgid "You have no bound demon"
+msgstr "Нямаш подчинен демон"
+
+msgid "Your own demon is not here"
+msgstr "Собственият ти демон не е тук"
+
+msgid "Only demons can be bound"
+msgstr "Само демони могат да бъдат подчинени"
+
+msgid "This demon is still too strong"
+msgstr "Този демон е още твърде силен"
+
+msgid "You cannot bind any more demons"
+msgstr "Не можеш да подчиниш повече демони"
+
+msgid "This demon cannot be bound"
+msgstr "Този демон не може да бъде подчинен"
+
+msgid "Broken: {:s}"
+msgstr "Счупено: {:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "Почти износено: {:s}"

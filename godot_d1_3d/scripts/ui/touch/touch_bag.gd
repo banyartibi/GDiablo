@@ -9,6 +9,8 @@ const Card = preload("res://scripts/ui/touch/touch_item_card.gd")
 enum { BODY, BAG, BELT, STASH }       # the engine's ItemPlace
 
 const RINGS := [1, 2]
+const HAND_LEFT := 4
+const HAND_RIGHT := 5
 const DOLL_GAP := 1.0
 const FIGURES := 14.0                 # mm for gold, armor and damage below the hero
 const WAIT_MS := 1500
@@ -141,7 +143,8 @@ func _fill() -> void:
 		var worn := {}
 		for it: Dictionary in _equipment:
 			worn[int(it["slot_id"])] = it
-		grids[BODY].set_slots(_doll(), worn)
+		var both: bool = not worn.has(HAND_RIGHT) and str(worn.get(HAND_LEFT, {}).get("place", "")) == "hands"
+		grids[BODY].set_slots(_doll(), worn, {HAND_RIGHT: HAND_LEFT} if both else {})
 	if _pulled_item and _item_at(_target_from[0], _target_from[1]).is_empty():
 		_stop_pulling()
 	queue_redraw()

@@ -11075,3 +11075,100 @@ msgstr "下​到​迪亚波罗"
 #: Source/trigs.cpp:712 Source/trigs.cpp:726 Source/trigs.cpp:740
 msgid "Back to Level {:d}"
 msgstr "返回​到 {:d} 层"
+
+# Diablo: Definitive Edition, the Warlock
+msgid "Warlock"
+msgstr "术士"
+
+msgid "The Warlock cannot hold this"
+msgstr "术士无法持有此物"
+
+msgid "Warlock only"
+msgstr "术士专用"
+
+msgid "The Warlock's own demon bears no Golem beside it"
+msgstr "术士自己的恶魔不容魔像在旁"
+
+msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr "束缚一只虚弱的恶魔。对空地使用：召唤自己的恶魔。对已束缚的恶魔使用：将其释放。可束缚1只，15级起2只，30级起3只。它们存活时，自己的恶魔锁定你{:d}%的生命，每只被束缚的恶魔锁定{:d}%。你自身攻击伤害的{:d}%和恶魔伤害的{:d}%会转为生命返还。你只能持有法杖和双手暗金武器；活力的一半（现在+{:d}）计入武器的需求，但不计入护甲的需求。"
+
+msgid "Never misses. You get {:d}% of the life it takes."
+msgstr "必定命中。你获得所吸取生命的{:d}%。"
+
+msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
+msgstr "{:d}条毒蛇，各攻击一名敌人。其伤害的{:d}%转为生命返还。"
+
+msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
+msgstr "{:d}秒内，你的恶魔速度更快，伤害提高{:d}%，且其中转为生命返还的比例由{:d}%变为{:d}%。"
+
+msgid "You and your own demon change places. It gives no life back."
+msgstr "你与自己的恶魔交换位置。不返还生命。"
+
+msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
+msgstr "杀死一只被束缚的恶魔，攻击其周围所有敌人。你获得它剩余生命的{:d}%。"
+
+msgid "You get {:d}% of its damage back as life."
+msgstr "其伤害的{:d}%转为生命返还。"
+
+msgid "Warlock class"
+msgstr "术士职业"
+
+msgid "The Warlock can be chosen for a new hero."
+msgstr "新英雄可以选择术士。"
+
+msgctxt "monster"
+msgid "Hellspawn"
+msgstr "地狱之裔"
+
+msgctxt "spell"
+msgid "Bind"
+msgstr "束缚"
+
+msgctxt "spell"
+msgid "Blood Arrow"
+msgstr "鲜血之箭"
+
+msgctxt "spell"
+msgid "Drain Life"
+msgstr "吸取生命"
+
+msgctxt "spell"
+msgid "Demonic Fury"
+msgstr "恶魔之怒"
+
+msgctxt "spell"
+msgid "Trade Places"
+msgstr "交换位置"
+
+msgid "Not enough life"
+msgstr "生命不足"
+
+msgid "No enemy in sight"
+msgstr "视野内没有敌人"
+
+msgid "You have no demon here"
+msgstr "你在这里没有恶魔"
+
+msgid "You have no bound demon"
+msgstr "你没有被束缚的恶魔"
+
+msgid "Your own demon is not here"
+msgstr "你自己的恶魔不在这里"
+
+msgid "Only demons can be bound"
+msgstr "只能束缚恶魔"
+
+msgid "This demon is still too strong"
+msgstr "这只恶魔仍然太强"
+
+msgid "You cannot bind any more demons"
+msgstr "你无法束缚更多恶魔"
+
+msgid "This demon cannot be bound"
+msgstr "这只恶魔无法被束缚"
+
+msgid "Broken: {:s}"
+msgstr "已损坏：{:s}"
+
+msgid "Nearly worn out: {:s}"
+msgstr "即将损坏：{:s}"

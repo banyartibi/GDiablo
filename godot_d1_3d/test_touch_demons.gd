@@ -8,7 +8,10 @@ const PACT := {"held_life": 9, "limit": 1, "bound": [], "bound_ones": [], "binda
 
 func _with(more: Dictionary) -> void:
 	bridge.pact = PACT.merged(more, true) if not more.is_empty() else {}
-	await create_timer(0.3).timeout      # it looks a few times in a second
+	# it looks a few times in a second, by the clock: a timer is over too soon after a long frame
+	var end := Time.get_ticks_msec() + 300
+	while Time.get_ticks_msec() < end:
+		await process_frame
 
 
 func _tests() -> void:

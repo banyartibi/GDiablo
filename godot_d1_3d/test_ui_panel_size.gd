@@ -5,6 +5,7 @@ extends SceneTree
 const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
 const ModalRoot = preload("res://scripts/ui/modal_root.gd")
 const UiScale = preload("res://scripts/ui/ui_scale.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const SMALL := Vector2(1280, 720)
 const FULL_HD := Vector2(1920, 1080)
 const QHD := Vector2(2560, 1440)
@@ -55,6 +56,7 @@ func _initialize() -> void:
 				and bag.get_rect().end.y < hud.bar.left_block_rect().position.y and not bag.get_rect().intersects(sheet.get_rect()))
 	await _demons(hud, sheet)
 	sheet.visible = false
+	await _book(hud)
 	hud.stash_panel.visible = true
 	await _lay(hud, FULL_HD)
 	check("the stash, the highest, ends over the bar %s" % hud.stash_panel.get_rect(), hud.stash_panel.get_rect().end.y < hud.bar.left_block_rect().position.y)
@@ -67,11 +69,91 @@ func _initialize() -> void:
 func _demons(hud, sheet) -> void:
 	await _lay(hud, QHD)
 	var ones := range(3).map(func(i): return {"name": "Overlord", "hp": 100 + i, "max_hp": 120})
-	sheet.apply_demons({"held_life": 99, "limit": 3, "bound": [4, 5, 6], "bound_ones": ones, "demon_id": 0, "demon_hp": 278, "demon_max_hp": 278,
-		"demon_name": "Hellspawn", "demon_alive": true, "demon_to_hit": 95, "demon_dmg_min": 16, "demon_dmg_max": 42, "demon_armor": 35})
+	var pact := {"held_life": 99, "limit": 3, "bound": [4, 5, 6], "bound_ones": ones, "demon_id": 0, "demon_hp": 278, "demon_max_hp": 278,
+		"demon_name": "Hellspawn", "demon_alive": true, "demon_to_hit": 95, "demon_dmg_min": 16, "demon_dmg_max": 42, "demon_armor": 35}
+	sheet.apply_demons(pact)
 	var letters: Array = sheet.bound_grid.get_children().filter(func(l): return l.visible).map(func(l): return l.get_theme_font_size("font_size"))
 	var others: int = sheet.demon_labels["life"].get_theme_font_size("font_size")
-	check("the lines of the bound ones are as large as the others %s, %d" % [letters, others], letters.size() == 10 and letters.all(func(n): return n == others))
+	check("the lines of the bound ones are as large as the others %s, %d" % [letters, others], letters.size() == 6 and letters.all(func(n): return n == others))
+	# all there can be on it: points to spend, a full purse, his demon and three bound ones (0.2.8: it covered the life orb)
+	var info := {"name": "WWWWWWWWWWWWWWW", "class": 6, "level": 50, "gold": 9999999, "exp": 1583495809, "next_exp": 1583495809, "stat_pts": 145,
+		"dmg_min": 100, "dmg_max": 200, "to_hit": 100, "armor": 200, "res_magic": 75, "res_fire": 75, "res_lightning": 75,
+		"hp": 1333, "max_hp": 1333, "mana": 1333, "max_mana": 1333}
+	for language in ["en", "hu"]:
+		GameLanguage.use(language)
+		sheet.apply(info)
+		sheet.apply_demons(pact)
+		for screen: Vector2 in [FULL_HD, QHD, Vector2(3840, 2160)]:
+			await _lay(hud, screen)
+			# with room to spare: Windows writes the same letters up to 3 px higher in all (0.2.8, seen under Wine)
+			check("%s, %s: a Warlock's full sheet ends well over the bar: %d, %d" % [language, screen, sheet.get_rect().end.y, hud.bar.hud_top()], sheet.get_rect().end.y < hud.bar.hud_top() - 6.0)
+			check("and is no wider than the others' %s" % sheet.size.x, absf(sheet.size.x - 360.0 * UiScale.of(screen)) < 2.0)
+	GameLanguage.use("en")
+
+
+# A Warlock's page says what every spell does (0.2.8): higher than the screen, so its rows scroll and the panel ends over the bar.
+func _book(hud) -> void:
+	var book = hud.spellbook_panel
+	hud.set_process(false)               # it would hide the book: no game runs here
+	book.visible = true
+	var entries := range(7).map(func(i): return {"spell_id": 53, "spell_type": 1, "name": "Blood Ritual", "level": 1, "life_cost": 14, "type_text": "Level 1", "can_cast": true,
+			"detail": "Damage: 28 - 38", "note": "Kills a bound demon and strikes all enemies around it. You get 25% of the life it had left. ".repeat(5 if i == 0 else 1)})
+	for screen: Vector2 in [SMALL, FULL_HD, QHD, Vector2(3840, 2160)]:
+		book.apply(0, entries)
+		for n in 3:                      # words wrap anew when the width is known, and move the rows under them
+			await _lay(hud, screen)
+		check("%s: a Warlock's book ends over the bar: %d, %d" % [screen, book.get_rect().end.y, hud.bar.hud_top()], book.get_rect().end.y < hud.bar.hud_top())
+		check("and is as wide as ever %s" % book.size.x, absf(book.size.x - 380.0 * UiScale.of(screen)) < 2.0)
+		var last: Control = book.entry_rows[6]
+		check("the last one is below", not book.scroll.get_global_rect().encloses(last.get_global_rect()))
+		book.scroll.scroll_vertical = 100000
+		await process_frame
+		await process_frame
+		check("and can be scrolled to", book.scroll.get_global_rect().grow(1.0).encloses(last.get_global_rect()))
+		book.apply(0, entries)
+		await process_frame
+		check("it stays there when the engine tells the page again", book.scroll.scroll_vertical > 0)
+		book.apply(1, entries)
+		await process_frame
+		check("another page begins at its top", book.scroll.scroll_vertical == 0)
+	await _wheel(book)
+	book.visible = false
+	hud.set_process(true)
+
+
+## What nothing on the screen took: the game's view zooms by it.
+class Behind extends Node:
+	var turns := 0
+	func _unhandled_input(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed:
+			turns += 1
+
+
+# The wheel over the book turns the book, also at its end, and never the zoom of the map behind it.
+func _wheel(book) -> void:
+	var behind := Behind.new()
+	root.add_child(behind)
+	var on_it: Vector2 = book.scroll.get_global_rect().get_center()
+	var beside := Vector2(root.size) - Vector2(20, 300)
+	var turn := func(at: Vector2) -> void:
+		for pressed in [true, false]:
+			var event := InputEventMouseButton.new()
+			event.button_index = MOUSE_BUTTON_WHEEL_DOWN
+			event.pressed = pressed
+			event.position = at
+			event.global_position = at
+			root.push_input(event, true)
+	turn.call(beside)
+	check("beside the book it reaches the map (%d)" % behind.turns, behind.turns == 1)
+	turn.call(on_it)
+	await process_frame
+	check("over the book it turns the book", book.scroll.scroll_vertical > 0 and behind.turns == 1)
+	book.scroll.scroll_vertical = 100000
+	await process_frame
+	turn.call(on_it)
+	turn.call(book.get_global_rect().position + Vector2(60, 20))
+	check("and at its end or over its title nothing (%d)" % behind.turns, behind.turns == 1)
+	behind.queue_free()
 
 
 # The picture of the thing at `cell` lies on its two by three cells.
