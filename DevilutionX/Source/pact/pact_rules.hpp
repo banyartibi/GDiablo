@@ -55,7 +55,7 @@ int RitualLife(int demonLife);
 int SerpentCount(int spellLevel);
 std::pair<int, int> SerpentDamage(int vitality, int heroLevel, int spellLevel);
 
-/** How many demons he can have bound at once. */
+/** How many demons he can have bound at once; the card of Bind says the levels too (SpellCard()). */
 int BindLimit(int heroLevel);
 
 /** At this life or below a demon is weak enough to be bound: a third of its own, or a quarter of his Vitality if that is more. */

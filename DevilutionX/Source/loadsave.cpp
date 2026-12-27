@@ -24,6 +24,7 @@
 #include "engine/point.hpp"
 #include "engine/random.hpp"
 #include "engine/render_bridge.hpp"
+#include "engine/sight.hpp"
 #include "init.h"
 #include "inv.h"
 #include "lighting.h"
@@ -1790,7 +1791,7 @@ void SaveLevel(SaveWriter &saveWriter, LevelConversionData *levelConversionData)
 {
 	Player &myPlayer = *MyPlayer;
 
-	DoUnVision(myPlayer.position.tile, myPlayer._pLightRad); // fix for vision staying on the level
+	DoUnVision(myPlayer.position.tile, SightOf(myPlayer)); // fix for vision staying on the level
 
 	if (leveltype == DTYPE_TOWN)
 		glSeedTbl[0] = AdvanceRndSeed();

@@ -59,16 +59,15 @@ func _rage(state: Dictionary) -> void:
 	for id: int in _raging.keys():
 		if not id in own or not is_instance_valid(_raging[id]):
 			if is_instance_valid(_raging[id]):
-				_raging[id].material_overlay = null
+				_raging[id].set_glow(null)
 			_raging.erase(id)
 	for id: int in own:
 		var host = _host(id)
 		if _raging.has(id) or not host is Node3D:
 			continue
-		var body: Node = host.find_child("Body", true, false)
-		if body is MeshInstance3D:
-			body.material_overlay = _fury_glow()
-			_raging[id] = body
+		if host.has_method("set_glow"):
+			host.set_glow(_fury_glow())
+			_raging[id] = host
 
 
 static func _fury_glow() -> ShaderMaterial:

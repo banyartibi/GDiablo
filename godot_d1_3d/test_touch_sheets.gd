@@ -27,7 +27,7 @@ func _test_character() -> void:
 	bridge.pact = {"held_life": 24, "limit": 2, "demon_id": 0, "demon_hp": 15, "demon_max_hp": 20, "demon_name": "Hellspawn", "demon_alive": true,
 		"demon_to_hit": 51, "demon_dmg_min": 2, "demon_dmg_max": 6, "demon_armor": 6, "bound_ones": [{"name": "Fallen One", "hp": 3, "max_hp": 4}]}
 	await _frames()
-	_check(page.values.size() == 8 and page.demons == [["Hellspawn", "15 / 20"], ["Damage", "2-6"], ["To hit", "51%"], ["Armor", "6"], ["Fallen One", "3 / 4"]], "a Warlock's demons below: %s" % [page.demons])
+	_check(page.values.size() == 8 and page.demons == [["Hellspawn", "15 / 20"], ["Damage", "2-6"], ["To hit", "51%"], ["Armor", "6"], ["Bound demons", "1 / 2"], ["Fallen One", "3 / 4"]], "a Warlock's demons below: %s" % [page.demons])
 	bridge.pact = {}
 	await _frames()
 	_check(page.demons.is_empty(), "nobody else has them")
@@ -78,7 +78,7 @@ func _test_spell_to_slot() -> void:
 	bridge.info_extra = {"life_cost": 2, "mana": 0}
 	page._show()
 	_check(page.lines == ["Level 3", "2 life", "Damage: 4-9"], "a price in life (%s)" % [page.lines])
-	var card := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
+	var card := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
 	bridge.info_extra = {"type_text": "Skill", "mana": 0, "detail": card}
 	page._show()
 	var wide: float = page.layout["left"].size.x

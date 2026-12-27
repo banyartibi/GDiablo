@@ -200,6 +200,62 @@ func _timber_case() -> void:
 	_check(on_fence > 100, "timber: posts and rails stand on the fence's row (%d points)" % on_fence)
 	root.free()
 
+# A door of the Caves is a gate in a fence (plan item 118): a post and a low leaf of rails, in the fence's own line. The engine's "left" one
+# stands in a fence along x, the "right" one in one along z: the other way round than in the Catacombs.
+func _gate_case() -> void:
+	const View = preload("res://scripts/native_25d_view.gd")
+	_check(View.remake_door_cells([{"type": 74, "tile_x": 28, "tile_y": 44}, {"type": 75, "tile_x": 30, "tile_y": 50}]) == {Vector2i(28, 44): &"ne", Vector2i(30, 50): &"nw"},
+		"gate: the left one runs along x, the right one along z")
+	Kit.set_theme(&"caves")
+	for key: String in ["ne", "nw"]:
+		var lv := _level()
+		var cells: Array = lv[0]
+		var solid: PackedByteArray = lv[1]
+		var mt := _mega()
+		var at := func(k: int) -> Vector2i: return Vector2i(k, 44) if key == "ne" else Vector2i(44, k)
+		for k in range(24, 34):
+			var c: Vector2i = at.call(k)
+			mt[((c.y - 16) >> 1) * 40 + ((c.x - 16) >> 1)] = 134 if key == "ne" else 135
+			solid[c.y * GRID + c.x] = 1
+		var gate: Vector2i = at.call(28)
+		(cells[gate.y * GRID + gate.x] as Dictionary)[key] = &"door"
+		Terrain.mark(cells, solid, mt, &"caves")
+		var built := Builder.build(cells, solid, 5)
+		var leaf: Node3D = built["doors"].get(gate)
+		_check(leaf != null, "gate %s: it has its leaf" % key)
+		if leaf == null:
+			continue
+		var box := func(node: Node3D) -> AABB:      # along the fence, up, across it
+			var out := AABB()
+			for mi: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+				var xf := mi.transform
+				var p := mi.get_parent() as Node3D
+				while p != null and p != node:
+					xf = p.transform * xf
+					p = p.get_parent() as Node3D
+				var b := xf * mi.get_aabb()
+				out = b if out.size == Vector3.ZERO else out.merge(b)
+			return out if key == "ne" else AABB(Vector3(out.position.z, out.position.y, out.position.x), Vector3(out.size.z, out.size.y, out.size.x))
+		var shut: AABB = box.call(leaf)
+		_check(shut.size.x > 0.7 and shut.position.x > 0.0 and shut.end.x < 1.02, "gate %s: shut it closes the gap %s" % [key, shut])
+		_check(shut.position.z > 0.35 and shut.end.z < 0.75, "gate %s: in the fence's line %s" % [key, shut])
+		_check(shut.end.y > 1.3 and shut.end.y < 1.9, "gate %s: as high as the fence, no door of a house (%.2f)" % [key, shut.end.y])
+		Kit.set_door_open(leaf, 1.0)
+		var open: AABB = box.call(leaf)
+		_check(open.size.x < 0.3 and open.end.x < 0.35 and open.position.z < 0.0, "gate %s: open it stands beside the way, away from the camera %s" % [key, open])
+		var high := 0.0
+		var root: Node3D = built["root"]
+		for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+			if leaf.is_ancestor_of(mi):
+				continue
+			for s in mi.mesh.get_surface_count():
+				for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+					var w := mi.transform * v
+					if w.x > gate.x and w.x < gate.x + 1.0 and w.z > gate.y and w.z < gate.y + 1.0:
+						high = maxf(high, w.y)
+		_check(high > 1.76 and high < 2.15, "gate %s: its post is a little higher than the fence's, without a wall (%.2f)" % [key, high])
+		root.free()
+
 func _initialize() -> void:
 	_terrain_case(&"caves")
 	_terrain_case(&"hive")
@@ -208,5 +264,6 @@ func _initialize() -> void:
 	_pool_case()
 	_pod_case()
 	_timber_case()
+	_gate_case()
 	print("ALL PASS" if not _failed else "SOME FAILED")
 	quit(1 if _failed else 0)

@@ -39,6 +39,12 @@ const THINGS := {&"catacombs": {
 	434: POUR, 483: POUR, 479: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"lava_stump"},
 	575: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"pillar_stump"}}}
 
+# The Catacombs' arcades (plan item 118): the piece beside a column in which an arch begins -> the edge it runs along. It reaches over this
+# cell and the two after it to the next column or wall. The engine draws those two from a picture of its own
+# (drlg_l2.cpp InitDungeonPieces(), objects.cpp ObjL2Special()), so they are plain floor in the map.
+const ARCADES := {131: "arcade_nw", 134: "arcade_ne", 138: "arcade_ne"}
+const ARCADE_CELLS := 3
+
 # <theme>.min: `blocks` little-endian uint16 per piece (10 for Cathedral, Catacombs and Caves, 16 for Town and
 # Hell); a micro-tile is empty when its low 12 bits are 0. Returns two bytes per piece (0-based piece index p):
 # [2p] the left half's filled rows above the floor, [2p + 1] the right half's.
@@ -120,8 +126,10 @@ static func classify(piece: int, heights: PackedByteArray, sol: PackedByteArray,
 # 112 x 112 cells (index y * 112 + x) from the live piece grid (get_dungeon_grid, 0-based piece per cell; a value
 # below 0 is outside the map). `stairs` maps Vector2i cells to &"stairs_down" / &"stairs_up" (from the engine's
 # level triggers); those cells take that floor kind. A wall end with no wall on either side along its run is a pier
-# (`column`), not a one-cell stub, when `piers` is on.
-static func cell_structure(piece_grid: PackedInt32Array, heights: PackedByteArray, sol: PackedByteArray, stairs: Dictionary = {}, piers: bool = true, caps: bool = false, liquid: StringName = &"", fill_liquid: bool = false, posts: bool = false, things: Dictionary = {}) -> Array:
+# (`column`), not a one-cell stub, when `piers` is on. `doors` maps cells to the edge (&"nw" / &"ne") the engine's door
+# objects hang on: whatever piece lies there now, all that follows sees a shut door, a piece of the wall, and the cell comes
+# out as &"door". An open one is a gap, and the short wall between two of them became a pair of columns (plan item 118).
+static func cell_structure(piece_grid: PackedInt32Array, heights: PackedByteArray, sol: PackedByteArray, stairs: Dictionary = {}, piers: bool = true, caps: bool = false, liquid: StringName = &"", fill_liquid: bool = false, posts: bool = false, things: Dictionary = {}, doors: Dictionary = {}) -> Array:
 	var out: Array = []
 	out.resize(GRID * GRID)
 	for i in out.size():
@@ -129,6 +137,15 @@ static func cell_structure(piece_grid: PackedInt32Array, heights: PackedByteArra
 		out[i] = classify(piece, heights, sol, &"stone", liquid, fill_liquid) if piece >= 0 else {"nw": &"", "ne": &"", "column": false, "floor": &"void"}
 		if things.has(piece):
 			(out[i] as Dictionary).merge(things[piece], true)
+		if caps and ARCADES.has(piece):
+			(out[i] as Dictionary).merge({"nw": &"", "ne": &""}, true)
+	if not doors.is_empty():
+		var wall := range(sol.size()).find_custom(func(p: int) -> bool: return is_solid(sol, p))
+		piece_grid = piece_grid.duplicate()
+		for c: Vector2i in doors:
+			piece_grid[c.y * GRID + c.x] = wall
+			out[c.y * GRID + c.x] = {"nw": &"", "ne": &"", "column": false, "floor": &"stone"}
+			(out[c.y * GRID + c.x] as Dictionary)[String(doors[c])] = &"wall"
 	for c in stairs:
 		var cell: Vector2i = c
 		if cell.x >= 0 and cell.y >= 0 and cell.x < GRID and cell.y < GRID:
@@ -150,9 +167,26 @@ static func cell_structure(piece_grid: PackedInt32Array, heights: PackedByteArra
 		_trim_overhangs(out, piece_grid, sol, "post", true)
 	if caps or fill_liquid:
 		_mark_caps(out)
+	if caps:
+		_mark_arcades(out, piece_grid, sol)
 	if fill_liquid and liquid != &"":
 		_flood_bare_solid(out, piece_grid, sol, liquid)
+	for c: Vector2i in doors:
+		(out[c.y * GRID + c.x] as Dictionary)[String(doors[c])] = &"door"
 	return out
+
+# "arcade_nw" / "arcade_ne": which third of the arch (RemakeCathedralKit.build_arcade()) spans the cell.
+static func _mark_arcades(cells: Array, piece_grid: PackedInt32Array, sol: PackedByteArray) -> void:
+	for i in mini(cells.size(), piece_grid.size()):
+		if not ARCADES.has(piece_grid[i]):
+			continue
+		var key: String = ARCADES[piece_grid[i]]
+		var at := Vector2i(i % GRID, i / GRID)
+		for part in ARCADE_CELLS:
+			var c := at + (Vector2i(0, part) if key == "arcade_nw" else Vector2i(part, 0))
+			if c.x >= GRID or c.y >= GRID or is_solid(sol, piece_grid[c.y * GRID + c.x]):
+				break
+			(cells[c.y * GRID + c.x] as Dictionary)[key] = part
 
 # Hell: a solid cell left with no wall, column or liquid after the rules above (a stub was dropped, a fill piece sat
 # next to the floor) is part of the lava sea too, within LIQUID_KEEP of walkable floor; void past that.

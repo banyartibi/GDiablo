@@ -154,7 +154,7 @@ std::string SpellCard(const Player &player, SpellID spell)
 {
 	if (spell != SpellID::Bind)
 		return {};
-	return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need.")),
+	return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need.")),
 	    WeaponNeedBonus(player._pVitality));
 }
 

@@ -2983,12 +2983,14 @@ msgstr "A boszorkánymester démonja nem tűr meg maga mellett gólemet"
 #: Source/pact/pact_spells.cpp
 msgid ""
 "Binds a weakened demon. On empty ground: calls your own demon. On a bound "
-"one: lets it go. You hold only staves and two-handed unique weapons; half of "
-"your Vitality (now +{:d}) counts towards what they need."
+"one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You "
+"hold only staves and two-handed unique weapons; half of your Vitality (now "
+"+{:d}) counts towards what they need."
 msgstr ""
 "Leigázza a legyengített démont. Üres földön a saját démonodat hívja, "
-"leigázott démonodat elengedi. Csak botot és kétkezes egyedi fegyvert "
-"forgatsz; Életerőd fele (most +{:d}) beleszámít a követelményeikbe."
+"leigázott démonodat elengedi. Egyszerre 1 leigázottad lehet, a 15. szinttől "
+"2, a 30. szinttől 3. Csak botot és kétkezes egyedi fegyvert forgatsz; "
+"Életerőd fele (most +{:d}) beleszámít a követelményeikbe."
 
 #: Source/items.cpp:1925 Source/stores.cpp:327
 #, c++-format

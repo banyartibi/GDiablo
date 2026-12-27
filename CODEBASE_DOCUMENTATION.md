@@ -227,8 +227,26 @@ paid twice, SSAO's normal pass runs the whole fragment code. Never compare the l
   that table: `cathedral_blood.gd` `lay()` writes them into one map (red, green: blood; blue: damp) that the floor's shader reads. Test: `test_remake_piece_dressing`.
 - **The Cathedral's doors** (item 115): `build_door_frame()` / `build_door_leaf()` make the round-headed ones for this theme only; the cell beside a door gets
   the wall variant `door_bay` (`cathedral_level_builder.gd` `arcade_half()`), the blind twin of its arch.
+- **The Caves' doors** (item 118) are gates in a fence: `caves_terrain.gd` `build_gate_post()` / `build_gate_leaf()`. The engine's left one
+  (type 74) runs along x, the right one (75) along z, the other way round than in the Catacombs (`remake_door_cells()`).
+- **Open doors** (item 118): `cell_structure(..., doors)` works out the level as if every door were shut, whatever piece lies there, and marks
+  the doors last. So a level looks the same whether it was built with its doors open or shut.
+- **A map that changes** (item 118; a lever, a book, Arkaine's three stones): `_watch_map()` looks at the engine's map twice a second, for both looks; `remake_map_changed()` tells it from a door that opens, and
+  `remake_dungeon_layer.gd` `rebuild()` builds the level anew beside the one on screen, with the same colours and seed, then takes its place.
+  Below 70% equal pieces it is another dungeon and gets a layer of its own (`remake_same_dungeon()`). An object that stands in rock waits
+  until its room opens (`_buried`).
+- **Solid walls, and who stands behind them** (item 118): in the Indie look no wall turns see-through; Legacy keeps the rule of 1996. `silhouette.gd`
+  has the shapes that show through a wall: the hero, his demons and a Golem blue, enemies red, townsfolk gold. A monster gets its shape
+  (`monster_figure.gd` `set_shape()`) only where a wall may stand before it (`may_hide()`) and the engine says that the hero sees it. In a dungeon only
+  a wall counts, not another figure in front: the shader looks up the cell of what covers it (`walls_map`, `cover_of()`). A fence of the Caves hides nobody.
+- **The Catacombs' arches, columns and falls** (item 118): `piece_structure.gd` `ARCADES` (three pieces make one arch from column to column),
+  `cathedral_kit.gd` `build_arcade()`, `build_bones()`, `build_inlay()`, `_fallen_face()` (neighbouring fallen cells are one hole). A quest
+  room the engine changes has two `.dun` files: `cathedral_set_pieces.gd` `two_states()`. Test: `test_remake_catacombs_rooms`.
 
 Tests: `test_indie_objects`, `test_remake_cathedral_props`, `test_remake_cathedral_set_pieces`, `test_remake_dungeon_layer`.
+
+**How far the hero sees** (item 118): `engine/sight.hpp`. `_pLightRad` is what his items give (10 without any); the view's zoom adds to it for the
+one who plays here (`SetZoomSight()`), never writes over it. Everything that lights the hero asks `SightOf()`. Tests: `test_sight.cpp`, `test_light_radius_engine`.
 
 ### 3.6 The Warlock (`DevilutionX/Source/pact/`, plan item 105, 2026-12-26)
 

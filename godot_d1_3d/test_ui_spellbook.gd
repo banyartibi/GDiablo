@@ -4,7 +4,7 @@ extends SceneTree
 
 const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
 
-const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
+const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need."
 
 var failures := 0
 

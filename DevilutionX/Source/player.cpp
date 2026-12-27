@@ -50,6 +50,7 @@
 #include "plrmsg.h"
 #include "qol/autopickup.h"
 #include "engine/render_bridge.hpp"
+#include "engine/sight.hpp"
 #include "qol/floatingnumbers.h"
 #include "qol/stash.h"
 #include "spells.h"
@@ -2582,12 +2583,12 @@ void InitPlayer(Player &player, bool firstTime)
 		player.destAction = ACTION_NONE;
 
 		if (&player == MyPlayer) {
-			player.lightId = AddLight(player.position.tile, player._pLightRad);
+			player.lightId = AddLight(player.position.tile, SightOf(player));
 			ChangeLightXY(player.lightId, player.position.tile); // fix for a bug where old light is still visible at the entrance after reentering level
 		} else {
 			player.lightId = NO_LIGHT;
 		}
-		ActivateVision(player.position.tile, player._pLightRad, player.getId());
+		ActivateVision(player.position.tile, SightOf(player), player.getId());
 	}
 
 	SpellID s = PlayersData[static_cast<size_t>(player._pClass)].skill;

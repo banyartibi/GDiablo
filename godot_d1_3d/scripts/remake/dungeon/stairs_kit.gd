@@ -102,7 +102,7 @@ static func trigger_kind(t: Dictionary, current_level: int) -> String:
 static func find_sets(megatiles: PackedInt32Array, triggers: Array, theme: StringName, current_level: int) -> Array:
 	var sets: Array = []
 	var taken := {}
-	for t: Dictionary in triggers:
+	for t: Dictionary in triggers + _untriggered(megatiles, theme):
 		var c := Vector2i(int(t.get("x", -1)), int(t.get("y", -1)))
 		if c.x < 0 or c.y < 0 or c.x >= GRID or c.y >= GRID:
 			continue
@@ -120,6 +120,19 @@ static func find_sets(megatiles: PackedInt32Array, triggers: Array, theme: Strin
 	if theme == &"hell":
 		sets.append_array(_find_gates(megatiles))
 	return sets
+
+# Stairs the engine lists no trigger for (plan item 118): the way into the Chamber of Bone is a quest's (quests.cpp), not one of the
+# level's. The megatile with the stairs' column says where they are, its second row's first cell is where the trigger would be.
+const COLUMN_MEGATILES := {&"catacombs": {77: "up", 160: "up", 78: "down"}}
+static func _untriggered(megatiles: PackedInt32Array, theme: StringName) -> Array:
+	var out: Array = []
+	var ids: Dictionary = COLUMN_MEGATILES.get(theme, {})
+	if ids.is_empty():
+		return out
+	for i in mini(megatiles.size(), MEGA * MEGA):
+		if ids.has(megatiles[i]):
+			out.append({"x": ORIGIN + 2 * (i % MEGA), "y": ORIGIN + 2 * (i / MEGA) + 1, "msg": WM_DIABNEXTLVL if ids[megatiles[i]] == "down" else WM_DIABNEXTLVL + 1})
+	return out
 
 # Hell's gate, by its megatiles: it has a trigger only when it is open.
 static func _find_gates(megatiles: PackedInt32Array) -> Array:

@@ -19,6 +19,7 @@
 #include "engine/render/dun_render.hpp"
 #include "engine/backbuffer_state.hpp"
 #include "engine/random.hpp"
+#include "engine/sight.hpp"
 #include "levels/trigs.h"   // trigs[] / numtrigs: level transition trigger tiles
 #include "controls/plrctrls.h"
 #include "controls/touch_items.h"
@@ -746,11 +747,9 @@ void PollGodotBridgeInput()
 		case D1BridgeActionType::SetSpellBookPage:    SetSpellBookPage(job.a); break;
 		case D1BridgeActionType::SelectSpellBookEntry: SelectSpellBookEntry(job.a, job.b); break;
 		case D1BridgeActionType::SetZoomVisionRadius: {
-			if (MyPlayer != nullptr && MyPlayer->lightId != NO_LIGHT) {
-				int rad = std::clamp(job.a, 10, 15);
-				ChangeLightRadius(MyPlayer->lightId, static_cast<uint8_t>(rad));
-				ChangeVisionRadius(MyPlayer->getId(), rad);
-			}
+			SetZoomSight(job.a - PlainSight); // on top of what his items give him
+			if (MyPlayer != nullptr && MyPlayer->lightId != NO_LIGHT)
+				ShowSight(*MyPlayer);
 			break;
 		}
 		case D1BridgeActionType::UseSmartPotion:      UseSmartPotion(job.a); break;
@@ -965,6 +964,10 @@ void PollGodotBridgeInput()
 				WearDown(*MyPlayer, static_cast<inv_body_loc>(job.b));
 			else if (job.a == 33 && MyPlayer != nullptr) // so much experience, as for a monster of his level
 				AddPlrExperience(*MyPlayer, MyPlayer->_pLevel, job.b);
+			else if (job.a == 34 && MyPlayer != nullptr) { // the light radius his items give him, 10 without any
+				MyPlayer->_pLightRad = job.b;
+				ShowSight(*MyPlayer);
+			}
 #endif
 			break;
 		}
@@ -1194,7 +1197,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 33)
+	if (command < 1 || command > 34)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;

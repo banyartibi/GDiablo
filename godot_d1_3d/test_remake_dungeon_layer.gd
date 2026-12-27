@@ -341,6 +341,21 @@ func _initialize() -> void:
 	if not other.position.is_equal_approx(RemakeProjection.hero_world(15.0, 15.0)):
 		_fail("a hero without drive() should still be placed, got %s" % str(other.position))
 	mine.free()
+	# 0.2.5: the walls stay solid, so the hero this view hands over must show through them too (he did not, from the host seam on)
+	var seen := RemakeCharacter.new(0)
+	layer.set_hero_node(seen)
+	var over := seen._skin.next_pass as ShaderMaterial
+	if over == null or over.shader != RemakeSilhouette.SHADER or over.get_shader_parameter("xray_color") != RemakeSilhouette.OWN or over.get_shader_parameter("walls_only") != true:
+		_fail("a caller's hero has no blue shape behind a wall")
+	# the shape reads the picture's depth, which costs a phone something: no pass where no wall may hide him
+	layer.set_hero_covered(false)
+	if seen._skin.next_pass != null:
+		_fail("in the open the hero needs no second pass")
+	layer.set_hero_covered(true)
+	if seen._skin.next_pass != over:
+		_fail("and behind the next wall he has it again")
+	layer.set_hero_node(other)
+	seen.free()
 	if not _failed:
 		print("  PASS: set_hero_node replaces the hero; visible hides it")
 

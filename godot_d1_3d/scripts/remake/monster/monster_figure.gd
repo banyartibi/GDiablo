@@ -16,6 +16,7 @@ const Store = preload("res://scripts/remake/figures/figure_store.gd")
 const Body = preload("res://scripts/remake/figures/figure_body.gd")
 const Poses = preload("res://scripts/remake/figures/figure_poses.gd")
 const Reach = preload("res://scripts/remake/figures/figure_reach.gd")
+const Silhouette = preload("res://scripts/remake/silhouette.gd")
 
 ## The engine's MonsterMode, as far as it matters here (DevilutionX/Source/monster.h; the test compares them).
 const MODES := {"SpecialMeleeAttack": 7, "FadeIn": 8, "FadeOut": 9, "SpecialStand": 11, "SpecialRangedAttack": 12, "Petrified": 15, "Heal": 16}
@@ -39,6 +40,8 @@ var _colours := ""          # the material's variant name
 var _keys: Array = []
 var _stone := 0
 var _smoke: MeshInstance3D = null
+var _glow: ShaderMaterial = null
+var _shape: ShaderMaterial = null
 var _lies := false          # a corpse: it never moves again
 # the engine's frame number and the time since it changed: the movement runs on between two frames
 var _action := ""
@@ -204,6 +207,23 @@ func set_fade(v: float) -> void:
 	fade = v
 	body.mesh.transparency = 1.0 - fade
 	body.visible = fade > 0.0
+
+
+## What lies over the whole figure: a glow (Demonic Fury), and its shape through the wall in front of it. null: neither.
+func set_glow(glow: ShaderMaterial) -> void:
+	_lay_over(glow, _shape)
+
+
+func set_shape(shape: ShaderMaterial) -> void:
+	_lay_over(_glow, shape)
+
+
+func _lay_over(glow: ShaderMaterial, shape: ShaderMaterial) -> void:
+	if body == null or (glow == _glow and shape == _shape):
+		return
+	_glow = glow
+	_shape = shape
+	body.mesh.material_overlay = shape if glow == null else glow if shape == null else Silhouette.over(glow, shape)
 
 
 func _fade_to(target: float, delta: float) -> void:

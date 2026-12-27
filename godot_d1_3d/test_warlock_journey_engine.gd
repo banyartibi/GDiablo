@@ -66,7 +66,7 @@ func _play() -> void:
 	bridge.launch_hero_game(slot, 0, false)
 	_check(await _there(0), "in Town")
 	bridge.dev_debug_command(GOD, 0)
-	bridge.dev_debug_command(HERO_LEVEL, 12)
+	bridge.dev_debug_command(HERO_LEVEL, 15)
 	bridge.bind_spell_hotkey(BIND, SKILL, 0)
 	for i in LEVELS.size():
 		var level: int = LEVELS[i]

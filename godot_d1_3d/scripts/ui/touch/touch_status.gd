@@ -1,7 +1,7 @@
 extends Control
 
 ## What the fight tells the player without being touched: the enemy at the top, the experience along the lower edge and the
-## hero's level over it, worn items under the minimap, and the red edge of low life.
+## hero's level over it, worn items under the minimap (ui_durability.gd's tiles, as on the PC), and the red edge of low life.
 
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
@@ -15,13 +15,14 @@ const ENEMY_WIDE := 34.0     # mm
 const EDGE_DEEP := 7.5
 const XP_HIGH := 0.7
 const LEVEL_SIZE := 1.7
+const WORN := 6.4            # a worn thing's tile, about as large as the buttons beside the map
 
 var enemy_name := ""
 var enemy_line := ""
 var enemy_part := 0.0
 var xp_part := 0.0
 var level_text := ""
-var worn: Array = []         # [name, in great need]
+var worn := UiDurability.new()
 var aside := false:          # something else needs the enemy's place
 	set(v):
 		if v != aside:
@@ -34,7 +35,6 @@ var _life_part := 1.0
 var _mm := 17.6
 var _screen := Vector2.ZERO
 var _potions := 0.0
-var _worn_at := Vector2.ZERO
 var _text: TouchPart = null
 var _edge := Control.new()
 
@@ -50,6 +50,10 @@ func _init() -> void:
 	_text = TouchPart.new()
 	_text.draw.connect(_draw_texts)
 	add_child(_text)
+	worn.alignment = BoxContainer.ALIGNMENT_END
+	for tile: Control in worn.get_children():
+		tile.mouse_filter = Control.MOUSE_FILTER_IGNORE     # no tooltip here, and nothing to press
+	add_child(worn)
 
 
 ## `map`: the minimap's place; the worn items stand under it. `potions`: where the potions begin; the hero's level ends before.
@@ -58,7 +62,11 @@ func put(screen: Vector2, px_mm: float, map: Rect2, potions: float) -> void:
 	_potions = potions
 	_mm = px_mm
 	_text.mm = px_mm
-	_worn_at = Vector2(map.end.x, map.end.y + 1.5 * px_mm)
+	var side := roundf(WORN * px_mm)
+	worn.fit(side)
+	worn.add_theme_constant_override("separation", roundi(0.7 * px_mm))
+	worn.size = Vector2(UiDurability.PLACES * (side + px_mm), side)
+	worn.position = Vector2(map.end.x - worn.size.x, map.end.y + 0.8 * px_mm).round()
 	_edge.queue_redraw()
 	_text.queue_redraw()
 
@@ -79,10 +87,7 @@ func set_xp(level: int, xp: int, next_xp: int) -> void:
 
 
 func set_worn(warnings: Array) -> void:
-	worn = warnings.map(func(w: Dictionary) -> Array:
-		var i := int(w.get("icon_idx", 0))
-		return [UiDurability.NAMES[i] if i >= 0 and i < UiDurability.NAMES.size() else "Item", int(w.get("status", 0)) >= 2])
-	_text.queue_redraw()
+	worn.apply(warnings)
 
 
 func set_life(hp: int, max_hp: int) -> void:
@@ -143,13 +148,3 @@ func _draw_texts() -> void:
 		_text.draw_rect(bar.grow(0.25 * _mm), UiTheme.GOLD, false, 0.14 * _mm)
 		if enemy_line != "":
 			_text.draw_text(enemy_line, Vector2(centre, 8.7 * _mm), 1.7, UiTheme.KEY_TEXT)
-
-	var x := _worn_at.x
-	for w in worn:
-		var color := Color("ff4a3a") if w[1] else Color("ffd24a")
-		var wide := UiTheme.font().get_string_size(w[0], HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(1.7 * _mm)).x + 1.8 * _mm
-		var box := Rect2(x - wide, _worn_at.y, wide, 3.2 * _mm)
-		_text.draw_rect(box, Color(0.03, 0.03, 0.04, 0.80))
-		_text.draw_rect(box, color, false, 0.16 * _mm)
-		_text.draw_text(w[0], box.get_center(), 1.7, color)
-		x -= wide + 0.8 * _mm

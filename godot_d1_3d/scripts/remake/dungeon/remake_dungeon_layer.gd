@@ -41,7 +41,7 @@ const RemakeProjection = preload("res://scripts/remake/remake_projection.gd")
 const RemakeWarrior = preload("res://scripts/remake/character/remake_character.gd")   # every class; the old Warrior script became RemakeCharacter
 const RemakeGlow = preload("res://scripts/remake/remake_glow.gd")
 const DISPLAY_SHADER := preload("res://shaders/remake/remake_layer_display.gdshader")
-const XRAY_SHADER := preload("res://shaders/remake/remake_xray.gdshader")
+const Silhouette = preload("res://scripts/remake/silhouette.gd")
 const SH_MIST := preload("res://shaders/remake/remake_crypt_mist.gdshader")
 const SH_DEPTH_PACK := preload("res://shaders/remake/remake_depth_pack.gdshader")
 
@@ -55,9 +55,9 @@ var budget_us := BUILD_BUDGET_US
 var building := false
 var build_ms := 0.0
 signal build_finished
+signal rebuilt                      # rebuild(): the new map stands
 
 const GRID := 112
-const HERO_XRAY_COLOR := Color(0.85, 0.22, 0.18, 0.5)
 
 # Environment: no sky, the approved style frame's cold ambient (cathedral_style_frame.gd), no volumetric fog, the
 # Task 1 mist plane. The crypt materials multiply their albedo by the engine light map, so this ambient is what lights
@@ -149,6 +149,8 @@ var light_uploads := 0
 var mismatches := 0                 # builder: cells where the structure and the engine's solidity disagree
 
 var _cells: Array = []
+var _level_theme := &""
+var _hero_covered := true
 var _owns_hero := false
 var _light_img: Image
 var _light_tex: ImageTexture
@@ -259,17 +261,55 @@ func build(level: Dictionary, size_px: Vector2i) -> void:
 # yields a frame whenever the slice is over budget, so the ~1.5 s build never lands as one
 # main-thread hitch. Without a tree it runs straight through. The flags close here on both paths.
 func _build_content(level: Dictionary, tree: SceneTree) -> void:
-	var start_us := Time.get_ticks_usec()   # the wall clock of the whole build; t0 is only the slice timer
-	var t0 := start_us
+	var start_us := Time.get_ticks_usec()   # the wall clock of the whole build
 	_cells = level.get("cells", [])
-	var solidity: PackedByteArray = level.get("solidity", PackedByteArray())
+	_level_theme = level.get("theme", Kit.THEME_CATHEDRAL)
+	var prof := {}   # D1DE_PERF=1 (item 82): phase -> usec of main-thread work; "frames" = slices yielded
+	var made: Dictionary = await _make_level(level, tree, prof)
+	var pt := Time.get_ticks_usec()
+	_stand(made["built"], level)
+	_object_root = Node3D.new()
+	_object_root.name = "Objects"
+	world.add_child(_object_root)
+	pt = _phase(prof, "stand", pt)
+
+	_noise = FastNoiseLite.new()
+	_noise.seed = int(level.get("seed", 0))
+	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	_noise.frequency = 1.0
+	update_objects(level.get("objects", []))
+	pt = _phase(prof, "objects", pt)
+	add_engine_lights(level.get("lights", []))
+	_pick_shadows()
+	pt = _phase(prof, "lights_shadows", pt)
+	build_ms = float(Time.get_ticks_usec() - start_us) / 1000.0
+	if Builder.profile:
+		var work := 0
+		var parts := PackedStringArray()
+		for k in prof:
+			work += int(prof[k])
+			parts.append("%s %.0f" % [k, float(prof[k]) / 1000.0])
+		var rows := PackedStringArray()
+		var bp: Dictionary = made["prof"]
+		for k in bp:
+			rows.append("%s %.0f" % [k, float(bp[k]) / 1000.0])
+		print("[PERF] remake build %s: wall %.0f ms, main-thread work %.0f ms over %d slices (budget %d us) | %s | rows: %s | %s" % [
+			Kit.theme, build_ms, float(work) / 1000.0, int(made["slices"]) + 1, budget_us, ", ".join(parts), ", ".join(rows), str((made["built"] as Dictionary).get("stats", {}))])
+	building = false
+	LastRun.step("dungeon: built")
+	build_finished.emit()
+	if not _next_level.is_empty():
+		rebuild(_next_level)
+
+# The builder's work, sliced: {"built": Builder.finish(), "prof", "slices"}. Nothing of it is in the world yet.
+func _make_level(level: Dictionary, tree: SceneTree, prof: Dictionary) -> Dictionary:
+	var t0 := Time.get_ticks_usec()          # the slice timer
 	# the kit's theme (cathedral_kit.gd) is static: set it before every slice, another layer may have built between
 	var theme: StringName = level.get("theme", Kit.THEME_CATHEDRAL)
 	var look: Dictionary = level.get("look", {})   # the level's own palette (level_palette.gd)
 	Kit.set_theme(theme, look)
-	var prof := {}   # D1DE_PERF=1 (item 82): phase -> usec of main-thread work; "frames" = slices yielded
 	var pt := Time.get_ticks_usec()
-	var st := Builder.build_state(_cells, solidity, int(level.get("seed", 0)), level.get("tall_cells", {}), Kit.Blood.lay(level.get("pieces", PackedInt32Array()), theme))
+	var st := Builder.build_state(level.get("cells", []), level.get("solidity", PackedByteArray()), int(level.get("seed", 0)), level.get("tall_cells", {}), Kit.Blood.lay(level.get("pieces", PackedInt32Array()), theme))
 	_pending_root = st["root"]
 	pt = _phase(prof, "state", pt)
 	var slices := 0
@@ -286,6 +326,13 @@ func _build_content(level: Dictionary, tree: SceneTree) -> void:
 	Kit.set_theme(theme, look)
 	var built: Dictionary = Builder.finish(st)
 	pt = _phase(prof, "finish", pt)
+	return {"built": built, "prof": st["prof"], "slices": slices}
+
+# Puts a finished map into the world, with all that belongs to its stone: mist, lava's glow, furniture, set pieces.
+func _stand(built: Dictionary, level: Dictionary) -> void:
+	var theme: StringName = level.get("theme", Kit.THEME_CATHEDRAL)
+	_cells = level.get("cells", [])
+	_level_theme = level.get("theme", Kit.THEME_CATHEDRAL)
 	level_root = built["root"]
 	world.add_child(level_root)
 	_pending_root = null
@@ -299,42 +346,54 @@ func _build_content(level: Dictionary, tree: SceneTree) -> void:
 	mismatches = (built.get("mismatches", []) as Array).size()
 	_add_mist(theme)
 	_add_lava_lights()
-	pt = _phase(prof, "mist_lava", pt)
-	_object_root = Node3D.new()
-	_object_root.name = "Objects"
-	world.add_child(_object_root)
-
-	_noise = FastNoiseLite.new()
-	_noise.seed = int(level.get("seed", 0))
-	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
-	_noise.frequency = 1.0
-	update_objects(level.get("objects", []))
-	pt = _phase(prof, "objects", pt)
 	_blocked = level.get("blocked", PackedByteArray())
 	_place_furniture(built["furniture"])
 	_place_wall_things(built["wall_things"])
 	_dress_set_pieces(level.get("set_pieces", []), int(level.get("seed", 0)))
-	pt = _phase(prof, "set_pieces", pt)
-	add_engine_lights(level.get("lights", []))
-	_pick_shadows()
-	pt = _phase(prof, "lights_shadows", pt)
-	build_ms = float(Time.get_ticks_usec() - start_us) / 1000.0
-	if Builder.profile:
-		var work := 0
-		var parts := PackedStringArray()
-		for k in prof:
-			work += int(prof[k])
-			parts.append("%s %.0f" % [k, float(prof[k]) / 1000.0])
-		var rows := PackedStringArray()
-		var bp: Dictionary = st["prof"]
-		for k in bp:
-			rows.append("%s %.0f" % [k, float(bp[k]) / 1000.0])
-		print("[PERF] remake build %s: wall %.0f ms, main-thread work %.0f ms over %d slices (budget %d us) | %s | rows: %s | %s" % [
-			theme, build_ms, float(work) / 1000.0, slices + 1, budget_us, ", ".join(parts), ", ".join(rows), str(built.get("stats", {}))])
 	_fade_stale = true   # the mask seen while building met no walls yet: read it again now they exist
-	building = false
-	LastRun.step("dungeon: built")
-	build_finished.emit()
+
+var _rebuilding := false
+var _next_level := {}               # the last map asked for while one is in the making
+
+## The map changed while the hero stands in it: a lever, a book, a quest's walls that fall (plan item 118). The new one is built beside
+## the old, which stays on the screen until then. Hero, monsters, objects and the engine's lights stay as they are.
+func rebuild(level: Dictionary) -> void:
+	if building or _rebuilding:
+		_next_level = level
+		return
+	_rebuilding = true
+	_next_level = {}
+	var made: Dictionary = await _make_level(level, get_tree() if is_inside_tree() else null, {})
+	_rebuilding = false
+	if not _next_level.is_empty():       # it changed once more
+		_pending_root.free()
+		_pending_root = null
+		rebuild(_next_level)
+		return
+	_clear_stand()
+	_stand(made["built"], level)
+	for id: int in _door_objs:
+		_set_leaves(_door_objs[id]["cell"], float(_door_objs[id]["open"]))
+	_quality = -1                        # take_quality(): the lamps' shadows, the mist, the still picture
+	_lamps_changed = true
+	objects_waiting = true               # some may have come out of the rock
+	rebuilt.emit()
+
+func _clear_stand() -> void:
+	_set_still(false)
+	_fade_now.clear()
+	_fade_target.clear()
+	for l: OmniLight3D in _lava_glows + (_flames_below(set_piece_root) if set_piece_root != null else [] as Array[OmniLight3D]):
+		_torches.erase(l)
+	var old: Array[Node] = [level_root, set_piece_root, world.find_child("Mist", false, false)]
+	old.append_array(_lava_glows)
+	for n in old:
+		if n != null:
+			world.remove_child(n)        # its name is free for the next one
+			n.queue_free()
+	set_piece_root = null
+	_lava_glows.clear()
+	lava_lights = 0
 
 static func _phase(prof: Dictionary, key: String, t: int) -> int:
 	var now := Time.get_ticks_usec()
@@ -462,6 +521,7 @@ const HELL_LAVA_LIGHT_COLOR := Color(1.0, 0.16, 0.08)   # the blood-red sea
 const LAVA_LIGHT_ENERGY := 1.1   # 1.6 washed the rock around a stream in red, which the original leaves dark
 const LAVA_LIGHT_RANGE := 3.5
 var lava_lights := 0
+var _lava_glows: Array[OmniLight3D] = []
 func _add_lava_lights() -> void:
 	if _cells.size() < GRID * GRID:
 		return
@@ -488,6 +548,7 @@ func _add_lava_lights() -> void:
 		o.position = Vector3(c.x + 0.5, 0.45, c.y + 0.5)
 		world.add_child(o)
 		add_torch_light(o)
+		_lava_glows.append(o)
 		lava_lights += 1
 
 # One mist plane over the whole map; over void and unlit cells the light map darkens it to nothing.
@@ -698,6 +759,7 @@ func update_objects(objects: Array) -> void:
 	if _object_root == null:
 		return
 	var seen := {}
+	_buried.clear()
 	var spawns := 0
 	objects_waiting = false
 	for obj: Dictionary in objects:
@@ -718,6 +780,9 @@ func update_objects(objects: Array) -> void:
 				_door_objs[id] = d
 				_set_leaves(cell, float(state))
 			d["target"] = float(state)
+			continue
+		if _in_rock(cell):
+			_buried.append(id)
 			continue
 		seen[id] = true
 		if _props.has(id) and _props[id]["kind"] == kind:
@@ -757,6 +822,16 @@ func update_objects(objects: Array) -> void:
 	for id: int in _door_objs.keys():
 		if not seen.has(id):
 			_door_objs.erase(id)
+
+# Where the map has nothing yet but rock: a room behind a wall that a lever opens. The original leaves what is in it black on black.
+var _buried := PackedInt32Array()
+func _in_rock(cell: Vector2i) -> bool:
+	var i := cell.y * GRID + cell.x
+	if cell.x < 0 or cell.y < 0 or cell.x >= GRID or i >= _cells.size():
+		return false
+	var c: Dictionary = _cells[i]
+	return c.get("floor", &"void") == &"void" and String(c.get("nw", "")) == "" and String(c.get("ne", "")) == "" \
+		and not (bool(c.get("column", false)) or bool(c.get("cap", false)) or c.has("stair_part") or c.has("spiral") or c.has("stands"))
 
 # What breaks before our eyes flies apart, and what was full of fire bursts into it (plan item 116).
 func _break(type: int, kind: StringName, at: Vector3) -> void:
@@ -1010,6 +1085,7 @@ func drawn_object_ids() -> PackedInt32Array:
 		out.append(id)
 	for id: int in _door_objs:
 		out.append(id)
+	out.append_array(_buried)
 	return out
 
 # ---------------------------------------------------------------------------------------------------------
@@ -1182,6 +1258,16 @@ static func _set_fading(mi: MeshInstance3D, on: bool) -> void:
 # ---------------------------------------------------------------------------------------------------------
 # Hero, gamma, depth, lifetime
 
+## The cells whose wall hides nobody: a fence's rails with air between them, and in the Caves the gate in it.
+func see_through() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for i in _cells.size():
+		var c: Dictionary = _cells[i]
+		if c.has("rail") or (_level_theme == Kit.THEME_CAVES and (c.get("nw", &"") == &"door" or c.get("ne", &"") == &"door")):
+			out.append(Vector2i(i % GRID, i / GRID))
+	return out
+
+
 # Adds `node` as the hero, replacing the current one; the old hero is freed only if this layer created it.
 func set_hero_node(node: Node3D) -> void:
 	if node == hero:
@@ -1195,11 +1281,23 @@ func set_hero_node(node: Node3D) -> void:
 	_owns_hero = false
 	if node != null and world != null:
 		world.add_child(node)
+		_apply_xray(node)
+		_hero_covered = true
+
+## Whether a wall may hide the hero. His shape reads the picture's depth, which costs a phone something: only then he has it.
+func set_hero_covered(on: bool) -> void:
+	if on == _hero_covered:
+		return
+	_hero_covered = on
+	if hero != null and hero.has_method("set_xray_pass"):
+		hero.call("set_xray_pass", Silhouette.of(Silhouette.OWN, true) if on else null)
+
 
 func _apply_xray(body: Node) -> void:
-	var xr := ShaderMaterial.new()
-	xr.shader = XRAY_SHADER
-	xr.set_shader_parameter("xray_color", HERO_XRAY_COLOR)
+	var xr := Silhouette.of(Silhouette.OWN, true)
+	if body.has_method("set_xray_pass"):
+		body.call("set_xray_pass", xr)         # also covers parts built later (gear changes)
+		return
 	for mi in body.find_children("*", "MeshInstance3D", true, false):
 		var m: Material = (mi as MeshInstance3D).material_override
 		if m != null and m.next_pass == null:

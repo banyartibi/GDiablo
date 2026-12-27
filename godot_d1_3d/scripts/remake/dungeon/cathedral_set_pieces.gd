@@ -27,7 +27,8 @@ const TOMB := {"kind": &"tomb", "level": 3, "quest": 12, "path": "levels\\l1data
 # Catacombs quest rooms (spec 2026-12-13-remake-catacombs-design.md; QuestsData in quests.cpp, LoadQuestSetPieces in
 # drlg_l2.cpp): Valor (Q_BLOOD 9, level 5), the Chamber of Bone stairs (Q_SCHAMB 14, level 6), Halls of the Blind
 # (Q_BLIND 8, level 7). Their structure comes from the pieces like any room; these entries only add dressing.
-const VALOR := {"kind": &"valor", "level": 5, "quest": 9, "path": "levels\\l2data\\blood1.dun"}
+# Valor is laid shut ("shut") and changed to "path" stone by stone (quests.cpp DrawBlood(), OperatePedestal()): see two_states().
+const VALOR := {"kind": &"valor", "level": 5, "quest": 9, "path": "levels\\l2data\\blood1.dun", "shut": "levels\\l2data\\blood2.dun"}
 const BONE_STAIRS := {"kind": &"bone_stairs", "level": 6, "quest": 14, "path": "levels\\l2data\\bonestr2.dun"}
 const BLIND := {"kind": &"blind", "level": 7, "quest": 8, "path": "levels\\l2data\\blind1.dun"}
 # Hell (spec 2026-12-13-remake-hell-design.md): the room on level 15 where Lazarus' red portal opens
@@ -75,9 +76,10 @@ static func best_match(megatiles: PackedInt32Array, piece: Dictionary) -> Dictio
 	var tiles: PackedInt32Array = piece.get("tiles", PackedInt32Array())
 	if megatiles.size() < MEGA * MEGA or size.x <= 0 or size.y <= 0 or size.x > MEGA or size.y > MEGA or tiles.size() < size.x * size.y:
 		return best
+	var other: PackedInt32Array = piece.get("other", tiles)
 	var count := 0
-	for t in tiles:
-		if t != 0:
+	for k in tiles.size():
+		if tiles[k] != 0 or other[k] != 0:
 			count += 1
 	if count == 0:
 		return best
@@ -89,7 +91,11 @@ static func best_match(megatiles: PackedInt32Array, piece: Dictionary) -> Dictio
 			for j in size.y:
 				for i in size.x:
 					var want := tiles[j * size.x + i]
-					if want != 0 and megatiles[(oj + j) * MEGA + oi + i] == want:
+					var or_this := other[j * size.x + i]
+					if want == 0 and or_this == 0:
+						continue
+					var t := megatiles[(oj + j) * MEGA + oi + i]
+					if t == want or t == or_this or want == 0 or or_this == 0:   # 0 leaves what was there
 						hits += 1
 			if hits > best_hits:
 				second_hits = maxi(second_hits, best_hits)
@@ -99,6 +105,20 @@ static func best_match(megatiles: PackedInt32Array, piece: Dictionary) -> Dictio
 				second_hits = hits
 	best["second"] = float(maxi(second_hits, 0)) / float(count)
 	return best
+
+# A room the engine changes from one .dun to another of the same size, cell block by cell block: best_match() takes either's megatile, and
+# "part" (Rect2i, megatiles) is what lies below the last row that differs, so what is put there stays when the rest changes.
+static func two_states(open: Dictionary, shut: Dictionary) -> Dictionary:
+	var size: Vector2i = open.get("size", Vector2i.ZERO)
+	if size == Vector2i.ZERO or shut.get("size", Vector2i.ZERO) != size:
+		return open
+	var a: PackedInt32Array = open["tiles"]
+	var b: PackedInt32Array = shut["tiles"]
+	var first := 0
+	for k in a.size():
+		if a[k] != b[k]:
+			first = k / size.x + 1
+	return open.merged({"other": b, "part": Rect2i(0, first, size.x, size.y - first)})
 
 const AMBIGUITY := 0.05
 

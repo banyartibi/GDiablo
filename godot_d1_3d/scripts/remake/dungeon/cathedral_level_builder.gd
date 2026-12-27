@@ -365,6 +365,10 @@ static func _build_row(state: Dictionary, y: int) -> void:
 				var stones := Kit.build_rubble(cseed, int(c["rubble"]), at)
 				_merge_piece(stones, origin, chunk)
 				stones.free()
+			if c.has("bones") or c.has("inlay"):          # plan item 118, the Chamber of Bone's floor
+				var on_floor := Kit.build_bones(cseed, int(c["bones"])) if c.has("bones") else Kit.build_inlay(c["inlay"], cseed)
+				_merge_piece(on_floor, origin, chunk)
+				on_floor.free()
 		if profile:
 			t = _lap(prof, "floor", t)
 		# structure
@@ -378,7 +382,10 @@ static func _build_row(state: Dictionary, y: int) -> void:
 			var half := arcade_half(cells, tall_cells, bad, x, y, "nw" if e == 0 else "ne") if Kit.theme == Kit.THEME_CATHEDRAL else &""
 			match kind:
 				&"wall":
-					pieces.append(Kit.build_wall(edge, es, tall_cells.has(cell), c.get("wall_variant", half), cell))
+					var variant: StringName = c.get("wall_variant", half)
+					if variant == &"collapsed":
+						variant = _fallen(cells, x, y, e == 0)
+					pieces.append(Kit.build_wall(edge, es, tall_cells.has(cell), variant, cell))
 					xfs.append(Transform3D.IDENTITY)
 				&"wall_tall":
 					pieces.append(Kit.build_wall(edge, es, true, &"", cell))
@@ -392,9 +399,14 @@ static func _build_row(state: Dictionary, y: int) -> void:
 					xfs.append(Transform3D.IDENTITY)
 					counts["arches"] += 1
 				&"door":
-					pieces.append(Kit.build_door_frame(edge, es))
+					pieces.append(Terrain.build_gate_post(edge, es) if Kit.theme == Kit.THEME_CAVES else Kit.build_door_frame(edge, es))
 					xfs.append(Transform3D.IDENTITY)
 					door_edges.append(edge)
+			var third := int(c.get("arcade_nw" if e == 0 else "arcade_ne", -1))
+			if third >= 0:                                # plan item 118, the Catacombs' arches from column to column
+				pieces.append(Kit.build_arcade(edge, third, es))
+				xfs.append(Transform3D.IDENTITY)
+				counts["arches"] += 1 if third == 0 else 0
 		var spiral: StringName = c.get("spiral", &"")
 		if spiral != &"":
 			# Catacombs stairs (spec 2026-12-13): a spiral round the stairs' column, starting at the trigger side
@@ -442,7 +454,7 @@ static func _build_row(state: Dictionary, y: int) -> void:
 				t = _lap(prof, "struct_merge", t)
 		Kit.capture = false
 		for de in door_edges:
-			var leaf := Kit.build_door_leaf(de, cseed + 1299709 + de)
+			var leaf := Terrain.build_gate_leaf(de, cseed + 1299709 + de) if Kit.theme == Kit.THEME_CAVES else Kit.build_door_leaf(de, cseed + 1299709 + de)
 			leaf.position = Vector3(x, 0.0, y)
 			door_root.add_child(leaf)
 			if not doors.has(cell):
@@ -455,6 +467,15 @@ static func _build_row(state: Dictionary, y: int) -> void:
 			t = _lap(prof, "doors_other", t)
 	Kit.gory = false
 	Kit.capture = false
+
+# A wall that fell: with the fallen ones beside it, it is one hole (Kit.FALLEN).
+static func _fallen(cells: Array, x: int, y: int, nw: bool) -> StringName:
+	var ends := ""
+	for i in 2:
+		var o := _cell(cells, x + (0 if nw else i * 2 - 1), y + (i * 2 - 1 if nw else 0))
+		if o.get("wall_variant", &"") == &"collapsed" and _edge_kind(o, "nw" if nw else "ne") == &"wall":
+			ends += str(i)
+	return &"collapsed" if ends == "" else StringName("collapsed_" + ends)
 
 static func _lap(prof: Dictionary, key: String, t: int) -> int:
 	var now := Time.get_ticks_usec()

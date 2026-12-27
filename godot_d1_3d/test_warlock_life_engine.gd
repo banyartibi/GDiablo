@@ -30,11 +30,11 @@ func _in_the_game() -> void:
 	_check(bridge.get_player_held_life() == 14, "and the HUD reads it")
 	dev(PRETEND_BOUND, 0)
 	_check(_pair() == [76, 90], "let go: the place is back, the life is not %s" % [_pair()])
-	dev(HERO_LEVEL, 24)
-	_check(int(bridge.get_player_level()) == 24 and bridge.get_pact_state().get("limit") == 3, "level 24: three at once")
+	dev(HERO_LEVEL, 30)
+	_check(int(bridge.get_player_level()) == 30 and bridge.get_pact_state().get("limit") == 3, "level 30: three at once")
 	dev(PRETEND_BOUND, 3)
 	var full: int = bridge.get_pact_state()["full_max_life"]
-	_check(full == 90 + 23 * 2 and _pair()[1] == int(full * 0.55), "three hold 45%% of %d: %s" % [full, _pair()])
+	_check(full == 90 + 29 * 2 and _pair()[1] == int(full * 0.55), "three hold 45%% of %d: %s" % [full, _pair()])
 	_check(save_and_load() and _pair()[0] > 0 and _pair()[0] <= full, "saved and loaded alive %s" % [_pair()])
 
 

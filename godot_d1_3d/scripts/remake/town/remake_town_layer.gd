@@ -27,10 +27,8 @@ const RemakeEntranceGenerator = preload("res://scripts/remake/procgen/entrance_g
 const FxHost = preload("res://scripts/remake/fx/fx_host.gd")
 const ItemHost = preload("res://scripts/remake/items/item_host.gd")
 const RemakeGlow = preload("res://scripts/remake/remake_glow.gd")
-const XRAY_SHADER := preload("res://shaders/remake/remake_xray.gdshader")
+const Silhouette = preload("res://scripts/remake/silhouette.gd")
 const NAME_FONT := preload("res://assets/fonts/Cinzel.ttf")
-const NPC_XRAY_COLOR := Color(0.90, 0.80, 0.55, 0.42)
-const HERO_XRAY_COLOR := Color(0.85, 0.22, 0.18, 0.5)
 const DISPLAY_SHADER := preload("res://shaders/remake/remake_layer_display.gdshader")
 
 # Plan item 2: the town build is seconds of generator calls; in a live tree it is sliced into
@@ -420,9 +418,9 @@ func set_hero_node(c: Node3D) -> void:
 	if hero.get_parent() != world:
 		world.add_child(hero)
 	if hero.has_method("set_xray_pass"):
-		hero.call("set_xray_pass", _xray_material(HERO_XRAY_COLOR))   # also covers parts built later (gear changes)
+		hero.call("set_xray_pass", Silhouette.of(Silhouette.OWN))   # also covers parts built later (gear changes)
 	else:
-		apply_xray(hero, HERO_XRAY_COLOR)
+		apply_xray(hero, Silhouette.OWN)
 	if old != null and is_instance_valid(old):
 		hero.visible = old.visible
 		hero.transform = old.transform
@@ -473,14 +471,8 @@ func update(delta: float, cam2d_pos: Vector2, zoom: float, view_px: Vector2i, he
 		_apply_time(time01)
 
 # Silhouettes through walls: the x-ray pass on every material of a character (hero, townsfolk).
-func _xray_material(color: Color) -> ShaderMaterial:
-	var xr := ShaderMaterial.new()
-	xr.shader = XRAY_SHADER
-	xr.set_shader_parameter("xray_color", color)
-	return xr
-
 func apply_xray(body: Node, color: Color) -> void:
-	var xr := _xray_material(color)
+	var xr := Silhouette.of(color)
 	for mi in body.find_children("*", "MeshInstance3D", true, false):
 		var m: Material = (mi as MeshInstance3D).material_override
 		if m != null and m.next_pass == null:
@@ -559,7 +551,7 @@ func update_npcs(delta: float, npcs: Array) -> void:
 			body.name = "Remake_npc_%s_%d" % [key, id]
 			world.add_child(body)
 			npc_nodes[id] = body
-			apply_xray(body, NPC_XRAY_COLOR)
+			apply_xray(body, Silhouette.TOWNSFOLK)
 			_add_name(id, str(n.get("name", "")))
 		body.place(n.get("world", Vector3.ZERO), int(n.get("dir", 0)))
 		body.idle(_npc_time + float(id) * 0.37)   # out of step with each other

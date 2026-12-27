@@ -238,7 +238,7 @@ func _initialize() -> void:
 	test_way()
 	test_way_words()
 	test_danger()
-	test_worn_items()
+	await test_worn_items()
 	test_messages()
 	test_pad_hides()
 
@@ -451,10 +451,27 @@ func test_danger() -> void:
 
 
 func test_worn_items() -> void:
-	hud.model.durability_changed.emit([{"icon_idx": 0, "status": 1}, {"icon_idx": 2, "status": 2}])
-	_check(touch.status.worn == [["Shield", false], ["Armor", true]], "what is nearly worn out, and what is in greater need")
+	# plan item 118 ("what does the red word Weapon under the map mean?"): its picture and what is left of it, under the map
+	var worn = touch.status.worn
+	hud.model.durability_changed.emit([{"icon_idx": 0, "curs_id": 100, "status": 1, "durability": 5, "max_durability": 30}, {"icon_idx": 2, "curs_id": 101, "status": 2, "durability": 2, "max_durability": 60}])
+	var tiles: Array = worn.get_children().filter(func(t): return t.visible)
+	_check(worn.visible and tiles.size() == 2 and tiles.all(func(t): return t.picture.texture != null), "what is nearly worn out: its pictures")
+	_check(tiles.map(func(t): return t.left.text) == ["5", "2"] and tiles.map(func(t): return t.beats) == [false, true], "what is left, and only what is about to break beats")
+	touch.status.remove_child(worn)           # a container puts its tiles in order only where they can be seen
+	root.add_child(worn)
+	await process_frame
+	await process_frame
+	var map: Rect2 = touch.layout["map"]
+	var mm: float = touch.layout["mm"]
+	var places: Array = tiles.map(func(t): return t.get_global_rect())
+	_check(absf(places[1].end.x - map.end.x) < 1.0 and places[1].position.y > map.end.y and places[1].position.y < map.end.y + 2.0 * mm, "close under the map, at its right edge %s %s" % [places, map])
+	_check(places[0].end.x < places[1].position.x and places[0].position.y == places[1].position.y, "the other beside it, to the left")
+	_check(places.all(func(r): return absf(r.size.x - r.size.y) < 1.0 and r.size.x > 5.5 * mm and r.size.x < 7.0 * mm), "as large as the round buttons beside the map")
+	_check(tiles.all(func(t): return t.mouse_filter == Control.MOUSE_FILTER_IGNORE), "a finger goes through it")
 	hud.model.durability_changed.emit([])
-	_check(touch.status.worn.is_empty(), "mended")
+	_check(not worn.visible and worn.shown_count() == 0, "mended")
+	root.remove_child(worn)
+	touch.status.add_child(worn)
 
 
 func test_messages() -> void:

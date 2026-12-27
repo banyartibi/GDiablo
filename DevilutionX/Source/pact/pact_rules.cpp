@@ -115,7 +115,7 @@ std::pair<int, int> SerpentDamage(int vitality, int heroLevel, int spellLevel)
 
 int BindLimit(int heroLevel)
 {
-	return heroLevel >= 24 ? 3 : heroLevel >= 12 ? 2 : 1;
+	return heroLevel >= 30 ? 3 : heroLevel >= 15 ? 2 : 1;
 }
 
 int WeakLife(int monsterMaxLife, int vitality)

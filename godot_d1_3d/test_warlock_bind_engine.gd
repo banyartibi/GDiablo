@@ -12,7 +12,7 @@ func _init() -> void:
 	if part == "":
 		var first := new_folder()
 		var games := {}
-		for game in ["one goat", "what it does", "level 12", "stairs", "the end", "spared", "presses", "older save"]:
+		for game in ["one goat", "what it does", "level 15", "stairs", "the end", "spared", "presses", "older save"]:
 			var there: String = first + "_" + game.replace(" ", "_")
 			DirAccess.make_dir_absolute(there)
 			DirAccess.copy_absolute(first.path_join("diablo.ini"), there.path_join("diablo.ini"))
@@ -32,7 +32,7 @@ func _init() -> void:
 				_one_goat()
 			"what it does":
 				_what_it_does()
-			"level 12":
+			"level 15":
 				_two()
 			"stairs":
 				_stairs()
@@ -156,7 +156,7 @@ func _of_the_level(least: int) -> Array:    # not those clear_the_room() has jus
 
 
 func _two() -> void:
-	dev(HERO_LEVEL, 12)
+	dev(HERO_LEVEL, 15)
 	dev(GOD, 0)
 	var them := []
 	for id in _of_the_level(2):
@@ -167,7 +167,7 @@ func _two() -> void:
 		if bind(id):
 			them.append(id)
 	var sorted := func(list: Array) -> Array: return list.map(func(v): return int(v)).filter(func(v): return v >= 0)
-	_check(pact()["limit"] == 2 and pact()["bound"].size() == 2, "at level 12 two are his %s" % [pact()])
+	_check(pact()["limit"] == 2 and pact()["bound"].size() == 2, "at level 15 two are his %s" % [pact()])
 	var held := max_life()
 	_check(holds(40), "with his own demon they hold 40%% (%d)" % held)
 	for id in them:
@@ -260,7 +260,7 @@ func _the_end() -> void:
 	_check(hp(zombie) >= left, "it leaves the Zombie alone (%d, %d)" % [left, hp(zombie)])
 	clear_the_room()
 
-	dev(HERO_LEVEL, 24)
+	dev(HERO_LEVEL, 30)
 	OS.delay_msec(300)
 	var things: int = bridge.get_active_items().size()
 	xp = bridge.get_player_xp()
@@ -388,7 +388,7 @@ func _stays_his(what: String, how: Callable) -> void:
 
 ## "Load Game" in a running game: his life is the one of the save, whoever is bound now.
 func _older_save() -> void:
-	dev(HERO_LEVEL, 12)
+	dev(HERO_LEVEL, 15)
 	dev(GOD, 0)
 	var them := _of_the_level(2).slice(0, 2)
 	dev(HERO_LIFE, max_life() - 2)

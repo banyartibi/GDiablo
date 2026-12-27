@@ -2,6 +2,8 @@ extends SceneTree
 
 # Plan item 105, task 13: what the Warlock's spells look like in the Definitive Edition, their icons and his book. Engine-free.
 
+const Monsters = preload("res://scripts/remake/monster/monster_host.gd")
+const Store = preload("res://scripts/remake/figures/figure_store.gd")
 const Host = preload("res://scripts/remake/fx/fx_host.gd")
 const Fx = preload("res://scripts/remake/fx/missile_fx.gd")
 const Parts = preload("res://scripts/remake/fx/fx_parts.gd")
@@ -126,18 +128,17 @@ func _nothing_left() -> void:
 
 ## Demonic Fury: his demons glow as long as it lasts, and only his.
 func _rage() -> void:
-	var hosts := {}
-	for id in [0, 7, 9]:
-		hosts[id] = Node3D.new()
-		var body := MeshInstance3D.new()
-		body.name = "Body"
-		body.mesh = BoxMesh.new()
-		hosts[id].add_child(body)
-		root.add_child(hosts[id])
+	Store.data("zombie")                     # no waiting for the figure
+	var living := Monsters.new()
+	root.add_child(living)
+	living.focus = HERO
+	living.update(0.016, [0, 7, 9].map(func(id): return {"id": id, "type": 0, "world": HERO, "dir": 0, "action": "STAND", "anim_frame": 1, "is_visible": true}))
+	var hosts: Dictionary = living.figures
+	_check(hosts.size() == 3, "three figures stand there")
 	var marks := Marks.new()
 	marks.host_of = func(id: int) -> Node: return hosts.get(id)
 	var monsters := [0, 7, 9].map(func(id): return {"id": id, "type": 3, "is_alive": true})
-	var glows := func() -> Array: return [0, 7, 9].filter(func(id): return hosts[id].get_node("Body").material_overlay != null)
+	var glows := func() -> Array: return [0, 7, 9].filter(func(id): return hosts[id].body.mesh.material_overlay != null)
 	var state := {"bindable": [7], "bound": [9], "demon_id": 0, "fury": 0}
 	marks.update(state, monsters)
 	_check(glows.call() == [], "calm: nothing glows")
@@ -155,8 +156,7 @@ func _rage() -> void:
 	marks.update(state, monsters)
 	marks.update({}, monsters)
 	_check(glows.call() == [], "nor when the hero is gone")
-	for id in hosts:
-		hosts[id].free()
+	living.free()
 
 
 func _pictures() -> void:

@@ -462,6 +462,40 @@ static func add_woodwork(st: SurfaceTool, c: Dictionary, seed: int, last := fals
 		any = true
 	return any
 
+# A door of the Caves: a gate in a fence, after the original (plan item 118). Its post stands at the cell's far end, a little higher than
+# the fence's; the leaf hangs on it in the fence's line and opens away from the camera. Both as Kit.build_door_frame() / _leaf().
+const GATE_AT := 0.5          # the fence's line across the cell, as its posts have it
+const GATE_POST := 0.09
+static func build_gate_post(edge: int, seed: int) -> Node3D:
+	var rng := Kit.seeded_rng(seed, edge, 61)
+	var root := Node3D.new()
+	root.name = "CavesGatePost"
+	var st := Kit.new_st()
+	beam(st, Kit._p(edge, GATE_POST, 0.0, GATE_AT), Kit._p(edge, GATE_POST + rng.randf_range(-0.02, 0.02), 2.02, GATE_AT + rng.randf_range(-0.02, 0.02)), 0.17, 0.0)
+	Kit.add_part(root, "Post", st, Kit.wood_material(TIMBER))
+	return root
+
+static func build_gate_leaf(edge: int, seed: int) -> Node3D:
+	var rng := Kit.seeded_rng(seed, edge, 62)
+	var root := Node3D.new()
+	root.name = "CavesGateLeaf"
+	var hinge := Node3D.new()
+	hinge.name = "Hinge"
+	hinge.position = Kit._p(edge, GATE_POST + 0.09, 0.0, GATE_AT + 0.09)
+	hinge.set_meta("open_sign", 1.0 if edge == Kit.Edge.NE else -1.0)    # the other way than a door in a wall: to -depth
+	root.add_child(hinge)
+	var st := Kit.new_st()
+	const WIDE := 0.78
+	const TOP_RAIL := 1.56
+	for a: float in [0.05, WIDE - 0.045]:
+		beam(st, Kit._p(edge, a, 0.10, 0.0), Kit._p(edge, a, TOP_RAIL + (0.06 if a < 0.1 else 0.03), 0.0), 0.085)
+	for y: float in [0.24, 0.68, 1.12, TOP_RAIL]:
+		var tilt := rng.randf_range(-0.015, 0.015)
+		beam(st, Kit._p(edge, 0.02, y - tilt, 0.035), Kit._p(edge, WIDE, y + tilt, 0.035), 0.085)
+	beam(st, Kit._p(edge, 0.09, 0.28, -0.035), Kit._p(edge, WIDE - 0.08, TOP_RAIL - 0.04, -0.035), 0.06)       # the brace
+	Kit.add_part(hinge, "Rails", st, Kit.wood_material(TIMBER))
+	return root
+
 # ---- The Hive's tubes -------------------------------------------------------------------------------------------
 # Ribbed tubes climb the slope from the floor to the crest, in a tangle, with threads between them. A cell's side takes
 # one of a few bundles, made once: thousands of sides, and a tube is costly to work out.

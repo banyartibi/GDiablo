@@ -11,6 +11,7 @@
 
 #include "automap.h"
 #include "diablo.h"
+#include "engine/sight.hpp"
 #include "engine/load_file.hpp"
 #include "engine/points_in_rectangle_range.hpp"
 #include "player.h"
@@ -613,6 +614,24 @@ void ChangeVisionRadius(int id, int r)
 	vision.oldRadius = vision.radius;
 	vision.radius = r;
 	UpdateVision = true;
+}
+
+static int ZoomSight = 0;
+
+void SetZoomSight(int zoomAdds)
+{
+	ZoomSight = std::clamp(zoomAdds, 0, 5);
+}
+
+int SightOf(const Player &player)
+{
+	return &player == MyPlayer ? SightRadius(player._pLightRad, ZoomSight) : player._pLightRad;
+}
+
+void ShowSight(const Player &player)
+{
+	ChangeLightRadius(player.lightId, static_cast<uint8_t>(SightOf(player)));
+	ChangeVisionRadius(player.getId(), SightOf(player));
 }
 
 void ChangeVisionXY(int id, Point position)

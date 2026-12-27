@@ -11,6 +11,7 @@ extends Node3D
 const Figure = preload("res://scripts/remake/monster/monster_figure.gd")
 const Families = preload("res://scripts/remake/monster/monster_families.gd")
 const Poses = preload("res://scripts/remake/figures/figure_poses.gd")
+const Silhouette = preload("res://scripts/remake/silhouette.gd")
 const RemakeProjection = preload("res://scripts/remake/remake_projection.gd")
 
 ## Only monsters on the visible screen plus SCREEN_MARGIN on every side are built, posed and shown (plan item 67:
@@ -46,7 +47,8 @@ static func drawable(monster_type: int) -> bool:
 		return false
 	return not Families.family_of(monster_type).is_empty()
 
-## monsters: [{"id", "type", "name", "world" (Vector3), "dir", "action", "anim_frame", "mode", "is_visible", "dark"}], the engine's list this frame.
+## monsters: [{"id", "type", "name", "world" (Vector3), "dir", "action", "anim_frame", "mode", "is_visible", "dark", "covered", "own"}], the engine's
+## list this frame. covered: a wall may stand in front of it; own: it fights for the hero.
 func update(delta: float, monsters: Array) -> void:
 	_frame += 1
 	var seen := {}
@@ -74,8 +76,10 @@ func update(delta: float, monsters: Array) -> void:
 			figures[id] = f
 			_types[id] = t
 			_lod_delta[id] = 0.0
+			f.set_shape(_shape_of(m))
 			f.drive(delta, m)
 			continue
+		f.set_shape(_shape_of(m))
 		# LOD: past LOD_RADIUS, in a crowd, and for every figure while frames are shorter than HALF_RATE_DELTA (plan item 1), a
 		# figure poses on alternate frames (the engine animates at 20 fps; 144 fps poses at 72 Hz) and only moves on
 		# the others, so a walk stays smooth
@@ -92,6 +96,12 @@ func update(delta: float, monsters: Array) -> void:
 			figures.erase(id)
 			_types.erase(id)
 			_lod_delta.erase(id)
+
+# Its shape through the wall, only where the hero could see it.
+static func _shape_of(m: Dictionary) -> ShaderMaterial:
+	if not bool(m.get("covered", false)) or bool(m.get("dark", false)) or not bool(m.get("is_visible", true)):
+		return null
+	return Silhouette.of(Silhouette.OWN if bool(m.get("own", false)) else Silhouette.ENEMY, true)
 
 ## On the screen (plus SCREEN_MARGIN) when the layer gave a camera, else within VIEW_RADIUS of the hero.
 func in_view(w: Vector3, dist: float) -> bool:

@@ -272,7 +272,7 @@ func _gives_up() -> void:
 	for id in zombies:
 		set_life(id, 0)
 
-	dev(HERO_LEVEL, 12)
+	dev(HERO_LEVEL, 15)
 	clear_the_room()
 	var two := [_bind_one(FLESH_CLAN), _bind_one(FLESH_CLAN)]
 	_check(holds(30), "two of them hold 30%")

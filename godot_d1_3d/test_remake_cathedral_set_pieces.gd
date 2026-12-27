@@ -66,6 +66,22 @@ func _test_locate() -> void:
 	_check(SetPieces.locate(_grid_with(p, Vector2i(2, 2)), keep) == Vector2i(2, 2), "zero entries keep: only the non-zero ones count")
 	_check(SetPieces.cell_origin(Vector2i(5, 7)) == Vector2i(26, 30), "megatile (i, j) is cell (16 + 2i, 16 + 2j)")
 
+# Arkaine's Valor (plan item 118): the engine lays the room shut (blood2.dun) and changes it to the open one (blood1.dun) stone by stone. It
+# is found in every state, and dressed only where the two are the same, so that nothing jumps when it opens.
+func _test_two_states() -> void:
+	var open := {"size": Vector2i(3, 4), "tiles": PackedInt32Array([91, 92, 93, 80, 0, 81, 85, 88, 87, 70, 71, 72])}
+	var shut := {"size": Vector2i(3, 4), "tiles": PackedInt32Array([145, 145, 145, 143, 145, 143, 85, 88, 87, 70, 71, 72])}
+	var both := SetPieces.two_states(open, shut)
+	for state in 4:
+		var g := _grid_with(shut, Vector2i(5, 7))
+		if state > 0:                      # a part of it is open
+			for j in 2:
+				for i in state:
+					g[(7 + j) * 40 + 5 + i] = (open["tiles"] as PackedInt32Array)[j * 3 + i] if (open["tiles"] as PackedInt32Array)[j * 3 + i] != 0 else 3
+		_check(SetPieces.locate_fuzzy(g, both, 0.9) == Vector2i(5, 7), "two states: found with %d of 3 columns open" % state)
+	_check(both["part"] == Rect2i(0, 2, 3, 2), "two states: dressed below the rows that change (%s)" % [both["part"]])
+	_check(SetPieces.VALOR.has("shut"), "two states: Arkaine's Valor has both")
+
 func _test_quest_gate() -> void:
 	var active := [{"id": 6, "state": 2, "is_finished": false}, {"id": 12, "state": 2, "is_finished": true}]
 	_check(SetPieces.quest_active(active, 6) and not SetPieces.quest_active(active, 12) and not SetPieces.quest_active(active, 99), "a quest counts when listed, generated and not finished")
@@ -456,6 +472,7 @@ func _test_layer() -> void:
 func _init() -> void:
 	print("== test_remake_cathedral_set_pieces ==")
 	_test_locate()
+	_test_two_states()
 	_test_quest_gate()
 	_test_tall_cells()
 	_test_butcher()

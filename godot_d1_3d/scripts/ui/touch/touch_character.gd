@@ -46,6 +46,7 @@ func _on_demons(pact: Dictionary) -> void:
 		if alive:
 			demons.append_array([["Damage", "%d-%d" % [pact.get("demon_dmg_min", 0), pact.get("demon_dmg_max", 0)]],
 				["To hit", "%d%%" % pact.get("demon_to_hit", 0)], ["Armor", str(pact.get("demon_armor", 0))]])
+		demons.append(["Bound demons", "%d / %d" % [pact.get("bound_ones", []).size(), pact.get("limit", 0)]])
 		for one in pact.get("bound_ones", []):
 			demons.append([str(one["name"]), "%d / %d" % [one["hp"], one["max_hp"]]])
 	queue_redraw()

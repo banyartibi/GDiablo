@@ -53,7 +53,7 @@ HOST_TEST(pact_life_that_demons_hold)
 	CHECK(HeldLife(100 * 64, true, 0) == 10 * 64);
 	CHECK(HeldLife(100 * 64, true, 1) == 25 * 64);
 	CHECK(HeldLife(100 * 64, true, 3) == 55 * 64);
-	CHECK(BindLimit(1) == 1 && BindLimit(11) == 1 && BindLimit(12) == 2 && BindLimit(23) == 2 && BindLimit(24) == 3 && BindLimit(50) == 3);
+	CHECK(BindLimit(1) == 1 && BindLimit(14) == 1 && BindLimit(15) == 2 && BindLimit(29) == 2 && BindLimit(30) == 3 && BindLimit(50) == 3); // owner, 2026-12-27
 	CHECK(DemonStage(1) == 0 && DemonStage(14) == 0 && DemonStage(15) == 1 && DemonStage(29) == 1 && DemonStage(30) == 2);
 }
 

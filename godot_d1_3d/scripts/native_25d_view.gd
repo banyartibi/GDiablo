@@ -45,7 +45,6 @@ const RemakePieceStructure = preload("res://scripts/remake/dungeon/piece_structu
 const RemakeCathedralKit = preload("res://scripts/remake/dungeon/cathedral_kit.gd")
 const RemakeCathedralObjects = preload("res://scripts/remake/dungeon/cathedral_objects.gd")
 const RemakeSpriteDepthCutShader = preload("res://shaders/remake/remake_sprite_depth_cut.gdshader")
-const REMAKE_DUNGEON_SAME_BLOCKS := 0.7   # a grid change keeping this share of megatiles is the same level (a door opened)
 const REMAKE_DUNGEON_LIGHTS_INTERVAL := 1.0
 const REMAKE_DUNGEON_MIN_DECODED := 0.5       # fewer decoded non-empty blocks than this share: the til does not fit the level
 const REMAKE_DUNGEON_MAX_MISMATCH := 0.1      # more walkability mismatches than this share of the walkable cells: no crypt
@@ -55,11 +54,6 @@ var remake_til := PackedInt32Array()          # l1.til, parsed once per session
 var camera_look_offset := Vector2.ZERO   # free look away from the hero; only the capture scripts set it
 var remake_megatiles := PackedInt32Array()    # 40 x 40 megatile ids behind the live Cathedral layer
 var _remake_dungeon_level := -1               # the level the live layer was built for
-# Item 76: the wall fade mask handed to the Remake dungeon layer (the 2D wall rule below), recomputed only when the
-# engine's TransList or the layer changes
-var _remake_fade_mask := PackedByteArray()
-var _remake_fade_list := PackedByteArray()
-var _remake_fade_layer_id := 0
 var _remake_dungeon_grid_hash := 0
 var _remake_dungeon_failed_level := -1        # a failed build is not retried until the level changes
 var _remake_dungeon_missing_logged := -1
@@ -1043,6 +1037,8 @@ func _process(delta: float):
 				update_lighting_and_transparency(inline_light, inline_solid, inline_pos)
 				print("[Native 2.5D View] Late-arriving Cathedral special archways rebuilt")
 
+	_watch_map(delta)
+
 	time_accum += delta
 
 	if fog_layer and fog_layer.visible and fog_material and camera:
@@ -1391,6 +1387,8 @@ func rebuild_dungeon_tiles():
 
 	last_dungeon_hash = hash(grid)
 	last_special_hash = hash(special_grid) if special_grid.size() >= 112 * 112 else 0
+	_map_seen = grid
+	_cover_map = PackedByteArray()
 	if _has_current_level and diablo_bridge:
 		last_level_idx = diablo_bridge.get_current_level()
 	print("[Native 2.5D View] Rebuilt %d dungeon tiles and %d special archways/column tops" % [count, special_count])
@@ -1630,30 +1628,13 @@ static func _read_forced_class() -> int:
 
 # --- Remake Cathedral layer (scripts/remake/dungeon/remake_dungeon_layer.gd) ---
 
-# The cells whose walls fade, by the same rule as the 2D walls (_update_tiles): a piece the engine flags Transparent
-# whose room (dTransVal) is in the engine's TransList, i.e. a room the hero sees. get_dungeon_trans_mask() alone is the
-# static piece flag, the same all level long (item 76, 2026-12-15). Without the room data it falls back to that flag.
-func _remake_wall_fade_mask() -> PackedByteArray:
-	if not _has_trans_mask:
-		return PackedByteArray()
-	if not (_has_trans_grid and _has_trans_list):
-		return diablo_bridge.get_dungeon_trans_mask()
-	var tl: PackedByteArray = diablo_bridge.get_trans_list()
-	var lid := remake_dungeon_layer.get_instance_id() if _remake_dungeon_layer_live() else 0
-	if tl == _remake_fade_list and lid == _remake_fade_layer_id and _remake_fade_mask.size() == 112 * 112:
-		return _remake_fade_mask
-	_remake_fade_list = tl
-	_remake_fade_layer_id = lid
-	var mask: PackedByteArray = diablo_bridge.get_dungeon_trans_mask()
-	var grid: PackedByteArray = diablo_bridge.get_dungeon_trans_grid()
-	if mask.size() < 112 * 112 or grid.size() < 112 * 112 or tl.size() < 256:
-		_remake_fade_mask = mask
-		return mask
-	for i in 112 * 112:
-		if mask[i] != 0 and (grid[i] == 0 or tl[grid[i]] == 0):
-			mask[i] = 0
-	_remake_fade_mask = mask
-	return mask
+static var _no_cover := RemakeSilhouette.cover_of(PackedByteArray(), {})
+var _cover_map := PackedByteArray()          # the cells where a wall stands (silhouette.gd); empty: to be asked again
+func _cover() -> PackedByteArray:
+	if _cover_map.is_empty() and _step_solidity_grid.size() >= 112 * 112:
+		_cover_map = RemakeSilhouette.cover_of(_step_solidity_grid, remake_dungeon_layer.walls, remake_dungeon_layer.see_through())
+		RemakeSilhouette.walls_are(_cover_map)
+	return _cover_map if not _cover_map.is_empty() else _no_cover
 
 func _remake_dungeon_layer_live() -> bool:
 	return remake_dungeon_layer != null and is_instance_valid(remake_dungeon_layer)
@@ -1697,14 +1678,13 @@ func _sync_remake_dungeon_layer(grid: PackedInt32Array, solidity: PackedByteArra
 			blocked[k] = 1
 		else:
 			walkable += 1
-	if _remake_dungeon_layer_live() and level == _remake_dungeon_level:
+	var again := _remake_dungeon_layer_live() and level == _remake_dungeon_level and remake_same_dungeon(_remake_built_grid, grid)
+	if again:
 		if h == _remake_dungeon_grid_hash:
 			return
 		var decoded := RemakeCathedralReader.decode_megatiles(grid, remake_til, remake_megatiles)
-		if _remake_same_share(remake_megatiles, decoded) >= REMAKE_DUNGEON_SAME_BLOCKS:
-			# A door leaves the walkability mismatches where they were; a lever (ObjChangeMap in a quest set level)
-			# moves walls and does not. Over the build gate: rebuild once (the build below gates again and falls
-			# back to Legacy tiles if it still fails).
+		var doors := remake_door_cells(diablo_bridge.get_active_objects() if diablo_bridge.has_method("get_active_objects") else [])
+		if not remake_map_changed(_remake_built_grid, grid, doors):
 			var fresh_cells := RemakeCathedralReader.cell_structure(decoded)
 			var new_mismatches := RemakeCathedralLevelBuilder.verify_walkability(fresh_cells, blocked).size()
 			# Plan item 47: a door opening keeps its door edge (the opened rows are doors too), so a door edge the
@@ -1716,7 +1696,9 @@ func _sync_remake_dungeon_layer(grid: PackedInt32Array, solidity: PackedByteArra
 				remake_megatiles = decoded
 				_remake_dungeon_grid_hash = h
 				return
-	_dispose_remake_dungeon_layer()
+			again = false
+	if not again:
+		_dispose_remake_dungeon_layer()
 	if remake_til.is_empty() and diablo_bridge != null and diablo_bridge.has_method("get_asset_bytes"):
 		remake_til = RemakeCathedralReader.parse_til(diablo_bridge.get_asset_bytes("levels\\l1data\\l1.til"))
 	if remake_til.is_empty():
@@ -1734,6 +1716,7 @@ func _sync_remake_dungeon_layer(grid: PackedInt32Array, solidity: PackedByteArra
 				if remake_megatiles[j * 40 + i] != 0:
 					decoded_blocks += 1
 	if used == 0 or float(decoded_blocks) < REMAKE_DUNGEON_MIN_DECODED * float(used):
+		_dispose_remake_dungeon_layer()
 		_remake_dungeon_failed_level = level
 		remake_megatiles = PackedInt32Array()
 		print("[Remake] Cathedral layer failed: only %d of %d blocks decode to a megatile" % [decoded_blocks, used])
@@ -1759,19 +1742,15 @@ func _sync_remake_dungeon_layer(grid: PackedInt32Array, solidity: PackedByteArra
 	var pre_mismatches := RemakeCathedralLevelBuilder.verify_walkability(cells, blocked).size()
 	if float(pre_mismatches) > REMAKE_DUNGEON_MAX_MISMATCH * float(walkable):
 		print("[Remake] Cathedral layer failed: %d walkability mismatches over %d walkable cells" % [pre_mismatches, walkable])
+		_dispose_remake_dungeon_layer()
 		_remake_dungeon_failed_level = level
 		remake_megatiles = PackedInt32Array()
 		return
-	var layer := RemakeDungeonLayer.new()
-	layer.build_finished.connect(_on_remake_dungeon_layer_built)
-	if remake_loading_hold:
-		layer.budget_us = REMAKE_HOLD_BUDGET_US   # plan item 60: the Loading screen covers the build
-	add_child(layer)
-	layer.build({
-		"look": _remake_level_look(RemakeCathedralKit.THEME_CATHEDRAL, cells, grid),
+	_show_remake_level(again, level, grid, {
+		"look": _remake_built_look if again else _remake_level_look(RemakeCathedralKit.THEME_CATHEDRAL, cells, grid),
 		"cells": cells,
 		"solidity": blocked,
-		"seed": level * 7919 + rng_seed,
+		"seed": _remake_built_seed if again else level * 7919 + rng_seed,
 		"objects": [],
 		"lights": lights,
 		# match_all (plan item 44): the quest list omits quests the player has not met yet, so the tile match decides
@@ -1779,12 +1758,7 @@ func _sync_remake_dungeon_layer(grid: PackedInt32Array, solidity: PackedByteArra
 		"blocked": blocked,
 		"tall_cells": RemakeCathedralSetPieces.tall_cells(grid),
 		"pieces": grid,
-	}, Vector2i(get_viewport().get_visible_rect().size))
-	layer.set_palette_gamma(palette_gamma)
-	remake_dungeon_layer = layer
-	_remake_dungeon_level = level
-	_remake_dungeon_grid_hash = h
-	_remake_dungeon_lights_clock = 0.0
+	})
 
 # --- Remake bands built from the player's own piece data (spec 2026-12-13-remake-catacombs-design.md) ---
 
@@ -1800,8 +1774,9 @@ var _remake_piece_til := {}       # theme -> PackedInt32Array (the megatile tabl
 var _remake_piece_heights := {}   # theme -> PackedByteArray (RemakePieceStructure.parse_min), read once per session
 var _remake_piece_sol := {}       # theme -> PackedByteArray
 
-# Door objects whose leaf hangs on the nw (x-min) edge of their cell; the rest of the door types hang on ne.
-const REMAKE_NW_DOOR_TYPES := [42, 74, 105]   # OBJ_L2LDOOR, OBJ_L3LDOOR; the R doors (43, 75) are ne
+# Door objects whose leaf hangs on the nw (x-min) edge of their cell, so along z; the rest of the door types run along x (ne). The Caves'
+# are the other way round than their names say: the left one stands in a fence along x (drlg_l3.cpp AddFenceDoors()).
+const REMAKE_NW_DOOR_TYPES := [42, 75, 105]   # OBJ_L2LDOOR, OBJ_L3RDOOR, OBJ_L5LDOOR
 
 # The quest rooms of a piece-data level: decode the grid's megatiles with the theme's .til (read once, never stored)
 # and look for the level's set pieces as the Cathedral does.
@@ -1822,11 +1797,15 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		_remake_dungeon_failed_level = -1
 	else:
 		return
-	# Same level: doors and levers change pieces; the engine objects drive the door leaves, so the layer stays.
-	if _remake_dungeon_layer_live() and level == _remake_dungeon_level:
+	var objects: Array = diablo_bridge.get_active_objects() if diablo_bridge != null and diablo_bridge.has_method("get_active_objects") else []
+	var door_cells := remake_door_cells(objects)
+	# Same level: the engine objects drive the door leaves, so the layer stays when only a door's pieces changed.
+	var again := _remake_dungeon_layer_live() and level == _remake_dungeon_level and remake_same_dungeon(_remake_built_grid, grid)
+	if again and not remake_map_changed(_remake_built_grid, grid, door_cells):
 		_remake_dungeon_grid_hash = hash(grid)
 		return
-	_dispose_remake_dungeon_layer()
+	if not again:
+		_dispose_remake_dungeon_layer()
 	if not _remake_piece_heights.has(theme) and diablo_bridge != null and diablo_bridge.has_method("get_asset_bytes"):
 		var spec: Array = REMAKE_PIECE_DATA[theme]
 		_remake_piece_heights[theme] = RemakePieceStructure.parse_min(diablo_bridge.get_asset_bytes(spec[0]), int(spec[2]))
@@ -1881,7 +1860,7 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		(&"water" if theme == RemakeCathedralKit.THEME_CAVES and _remake_set_level() == SL_POISONWATER   # Poisoned Water's pool
 			else &"lava" if theme in [RemakeCathedralKit.THEME_CAVES, RemakeCathedralKit.THEME_HELL, RemakeCathedralKit.THEME_CRYPT]
 			else &"water" if theme == RemakeCathedralKit.THEME_HIVE else &""),
-		theme == RemakeCathedralKit.THEME_HELL, theme == RemakeCathedralKit.THEME_CRYPT, RemakePieceStructure.THINGS.get(theme, {}))
+		theme == RemakeCathedralKit.THEME_HELL, theme == RemakeCathedralKit.THEME_CRYPT, RemakePieceStructure.THINGS.get(theme, {}), door_cells)
 	for col: Vector2i in spirals:
 		var d: Dictionary = cells[col.y * 112 + col.x]
 		d["nw"] = &""
@@ -1893,17 +1872,13 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		d["spiral_start"] = PI * 0.5   # the trigger is at +y (world +z) of the column
 	RemakePieceDressing.dress(cells, grid, theme)
 	RemakeStairsKit.mark(cells, stair_sets)
-	# doors: the engine's door objects say which cell and edge
-	var objects: Array = diablo_bridge.get_active_objects() if diablo_bridge.has_method("get_active_objects") else []
-	var door_cells := remake_door_cells(objects)
-	for c: Vector2i in door_cells:
-		(cells[c.y * 112 + c.x] as Dictionary)[door_cells[c]] = &"door"
 	# item 92: the solid rock of the Caves and the Hive is one surface, not walls
 	if RemakeCavesTerrain.has_terrain(theme):
 		RemakeCavesTerrain.mark(cells, blocked, RemakeCathedralReader.decode_megatiles(grid, _remake_piece_til.get(theme, PackedInt32Array())), theme)
 	var mism := RemakeCathedralLevelBuilder.verify_walkability(cells, blocked).size()
 	if float(mism) > REMAKE_DUNGEON_MAX_MISMATCH * float(walkable):
 		print("[Remake] %s layer failed: %d walkability mismatches over %d walkable cells" % [theme, mism, walkable])
+		_dispose_remake_dungeon_layer()
 		_remake_dungeon_failed_level = level
 		return
 	var rng_seed := int(diablo_bridge.get_rng_seed()) if diablo_bridge.has_method("get_rng_seed") else 0
@@ -1915,33 +1890,84 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		if df != null:
 			df.store_var({"theme": theme, "level": level, "cells": cells, "solidity": blocked, "seed": level * 7919 + rng_seed})
 			df.close()
-	RemakeCathedralKit.water_clean = -1.0
-	var layer := RemakeDungeonLayer.new()
-	layer.build_finished.connect(_on_remake_dungeon_layer_built)
-	if remake_loading_hold:
-		layer.budget_us = REMAKE_HOLD_BUDGET_US   # plan item 60: the Loading screen covers the build
-	add_child(layer)
-	layer.build({
+	if not again:
+		RemakeCathedralKit.water_clean = -1.0
+	_show_remake_level(again, level, grid, {
 		"theme": theme,
-		"look": _remake_level_look(theme, cells, grid),
+		"look": _remake_built_look if again else _remake_level_look(theme, cells, grid),
 		"cells": cells,
 		"solidity": blocked,
-		"seed": level * 7919 + rng_seed,
+		"seed": _remake_built_seed if again else level * 7919 + rng_seed,
 		"objects": [],
 		"lights": diablo_bridge.get_active_lights() if _has_active_lights else [],
 		"set_pieces": _remake_piece_set_pieces(theme, level, grid),
 		"blocked": blocked,
 		"tall_cells": {},
 		"pieces": grid,
-	}, Vector2i(get_viewport().get_visible_rect().size))
-	layer.set_palette_gamma(palette_gamma)
-	remake_dungeon_layer = layer
-	_remake_dungeon_level = level
-	_remake_dungeon_grid_hash = hash(grid)
-	_remake_dungeon_lights_clock = 0.0
+	})
 	_remake_door_cells = door_cells
 	_remake_piece_grid = grid
 	_remake_piece_solidity = solidity
+
+# Plan item 118: a level that changes under the hero's feet (`again`) is built once more in the layer that is there, with the colours and the
+# seed it had: only what changed looks different.
+var _remake_built_grid := PackedInt32Array()
+var _remake_built_look := {}
+var _remake_built_seed := 0
+func _show_remake_level(again: bool, level: int, grid: PackedInt32Array, what: Dictionary) -> void:
+	if again:
+		print("[Remake] the map of level %d changed: rebuilding" % level)
+		remake_dungeon_layer.rebuild(what)
+	else:
+		var layer := RemakeDungeonLayer.new()
+		layer.build_finished.connect(_on_remake_dungeon_layer_built)
+		for built: Signal in [layer.build_finished, layer.rebuilt]:
+			built.connect(func(): _cover_map = PackedByteArray())        # its walls stand only now
+		if remake_loading_hold:
+			layer.budget_us = REMAKE_HOLD_BUDGET_US   # plan item 60: the Loading screen covers the build
+		add_child(layer)
+		layer.build(what, Vector2i(get_viewport().get_visible_rect().size))
+		layer.set_palette_gamma(palette_gamma)
+		remake_dungeon_layer = layer
+		_remake_dungeon_level = level
+		_remake_dungeon_lights_clock = 0.0
+	_remake_dungeon_grid_hash = hash(grid)
+	_remake_built_grid = grid
+	_remake_built_look = what["look"]
+	_remake_built_seed = what["seed"]
+
+# Whether it is still the dungeon the layer was built from, changed or not: another hero's level of the same number is laid out anew.
+const REMAKE_DUNGEON_SAME := 0.7
+static func remake_same_dungeon(before: PackedInt32Array, after: PackedInt32Array) -> bool:
+	if before.size() != after.size() or before.is_empty():
+		return false
+	var margin := before[0]            # round the level itself; the same everywhere
+	var used := 0
+	var same := 0
+	for i in after.size():
+		if before[i] != after[i]:
+			used += 1
+		elif after[i] != margin:
+			used += 1
+			same += 1
+	return same >= REMAKE_DUNGEON_SAME * used
+
+# Whether the level's pieces are others than those the layer was built from, away from the doors: a door that opens changes its own cell
+# and, in the Cathedral and the Crypt, the one beside it. A lever, a book or a quest changes whole rooms.
+static func remake_map_changed(before: PackedInt32Array, after: PackedInt32Array, doors: Dictionary) -> bool:
+	if before.size() != after.size() or before == after:
+		return false
+	for i in after.size():
+		if before[i] == after[i]:
+			continue
+		var c := Vector2i(i % 112, i / 112)
+		var by_door := false
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				by_door = by_door or doors.has(c + Vector2i(dx, dy))
+		if not by_door:
+			return true
+	return false
 
 # The door edges of the engine's door objects (cell -> &"nw" / &"ne"), as the piece bands build them.
 static func remake_door_cells(objects: Array) -> Dictionary:
@@ -2024,26 +2050,15 @@ func _remake_locate_set_pieces(level: int, quests: Variant = null, megatiles: Pa
 		quests = diablo_bridge.get_quests_info()
 	for sp: Dictionary in RemakeCathedralSetPieces.pieces_for(level, quests):
 		var dun := RemakeCathedralReader.parse_dun(diablo_bridge.get_asset_bytes(sp["path"]))
+		if sp.has("shut"):
+			dun = RemakeCathedralSetPieces.two_states(dun, RemakeCathedralReader.parse_dun(diablo_bridge.get_asset_bytes(sp["shut"])))
 		var best := RemakeCathedralSetPieces.best_match(megatiles, dun)
 		var at := RemakeCathedralSetPieces.resolve(best, REMAKE_SET_PIECE_FUZZY)
 		print("[Remake] set piece %s on level %d: %s (best match %.2f at %s, runner-up %.2f)" % [sp["kind"], level, "found at megatile %s" % str(at) if at.x >= 0 else "not found", float(best["share"]), str(best["origin"]), float(best["second"])])
 		if at.x >= 0:
-			out.append({"kind": sp["kind"], "origin": at, "size": dun["size"]})
+			var part: Rect2i = dun.get("part", Rect2i(Vector2i.ZERO, dun["size"]))
+			out.append({"kind": sp["kind"], "origin": at + part.position, "size": part.size})
 	return out
-
-# Share of the 2 x 2 blocks (ignoring blocks empty in both) that decode to the same megatile.
-func _remake_same_share(before: PackedInt32Array, after: PackedInt32Array) -> float:
-	if before.size() != after.size() or before.is_empty():
-		return 0.0
-	var used := 0
-	var same := 0
-	for k in before.size():
-		if before[k] == 0 and after[k] == 0:
-			continue
-		used += 1
-		if before[k] == after[k]:
-			same += 1
-	return 1.0 if used == 0 else float(same) / float(used)
 
 func _dispose_remake_dungeon_layer() -> void:
 	_last_game_tick = -1
@@ -2058,6 +2073,7 @@ func _dispose_remake_dungeon_layer() -> void:
 	_remake_door_rebuilt_level = -1   # any other teardown (level change, G, re-entry): late doors may rebuild once again
 	_remake_piece_grid = PackedInt32Array()
 	_remake_piece_solidity = PackedByteArray()
+	_remake_built_grid = PackedInt32Array()
 
 func _update_remake_dungeon_layer(delta: float, player_pos: Dictionary, light_grid: PackedByteArray = PackedByteArray()) -> void:
 	if not _remake_dungeon_layer_live():
@@ -2078,11 +2094,11 @@ func _update_remake_dungeon_layer(delta: float, player_pos: Dictionary, light_gr
 	hero["world"] = RemakeProjection.view2d_to_ground(player_node.position - Vector2(0.0, 16.0)) if player_node else Vector3.ZERO
 	var z: float = camera.zoom.x if camera else 1.0
 	var cam_pos: Vector2 = camera.position if camera else Vector2.ZERO
-	var trans_mask := _remake_wall_fade_mask()
 	var lg := light_grid
 	if lg.is_empty() and _has_light_grid:
 		lg = diablo_bridge.get_dungeon_light_grid()
-	remake_dungeon_layer.update(delta, cam_pos, z, Vector2i(get_viewport().get_visible_rect().size), hero, lg, trans_mask)
+	remake_dungeon_layer.update(delta, cam_pos, z, Vector2i(get_viewport().get_visible_rect().size), hero, lg, PackedByteArray())
+	remake_dungeon_layer.set_hero_covered(RemakeSilhouette.may_hide(Vector2i(floori(hero["world"].x), floori(hero["world"].z)), _cover()))
 	if remake_loading_hold and not remake_dungeon_layer.rehearsed:
 		_rehearse()
 	if RemakeCathedralKit.theme == RemakeCathedralKit.THEME_CAVES and _remake_set_level() == SL_POISONWATER:
@@ -2516,6 +2532,7 @@ func _monsters_near(delta: float) -> Array:
 		return diablo_bridge.get_active_monsters_data()
 	return diablo_bridge.get_active_monsters_data(_near_rect())
 
+const MT_GOLEM := 109            # the engine's _monster_id
 var _monsters_in_3d := {}        # id -> true: those the layer drew in the last frame
 
 # The rings under a Warlock's demons (plan item 105).
@@ -2539,6 +2556,7 @@ func update_monsters(delta: float, light_grid: PackedByteArray):
 	# so their figures fade instead of popping.
 	var remake_monsters: Array = []
 	if remake_dungeon:
+		var own: Array = _pact_state.get("bound", []) + [_pact_state.get("demon_id", -1)]
 		for m in monsters:
 			if int(m.get("id", -1)) < 0 or not bool(m.get("is_alive", true)):
 				continue
@@ -2551,6 +2569,8 @@ func update_monsters(delta: float, light_grid: PackedByteArray):
 			var cell := clampi(int(m.get("pos_y", 0.0)), 0, 111) * 112 + clampi(int(m.get("pos_x", 0.0)), 0, 111)
 			m["world"] = w     # the rest the host reads is the bridge's: type, dir, action, anim_frame, is_visible, mode, name
 			m["dark"] = light_grid.size() >= 112 * 112 and light_grid[cell] >= 15
+			m["covered"] = RemakeSilhouette.may_hide(Vector2i(cell % 112, cell / 112), _cover())
+			m["own"] = int(m.get("type", -1)) == MT_GOLEM or own.has(int(m["id"]))
 			remake_monsters.append(m)
 		remake_dungeon_layer.update_monsters(delta, remake_monsters)
 	# Plan item 88: a monster drawn in 3D, or one off the screen, only keeps its place here; its picture, light and
@@ -2781,6 +2801,35 @@ func update_torches(light_grid: PackedByteArray, player_pos: Dictionary):
 # Real-time Door & Interactive Tile Synchronization (Opens/Closes doors smoothly on screen)
 # spec_grid: the special grid of this frame, when the caller already fetched it (update_objects() fetches it once
 # per frame for all doors; it was fetched here per call, five calls per door per frame: T-6).
+# The engine's map as this view last saw it. A lever, a book or a quest changes it while the hero stands there, and nothing says so: until
+# 0.2.4 the rooms that Arkaine's three stones open stayed shut in both looks until the look was changed (plan item 118). Doors near the
+# hero are followed at once by update_objects(); here they only bring their cells up to date.
+const MAP_WATCH_S := 0.5
+var _map_seen := PackedInt32Array()
+var _map_clock := 0.0
+
+func _watch_map(delta: float) -> void:
+	_map_clock += delta
+	if _map_clock < MAP_WATCH_S or not _has_dungeon_grid or pending_dungeon_rebuild or pending_secondary_rebuild:
+		return
+	_map_clock = 0.0
+	var grid: PackedInt32Array = diablo_bridge.get_dungeon_grid()
+	if grid.size() < 112 * 112 or grid.size() != _map_seen.size() or grid == _map_seen:
+		return
+	var before := _map_seen
+	_map_seen = grid
+	last_dungeon_hash = hash(grid)
+	_cover_map = PackedByteArray()
+	var special: PackedInt32Array = diablo_bridge.get_dungeon_special_grid() if _has_special_grid else PackedInt32Array()
+	for i in grid.size():
+		if before[i] != grid[i]:
+			_sync_door_tile_if_changed(i % 112, i / 112, special)
+	var doors := remake_door_cells(diablo_bridge.get_active_objects() if _has_active_objects else [])
+	if _has_solidity_grid and remake_map_changed(before, grid, doors):
+		var solidity: PackedByteArray = diablo_bridge.get_dungeon_solidity_grid()
+		_sync_remake_layer(grid, solidity)
+		_sync_remake_dungeon_layer(grid, solidity)
+
 func _sync_door_tile_if_changed(x: int, y: int, spec_grid: PackedInt32Array = PackedInt32Array()):
 	if x < 0 or x >= 112 or y < 0 or y >= 112 or not diablo_bridge:
 		return

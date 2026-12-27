@@ -7,6 +7,7 @@ extends SceneTree
 const Host = preload("res://scripts/remake/monster/monster_host.gd")
 const Families = preload("res://scripts/remake/monster/monster_families.gd")
 const Store = preload("res://scripts/remake/figures/figure_store.gd")
+const Silhouette = preload("res://scripts/remake/silhouette.gd")
 
 var _failed := false
 
@@ -59,6 +60,29 @@ func _initialize() -> void:
 	h.update(0.016, [_m(1, 0, {"anim_frame": 7}), _m(2, 4), _m(4, 8)])
 	if h.figures[1]._frame != 7:
 		_fail("in the light it is posed at once")
+	# owner, 2026-12-27: the walls stay solid, and who stands behind one shows through it: an enemy red, the hero's own demons blue
+	var shape := func(id: int) -> Variant:
+		var o := h.figures[id].body.mesh.material_overlay as ShaderMaterial
+		return o.get_shader_parameter("xray_color") if o != null and o.shader == Silhouette.SHADER else null
+	h.update(0.016, [_m(1, 0, {"covered": true}), _m(2, 4, {"covered": true, "own": true}), _m(4, 8)])
+	if shape.call(1) != Silhouette.ENEMY or shape.call(2) != Silhouette.OWN or shape.call(4) != null:
+		_fail("behind a wall an enemy is red, his own blue, in the open nobody: %s" % str([shape.call(1), shape.call(2), shape.call(4)]))
+	if Silhouette.OWN.b <= Silhouette.OWN.r or Silhouette.ENEMY.r <= Silhouette.ENEMY.b:
+		_fail("the colours are blue and red")
+	h.update(0.016, [_m(1, 0, {"covered": true, "dark": true}), _m(2, 4, {"covered": true}), _m(4, 8, {"covered": true, "is_visible": false})])
+	if shape.call(1) != null or shape.call(4) != null or shape.call(2) != Silhouette.ENEMY:
+		_fail("what the hero cannot see is not given away, and one that is set free is an enemy")
+	var glow := ShaderMaterial.new()                # Demonic Fury's glow lies on the same body
+	h.figures[2].set_glow(glow)
+	var both := h.figures[2].body.mesh.material_overlay as ShaderMaterial
+	if both == null or both.shader != glow.shader or both.next_pass == null or (both.next_pass as ShaderMaterial).shader != Silhouette.SHADER:
+		_fail("in his fury he shows through a wall too")
+	h.update(0.016, [_m(1, 0), _m(2, 4), _m(4, 8)])
+	if h.figures[2].body.mesh.material_overlay != glow:
+		_fail("in the open only the glow is left")
+	h.figures[2].set_glow(null)
+	if h.figures[2].body.mesh.material_overlay != null:
+		_fail("and then nothing")
 	# owner, 2026-12-24 (41 frames a second in a crowd): a crowd poses 30 times a second, still more than the engine's 20,
 	# and moves in every frame; a few monsters pose in every frame
 	for few: bool in [true, false]:

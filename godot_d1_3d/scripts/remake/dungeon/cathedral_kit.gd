@@ -258,11 +258,6 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 			var ci := 1 + rng.randi() % maxi(n_courses - 1, 1)
 			var ca0 := rng.randf_range(0.08, 0.55)
 			cracks[ci] = [ca0, ca0 + rng.randf_range(0.22, 0.36), rng.randf_range(0.06, 0.10)]
-	elif variant == &"collapsed":   # plan item 114: the face fell out from the plinth up, widest in the middle; the cap holds
-		for ci in int(ceilf((body_top - PLINTH_HEIGHT) / COURSE_HEIGHT - 0.001)):
-			var wide: float = [0.58, 0.66, 0.44, 0.30][mini(ci, 3)] + rng.randf_range(-0.05, 0.05)
-			var from := clampf(0.5 - wide * 0.5 + rng.randf_range(-0.07, 0.07), 0.04, 0.96 - wide)
-			cracks[ci] = [from, from + wide, rng.randf_range(0.17, 0.22)]
 
 	_dress(DRESS_TRIM * Vector2(1.0, 0.92))
 	_prism(st, edge, 0.0, 1.0, 0.0, PLINTH_HEIGHT, 0.0, t + PLINTH_PROUD, 0.03)
@@ -270,6 +265,9 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 	var y0 := PLINTH_HEIGHT
 	var k := 0
 	var plain_courses: Array[Vector2] = []
+	if variant in FALLEN:
+		_fallen_face(root, st, edge, rng, body_top, t, "0" in String(variant), "1" in String(variant), at.y if edge == Edge.NW else at.x)
+		y0 = body_top
 	while y0 < body_top - 0.001:
 		var y1 := minf(y0 + COURSE_HEIGHT, body_top)
 		if niche and y0 >= ny0 - 0.001 and y1 <= ntop + 0.001:
@@ -327,6 +325,48 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 	elif variant == &"sconce":
 		_add_sconce(root, edge, rng, t)
 	return root
+
+# Plan items 114, 118: the wall's face fell out, from the cap down to a slope of the earth behind it. The hole's sides are steps, a row of
+# stones each, and some of them stick out. The cap holds. Where the next cell's wall fell too (`on0`, `on1`: the one before this along the
+# edge, the one after it) it is one hole. `from`: the cell's place along the edge, so that the earth runs on.
+const FALLEN: Array[StringName] = [&"collapsed", &"collapsed_0", &"collapsed_1", &"collapsed_01"]
+const FALLEN_ROW := COURSE_HEIGHT / 3.0
+const FALLEN_BACK := 0.03
+static func _fallen_face(root: Node3D, st: SurfaceTool, edge: int, rng: RandomNumberGenerator, body_top: float, t: float, on0: bool, on1: bool, from: int) -> void:
+	var rows := int(ceilf((body_top - PLINTH_HEIGHT) / FALLEN_ROW - 0.001))
+	for side: Array in [[on0, 0.0, 1.0], [on1, 1.0, -1.0]]:
+		if side[0]:
+			continue
+		var at := rng.randf_range(0.10, 0.20)
+		for i in rows:                               # from the top down: the hole gets narrower
+			var y1 := body_top - FALLEN_ROW * i
+			var y0 := maxf(y1 - FALLEN_ROW, PLINTH_HEIGHT)
+			at = clampf(at + rng.randf_range(-0.06, 0.09), 0.05, 0.18 + 0.24 * float(i) / float(rows))
+			var a: float = side[1] + at * side[2]
+			_prism(st, edge, minf(side[1], a), maxf(side[1], a), y0, y1, 0.0, t, COURSE_BEVEL)
+			if rng.randf() < 0.6:                    # a stone of the wall's inside, a little out of its row
+				var b: float = a + rng.randf_range(0.05, 0.13) * side[2]
+				_box(st, edge, minf(a, b), maxf(a, b), y0 + 0.01, y1 - rng.randf_range(0.01, 0.04), FALLEN_BACK, t - rng.randf_range(0.03, 0.14), 0.02)
+	_prism(st, edge, 0.0, 1.0, PLINTH_HEIGHT, body_top, 0.0, FALLEN_BACK, 0.0)
+	var earth := new_st()
+	var lie := func(i: int, k: int) -> Vector3:      # the slope: 8 steps along, 4 from the back to the wall's foot
+		var u := float(i) / 8.0
+		var far := 1.0 - float(k) / 4.0
+		var w := (from + u) * 5.0
+		var rough := 0.13 * sin(w * 1.7 + k * 2.1) + 0.09 * sin(w * 3.9 + k * 4.7)
+		return _p(edge, u, maxf(PLINTH_HEIGHT + 0.72 * pow(far, 1.2) + rough * (0.4 + far), PLINTH_HEIGHT * 0.5), lerpf(t + 0.03, FALLEN_BACK, far))
+	for i in 8:
+		for k in 4:
+			for tri: Array in [[lie.call(i, k), lie.call(i + 1, k), lie.call(i + 1, k + 1)], [lie.call(i, k), lie.call(i + 1, k + 1), lie.call(i, k + 1)]]:
+				var n: Vector3 = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized()
+				RemakeMeshKit.add_polygon(earth, PackedVector3Array(tri), n if n.y > 0.0 else -n)
+	add_part(root, "Earth", earth, cached_material("kit_earth" + look_key(&"wall"), SH_PROP, with_look({"base_color": Color(0.29, 0.225, 0.19), "roughness": 1.0, "mottle": 0.75}, &"wall")))
+	var loose := new_st()                            # stones that stayed on it
+	for i in 7:
+		var on: Vector3 = lie.call(rng.randi_range(1, 7), rng.randi_range(1, 3))
+		var r := rng.randf_range(0.05, 0.10)
+		_stone(loose, Transform3D(Basis.from_euler(Vector3(rng.randf_range(-0.6, 0.6), rng.randf() * TAU, rng.randf_range(-0.6, 0.6))), on), Vector3(r, r * 0.7, r * 0.8))
+	add_part(root, "Loose", loose, _debris_material())
 
 # Item 92, after the original: the Cathedral's walls carry a row of blind round arches, one to a megatile (two cells),
 # between piers with a capital. This is one half; `mirrored` turns it into the other. Its archways are the same arch cut
@@ -499,7 +539,7 @@ static func build_corner(seed: int) -> Node3D:
 # Clustered Gothic column on the corner: four shafts round a core, moulded base, flared capital, abacus.
 static func build_column(seed: int) -> Node3D:
 	if theme == THEME_CATACOMBS:
-		return _squat_pier(seed)
+		return _squat_pier(seed, CATACOMBS_PILLAR_R, CATACOMBS_PILLAR_AT)
 	if theme == THEME_CAVES:
 		return _rock_pillar(seed)
 	if theme == THEME_HIVE:
@@ -573,6 +613,59 @@ static func build_arch(edge: int, seed: int) -> Node3D:
 			_box(st, edge, pa0 + 0.01, pa1 - 0.01, py0 + 0.012, py0 + COURSE_HEIGHT - 0.012, t - 0.04, t + 0.02, 0.02)
 	_dress()
 	add_part(root, "Stone", st, stone_material(BASE_BLOOD if rng.randf() < 0.75 else 0.5))
+	return root
+
+# Plan item 118, the Catacombs: a third (`part` 0 to 2) of the arch from a column to the next column or wall, three cells on
+# (piece_structure.gd ARCADES). One flat round arch over all three, its ends inside what it springs from; one walks under it.
+const ARCADE_FROM := -0.30         # where the opening begins: at the column before the first cell
+const ARCADE_TO := 2.94
+const ARCADE_FOOT := -0.66         # the stone goes on into that column
+const ARCADE_SPRINGS := 1.20
+const ARCADE_RISE := 0.80
+const ARCADE_SEGMENTS := 6         # in one cell
+static func build_arcade(edge: int, part: int, seed: int) -> Node3D:
+	var rng := seeded_rng(seed, edge, 45)
+	var root := Node3D.new()
+	root.name = "CatacombsArcade"
+	var st := new_st()
+	var t := WALL_THICKNESS
+	var top := WALL_HEIGHT - CORNICE_HEIGHT
+	var under := func(a: float) -> float:
+		var u := clampf((a - (ARCADE_FROM + ARCADE_TO) * 0.5) / ((ARCADE_TO - ARCADE_FROM) * 0.5), -1.0, 1.0)
+		return ARCADE_SPRINGS + ARCADE_RISE * sqrt(1.0 - u * u)
+	# the cuts along the arch: close together at its feet, where it is steep
+	var cuts := PackedFloat32Array()
+	for i in ARCADE_SEGMENTS + 1:
+		cuts.append(part + float(i) / float(ARCADE_SEGMENTS))
+	if part == 0:
+		cuts = PackedFloat32Array([ARCADE_FOOT, ARCADE_FROM, ARCADE_FROM + 0.04, ARCADE_FROM + 0.14]) + cuts
+	elif part == 2:
+		cuts.resize(cuts.size() - 1)
+		cuts.append_array([ARCADE_TO - 0.04, ARCADE_TO, 3.0])
+	for i in cuts.size() - 1:
+		var a := cuts[i] - part
+		var b := cuts[i + 1] - part
+		var ya: float = under.call(cuts[i])
+		var yb: float = under.call(cuts[i + 1])
+		var n := Vector2(yb - ya, a - b).normalized()
+		for face: Array in [[t, 1.0], [0.0, -1.0]]:
+			RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, a, ya, face[0]), _p(edge, b, yb, face[0]), _p(edge, b, top, face[0]), _p(edge, a, top, face[0])]), _p(edge, 0.0, 0.0, face[1]))
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, a, ya, 0.0), _p(edge, b, yb, 0.0), _p(edge, b, yb, t), _p(edge, a, ya, t)]), _p(edge, n.x, n.y, 0.0))
+		if cuts[i] < ARCADE_FROM or cuts[i + 1] > ARCADE_TO + 0.001:
+			continue
+		# the arch stones, a little proud of the face
+		var w := 0.15 * rng.randf_range(0.9, 1.1)
+		var d := t + rng.randf_range(0.025, 0.045)
+		var ring := [Vector2(a, ya), Vector2(b, yb), Vector2(b, yb) - n * w, Vector2(a, ya) - n * w]
+		RemakeMeshKit.add_polygon(st, PackedVector3Array(ring.map(func(v: Vector2) -> Vector3: return _p(edge, v.x, minf(v.y, top), d))), _p(edge, 0.0, 0.0, 1.0))
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, ring[3].x, minf(ring[3].y, top), t), _p(edge, ring[2].x, minf(ring[2].y, top), t),
+			_p(edge, ring[2].x, minf(ring[2].y, top), d), _p(edge, ring[3].x, minf(ring[3].y, top), d)]), _p(edge, -n.x, -n.y, 0.0))
+	_prism(st, edge, ARCADE_FOOT if part == 0 else 0.0, 1.0, top, WALL_HEIGHT, -0.02, t + CORNICE_PROUD, 0.03)
+	if part == 0:
+		_box(st, edge, ARCADE_FROM - 0.05, ARCADE_FROM + 0.07, ARCADE_SPRINGS - 0.13, ARCADE_SPRINGS + 0.01, -0.02, t + 0.05, 0.02)
+	elif part == 2:
+		_box(st, edge, 0.84, 1.0, ARCADE_SPRINGS - 0.13, ARCADE_SPRINGS + 0.01, -0.02, t + 0.05, 0.02)
+	add_part(root, "Stone", st, stone_material(BASE_BLOOD))
 	return root
 
 # Square-headed doorway: piers, lintel and a proud surround of alternating quoins with a keystone.
@@ -915,23 +1008,115 @@ static func build_rubble(seed: int, amount: int, walls: Array) -> Node3D:
 	var heap := not walls.is_empty() and amount >= 5
 	var k := 1.35 if theme == THEME_CATHEDRAL else 1.0   # its mist lies over the floor
 	_dress(DRESS_TRIM)
-	for i in 2 + amount * 2:
-		var big := i < amount * 0.7
+	for i in 2 + amount * (3 if heap else 2):
+		var big := i < amount * (1.7 if heap else 0.7)
 		var r := (rng.randf_range(0.055, 0.095) if big else rng.randf_range(0.022, 0.045)) * k
+		if heap and big:                          # what fell out of the wall is its stones
+			r = rng.randf_range(0.075, 0.125)
 		var p := Vector3(rng.randf_range(0.14, 0.86), r * 0.45, rng.randf_range(0.14, 0.86))
 		if heap:
-			var out := WALL_THICKNESS + 0.10 + 0.5 * rng.randf() * rng.randf()
+			var out := WALL_THICKNESS + 0.10 + 0.5 * rng.randf() * (rng.randf() if i % 3 > 0 else 1.0)
 			var edge: int = walls[i % walls.size()]
 			p = _p(edge, clampf(0.5 + rng.randfn(0.0, 0.20), 0.14, 0.86), 0.0, out)
 			p.y = r * 0.45 + maxf(0.0, 0.40 - (out - WALL_THICKNESS) * 1.15) * (rng.randf_range(0.3, 1.0) if big else rng.randf_range(0.0, 0.8)) * amount * 0.1
-			r *= 1.25 if big else 1.0
 		if big:
 			var b := Basis.from_euler(Vector3(rng.randf_range(-0.45, 0.45), rng.randf() * TAU, rng.randf_range(-0.45, 0.45)))
 			_stone(st, Transform3D(b, p), Vector3(r, r * rng.randf_range(0.5, 0.75), r * rng.randf_range(0.6, 0.9)))
 		else:
 			RemakeMeshKit.add_blob(st, p, Vector3(r, r * 0.6, r * rng.randf_range(0.7, 1.0)), rng, 0, 0.3)
 	_dress()
-	add_part(root, "Rubble", st, stone_material(BASE_BLOOD))
+	# the walls' stone has its courses drawn on it: on a stone this small they are only dirt
+	add_part(root, "Rubble", st, stone_material(BASE_BLOOD) if theme != THEME_CATACOMBS else _debris_material())
+	return root
+
+static func _debris_material() -> ShaderMaterial:
+	return cached_material("kit_debris" + look_key(&"wall"), SH_PROP, with_look({"base_color": Color(0.405, 0.375, 0.35), "roughness": 0.95, "mottle": 0.4}, &"wall"))
+
+# Plan item 118: a cell of the floor of bones in the Chamber of Bone, `amount` 1 to 10: long bones lying over each other, ribs, a skull.
+static func build_bones(seed: int, amount: int) -> Node3D:
+	var rng := seeded_rng(seed, 0, 43)
+	var root := Node3D.new()
+	root.name = "BoneFloor"
+	var st := new_st()
+	var dark := new_st()
+	var places := []                              # a place each in a grid of five, or a cell's bones make a heap in its middle
+	for i in 25:
+		places.append(i)
+	for i in amount * 2:
+		var pick: int = places.pop_at(rng.randi() % places.size())
+		var l := rng.randf_range(0.09, 0.18)
+		var r := l * rng.randf_range(0.10, 0.15)
+		var yaw := rng.randf() * TAU
+		var b := Basis.from_euler(Vector3(0.0, yaw, rng.randf_range(-0.16, 0.16)))
+		var p := Vector3((pick % 5 + rng.randf()) * 0.2, r + rng.randf() * 0.010 * amount, (pick / 5 + rng.randf()) * 0.2)
+		_stone(st, Transform3D(b, p), Vector3(l, r, r))
+		for e: float in [-1.0, 1.0]:
+			_stone(st, Transform3D(b, p + b.x * l * 0.92 * e), Vector3(r * 1.5, r * 1.3, r * 2.1))
+	for i in amount / 4:                          # half a rib cage's worth of ribs
+		var c := Vector3(rng.randf_range(0.15, 0.85), 0.0, rng.randf_range(0.15, 0.85))
+		var b := Basis(Vector3.UP, rng.randf() * TAU)
+		var r := rng.randf_range(0.09, 0.13)
+		var last := Vector3(-r, 0.01, 0.0)
+		for k in range(1, 5):
+			var next := Vector3(-cos(PI * 0.2 * k) * r, 0.01 + sin(PI * 0.2 * k) * r, 0.0)
+			var way := (next - last).normalized()
+			_stone(st, Transform3D(b * Basis(way, Vector3(-way.y, way.x, 0.0), Vector3(0, 0, 1)), c + b * ((last + next) * 0.5)), Vector3((next - last).length() * 0.6, 0.012, 0.018))
+			last = next
+	for i in 1 + int(rng.randf() * amount * 0.12):
+		var c := Vector3(rng.randf_range(0.1, 0.9), 0.075, rng.randf_range(0.1, 0.9))
+		var look := Basis(Vector3.UP, rng.randf_range(-0.9, 0.9) + PI * 0.25)     # its face to the player, more or less
+		RemakeMeshKit.add_blob(st, c, Vector3(0.075, 0.07, 0.08), rng, 1, 0.10)
+		RemakeMeshKit.add_blob(st, c + look * Vector3(0.0, -0.045, 0.045), Vector3(0.05, 0.03, 0.045), rng, 0, 0.1)
+		for e: float in [-1.0, 1.0]:
+			RemakeMeshKit.add_blob(dark, c + look * Vector3(e * 0.030, 0.006, 0.066), Vector3(0.022, 0.022, 0.014), rng, 0, 0.1)
+	add_part(root, "Bones", st, cached_material("kit_bone_floor", SH_PROP, {"base_color": Color(0.52, 0.50, 0.46), "roughness": 0.85, "mottle": 0.55}))
+	add_part(root, "Sockets", dark, _socket_material())
+	return root
+
+static func _bone_material() -> ShaderMaterial:
+	return cached_material("kit_bone", SH_PROP, {"base_color": BONE_COLOR, "roughness": 0.75, "mottle": 0.45})
+
+static func _socket_material() -> ShaderMaterial:
+	return cached_material("kit_socket", SH_PROP, {"base_color": Color(0.02, 0.015, 0.012), "roughness": 1.0})
+
+# Plan item 118: one cell (`at`, 0 to 3 each way) of the stone frame let into the Chamber of Bone's floor: a square four cells wide with
+# another in it. Its middle rows can repeat, so a frame can be longer.
+const INLAY_OUT := [0.06, 3.94]
+const INLAY_IN := [0.88, 3.30]
+const INLAY_WIDTH := 0.10
+const INLAY_HEIGHT := 0.035
+static func build_inlay(at: Vector2i, seed: int) -> Node3D:
+	var rng := seeded_rng(seed, 0, 44)
+	var root := Node3D.new()
+	root.name = "FloorInlay"
+	var st := new_st()
+	var stones := 0
+	var half := INLAY_WIDTH * 0.5
+	for sq: Array in [INLAY_OUT, INLAY_IN]:
+		for along in 2:                           # 0: the lines along x, 1: along y
+			var across := at.y if along == 0 else at.x
+			var from := at.x if along == 0 else at.y
+			for line: float in sq:
+				if int(line) != across:
+					continue
+				var a0 := maxf(sq[0] - half, from) - from
+				var a1 := minf(sq[1] + half, from + 1) - from
+				if a1 - a0 < 0.02:
+					continue
+				var mid := lerpf(a0, a1, rng.randf_range(0.4, 0.6))
+				for run: Vector2 in [Vector2(a0, mid), Vector2(mid, a1)]:      # two stones, a joint between them
+					var h := INLAY_HEIGHT - rng.randf() * 0.003
+					var c := Vector3((run.x + run.y) * 0.5, h * 0.5, line - across)
+					var s := Vector3(run.y - run.x - 0.008, h, INLAY_WIDTH)
+					if along == 1:
+						c = Vector3(c.z, c.y, c.x)
+						s = Vector3(s.z, s.y, s.x)
+					RemakeMeshKit.add_bevel_box(st, c, s, 0.012)
+					stones += 1
+	if stones == 0:                               # its middle
+		return root
+	add_part(root, "Inlay", st, cached_material("kit_inlay" + look_key(&"floor"), SH_PROP,
+		with_look({"base_color": Color(0.50, 0.49, 0.46), "roughness": 0.8, "mottle": 0.35}, &"floor")))
 	return root
 
 # A broken block: a box whose corners are all a little off, flat faces.
@@ -1528,6 +1713,8 @@ static func build_tusks(seed: int, big: bool) -> Node3D:
 # the wall reads as hung between columns and nothing of it overhangs.
 const BONE_COLUMN_R := 0.17
 static func build_wall_cap(seed: int) -> Node3D:
+	if theme == THEME_CATACOMBS:
+		return _squat_pier(seed)
 	if theme != THEME_HELL:
 		return build_column(seed)
 	return _bone_column(seed)
@@ -1647,22 +1834,24 @@ static func _hell_spikes(root: Node3D, edge: int, rng: RandomNumberGenerator, h:
 # Catacombs: a round drum column on the corner (owner 2026-12-13: the Catacombs' walls end in round columns, as in
 # the original), stacked drums on a round plinth with a drum capital a little proud of the wall top.
 const CATACOMBS_COLUMN_R := 0.30
-static func _squat_pier(seed: int) -> Node3D:
+# One that stands alone is thick, as in the original, and in its cell more than on the corner (plan item 118): arcades spring from it.
+const CATACOMBS_PILLAR_R := 0.46
+const CATACOMBS_PILLAR_AT := 0.32
+static func _squat_pier(seed: int, r := CATACOMBS_COLUMN_R, at := 0.0) -> Node3D:
 	var rng := seeded_rng(seed, 0, 12)
 	var h := WALL_HEIGHT
 	var root := Node3D.new()
 	root.name = "CatacombsColumn"
 	var st := new_st()
-	var r := CATACOMBS_COLUMN_R
-	RemakeMeshKit.add_cylinder(st, Vector3(0.0, 0.0, 0.0), r + 0.06, r + 0.07, 0.24, 18)            # plinth
+	RemakeMeshKit.add_cylinder(st, Vector3(at, 0.0, at), r + 0.06, r + 0.07, 0.24, 18)              # plinth
 	var y := 0.24
 	while y < h - 0.30:
 		var dh := minf(COURSE_HEIGHT * 0.5, h - 0.30 - y)
 		var dr := r - rng.randf_range(0.0, 0.025)                                                  # worn drums
-		RemakeMeshKit.add_cylinder(st, Vector3(0.0, y + 0.006, 0.0), dr, dr, dh - 0.012, 18)
+		RemakeMeshKit.add_cylinder(st, Vector3(at, y + 0.006, at), dr, dr, dh - 0.012, 18)
 		y += dh
-	RemakeMeshKit.add_cylinder(st, Vector3(0.0, h - 0.30, 0.0), r + 0.02, r + 0.07, 0.14, 18)      # capital
-	RemakeMeshKit.add_cylinder(st, Vector3(0.0, h - 0.16, 0.0), r + 0.08, r + 0.08, 0.20, 18)      # abacus drum
+	RemakeMeshKit.add_cylinder(st, Vector3(at, h - 0.30, at), r + 0.02, r + 0.07, 0.14, 18)        # capital
+	RemakeMeshKit.add_cylinder(st, Vector3(at, h - 0.16, at), r + 0.08, r + 0.08, 0.20, 18)        # abacus drum
 	add_part(root, "Stone", st, stone_material(BASE_BLOOD if rng.randf() < 0.8 else 0.4))
 	return root
 
@@ -1734,8 +1923,8 @@ static func _niche_remains(root: Node3D, edge: int, rng: RandomNumberGenerator, 
 	if rng.randf() < 0.7:
 		var bx := clampf(a + (0.17 if rng.randf() < 0.5 else -0.17), 0.2, 0.8)
 		_box(bone, edge, bx - 0.11, bx + 0.11, y + 0.005, y + 0.04, depth - 0.03, depth + 0.01, 0.012)
-	add_part(root, "NicheBones", bone, cached_material("kit_bone", SH_PROP, {"base_color": BONE_COLOR, "roughness": 0.75, "mottle": 0.45}))
-	add_part(root, "NicheSockets", dark, cached_material("kit_socket", SH_PROP, {"base_color": Color(0.02, 0.015, 0.012), "roughness": 1.0}))
+	add_part(root, "NicheBones", bone, _bone_material())
+	add_part(root, "NicheSockets", dark, _socket_material())
 
 # ---------------------------------------------------------------------------------------------------------
 # Plumbing, shared with RemakeCathedralProps (cathedral_props.gd)

@@ -28,6 +28,7 @@
 #include "engine/render/primitive_render.hpp"
 #include "engine/render/text_render.hpp"
 #include "engine/render_bridge.hpp"
+#include "engine/sight.hpp"
 #include "host/time.hpp"
 #include "init.h"
 #include "inv_iterators.hpp"
@@ -2682,9 +2683,8 @@ void CalcPlrItemVals(Player &player, bool loadgfx)
 	lrad = clamp(lrad, 2, 15);
 
 	if (player._pLightRad != lrad) {
-		ChangeLightRadius(player.lightId, lrad);
-		ChangeVisionRadius(player.getId(), lrad);
 		player._pLightRad = lrad;
+		ShowSight(player);
 	}
 
 	player._pStrength = std::max(0, sadd + player._pBaseStr);
