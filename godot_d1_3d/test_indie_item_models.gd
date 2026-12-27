@@ -69,7 +69,7 @@ func _shapes() -> void:
 ## Every graphic the engine can hand out: a mesh, inside its bag cells, light enough for a floor full of loot.
 func _every_item() -> void:
 	var ids: Array = JSON.parse_string(FileAccess.get_file_as_string("res://../assets/icons/known_ids.json"))["items"]
-	_check(ids.size() == 171, "%d graphics are asked for" % ids.size())
+	_check(ids.size() == 172, "%d graphics are asked for" % ids.size())
 	var missing: Array[int] = []
 	var most := 0
 	for id: float in ids:
@@ -86,6 +86,18 @@ func _every_item() -> void:
 		_check(b.position.x >= -room.x and b.position.y >= -room.y and b.end.x <= room.x and b.end.y <= room.y, ".item %d stays in its cells (%s in %s)" % [i, b, Models.cells(i)])
 	_check(missing.is_empty(), "each has a model, missing: %s" % [missing])
 	print("  the heaviest has %d triangles" % most)
+
+
+## Owner, 2026-12-27: "the scroll of Town Portal should have a blue ribbon, now it is red like Identify's".
+func _portal_scroll() -> void:
+	var ribbon := func(i: int, more: int, less: int) -> int:
+		var n := 0
+		for c: Color in (Models.mesh(i).surface_get_arrays(0)[Mesh.ARRAY_COLOR] as PackedColorArray):
+			n += int(c[more] > c[less] * 1.4)
+		return n
+	_check(ribbon.call(1, 0, 2) > 50 and ribbon.call(1, 2, 0) == 0, "a scroll has a red ribbon")
+	_check(Models.has(230) and ribbon.call(230, 2, 0) > 50 and ribbon.call(230, 0, 2) == 0, "that of Town Portal a blue one")
+	_check(Models.floor_pose(230).basis.is_equal_approx(Models.floor_pose(1).basis) and preload("res://scripts/remake/items/item_floor.gd").kind(230) == 16, "and lies on the floor like the others")
 
 
 ## The staff most heroes of magic start with (owner, 2026-12-26: the striped one looked awful): slim, and plain wood for the
@@ -112,6 +124,7 @@ func _short_staff() -> void:
 
 func _initialize() -> void:
 	_kit()
+	_portal_scroll()
 	_short_staff()
 	_shapes()
 	_every_item()

@@ -1136,4 +1136,11 @@ void effects_play_sound(_sfx_id id)
 	}
 }
 
+void PlayOwnSound(OwnSound sound)
+{
+	if (!gbSndInited || !gbSoundOn)
+		return;
+	PushDevilutionXAudioEvent(D1AudioEvent::SFX_PLAY, sound == OwnSound::LevelUp ? "sounds/level_up.wav" : "sounds/item_broke.wav");
+}
+
 } // namespace devilution

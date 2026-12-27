@@ -104,6 +104,6 @@ func _arrange() -> void:
 func _draw_left() -> void:
 	var y := turn[0].position.y + turn[0].size.y / 2.0
 	write("%d / %d" % [_stash_info.get("page", 1), _stash_info.get("total_pages", 1)], Vector2((turn[1].position.x + turn[1].size.x + turn[2].position.x) / 2.0, y), TEXT, UiTheme.TEXT, 11.0 * mm, HORIZONTAL_ALIGNMENT_CENTER)
-	write("%s gold" % Card.number(int(_stash_info.get("gold", 0))), Vector2(_gold_to, y), TEXT, UiTheme.COUNT_TEXT, _gold_to - _gold_from, HORIZONTAL_ALIGNMENT_RIGHT)
+	write(tr("%s gold") % Card.number(int(_stash_info.get("gold", 0))), Vector2(_gold_to, y), TEXT, UiTheme.COUNT_TEXT, _gold_to - _gold_from, HORIZONTAL_ALIGNMENT_RIGHT)
 	var belt: Grid = grids[BELT]
-	write("%s gold" % Card.number(_gold), belt.position + Vector2(belt.size.x + 1.5 * mm, belt.size.y * 0.78), 1.8, UiTheme.COUNT_TEXT, float(layout["right"].end.x) - belt.position.x - belt.size.x - 2.5 * mm)
+	write(tr("%s gold") % Card.number(_gold), belt.position + Vector2(belt.size.x + 1.5 * mm, belt.size.y * 0.78), 1.8, UiTheme.COUNT_TEXT, float(layout["right"].end.x) - belt.position.x - belt.size.x - 2.5 * mm)

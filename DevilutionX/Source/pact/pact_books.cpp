@@ -30,6 +30,9 @@ bool IsPactBook(const Item &item)
 int PictureOf(const Item &item)
 {
 	constexpr int PactBook = 229; // after the last of the core's
+	constexpr int PortalScroll = 230;
+	if (!item.isEmpty() && item._iMiscId == IMISC_SCROLL && item._iSpell == SpellID::TownPortal)
+		return PortalScroll;
 	return IsPactBook(item) ? PactBook : item._iCurs;
 }
 

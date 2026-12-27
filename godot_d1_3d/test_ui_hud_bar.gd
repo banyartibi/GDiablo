@@ -3,6 +3,7 @@ extends SceneTree
 # R-5 new HUD: the HUD root and the bar (plan 2026-12-06-r5-new-hud.md, Task 4). Engine-free. Ports the bar
 # assertions of test_hud_belt_and_bindings.gd (F1..F8, belt clicks, native handover and demotion).
 
+const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
 
@@ -281,6 +282,12 @@ func _initialize() -> void:
 	# durability widget
 	hud.model.durability_changed.emit([{"icon_idx": 0, "durability": 2, "max_durability": 30, "status": 2}])
 	check("durability warning shown", hud.bar.durability.visible and hud.bar.durability.shown_count() == 1)
+	# owner 2026-12-27: his armour broke and he had seen no sign: it stood there as "Weap", and small
+	hud.model.durability_changed.emit([{"icon_idx": 2, "curs_id": 13, "durability": 4, "max_durability": 30, "status": 1}, {"icon_idx": 7, "curs_id": 0, "durability": 1, "max_durability": 30, "status": 2}])
+	var signs: Array = hud.bar.durability.get_children()
+	check("armour is called armour, a staff a weapon", "Armor" in signs[0].tooltip_text and "Weapon" in signs[1].tooltip_text)
+	check("with its picture and how much is left", signs[0].picture.texture == IconProvider.item_icon(null, {"curs_id": 13}) and signs[0].left.text == "4")
+	check("as large as a belt slot", signs[0].custom_minimum_size.x >= hud.bar.right_slots[0].size.x - 1.0)
 	hud.model.durability_changed.emit([])
 	check("durability hidden when no warnings", not hud.bar.durability.visible)
 

@@ -4,6 +4,7 @@ extends "res://scripts/ui/touch/touch_pane.gd"
 
 signal pressed(action: StringName)
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 const Tooltip = preload("res://scripts/ui/components/ui_item_tooltip.gd")
@@ -21,15 +22,6 @@ const RED := Color("e0705a")
 const PLACES := {"head": [0], "ring": [1, 2], "neck": [3], "hand": [4, 5], "hands": [4, 5], "body": [6]}
 const TALL_PICTURE := 17.0       # above the words
 const NEEDS := {"Strength": "str", "Magic": "mag", "Dexterity": "dex"}
-## What the engine's text leaves out, by the engine's _iMiscId.
-const ABOUT := {
-	2: "Restores all life", 3: "Restores part of your life", 6: "Restores part of your mana", 7: "Restores all mana", 10: "Raises strength for good",
-	11: "Raises magic for good", 12: "Raises dexterity for good", 13: "Raises vitality for good", 18: "Restores part of life and mana", 19: "Restores all life and mana",
-	21: "Casts its spell once", 22: "Casts its spell once", 24: "Teaches its spell", 31: "Raises a weapon's chance to hit", 32: "Greatly raises a weapon's chance to hit",
-	33: "Raises a weapon's damage", 34: "Greatly raises a weapon's damage, not a bow's", 35: "Lowers what an item asks for", 36: "Restores part of an item's durability",
-	37: "Raises an item's durability", 38: "Makes an item indestructible", 39: "Raises armor", 40: "Greatly raises armor", 44: "Raises all attributes for good",
-	47: "A trap of fire", 48: "A trap of lightning", 49: "A trap of much lightning", 50: "A trap of much fire", 51: "A trap that turns to stone",
-}
 
 var bridge: Object = null
 var item := {}
@@ -46,6 +38,8 @@ var message := "":               # why something was not done, or what to do nex
 			queue_redraw()
 
 var _worn_lines: Array = []
+var _colours: Array = []         # of `lines`
+var _worn_colours: Array = []
 var _buttons: Array[Button_] = []
 
 
@@ -68,6 +62,8 @@ func show_item(p_item: Dictionary, p_worn: Dictionary, buttons: Array) -> void:
 	worn = p_worn
 	lines = lines_of(item)
 	_worn_lines = lines_of(worn)
+	_colours = colours_of(item, UiTheme.TEXT)
+	_worn_colours = colours_of(worn, DIM)
 	compared = compare(item, worn)
 	red_lines = lines.filter(func(l): return l.begins_with("Required: ")) if not item.is_empty() and not bool(item.get("can_use", true)) else []
 	while _buttons.size() < buttons.size():
@@ -95,7 +91,7 @@ static func lines_of(it: Dictionary) -> Array:
 	if it.is_empty():
 		return []
 	if int(it.get("type", 0)) == GOLD_TYPE:
-		return ["%s gold" % number(int(it.get("value", 0)))]
+		return [GameLanguage.say("%s gold") % number(int(it.get("value", 0)))]
 	var out := []
 	var needs := []
 	for line in Tooltip.format_stats(str(it.get("stats", ""))).split("\n", false):
@@ -104,11 +100,27 @@ static func lines_of(it: Dictionary) -> Array:
 			needs.append("%s %s" % [parts[-1], NEEDS.get(parts[0], parts[0])])
 		else:
 			out.append("Durability: " + line.trim_prefix("Dur: ") if line.begins_with("Dur: ") else line)
-	if out.is_empty() and ABOUT.has(int(it.get("misc_id", 0))):
-		out.append(ABOUT[int(it["misc_id"])])
+	if out.is_empty() and Tooltip.ABOUT.has(int(it.get("misc_id", 0))):
+		out.append(Tooltip.ABOUT[int(it["misc_id"])])
 	if not needs.is_empty():
 		out.append("Required: " + ", ".join(needs))
 	return out
+
+
+## In the game's language. "Required: 18 str, 20 dex" has words after its colon too.
+static func said(line: String) -> String:
+	var out := GameLanguage.line(line)
+	if line.begins_with("Required: "):
+		for need in NEEDS.values():
+			out = out.replace(" " + need, " " + GameLanguage.say(need))
+	return out
+
+
+## The colour of each line: red for what he lacks, blue for what its magic adds.
+static func colours_of(it: Dictionary, usual: Color) -> Array:
+	var powers: Array = Array(it.get("powers", []))
+	var lacks := not it.is_empty() and not bool(it.get("can_use", true))
+	return lines_of(it).map(func(l): return RED if lacks and l.begins_with("Required: ") else Tooltip.COLOR_MAGIC.lerp(DIM, 0.4 if usual == DIM else 0.0) if l in powers else usual)
 
 
 ## Damage or armor against the worn one's. Magic powers are not added up.
@@ -118,9 +130,9 @@ static func compare(it: Dictionary, p_worn: Dictionary) -> Array:
 	if int(it.get("max_dam", 0)) > 0:
 		var now := int(it["min_dam"]) + int(it["max_dam"])
 		var then := int(p_worn.get("min_dam", 0)) + int(p_worn.get("max_dam", 0))
-		return ["worn %d-%d" % [p_worn.get("min_dam", 0), p_worn.get("max_dam", 0)], signi(now - then)]
+		return [GameLanguage.say("worn %d-%d") % [p_worn.get("min_dam", 0), p_worn.get("max_dam", 0)], signi(now - then)]
 	if int(it.get("ac", 0)) > 0:
-		return ["worn %d" % int(p_worn.get("ac", 0)), signi(int(it["ac"]) - int(p_worn.get("ac", 0)))]
+		return [GameLanguage.say("worn %d") % int(p_worn.get("ac", 0)), signi(int(it["ac"]) - int(p_worn.get("ac", 0)))]
 	return []
 
 
@@ -193,26 +205,26 @@ func _draw() -> void:
 		draw_fitted(IconProvider.item_icon(bridge, item), Rect2(1.5 * mm, 1.5 * mm, PICTURE * mm, size.y - 3.0 * mm))
 	var beside := not worn.is_empty() and room.size.x >= SECOND * mm
 	var column := Rect2(room.position, Vector2(room.size.x * 0.54 if beside else room.size.x, room.size.y))
-	_column(column, str(item.get("name", "")), colour_of(item), lines, UiTheme.TEXT, compared)
+	_column(column, str(item.get("name", "")), colour_of(item), lines, _colours, compared)
 	if beside:
 		var second := Rect2(Vector2(column.end.x + 1.5 * mm, room.position.y), Vector2(room.end.x - column.end.x - 1.5 * mm, room.size.y))
 		draw_line(second.position - Vector2(0.75 * mm, 0), Vector2(second.position.x - 0.75 * mm, second.end.y), Color(UiTheme.GOLD, 0.3), maxf(0.08 * mm, 1.0))
-		_column(second, "Worn: " + str(worn.get("name", "")), colour_of(worn).lerp(DIM, 0.4), _worn_lines, DIM, [])
+		_column(second, tr("Worn: %s") % worn.get("name", ""), colour_of(worn).lerp(DIM, 0.4), _worn_lines, _worn_colours, [])
 	if message != "":
 		write(message, Vector2(room.position.x, room.end.y - TEXT * LINE * mm / 2.0), TEXT, WORSE, room.size.x)
 
 
-func _column(room: Rect2, head: String, head_colour: Color, text: Array, colour: Color, against: Array) -> void:
+func _column(room: Rect2, head: String, head_colour: Color, text: Array, colours: Array, against: Array) -> void:
 	write(head, room.position + Vector2(0, HEAD * LINE * mm / 2.0), HEAD, head_colour, room.size.x)
 	var high := line_px()
 	var at := room.position + Vector2(0, (HEAD * LINE * mm) + high * LINE / 2.0)
 	for i in text.size():
-		var line: String = text[i]
+		var line := said(text[i])
 		var width := room.size.x
 		if i == 0 and not against.is_empty():
 			var more: String = "  " + against[0]
 			var wide := UiTheme.font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, text_px(line, high / mm)).x
 			write(more, at + Vector2(wide, 0), high / mm, [WORSE, DIM, BETTER][int(against[1]) + 1], room.size.x - wide)
 			width = wide + 1.0
-		write(line, at, high / mm, RED if line in red_lines else colour, width)
+		write(line, at, high / mm, colours[i], width)
 		at.y += high * LINE

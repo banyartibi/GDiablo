@@ -251,9 +251,9 @@ func refresh_values() -> void:
 	_set_row_text(_opt_torchlight_button, "Definitive Edition", "Soft Torchlight")
 	_set_row_text(_opt_fog_button, "Definitive Edition", "Atmospheric Fog")
 	_set_row_text(_opt_color_button, "Definitive Edition", "Color Profile")
-	_set_row_text(_opt_hdr_button, "Definitive Edition", "Engine HDR Glow")
-	_set_row_text(_opt_upscaler_button, "Definitive Edition", "Upscaler")
-	_set_row_text(_opt_relief_button, "Definitive Edition", "3D Surface Relief")
+	_set_row_text(_opt_hdr_button, "Definitive Edition", "HDR Glow Level")
+	_set_row_text(_opt_upscaler_button, "Definitive Edition", "Upscaler Mode")
+	_set_row_text(_opt_relief_button, "Definitive Edition", "Surface Relief Mode")
 	_set_row_text(_opt_wet_floor_button, "Definitive Edition", "Wet Floor")
 	_set_row_text(_opt_effects_button, "Definitive Edition", "Definitive Effects")
 	_set_row_text(_opt_vsync_button, "Graphics", "V-Sync")
@@ -272,12 +272,12 @@ func _volume_label(pct: int) -> String:
 
 func _speed_label(rate: int) -> String:
 	if rate >= 50:
-		return "%d - Fastest" % rate
+		return tr("%d - Fastest") % rate
 	elif rate >= 40:
-		return "%d - Faster" % rate
+		return tr("%d - Faster") % rate
 	elif rate >= 30:
-		return "%d - Fast" % rate
-	return "%d - Normal" % rate
+		return tr("%d - Fast") % rate
+	return tr("%d - Normal") % rate
 
 # --- engine settings access (the "Definitive Edition" category was named "Resurrected" upstream) ---
 
@@ -362,13 +362,13 @@ func _on_opt_color_cycled() -> void:
 	_cycle_d1de_list(_opt_color_button, "Definitive Edition", "Color Profile")
 
 func _on_opt_hdr_cycled() -> void:
-	_cycle_d1de_list(_opt_hdr_button, "Definitive Edition", "Engine HDR Glow")
+	_cycle_d1de_list(_opt_hdr_button, "Definitive Edition", "HDR Glow Level")
 
 func _on_opt_upscaler_cycled() -> void:
-	_cycle_d1de_list(_opt_upscaler_button, "Definitive Edition", "Upscaler")
+	_cycle_d1de_list(_opt_upscaler_button, "Definitive Edition", "Upscaler Mode")
 
 func _on_opt_relief_cycled() -> void:
-	_cycle_d1de_list(_opt_relief_button, "Definitive Edition", "3D Surface Relief")
+	_cycle_d1de_list(_opt_relief_button, "Definitive Edition", "Surface Relief Mode")
 
 func _on_opt_wet_floor_toggled() -> void:
 	_toggle_d1de_bool(_opt_wet_floor_button, "Definitive Edition", "Wet Floor")

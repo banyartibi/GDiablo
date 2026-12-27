@@ -24,6 +24,13 @@ func _test_character() -> void:
 	_check(page.attributes == [["Strength", "45", "40"], ["Magic", "10", ""], ["Dexterity", "20", ""], ["Vitality", "30", ""]], "four attributes, the base where it differs: %s" % [page.attributes])
 	_check(page.values == [["Damage", "4-12"], ["To hit", "71%"], ["Armor", "25"], ["Life", "80 / 90"], ["Mana", "5 / 10"], ["Resist magic", "0%"], ["Resist fire", "10%"], ["Resist lightning", "0%"]],
 		"the rest as the PC's sheet has it: %s" % [page.values])
+	bridge.pact = {"held_life": 24, "limit": 2, "demon_id": 0, "demon_hp": 15, "demon_max_hp": 20, "demon_name": "Hellspawn", "demon_alive": true,
+		"demon_to_hit": 51, "demon_dmg_min": 2, "demon_dmg_max": 6, "demon_armor": 6, "bound_ones": [{"name": "Fallen One", "hp": 3, "max_hp": 4}]}
+	await _frames()
+	_check(page.values.size() == 8 and page.demons == [["Hellspawn", "15 / 20"], ["Damage", "2-6"], ["To hit", "51%"], ["Armor", "6"], ["Fallen One", "3 / 4"]], "a Warlock's demons below: %s" % [page.demons])
+	bridge.pact = {}
+	await _frames()
+	_check(page.demons.is_empty(), "nobody else has them")
 
 
 func _test_points() -> void:

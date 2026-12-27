@@ -10,7 +10,7 @@ const GLOW := preload("res://shaders/remake/remake_fx_parts.gdshader")
 const SOLID := preload("res://shaders/remake/remake_fx_solid.gdshader")
 
 enum Kind { STILL, PULSE, TRAIL, SHELL, SPARK, FLAME, BOLT, CRACKLE, BLADE, BUBBLE, FLAT, STRAND, RING, WIND }
-enum Solid { STILL, THROWN, DRIP, BURN, WIND }
+enum Solid { STILL, THROWN, DRIP, BURN, WIND, TUMBLE }
 
 const CORNERS: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, -1), Vector2(1, 1), Vector2(-1, 1)]
 const FIRE_TRAIL := 7
@@ -92,6 +92,18 @@ func _make(graphic: int) -> ArrayMesh:
 			_ritual(graphic)
 		Fx.GFX_DOOM_SERPENTS:
 			_serpent()
+		Fx.GFX_BREAK_BARREL:
+			_pieces(14, 0.20, 0.34, Vector3(0.075, 0.40, 0.022), Color(0.27, 0.085, 0.040), Vector2(0.7, 0.0))      # staves
+			_pieces(5, 0.21, 0.34, Vector3(0.035, 0.24, 0.010), Color(0.30, 0.23, 0.12), Vector2(0.55, 0.35))      # of its hoops
+			_pieces(14, 0.15, 0.34, Vector3(0.022, 0.09, 0.014), Color(0.40, 0.17, 0.09), Vector2(0.8, 0.0))       # splinters
+		Fx.GFX_BREAK_URN:
+			_pieces(16, 0.17, 0.30, Vector3(0.10, 0.13, 0.016), Color(0.165, 0.185, 0.165), Vector2(0.3, 0.28))
+			_pieces(14, 0.13, 0.30, Vector3(0.035, 0.045, 0.012), Color(0.27, 0.29, 0.27), Vector2(0.3, 0.28))
+		Fx.GFX_BREAK_POD:
+			_pieces(12, 0.16, 0.24, Vector3(0.09, 0.12, 0.030), Color(0.42, 0.30, 0.15), Vector2(0.3, 0.0))
+			for i in 14:
+				var v := Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.8, 2.0), _rng.randf_range(-1.0, 1.0)) * 1.5
+				_drop(Vector3(0, 0.25, 0), _rng.randf_range(0.025, 0.05), Color(0.46, 0.42, 0.05), Solid.THROWN, Vector4(v.x, v.y, v.z, 4.9))
 		_ when Fx.STARS.has(graphic):
 			_star(Fx.STARS[graphic])
 		_ when Fx.star_of_burst(graphic) >= 0:
@@ -465,7 +477,18 @@ func _arrow() -> void:
 		_box(Vector3(0.004, 0.05, 0.12), Transform3D(turn, Vector3(0, 0, 0.3) + turn * Vector3(0, 0.022, 0)), Color(0.75, 0.72, 0.66), Vector2(0.7, 0.0))
 
 
-func _box(size: Vector3, at: Transform3D, c: Color, surface: Vector2) -> void:
+# What a thing breaks into: pieces off a round of `r` m, `tall` its middle, thrown out and up, tumbling, and then lying about.
+func _pieces(count: int, r: float, tall: float, size: Vector3, c: Color, surface: Vector2) -> void:
+	for i in count:
+		var a := TAU * (float(i) + _rng.randf_range(-0.4, 0.4)) / float(count)
+		var out := Vector3(cos(a), 0, sin(a))
+		var at := out * r + Vector3(0, tall * _rng.randf_range(0.5, 1.6), 0)
+		var v := out * _rng.randf_range(0.5, 1.6) + Vector3(0, _rng.randf_range(0.8, 2.6), 0)
+		var piece := Vector3(size.x, size.y * _rng.randf_range(0.5, 1.0), size.z)
+		_box(piece, Transform3D(Basis(Vector3.UP, PI / 2.0 - a), at), c * _rng.randf_range(0.7, 1.35), surface, at, Solid.TUMBLE, Vector4(v.x, v.y, v.z, 4.9))
+
+
+func _box(size: Vector3, at: Transform3D, c: Color, surface: Vector2, middle := Vector3.ZERO, kind := Solid.STILL, more := Vector4.ZERO) -> void:
 	for axis in 3:
 		for side: float in [-1.0, 1.0]:
 			var n := Vector3.ZERO
@@ -477,5 +500,5 @@ func _box(size: Vector3, at: Transform3D, c: Color, surface: Vector2) -> void:
 			for corner: Vector2 in [Vector2(-1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1)]:
 				q.append(at * ((n + u * corner.x + v * corner.y) * size * 0.5))
 			var wn := (at.basis * n).normalized()
-			_triangle([q[0], q[1], q[2]], [wn, wn, wn], c, surface)
-			_triangle([q[0], q[2], q[3]], [wn, wn, wn], c, surface)
+			_triangle([q[0], q[1], q[2]], [wn, wn, wn], c, surface, middle, kind, more)
+			_triangle([q[0], q[2], q[3]], [wn, wn, wn], c, surface, middle, kind, more)

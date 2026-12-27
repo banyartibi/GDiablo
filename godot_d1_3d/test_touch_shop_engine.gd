@@ -17,6 +17,7 @@ const STRIP := 11
 const BAG := 1
 const STASH := 3
 
+const TOWN_PORTAL := 7   # SpellID::TownPortal
 const GRISWOLD := 0
 const PEPIN := 1
 const ADRIA := 2
@@ -220,8 +221,35 @@ func _test_premium() -> void:
 	if not _open(GRISWOLD, "premium") or _goods().is_empty():
 		_check(false, "Griswold has premium items")
 		return
+	_test_powers()
+	_test_clicks_beside()
 	_buys(_names().size() - 1, "the last premium item")
 	_check(_goods().get("kind", "") == "buy", "the list is still open")
+
+
+## Owner, 2026-12-27: "as if there were hidden buttons". A click beside the shop's window reached the rows the engine once had.
+func _test_clicks_beside() -> void:
+	var state := func() -> Array: return [_goods().get("kind", ""), _names(), _gold(), bridge.get_current_menu_items().map(func(r): return r["text"]), bridge.is_modal_active()]
+	var before: Array = state.call()
+	for y in range(0, bridge.get_frame_height(), 12):
+		for x in range(20, bridge.get_frame_width(), 60):
+			bridge.send_input(1, 0, 0, x, y)
+			bridge.send_input(2, 1, 1, x, y)
+			bridge.send_input(2, 1, 0, x, y)
+		OS.delay_msec(60)
+		if state.call() != before:
+			break
+	_check(state.call() == before, "a click beside the window does nothing in the shop %s" % ["" if state.call() == before else str(state.call()).left(300)])
+
+
+## What a prefix or a suffix adds is told apart from the rest: on the phone's card and in the PC's list.
+func _test_powers() -> void:
+	var goods: Array = _goods()["goods"]
+	_check(goods.all(func(g): return int(g["quality"]) == 1 and not g["powers"].is_empty() and Array(g["powers"]).all(func(p): return p in g["stats"].split("\n"))),
+		"every premium item has its powers among its lines %s" % [goods.map(func(g): return g["powers"])])
+	var rows: Array = bridge.get_current_menu_items()
+	var blue := rows.filter(func(r): return r["power"]).map(func(r): return r["text"])
+	_check(blue.size() >= 2 and Array(goods[0]["powers"]).all(func(p): return p in blue[0]), "and a line of its own in the PC's list %s" % [blue])
 
 
 func _test_healer_and_witch() -> void:
@@ -230,6 +258,9 @@ func _test_healer_and_witch() -> void:
 	var before := _buys(0, "a potion")
 	_check(_names() == before, "Pepin never runs out of the first one")
 	_open(ADRIA, "uy")
+	var portal: Array = _goods()["goods"].filter(func(g): return g["spell_id"] == TOWN_PORTAL)
+	_check(portal.size() >= 1 and portal.all(func(g): return g["curs_id"] == 242), "the scroll of Town Portal has a picture of its own")
+	_check(_goods()["goods"].all(func(g): return g["curs_id"] != 242 or g["spell_id"] == TOWN_PORTAL), "and no other scroll has it")
 	_buys(3, "at the witch's")
 
 

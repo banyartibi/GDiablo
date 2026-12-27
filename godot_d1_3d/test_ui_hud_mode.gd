@@ -37,7 +37,7 @@ func _initialize() -> void:
 
 	# Plan item 13 (2026-12-09): the row menu (shop) consumes only navigation keys, so G reaches _unhandled_input while a
 	# panel is open; the look must not switch behind it, and no key may go on to the engine.
-	var g_at := src.find("KEY_G")
+	var g_at := src.find("KeyMap.action_for(event) == \"look\"")
 	var g_region := src.substr(g_at, 600) if g_at >= 0 else ""
 	check("G is gated by the panel", g_region.contains("modal_panel_owns_keyboard()") and g_region.contains("toggle_graphics_style"))
 	check("the raw key forward is gated by the panel", src.contains("if event is InputEventKey and modal_panel_owns_keyboard():"))

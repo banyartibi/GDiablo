@@ -3,7 +3,9 @@ extends Node
 ## How the last run on this phone ended (plan item 104). A phone that is not at hand cannot be asked by cable, so the game
 ## itself keeps what is needed: a mark that stands while the game is in front, and Godot's log (project.godot: on for
 ## Android, every line written at once). A mark that is still there at the next start means a crash, and the start then
-## shows touch_crash_note.gd with Android's own reason and the last steps from the log. The PC does nothing of this.
+## shows touch_crash_note.gd with Android's own reason and the last steps from the log.
+## A package on a PC (on_pc) only writes the steps, and every PULSE seconds how it goes: a player's whole Windows froze
+## (2026-12-27), and the log held nothing. It is in the player's folder of the game, logs/.
 
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
 
@@ -20,7 +22,10 @@ const DRIVER_LINES := 4               # what the graphics driver said before it
 ## Android's ApplicationExitInfo.REASON_*: these are no faults, whatever the mark says.
 const GOOD_ENDS := [1, 10, 11, 16]    # left by itself, ended by the player, the user of the phone changed, updated
 
+const PULSE := 15.0                   # seconds
+
 static var on := false
+static var on_pc := false
 static var report := {}               # empty: the last run ended well
 static var ask_android := android_reason
 static var read_androids_log := androids_log
@@ -59,9 +64,34 @@ static func set_mark(running: bool) -> void:
 
 ## Where the game is, for the case that it gets no further. With the memory, because a phone ends an app that takes too much.
 static func step(what: String) -> void:
-	if on:
-		print("%s%.1f s, frame %d, %d MB free, graphics %d MB: %s" % [STEP, Time.get_ticks_msec() / 1000.0, Engine.get_frames_drawn(),
-			memory_mb("MemAvailable"), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) >> 20, what])
+	if speaks():
+		print(step_text(what))
+
+
+static func speaks() -> bool:
+	return on or on_pc
+
+
+static func step_text(what: String) -> String:
+	var free: int = int(OS.get_memory_info()["available"]) >> 20 if on_pc else memory_mb("MemAvailable")
+	return "%s%.1f s, frame %d, %d MB free, graphics %d MB: %s" % [STEP, Time.get_ticks_msec() / 1000.0, Engine.get_frames_drawn(),
+		free, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) >> 20, what]
+
+
+static func pulse_text() -> String:
+	return "%d FPS, %d nodes" % [Engine.get_frames_per_second(), Performance.get_monitor(Performance.OBJECT_NODE_COUNT)]
+
+
+func _ready() -> void:
+	if not on_pc:
+		return
+	step("%s, driver %s, %s" % [RenderingServer.get_video_adapter_name(), " ".join(OS.get_video_adapter_driver_info()), OS.get_processor_name()])
+	var clock := Timer.new()
+	clock.wait_time = PULSE
+	clock.autostart = true
+	clock.process_mode = Node.PROCESS_MODE_ALWAYS
+	clock.timeout.connect(func(): step(pulse_text()))
+	add_child(clock)
 
 
 func _notification(what: int) -> void:

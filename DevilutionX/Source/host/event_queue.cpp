@@ -47,18 +47,37 @@ void SetModState(uint16_t mods)
 	g_modState.store(mods, std::memory_order_relaxed);
 }
 
-Event MakeKeyEvent(uint32_t code, uint32_t state, int32_t character, uint32_t modBits)
+namespace {
+
+uint16_t HeldMods(uint32_t modBits)
 {
-	const bool pressed = state != 0;
 	uint16_t mods = KeyMod::None;
 	if ((modBits & 1) != 0) mods |= KeyMod::Shift;
 	if ((modBits & 2) != 0) mods |= KeyMod::Ctrl;
 	if ((modBits & 4) != 0) mods |= KeyMod::Alt;
+	return mods;
+}
 
+} // namespace
+
+Event MakeKeyEvent(uint32_t code, uint32_t state, int32_t character, uint32_t modBits)
+{
+	const bool pressed = state != 0;
 	Event event {};
 	event.type = pressed ? EventType::KeyDown : EventType::KeyUp;
-	event.key.keysym.mod = mods;
+	event.key.keysym.mod = HeldMods(modBits);
 	event.key.keysym.sym = static_cast<KeyCode>(pressed && character >= 32 ? static_cast<uint32_t>(character) : code);
+	return event;
+}
+
+Event MakeMouseButtonEvent(uint32_t code, uint32_t state, int32_t x, int32_t y)
+{
+	Event event {};
+	event.type = (state & 1) != 0 ? EventType::MouseButtonDown : EventType::MouseButtonUp;
+	event.button.button = code == 1 ? MouseButton::Left : (code == 2 ? MouseButton::Middle : MouseButton::Right);
+	event.button.mod = HeldMods(state >> 1);
+	event.button.x = x;
+	event.button.y = y;
 	return event;
 }
 

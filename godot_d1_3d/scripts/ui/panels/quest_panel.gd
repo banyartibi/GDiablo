@@ -133,7 +133,7 @@ func apply(quests: Array) -> void:
 		quest_ids[i] = qid
 		titles[i].text = str(q.get("name", "Unknown Quest"))
 		statuses[i].text = "Completed" if done else "Active"
-		subs[i].text = ("Level %d  ·  %s" % [lvl, depth]) if lvl > 0 else ("Tristram  ·  %s" % depth)
+		subs[i].text = (tr("Level %d") % lvl + "  ·  " + tr(depth)) if lvl > 0 else ("Tristram  ·  " + tr(depth))
 		descs[i].text = str(lore.get("desc", ""))
 		descs[i].visible = descs[i].text != ""
 		rows[i].modulate = Color(1, 1, 1, 0.55) if done else Color(1, 1, 1, 1)

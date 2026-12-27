@@ -114,6 +114,7 @@ const FLICKER_SPEED := 9.0
 
 # Objects (Task 13): props at the engine objects' cells; a state change animates over OBJECT_ANIM_TIME.
 const OBJECT_ANIM_TIME := 0.3
+const BREAKS := {&"barrel": FxHost.MissileFx.GFX_BREAK_BARREL, &"urn": FxHost.MissileFx.GFX_BREAK_URN, &"pod": FxHost.MissileFx.GFX_BREAK_POD}
 const MAX_SPAWNS_PER_UPDATE := 24
 var objects_waiting := false   # some objects are not built yet: update_objects() wants to be called in the next frame too
 const TORCH_SKIP_CELLS := 1   # an engine light this close (Chebyshev) to a torch prop's flame is not doubled
@@ -722,6 +723,8 @@ func update_objects(objects: Array) -> void:
 		if _props.has(id) and _props[id]["kind"] == kind:
 			var e: Dictionary = _props[id]
 			if int(e["state"]) != state:
+				if BREAKS.has(kind) and state == 1:
+					_break(int(obj["type"]), kind, (e["node"] as Node3D).position)
 				e["from"] = int(e["state"]) if float(e["t"]) >= 1.0 else int(e["from"])
 				e["state"] = state
 				e["t"] = 0.0
@@ -754,6 +757,14 @@ func update_objects(objects: Array) -> void:
 	for id: int in _door_objs.keys():
 		if not seen.has(id):
 			_door_objs.erase(id)
+
+# What breaks before our eyes flies apart, and what was full of fire bursts into it (plan item 116).
+func _break(type: int, kind: StringName, at: Vector3) -> void:
+	if fx_host == null:
+		return
+	fx_host.call("play", BREAKS[kind], at)
+	if type in Objects.EXPLOSIVE:
+		fx_host.call("play", FxHost.MissileFx.GFX_BIG_EXPLOSION, at)
 
 func _drop_prop(id: int) -> void:
 	if not _props.has(id):

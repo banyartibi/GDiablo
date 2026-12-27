@@ -1,78 +1,21 @@
 #include "itemlabels.h"
 
-#include <algorithm>
-#include <limits>
-#include <string>
-#include <vector>
-
-#include <fmt/format.h>
-
-#include "control.h"
 #include "cursor.h"
-#include "engine/point.hpp"
-#include "engine/render/clx_render.hpp"
-#include "engine/render/scrollrt.h"
-#include "engine/render_bridge.hpp"
+#include "diablo.h"
 #include "gmenu.h"
-#include "inv.h"
+#include "items.h"
+#include "objects.h"
 #include "options.h"
-#include "qol/stash.h"
+#include "player.h"
 #include "stores.h"
-#include "utils/format_int.hpp"
-#include "utils/language.h"
-#include "utils/stdcompat/string_view.hpp"
 
 namespace devilution {
 
 namespace {
 
-struct ItemLabel {
-	int id, width;
-	Point pos;
-	StringOrView text;
-};
-
-std::vector<ItemLabel> labelQueue;
-
 bool highlightKeyPressed = false;
 bool isLabelHighlighted = false;
-std::array<std::optional<int>, ITEMTYPES> labelCenterOffsets;
-
-const int BorderX = 4; // minimal horizontal space between labels
-const int BorderY = 2; // minimal vertical space between labels
-const int MarginX = 2; // horizontal margins between text and edges of the label
-
-// Vertical space between the text and the edges of the label.
-int TextMarginTop() { return IsSmallFontTall() ? 1 : -1; }
-int TextMarginBottom() { return IsSmallFontTall() ? 1 : 3; }
-
-// The total height of the label box.
-int LabelHeight() { return (IsSmallFontTall() ? 16 : 11) + TextMarginBottom() + TextMarginTop(); }
-
-/**
- * @brief The set of used X coordinates for a certain Y coordinate.
- */
-class UsedX {
-public:
-	[[nodiscard]] bool contains(int val) const
-	{
-		return std::find(data_.begin(), data_.end(), val) != data_.end();
-	}
-
-	void insert(int val)
-	{
-		if (!contains(val))
-			data_.push_back(val);
-	}
-
-	void clear()
-	{
-		data_.clear();
-	}
-
-private:
-	std::vector<int> data_;
-};
+int labelUnderMouse = -1;
 
 } // namespace
 
@@ -94,6 +37,7 @@ bool IsItemLabelHighlighted()
 void ResetItemlabelHighlighted()
 {
 	isLabelHighlighted = false;
+	labelUnderMouse = -1;
 }
 
 bool IsHighlightingLabelsEnabled()
@@ -101,133 +45,28 @@ bool IsHighlightingLabelsEnabled()
 	return stextflag == TalkID::None && highlightKeyPressed != *sgOptions.Gameplay.showItemLabels;
 }
 
-void AddItemToLabelQueue(int id, Point position)
+void SetItemLabelUnderMouse(int itemId)
 {
-	if (!IsHighlightingLabelsEnabled())
-		return;
-	Item &item = Items[id];
-
-	StringOrView textOnGround;
-	if (item._itype == ItemType::Gold) {
-		textOnGround = fmt::format(fmt::runtime(_("{:s} gold")), FormatInteger(item._ivalue));
-	} else {
-		textOnGround = item.getName();
-	}
-
-	int nameWidth = GetLineWidth(textOnGround);
-	nameWidth += MarginX * 2;
-	int index = ItemCAnimTbl[item._iCurs];
-	if (!labelCenterOffsets[index]) {
-		std::pair<int, int> itemBounds = ClxMeasureSolidHorizontalBounds((*item.AnimInfo.sprites)[item.AnimInfo.currentFrame]);
-		labelCenterOffsets[index].emplace((itemBounds.first + itemBounds.second) / 2);
-	}
-
-	int centerX = position.x + *labelCenterOffsets[index];
-	int bottomY = position.y;
-	int spriteHeight = (*item.AnimInfo.sprites)[item.AnimInfo.currentFrame].height();
-	if (spriteHeight <= 0)
-		spriteHeight = 14;
-
-	int multiplier = 1;
-	int divisor = 1;
-
-	if (CurrentZoomMode == ZoomMode::Zoomed_2x) {
-		multiplier = 2;
-		divisor = 1;
-	} else if (CurrentZoomMode == ZoomMode::Balanced_1_5x) {
-		multiplier = 3;
-		divisor = 2;
-	} else if (CurrentZoomMode == ZoomMode::UltraClose_2_5x) {
-		multiplier = 5;
-		divisor = 2;
-	} else if (CurrentZoomMode == ZoomMode::MacroClose_3x) {
-		multiplier = 3;
-		divisor = 1;
-	}
-
-	int screenX = (centerX * multiplier) / divisor;
-	int screenY = (bottomY * multiplier) / divisor;
-
-	Point labelPos;
-	labelPos.x = screenX - nameWidth / 2;
-	labelPos.y = screenY - (spriteHeight * multiplier) / divisor - LabelHeight() - 4;
-
-	labelQueue.push_back(ItemLabel { id, nameWidth, labelPos, std::move(textOnGround) });
+	labelUnderMouse = itemId;
+	TakeItemOfLabel();
 }
 
-bool IsMouseOverGameArea()
-{
-	if ((IsRightPanelOpen()) && GetRightPanel().contains(MousePosition))
-		return false;
-	if ((IsLeftPanelOpen()) && GetLeftPanel().contains(MousePosition))
-		return false;
-	// the HUD that Godot draws
-	if (MousePosition.y >= gnScreenHeight - 142 && std::abs(MousePosition.x - gnScreenWidth / 2) <= 450)
-		return false;
-
-	return true;
-}
-
-void LayOutItemLabels()
+void TakeItemOfLabel()
 {
 	isLabelHighlighted = false;
-	if (labelQueue.empty())
+	if (labelUnderMouse < 0 || labelUnderMouse >= MAXITEMS || !IsHighlightingLabelsEnabled())
 		return;
-	UsedX usedX;
-	const int labelHeight = LabelHeight();
-
-	for (unsigned i = 0; i < labelQueue.size(); ++i) {
-		usedX.clear();
-
-		bool canShow;
-		do {
-			canShow = true;
-			for (unsigned j = 0; j < i; ++j) {
-				ItemLabel &a = labelQueue[i];
-				ItemLabel &b = labelQueue[j];
-				if (abs(b.pos.y - a.pos.y) < labelHeight + BorderY) {
-					const int widthA = a.width + BorderX + MarginX * 2;
-					const int widthB = b.width + BorderX + MarginX * 2;
-					int newpos = b.pos.x;
-					if (b.pos.x >= a.pos.x && b.pos.x - a.pos.x < widthA) {
-						newpos -= widthA;
-						if (usedX.contains(newpos))
-							newpos = b.pos.x + widthB;
-					} else if (b.pos.x < a.pos.x && a.pos.x - b.pos.x < widthB) {
-						newpos += widthB;
-						if (usedX.contains(newpos))
-							newpos = b.pos.x - widthA;
-					} else
-						continue;
-					canShow = false;
-					a.pos.x = newpos;
-					usedX.insert(newpos);
-				}
-			}
-		} while (!canShow);
-	}
-
-	for (const ItemLabel &label : labelQueue) {
-		Item &item = Items[label.id];
-
-		if (label.pos.y + labelHeight >= gnScreenHeight - 142 && std::abs((label.pos.x + label.width / 2) - gnScreenWidth / 2) <= 450)
-			continue; // behind the HUD that Godot draws
-
-		if (MousePosition.x >= label.pos.x && MousePosition.x < label.pos.x + label.width
-		    && MousePosition.y >= label.pos.y && MousePosition.y < label.pos.y + labelHeight) {
-			if (!gmenu_is_active()
-			    && PauseMode == 0
-			    && !MyPlayerIsDead
-			    && stextflag == TalkID::None
-			    && IsMouseOverGameArea()
-			    && LastMouseButtonAction == MouseActionType::None) {
-				isLabelHighlighted = true;
-				cursPosition = item.position;
-				pcursitem = label.id;
-			}
-		}
-	}
-	labelQueue.clear();
+	const Item &item = Items[labelUnderMouse];
+	if (!InDungeonBounds(item.position) || dItem[item.position.x][item.position.y] != labelUnderMouse + 1)
+		return; // taken since
+	if (gmenu_is_active() || PauseMode != 0 || MyPlayerIsDead || LastMouseButtonAction != MouseActionType::None)
+		return;
+	isLabelHighlighted = true;
+	cursPosition = item.position;
+	pcursitem = labelUnderMouse;
+	pcursmonst = -1;
+	pcursplr = -1;
+	ObjectUnderCursor = nullptr;
 }
 
 } // namespace devilution

@@ -12306,6 +12306,162 @@ msgstr "Ezt a démont nem lehet leigázni"
 msgid ","
 msgstr "."
 
+#: Source/options.cpp
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: fény, köd, színek és effektek"
+
+#: Source/options.cpp
+msgid "Definitive Edition"
+msgstr "Definitive Edition"
+
+#: Source/options.cpp
+msgid "Soft Torchlight"
+msgstr "Lágy fáklyafény"
+
+#: Source/options.cpp
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Meleg gyertyafény a hős körül a labirintusban."
+
+#: Source/options.cpp
+msgid "Atmospheric Fog"
+msgstr "Légköri köd"
+
+#: Source/options.cpp
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Térbeli köd a labirintusban."
+
+#: Source/options.cpp
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Kriptaköd (enyhe pára)"
+
+#: Source/options.cpp
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Sűrű köd (pokoli füst)"
+
+#: Source/options.cpp
+msgid "Color Profile"
+msgstr "Színvilág"
+
+#: Source/options.cpp
+msgid "Color grading preset for the playfield."
+msgstr "A játéktér színeinek hangulata."
+
+#: Source/options.cpp
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "KI (az 1996-os eredeti)"
+
+#: Source/options.cpp
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Sötét gótikus (mély kontraszt)"
+
+#: Source/options.cpp
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Pokoli bíbor (meleg vérvörös)"
+
+#: Source/options.cpp
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Kriptakék (hideg gótikus)"
+
+#: Source/options.cpp
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Fakó noir (sötét film)"
+
+#: Source/options.cpp
+msgid "Engine HDR Glow"
+msgstr "Fények ragyogása"
+
+#: Source/options.cpp
+msgid "Bloom / glow strength for the playfield."
+msgstr "Mennyire ragyognak a fények a játéktéren."
+
+#: Source/options.cpp
+msgid "OFF (0.0x)"
+msgstr "KI (0,0x)"
+
+#: Source/options.cpp
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (enyhe, természetes)"
+
+#: Source/options.cpp
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (meleg, sugárzó)"
+
+#: Source/options.cpp
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (erős, lángoló)"
+
+#: Source/options.cpp
+msgid "Upscaler"
+msgstr "Képsimítás"
+
+#: Source/options.cpp
+msgid "Upsampler implementation for the playfield."
+msgstr "Hogyan simítsa el a játéktér pixeleit."
+
+#: Source/options.cpp
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x vektoros)"
+
+#: Source/options.cpp
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF körvonal"
+
+#: Source/options.cpp
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / bilaterális szűrő"
+
+#: Source/options.cpp
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (teljes képernyő)"
+
+#: Source/options.cpp
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "Eredeti pixelek 1:1"
+
+#: Source/options.cpp
+msgid "3D Surface Relief"
+msgstr "Felületek domborzata"
+
+#: Source/options.cpp
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Domború felületek a játéktéren."
+
+#: Source/options.cpp
+msgid "OFF (Flat 2D)"
+msgstr "KI (sík 2D)"
+
+#: Source/options.cpp
+msgid "Mode 1 (Subtle 3D)"
+msgstr "1. fokozat (enyhe)"
+
+#: Source/options.cpp
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "2. fokozat (kiegyensúlyozott)"
+
+#: Source/options.cpp
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "3. fokozat (mély)"
+
+#: Source/options.cpp
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "4. fokozat (nagyon mély)"
+
+#: Source/options.cpp
+msgid "Wet Floor"
+msgstr "Nedves padló"
+
+#: Source/options.cpp
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Nedvesen csillogó kövezet, tükröződő tócsák."
+
+#: Source/options.cpp
+msgid "Definitive Effects"
+msgstr "Látványeffektek"
+
+#: Source/options.cpp
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Vér, csontszilánkok és a varázslatok effektjei."
+
 #~ msgid "Options:"
 #~ msgstr "Beállítások:"
 
@@ -12380,3 +12536,11 @@ msgstr "."
 #~ "újfajta szálló rettenetre bukkantam.  Nem rossz egy napra.  Eszembe kell, "
 #~ "hogy jusson, hogy szerezzek még egy kis denevér guanót és fekete "
 #~ "gyertyákat Adriátől, lassan elfogy."
+
+#. TRANSLATORS: {:s} is an item he wore
+msgid "Broken: {:s}"
+msgstr "Eltört: {:s}"
+
+#. TRANSLATORS: {:s} is an item he wears
+msgid "Nearly worn out: {:s}"
+msgstr "Mindjárt eltörik: {:s}"

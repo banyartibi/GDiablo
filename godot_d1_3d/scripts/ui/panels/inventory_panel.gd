@@ -127,6 +127,20 @@ func _on_visibility_changed() -> void:
 	if not visible:
 		item_unhovered.emit()
 
+var _k := 1.0          # ui_scale.gd's factor
+
+## Puts the pictures of the things over their cells, `k` times as large as they were built.
+func place_items(k: float) -> void:
+	_k = k
+	for top: int in cell_items:
+		_place(top)
+
+func _place(top: int) -> void:
+	var it: Dictionary = cell_items[top]
+	var room := Vector2(int(it.get("cell_w", 1)), int(it.get("cell_h", 1)))
+	overlays[top].position = Vector2(top % 10, top / 10) * (CELL + 2.0) * _k
+	overlays[top].size = (room * (CELL + 2.0) - Vector2(2.0, 2.0)) * _k
+
 func apply(equipment: Array, backpack: Array, gold: int) -> void:
 	apply_count += 1
 
@@ -175,8 +189,7 @@ func apply(equipment: Array, backpack: Array, gold: int) -> void:
 		var overlay: TextureRect = overlays[top]
 		var tex: Texture2D = IconProvider.item_icon(bridge, it)
 		overlay.texture = tex
-		overlay.position = Vector2(cx * (CELL + 2.0), cy * (CELL + 2.0))
-		overlay.size = Vector2(cw * CELL + (cw - 1) * 2.0, ch * CELL + (ch - 1) * 2.0)
+		_place(top)
 		overlay.modulate = Color(1, 1, 1) if bool(it.get("can_use", true)) else Color(1, 0.35, 0.35)
 		overlay.visible = tex != null
 
@@ -194,7 +207,7 @@ func apply(equipment: Array, backpack: Array, gold: int) -> void:
 				tint = Color(1.0, 0.92, 0.7)
 		cells[i].modulate = tint
 
-	gold_label.text = "Gold: " + _fmt(gold)
+	gold_label.text = tr("Gold") + ": " + _fmt(gold)
 
 ## Thousands separators: 1234 -> "1,234".
 static func _fmt(n: int) -> String:

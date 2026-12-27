@@ -8,6 +8,7 @@ signal done                        # first start: play
 signal close_requested             # from the options
 signal exit_requested              # the same: the new files are used from the next start
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
 const GamePaths = preload("res://scripts/platform/game_paths.gd")
@@ -61,7 +62,7 @@ func _init() -> void:
 	super()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	hungarian = OS.get_locale_language() == "hu"
+	hungarian = GameLanguage.hungarian()
 	_plain.font_names = PackedStringArray(["sans-serif"])
 	add_child(import)
 	import.progress.connect(_on_progress)

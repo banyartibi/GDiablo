@@ -93,6 +93,8 @@ func _life() -> Array:
 func _there() -> void:
 	var p := _pact()
 	_check(p["demon_id"] == 0 and p["demon_stage"] == 0 and p["held_life"] == 9 and p["full_max_life"] == 90, "his demon is there from the start %s" % [p])
+	_check([p["demon_name"], p["demon_alive"], p["demon_to_hit"], p["demon_dmg_min"], p["demon_dmg_max"], p["demon_armor"]] == ["Hellspawn", true, 51, 2, 6, 6]
+		and p["bound_ones"] == [], "and its numbers can be read")
 	_check(_life() == [81, 81], "it holds 9 of his 90 life %s" % [_life()])
 	_check(_near(3) and _demon()["type"] == SHAPES[0], "beside him, in its first shape %s" % [_demon()])
 

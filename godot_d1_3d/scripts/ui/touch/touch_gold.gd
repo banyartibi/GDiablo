@@ -110,7 +110,7 @@ func _arrange() -> void:
 func _draw() -> void:
 	super()
 	var middle := box.get_center().x
-	write("How much of %s gold?" % Card.number(_max), Vector2(middle, box.position.y + 4.2 * mm), TEXT, DIM, box.size.x - 4.0 * mm, HORIZONTAL_ALIGNMENT_CENTER)
+	write(tr("How much of %s gold?") % Card.number(_max), Vector2(middle, box.position.y + 4.2 * mm), TEXT, DIM, box.size.x - 4.0 * mm, HORIZONTAL_ALIGNMENT_CENTER)
 	write(Card.number(value), Vector2(middle, box.position.y + 9.8 * mm), 4.2, UiTheme.GOLD_ACTIVE, box.size.x - 4.0 * mm, HORIZONTAL_ALIGNMENT_CENTER)
 	var r := rail()
 	var y := r.get_center().y

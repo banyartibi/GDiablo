@@ -805,10 +805,6 @@ void CheckTrigForce()
 {
 	trigflag = false;
 
-	if (ControlMode == ControlTypes::KeyboardAndMouse && GetMainPanel().contains(MousePosition)) {
-		return;
-	}
-
 	if (!setlevel) {
 		switch (leveltype) {
 		case DTYPE_TOWN:

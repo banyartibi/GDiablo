@@ -291,6 +291,9 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("interact_with_monster", "monster_id"), &DiabloBridge::interact_with_monster);
 	ClassDB::bind_method(D_METHOD("walk_to_tile", "tile_x", "tile_y"), &DiabloBridge::walk_to_tile);
 	ClassDB::bind_method(D_METHOD("set_touch_controls", "on"), &DiabloBridge::set_touch_controls);
+	ClassDB::bind_method(D_METHOD("run_key_action", "key", "pressed"), &DiabloBridge::run_key_action);
+	ClassDB::bind_method(D_METHOD("set_host_keys", "on"), &DiabloBridge::set_host_keys);
+	ClassDB::bind_method(D_METHOD("set_item_label_under_mouse", "item_id"), &DiabloBridge::set_item_label_under_mouse);
 	ClassDB::bind_method(D_METHOD("touch_main", "pressed"), &DiabloBridge::touch_main);
 	ClassDB::bind_method(D_METHOD("get_touch_target"), &DiabloBridge::get_touch_target);
 	ClassDB::bind_method(D_METHOD("cast_at_nearest", "slot"), &DiabloBridge::cast_at_nearest);
@@ -472,6 +475,21 @@ Dictionary DiabloBridge::get_pact_state() const {
 	d["demon_stage"] = state.demonStage;
 	d["demon_hp"] = state.demonHp;
 	d["demon_max_hp"] = state.demonMaxHp;
+	d["demon_name"] = String::utf8(state.demonName.c_str());
+	d["demon_alive"] = state.demonAlive;
+	d["demon_to_hit"] = state.demonToHit;
+	d["demon_dmg_min"] = state.demonMinDamage;
+	d["demon_dmg_max"] = state.demonMaxDamage;
+	d["demon_armor"] = state.demonArmor;
+	Array boundOnes;
+	for (const auto &one : state.boundOnes) {
+		Dictionary b;
+		b["name"] = String::utf8(one.name.c_str());
+		b["hp"] = one.hp;
+		b["max_hp"] = one.maxHp;
+		boundOnes.push_back(b);
+	}
+	d["bound_ones"] = boundOnes;
 	d["fury"] = state.fury;
 	return d;
 }
@@ -740,6 +758,7 @@ Array DiabloBridge::get_current_menu_items() const {
 		d["enabled"] = it.enabled;
 		d["selectable"] = it.selectable;
 		d["price"] = it.price;
+		d["power"] = it.power;
 		arr.push_back(d);
 	}
 	return arr;
@@ -1319,7 +1338,7 @@ Array DiabloBridge::get_active_monsters_data(const Rect2 &near) const {
 			continue;
 		Dictionary md;
 		md[keys_.id] = m.id;
-		md[keys_.name] = String(m.name);
+		md[keys_.name] = String::utf8(m.name);
 		md[keys_.type] = m.type;
 		md[keys_.pos_x] = m.posX;
 		md[keys_.pos_y] = m.posY;
@@ -1472,6 +1491,22 @@ void DiabloBridge::interact_with_monster(int monster_id) {
 
 void DiabloBridge::set_touch_controls(bool on) {
 	devilution::PushBridgeAction(devilution::D1BridgeActionType::SetTouchControls, on ? 1 : 0);
+}
+
+bool DiabloBridge::run_key_action(const String &key, bool pressed) {
+	const int index = devilution::GetBridgeKeyAction(key.utf8().get_data());
+	if (index < 0)
+		return false;
+	devilution::PushBridgeAction(devilution::D1BridgeActionType::RunKeyAction, index, pressed ? 1 : 0);
+	return true;
+}
+
+void DiabloBridge::set_host_keys(bool on) {
+	devilution::PushBridgeAction(devilution::D1BridgeActionType::SetHostKeys, on ? 1 : 0);
+}
+
+void DiabloBridge::set_item_label_under_mouse(int item_id) {
+	devilution::PushBridgeAction(devilution::D1BridgeActionType::SetItemLabelUnderMouse, item_id);
 }
 
 void DiabloBridge::touch_main(bool pressed) {
@@ -2069,11 +2104,16 @@ static Dictionary InvDataToDict(const devilution::D1InvItemData &item) {
 	d["slot_id"] = item.slotId;
 	d["type"] = item.type;
 	d["misc_id"] = item.miscId;
+	d["spell_id"] = item.spellId;
 	d["curs"] = item.curs;
 	d["curs_id"] = item.cursId;
 	d["quality"] = item.quality;
 	d["name"] = String::utf8(item.name);
-	d["stats"] = String::utf8(item.stats);
+	d["stats"] = String::utf8(item.stats.c_str());
+	PackedStringArray powers;
+	for (const std::string &power : item.powers)
+		powers.push_back(String::utf8(power.c_str()));
+	d["powers"] = powers;
 	d["cell_x"] = item.cellX;
 	d["cell_y"] = item.cellY;
 	d["cell_w"] = item.cellW;
@@ -2087,7 +2127,7 @@ static Dictionary InvDataToDict(const devilution::D1InvItemData &item) {
 	d["min_dam"] = item.minDam;
 	d["max_dam"] = item.maxDam;
 	d["ac"] = item.armor;
-	d["place"] = String(item.place);
+	d["place"] = String::utf8(item.place);
 	return d;
 }
 
@@ -2251,6 +2291,7 @@ Array DiabloBridge::get_player_durability_warnings() const {
 		Dictionary d;
 		d["slot_id"] = w.slotId;
 		d["icon_idx"] = w.iconIdx;
+		d["curs_id"] = w.cursId;
 		d["frame_idx"] = w.frameIdx;
 		d["durability"] = w.durability;
 		d["max_durability"] = w.maxDurability;
@@ -2708,6 +2749,7 @@ Array DiabloBridge::get_settings_categories() const {
 	for (const auto &c : cats) {
 		Dictionary d;
 		d["id"] = c.id;
+		d["key"] = String::utf8(c.key.c_str());
 		d["name"] = String::utf8(c.name.c_str());
 		d["description"] = String::utf8(c.description.c_str());
 		result.push_back(d);

@@ -11,6 +11,7 @@ extends Control
 ## ROUTE_* values must equal hud_model.gd's MODAL_ROUTE_* constants (both files carry the note).
 
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
+const UiScale = preload("res://scripts/ui/ui_scale.gd")
 const RowMenuPanel = preload("res://scripts/ui/panels/row_menu_panel.gd")
 const QTextPanel = preload("res://scripts/ui/panels/qtext_panel.gd")
 const OptionsPanel = preload("res://scripts/ui/panels/options_panel.gd")
@@ -88,8 +89,15 @@ func _init() -> void:
 	gold_dialog_panel.confirm_requested.connect(_on_gold_confirm)
 	gold_dialog_panel.cancel_requested.connect(_on_gold_cancel)
 	add_child(gold_dialog_panel)
+	resized.connect(_fit_panels)
 
 	_forward_bridge()
+
+# The PC's panels grow with the picture; the phone's have their own measure.
+func _fit_panels() -> void:
+	if shop_panel == null:
+		for panel: Control in [row_menu_panel, qtext_panel, options_panel, gold_dialog_panel]:
+			UiScale.fit(panel, UiScale.of(size))
 
 ## Other panels for the engine's rows, speeches and gold questions: the phone's (scripts/ui/touch/). They take the same
 ## apply() calls and answer with the same signals; `leave_requested` is their cross. `shop` shows a townsman's whole list,

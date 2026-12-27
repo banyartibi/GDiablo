@@ -39,18 +39,6 @@ char GoldWithdrawText[21];
 TextInputCursorState GoldWithdrawCursor;
 std::optional<NumberInputState> GoldWithdrawInputState;
 
-constexpr Size ButtonSize { 27, 16 };
-/** Contains mappings for the buttons in the stash (2 navigation buttons, withdraw gold buttons, 2 navigation buttons) */
-constexpr Rectangle StashButtonRect[] = {
-	// clang-format off
-	{ {  19, 19 }, ButtonSize }, // 10 left
-	{ {  56, 19 }, ButtonSize }, // 1 left
-	{ {  93, 19 }, ButtonSize }, // withdraw gold
-	{ { 242, 19 }, ButtonSize }, // 1 right
-	{ { 279, 19 }, ButtonSize }  // 10 right
-	// clang-format on
-};
-
 constexpr Size StashGridSize { 10, 10 };
 constexpr PointsInRectangleRange<int> StashGridRange { { { 0, 0 }, StashGridSize } };
 
@@ -316,54 +304,6 @@ void TransferItemToInventory(Player &player, uint16_t itemId)
 	PlaySFX(ItemInvSnds[ItemCAnimTbl[item._iCurs]]);
 
 	Stash.RemoveStashItem(itemId);
-}
-
-int StashButtonPressed = -1;
-
-void CheckStashButtonRelease(Point mousePosition)
-{
-	if (StashButtonPressed == -1)
-		return;
-
-	Rectangle stashButton = StashButtonRect[StashButtonPressed];
-	stashButton.position = GetPanelPosition(UiPanels::Stash, stashButton.position);
-	if (stashButton.contains(mousePosition)) {
-		switch (StashButtonPressed) {
-		case 0:
-			Stash.PreviousPage(10);
-			break;
-		case 1:
-			Stash.PreviousPage();
-			break;
-		case 2:
-			StartGoldWithdraw();
-			break;
-		case 3:
-			Stash.NextPage();
-			break;
-		case 4:
-			Stash.NextPage(10);
-			break;
-		}
-	}
-
-	StashButtonPressed = -1;
-}
-
-void CheckStashButtonPress(Point mousePosition)
-{
-	Rectangle stashButton;
-
-	for (int i = 0; i < 5; i++) {
-		stashButton = StashButtonRect[i];
-		stashButton.position = GetPanelPosition(UiPanels::Stash, stashButton.position);
-		if (stashButton.contains(mousePosition)) {
-			StashButtonPressed = i;
-			return;
-		}
-	}
-
-	StashButtonPressed = -1;
 }
 
 void CheckStashItem(Point mousePosition, bool isShiftHeld, bool isCtrlHeld)

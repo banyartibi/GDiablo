@@ -144,6 +144,7 @@ var _has_missile_sprite: bool = false
 var _has_piece_texture: bool = false
 var _has_special_cel: bool = false
 var _has_item_label_highlight: bool = false
+var _has_label_under_mouse: bool = false
 var _has_clear_cache: bool = false
 var _has_zoom_vision: bool = false
 var _has_map_world: bool = false
@@ -210,6 +211,7 @@ func _init_bridge_caps():
 	_has_piece_texture = diablo_bridge.has_method("get_dungeon_piece_lit_texture")
 	_has_special_cel = diablo_bridge.has_method("get_special_cel_lit_texture")
 	_has_item_label_highlight = diablo_bridge.has_method("is_item_label_highlight_enabled")
+	_has_label_under_mouse = diablo_bridge.has_method("set_item_label_under_mouse")
 	_has_clear_cache = diablo_bridge.has_method("clear_dungeon_piece_cache")
 	_has_zoom_vision = diablo_bridge.has_method("set_zoom_vision_radius")
 	_has_map_world = diablo_bridge.has_method("map_world_to_screen")
@@ -1079,6 +1081,7 @@ func _process(delta: float):
 	if &"lying" in _step_jobs:
 		update_ground_items(frame_light_grid)
 	_snap_item_labels()
+	tell_label_under_mouse()
 	pt = _perf_section(7, pt)
 	update_missiles(frame_light_grid)
 	pt = _perf_section(8, pt)
@@ -3346,6 +3349,41 @@ func _snap_item_labels() -> void:
 		var to: Rect2 = label_room.place(Rect2((item + Vector2(lbl.get_meta(&"at")) * z).round(), lbl.size), item)
 		lbl.position = to.position if names_on != null else (to.position - item) / z
 
+## Where an item's name lies on the screen; without size when it is not shown.
+func name_box(node: Node2D) -> Rect2:
+	var lbl := item_label(node) if node != null and node.visible else null
+	if lbl == null or not lbl.visible or not lbl.has_meta(&"at"):
+		return Rect2()
+	if names_on != null:
+		return Rect2(lbl.position, lbl.size)
+	var z: float = camera.zoom.x if camera else 1.0
+	return Rect2((node.global_position + lbl.position - camera.position) * z + get_viewport().get_visible_rect().size * 0.5, lbl.size)
+
+## The item whose name is at this place of the screen, -1 for none; of two names there the upper one, which is drawn last.
+func item_named_at(p: Vector2) -> int:
+	var found := -1
+	for i_id in item_nodes:
+		if name_box(item_nodes[i_id]).has_point(p):
+			found = i_id
+	return found
+
+var _mouse_at := Vector2(-1, -1)      # the last mouse event that reached the game, so on no panel
+var _label_told := -1
+
+## The engine picks what is under the mouse by the floor; that a name is there only the view knows (plan item 116). Every
+## frame: the names move with the camera under a still mouse.
+func tell_label_under_mouse() -> void:
+	if not _has_label_under_mouse:
+		return
+	var id := item_named_at(_mouse_at) if _mouse_at.x >= 0.0 and get_tree().root.gui_get_hovered_control() == null else -1
+	if id != _label_told:
+		_label_told = id
+		diablo_bridge.set_item_label_under_mouse(id)
+
+# What a mouse button message says beside its button: pressed, and what is held at the click (host/event_queue.hpp).
+static func _button_state(event: InputEventMouseButton) -> int:
+	return int(event.pressed) | int(event.shift_pressed) << 1 | int(event.ctrl_pressed) << 2 | int(event.alt_pressed) << 3
+
 # The live Remake layer that draws floor items (plan item 74), or null: the Remake dungeon off Town, the Town layer in
 # Town. Same choice as the missiles'.
 func _remake_item_layer():
@@ -3734,6 +3772,10 @@ func handle_input(event: InputEvent) -> bool:
 				_apply_zoom_vision(z)
 			return true
 
+	if event is InputEventMouse:
+		_mouse_at = event.position
+		tell_label_under_mouse()      # before the click
+
 	# Mouse Click & Motion Conversion
 	if event is InputEventMouseButton:
 		var d1_pos = Vector2i.ZERO
@@ -3764,10 +3806,8 @@ func handle_input(event: InputEvent) -> bool:
 					return true
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			btn = 2
-		var state = 1 if event.pressed else 0
-
 		if diablo_bridge and diablo_bridge.has_method("send_input"):
-			diablo_bridge.send_input(2, btn, state, d1_pos.x, d1_pos.y)
+			diablo_bridge.send_input(2, btn, _button_state(event), d1_pos.x, d1_pos.y)
 		return true
 
 	elif event is InputEventMouseMotion:

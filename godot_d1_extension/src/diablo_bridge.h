@@ -386,6 +386,10 @@ public:
 
 	// Touch controls (plan item 88): the pad's own targets and actions, chosen for a thumb.
 	void set_touch_controls(bool on);
+	bool run_key_action(const String &key, bool pressed);
+	void set_host_keys(bool on);
+	/** The item whose name on the floor the mouse is on, -1 for none: a click then means that item, wherever it lies. */
+	void set_item_label_under_mouse(int item_id);
 	/** One button for everything: strikes at an enemy near, held on and on; else picks up, opens, talks, takes the stairs. */
 	void touch_main(bool pressed);
 	/** What touch_main() would do now: {"kind": "attack"|"talk"|"open"|"pickup"|"stairs"|"none", "cell": Vector2i}. */

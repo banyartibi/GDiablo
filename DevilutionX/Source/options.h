@@ -649,6 +649,12 @@ struct KeymapperOptions : OptionCategoryBase {
 	void CommitActions();
 	void KeyPressed(uint32_t key) const;
 	void KeyReleased(host::KeyCode key) const;
+	/** The place of an action in the list, by its key in diablo.ini ("Pause Game"), or -1. The list never changes after CommitActions(). */
+	int IndexOf(string_view actionKey) const;
+	/** Presses (or lets go of) an action whatever key it is bound to, under the same conditions as its key. */
+	void RunAction(int index, bool pressed) const;
+	/** The host has a key list of its own and runs the actions with RunAction(): the keyboard's keys do nothing here. */
+	void SetHostHasKeys(bool on) { hostHasKeys = on; }
 	bool IsTextEntryKey(host::KeyCode vkey) const;
 	bool IsNumberEntryKey(host::KeyCode vkey) const;
 	string_view KeyNameForAction(string_view actionName) const;
@@ -659,6 +665,7 @@ private:
 	std::unordered_map<uint32_t, std::reference_wrapper<Action>> keyIDToAction;
 	std::unordered_map<uint32_t, std::string> keyIDToKeyName;
 	std::unordered_map<std::string, uint32_t> keyNameToKeyID;
+	bool hostHasKeys = false;
 };
 
 /** The Padmapper maps gamepad buttons to actions. */

@@ -2,6 +2,7 @@ extends Control
 # R-5 new HUD: top-centre enemy health bar. Everything is built once in _init();
 # apply() only swaps properties and queues a redraw, never adds or frees nodes.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 
 var name_label: Label
@@ -78,10 +79,10 @@ func apply(summary: Dictionary) -> void:
 	var mx := maxi(1, int(summary.get("max_hp", 1)))
 	ratio = clampf(float(hp) / float(mx), 0.0, 1.0)
 	hp_label.text = "%d%%" % int(round(ratio * 100))
-	var sub := str(summary.get("class_name", ""))
+	var sub := tr(str(summary.get("class_name", "")))
 	var immunes = summary.get("immunes", "")
 	if immunes != null and not str(immunes).is_empty():
-		sub += "  Immune: " + str(immunes)
+		sub += "  " + tr("Immune: ") + GameLanguage.all(str(immunes))
 	sub_label.text = sub
 	if bool(summary.get("is_own", false)):
 		name_label.add_theme_color_override("font_color", UiTheme.OWN_DEMON)

@@ -57,6 +57,9 @@ class MockBridge extends RefCounted:
 		_c("get_hover_item_info")
 		return hover_info.duplicate()
 	func send_key_event(k: int, down: bool) -> void: _c("send_key_event", [k, down])
+	func run_key_action(name_there: String, down: bool) -> bool:
+		_c("run_key_action", [name_there, down])
+		return true
 	func get_character_info() -> Dictionary: return {"str_now": 10, "dex_now": 10, "mag_now": 10}
 	func get_item_texture(_c: int): return null
 
@@ -133,8 +136,8 @@ func _initialize() -> void:
 
 	# ground item tooltip and the engine's hover tooltip
 	hud.show_ground_item_tooltip({"name": "Griswold's Edge", "quality": 2, "min_dam": 4, "max_dam": 12, "req_str": 40}, Vector2(400, 300))
-	check("ground tooltip shows", hud.tooltip.visible and hud.tooltip.title_label.text == "Griswold's Edge" and hud.tooltip.stats_label.text.contains("4 - 12"))
-	check("unmet requirement marked", hud.tooltip.stats_label.text.contains("(! Str: 40 !)"))
+	check("ground tooltip shows", hud.tooltip.visible and hud.tooltip.title_label.text == "Griswold's Edge" and hud.tooltip.stats_text().contains("4 - 12"))
+	check("unmet requirement marked", hud.tooltip.stats_text().contains("(! Str: 40 !)"))
 	hud.hide_ground_item_tooltip()
 	check("ground tooltip hides", not hud.tooltip.visible)
 	mb.hover = true
@@ -151,7 +154,7 @@ func _initialize() -> void:
 	tab.pressed = true
 	tab.keycode = KEY_TAB
 	hud._handle_key(tab)
-	check("Tab sends the automap key", mb.called("send_key_event").size() >= 1 and mb.called("send_key_event")[0][1] == [9, true])
+	check("Tab asks the engine for the map", mb.called("run_key_action").size() == 1 and mb.called("run_key_action")[0][1] == ["Toggle Automap", true])
 	mb.cursor = 2
 	var rmb := InputEventMouseButton.new()
 	rmb.button_index = MOUSE_BUTTON_RIGHT

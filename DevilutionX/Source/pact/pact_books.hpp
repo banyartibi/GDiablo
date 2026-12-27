@@ -17,7 +17,10 @@ struct Item;
 bool IsPactBook(int idx);
 bool IsPactBook(const Item &item);
 
-/** The number of the item's picture and model in the Definitive Edition: his books have their own (item_models.gd); in the core they are red books. */
+/**
+ * The number of the item's picture and model in the Definitive Edition: his books and the scroll of Town Portal
+ * have their own (item_models.gd); in the core they are red books and a scroll like any other.
+ */
 int PictureOf(const Item &item);
 
 /** In a Warlock's game: what takes the place of a common book just rolled; IDI_NONE: the book stays. */

@@ -130,12 +130,21 @@ func _initialize() -> void:
 	var tip = UiItemTooltip.new()
 	root.add_child(tip)
 	tip.show_item({"name": "Cap of the Owl", "quality": 1, "stats": "Armor: 3\nMagic +5", "can_use": true}, Vector2(100, 100))
-	check("tooltip shows name and stats", tip.visible and tip.title_label.text == "Cap of the Owl" and tip.stats_label.text.contains("Magic +5"))
+	check("tooltip shows name and stats", tip.visible and tip.title_label.text == "Cap of the Owl" and tip.stats_text().contains("Magic +5"))
 	check("magic name is blue", tip.title_label.get_theme_color("font_color").b > 0.8)
+	# owner, 2026-12-27: what a prefix, a suffix or a unique item's nature adds must stand out
+	var blues := func() -> Array: return tip.stat_labels.filter(func(l): return l.visible and l.get_theme_color("font_color") == tip.COLOR_MAGIC).map(func(l): return l.text)
+	tip.show_item({"name": "Bronze Bow of readiness", "quality": 1, "stats": "Damage: 1-4  Dur: 18/30\nchance to hit: +4%\nquick attack\nRequired Dexterity: 20",
+		"powers": ["chance to hit: +4%", "quick attack"], "can_use": true}, Vector2(100, 100))
+	check("its powers are blue, nothing else: %s" % [blues.call()], blues.call() == ["chance to hit: +4%", "quick attack"] and tip.stats_text().split("\n").size() == 5)
+	tip.show_ground_item({"name": "Short Bow", "min_dam": 1, "max_dam": 4, "magic_desc": "+10 to Strength | Steals 20% Life", "value": 40}, {}, Vector2(100, 100))
+	check("on the floor too: %s" % [blues.call()], blues.call() == ["• +10 to Strength", "• Steals 20% Life"])
+	tip.show_item({"name": "Cap", "quality": 0, "stats": "Armor: 3", "can_use": true}, Vector2(100, 100))
+	check("a plain item has none left over", blues.call().is_empty())
 	tip.hide_item()
 	check("tooltip hides", not tip.visible)
 	tip.show_item({"name": "Potion of Healing", "type": 1, "stats": "", "quality": 0, "can_use": true}, Vector2.ZERO)
-	check("potion without stats gets the use hint", tip.stats_label.text.contains("Drink"))
+	check("potion without stats gets the use hint", tip.stats_text().contains("Drink"))
 
 	var sp = UiSidePanel.new()
 	sp.title = "Test"

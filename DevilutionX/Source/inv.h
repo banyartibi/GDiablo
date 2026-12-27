@@ -181,7 +181,6 @@ void DoCheckInvPaste(Player &player, Point cursorPosition);
 /**
  * Check for interactions with belt
  */
-void CheckInvScrn(bool isShiftHeld, bool isCtrlHeld);
 void InvGetItem(Player &player, int ii);
 
 /**

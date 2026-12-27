@@ -14,8 +14,9 @@ void HighlightKeyPressed(bool pressed);
 bool IsItemLabelHighlighted();
 void ResetItemlabelHighlighted();
 bool IsHighlightingLabelsEnabled();
-void AddItemToLabelQueue(int id, Point position);
-/** Places the queued labels so that none covers another, and takes the item whose label is under the mouse. */
-void LayOutItemLabels();
+/** The item whose name the mouse is on, -1 for none. Godot draws the names, so only it knows (plan item 116). */
+void SetItemLabelUnderMouse(int itemId);
+/** Makes that item the thing under the mouse, whatever else is there. Every frame, before anything asks. */
+void TakeItemOfLabel();
 
 } // namespace devilution

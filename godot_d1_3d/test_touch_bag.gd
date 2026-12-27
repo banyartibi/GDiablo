@@ -223,6 +223,8 @@ func _test_compare() -> void:
 	await _tap(_at(BODY, 4))
 	_check(card.worn.is_empty(), "the worn one is not compared with itself")
 	_check(TouchItemCard.lines_of(sword(0)) == ["Damage: 2-6", "Durability: 24/24", "Required: 18 str"], "the lines as in the sketch (%s)" % [TouchItemCard.lines_of(sword(0))])
+	_check(TouchItemCard.colours_of(sword(0, {"stats": "Damage: 2-6\nquick attack", "powers": ["quick attack"]}), TouchItemCard.UiTheme.TEXT) == [TouchItemCard.UiTheme.TEXT, TouchItemCard.Tooltip.COLOR_MAGIC],
+		"what its magic adds is blue")
 	_check(TouchItemCard.lines_of(potion(0)).size() == 1 and not "Click" in TouchItemCard.lines_of(potion(0))[0], "a potion says what it does, not what to click")
 
 

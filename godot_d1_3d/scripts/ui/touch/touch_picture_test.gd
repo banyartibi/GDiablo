@@ -5,6 +5,7 @@ extends "res://scripts/ui/touch/touch_pane.gd"
 
 signal done
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
 const LastRun = preload("res://scripts/platform/last_run.gd")
@@ -18,7 +19,7 @@ const GROUND := Color(0.02, 0.018, 0.024)
 var test: PictureTest = null
 var part_s := 0.8                  # each part at least so long: a phone makes its programs for it while it is on
 var part_frames := 20
-var hungarian := OS.get_locale_language() == "hu"
+var hungarian := GameLanguage.hungarian()
 var stage: SubViewport = null
 var copy := Button_.new()
 var go_on := Button_.new()

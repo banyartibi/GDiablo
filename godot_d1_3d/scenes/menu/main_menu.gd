@@ -14,6 +14,7 @@ extends Control
 signal game_launched(save_num: int, difficulty: int, load_saved: bool)
 signal settings_saved()
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Style = preload("res://scenes/menu/remake/remake_menu_style.gd")
 const Backdrop = preload("res://scenes/menu/remake/remake_menu_backdrop.gd")
 const SelectScreen = preload("res://scenes/menu/remake/remake_character_select.gd")
@@ -202,7 +203,8 @@ func _read_bridge_flags() -> void:
 		is_hellfire_mode = diablo_bridge.is_hellfire()
 	_update_logo()
 	if diablo_bridge and diablo_bridge.has_method("get_language_code"):
-		apply_localization(str(diablo_bridge.get_language_code()).to_lower().begins_with("hu"))
+		GameLanguage.follow(diablo_bridge)
+		apply_localization(GameLanguage.hungarian())
 
 
 func _available_classes() -> Array:

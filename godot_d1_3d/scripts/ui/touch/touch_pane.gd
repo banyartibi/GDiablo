@@ -19,8 +19,14 @@ func _init() -> void:
 	focus_mode = Control.FOCUS_NONE
 
 
+# In the game's language what stands there in English as a whole; a text with a number in it comes here ready (tr()).
+func _in_language(text: String) -> String:
+	return String(TranslationServer.translate(text)) if text != "" else text
+
+
 ## The size in px at which `text` is `size_mm` high, or as much lower as `width` asks for.
 func text_px(text: String, size_mm: float, width := 0.0) -> int:
+	text = _in_language(text)
 	var px := maxi(roundi(size_mm * mm), 8)
 	if width > 0.0:
 		var wide := letters.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
@@ -33,7 +39,7 @@ func text_px(text: String, size_mm: float, width := 0.0) -> int:
 func wrapped(text: String, size_mm: float, width: float) -> Array[String]:
 	var out: Array[String] = []
 	var px := text_px("", size_mm)
-	for word in text.split(" ", false):
+	for word in _in_language(text).split(" ", false):
 		var longer := word if out.is_empty() else out[-1] + " " + word
 		if not out.is_empty() and letters.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= width:
 			out[-1] = longer
@@ -44,6 +50,7 @@ func wrapped(text: String, size_mm: float, width: float) -> Array[String]:
 
 ## One line; `at` is the middle of its left edge, or of its right one with HORIZONTAL_ALIGNMENT_RIGHT, or its centre.
 func write(text: String, at: Vector2, size_mm: float, color: Color, width := 0.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	text = _in_language(text)
 	var px := text_px(text, size_mm, width)
 	var wide := letters.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var from := at + Vector2(0, px * 0.36)
@@ -56,6 +63,7 @@ func write(text: String, at: Vector2, size_mm: float, color: Color, width := 0.0
 
 ## `size` is the height of a line in millimetres; `centre` the middle of the text's capitals. With a dark edge, for text over the game.
 func draw_text(text: String, centre: Vector2, size_mm: float, color: Color) -> void:
+	text = _in_language(text)
 	var px := maxi(roundi(size_mm * mm), 8)
 	var width := letters.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var from := Vector2(centre.x - width / 2.0, centre.y + px * 0.36)

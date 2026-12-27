@@ -79,6 +79,7 @@ struct STextStruct {
 	uint8_t _syoff;
 	int cursId;
 	bool cursIndent;
+	bool isPower; // what its prefix and suffix add to an item
 
 	[[nodiscard]] bool isDivider() const
 	{
@@ -113,11 +114,6 @@ int stextsval;
 int stextdown;
 /** Previous scoll position */
 int stextup;
-/** Count down for the push state of the scroll up button */
-int8_t stextscrlubtn;
-/** Count down for the push state of the scroll down button */
-int8_t stextscrldbtn;
-
 /** Remember current store while displaying a dialog */
 TalkID stextshold;
 
@@ -180,7 +176,7 @@ std::vector<D1StoreLineInfo> GetStoreDialogLines()
 		if (!line.hasText())
 			continue;
 		bool sel = line.isSelectable() || (stextscrl && i == BackButtonLine());
-		lines.push_back(D1StoreLineInfo{ line.text, sel, line._sval });
+		lines.push_back(D1StoreLineInfo{ line.text, sel, line._sval, line.isPower });
 	}
 	return lines;
 }
@@ -280,6 +276,7 @@ void AddSLine(size_t y)
 	stext[y].type = STextStruct::Divider;
 	stext[y].cursId = -1;
 	stext[y].cursIndent = false;
+	stext[y].isPower = false;
 }
 
 void AddSTextVal(size_t y, int val)
@@ -297,6 +294,7 @@ void AddSText(uint8_t x, size_t y, string_view text, UiFlags flags, bool sel, in
 	stext[y].type = sel ? STextStruct::Selectable : STextStruct::Label;
 	stext[y].cursId = cursId;
 	stext[y].cursIndent = cursIndent;
+	stext[y].isPower = false;
 }
 
 void AddOptionsBackButton()
@@ -335,6 +333,7 @@ void PrintStoreItem(const Item &item, int l, UiFlags flags, bool cursIndent = fa
 			AppendStrView(productLine, PrintItemPower(item._iSufPower, item));
 		}
 	}
+	const bool hasPower = !productLine.empty();
 	if (item._iMiscId == IMISC_STAFF && item._iMaxCharges != 0) {
 		if (!productLine.empty())
 			AppendStrView(productLine, _(",  "));
@@ -342,6 +341,7 @@ void PrintStoreItem(const Item &item, int l, UiFlags flags, bool cursIndent = fa
 	}
 	if (!productLine.empty()) {
 		AddSText(40, l, productLine, flags, false, -1, cursIndent);
+		stext[l].isPower = hasPower;
 		l++;
 		productLine.clear();
 	}
@@ -2330,7 +2330,6 @@ void StartStore(TalkID s)
 	QuestLogIsOpen = false;
 	CloseGoldDrop();
 	ClearSText(0, STORE_LINES);
-	ReleaseStoreBtn();
 	switch (s) {
 	case TalkID::Smith:
 		StartSmith();
@@ -2823,79 +2822,6 @@ void StoreEnter()
 	case TalkID::None:
 		break;
 	}
-}
-
-void CheckStoreBtn()
-{
-	const Point uiPosition = GetUIRectangle().position;
-	if (qtextflag) {
-		qtextflag = false;
-		if (leveltype == DTYPE_TOWN)
-			stream_stop();
-	} else if (stextsel != -1 && MousePosition.y >= (PaddingTop + uiPosition.y) && MousePosition.y <= (320 + uiPosition.y)) {
-		if (!stextsize) {
-			if (MousePosition.x < 344 + uiPosition.x || MousePosition.x > 616 + uiPosition.x)
-				return;
-		} else {
-			if (MousePosition.x < 24 + uiPosition.x || MousePosition.x > 616 + uiPosition.x)
-				return;
-		}
-
-		const int relativeY = MousePosition.y - (uiPosition.y + PaddingTop);
-
-		if (stextscrl && MousePosition.x > 600 + uiPosition.x) {
-			// Scroll bar is always measured in terms of the small line height.
-			int y = relativeY / SmallLineHeight;
-			if (y == 4) {
-				if (stextscrlubtn <= 0) {
-					StoreUp();
-					stextscrlubtn = 10;
-				} else {
-					stextscrlubtn--;
-				}
-			}
-			if (y == 20) {
-				if (stextscrldbtn <= 0) {
-					StoreDown();
-					stextscrldbtn = 10;
-				} else {
-					stextscrldbtn--;
-				}
-			}
-			return;
-		}
-
-		int y = relativeY / LineHeight();
-
-		// Large small fonts draw beyond LineHeight. Check if the click was on the overflow text.
-		if (IsSmallFontTall() && y > 0 && y < STORE_LINES
-		    && stext[y - 1].hasText() && !stext[y].hasText()
-		    && relativeY < stext[y - 1].y + LargeTextHeight) {
-			--y;
-		}
-
-		if (y >= 5) {
-			if (y >= BackButtonLine() + 1)
-				y = BackButtonLine();
-			if (stextscrl && y <= 20 && !stext[y].isSelectable()) {
-				if (stext[y - 2].isSelectable()) {
-					y -= 2;
-				} else if (stext[y - 1].isSelectable()) {
-					y--;
-				}
-			}
-			if (stext[y].isSelectable() || (stextscrl && y == BackButtonLine())) {
-				stextsel = y;
-				StoreEnter();
-			}
-		}
-	}
-}
-
-void ReleaseStoreBtn()
-{
-	stextscrlubtn = -1;
-	stextscrldbtn = -1;
 }
 
 } // namespace devilution

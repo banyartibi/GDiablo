@@ -129,13 +129,14 @@ func _items() -> Dictionary:
 
 
 # A position on the label of this item, or (-1, -1).
+# Godot lays the names out and tells the engine which one the mouse is on (item 116): here that is any place on the picture.
 func _find_label(id: int) -> Vector2i:
-	for pos in _positions(_label_area(), LABEL_STEP):
-		_hold()
-		var t := _target_at(pos)
-		if bool(t["label"]) and int(t["item"]) == id:
-			return pos
-	return Vector2i(-1, -1)
+	var pos := _label_area().get_center()
+	_hold()
+	_target_at(pos)
+	_bridge.set_item_label_under_mouse(id)
+	var t := _target_at(pos)
+	return pos if bool(t["label"]) and int(t["item"]) == id else Vector2i(-1, -1)
 
 
 func _click(pos: Vector2i, button := LEFT) -> void:

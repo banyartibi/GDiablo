@@ -10,12 +10,10 @@
 #include "control.h"
 #include "diablo.h"
 #include "engine/backbuffer_state.hpp"
-#include "engine/clx_sprite.hpp"
 #include "engine/dx.h"
 #include "engine/render/scrollrt.h"
 #include "engine/render_bridge.hpp"
 #include "gmenu.h"
-#include "items.h"
 #include "missiles.h"
 #include "monster.h"
 #include "nthread.h"
@@ -110,19 +108,6 @@ void RepairPlayerSprites()
 	}
 }
 
-void QueueItemLabel(Point tile, Point screen)
-{
-	const int8_t itemId = dItem[tile.x][tile.y];
-	if (itemId <= 0)
-		return;
-	const Item &item = Items[itemId - 1];
-	// An item that still falls has no label
-	if (!item.AnimInfo.isLastFrame() && item._iCurs != ICURS_MAGIC_ROCK)
-		return;
-	const ClxSprite sprite = item.AnimInfo.currentSprite();
-	AddItemToLabelQueue(itemId - 1, { screen.x - CalculateWidth2(sprite.width()), screen.y });
-}
-
 void UpdateDeadPlayerFlag(Point tile)
 {
 	if (!TileContainsDeadPlayer(tile))
@@ -154,11 +139,10 @@ void UpdateGameFrame()
 		UpdateMissilesRendererData();
 		RepairPlayerSprites();
 		const VisibleTiles tiles = GetVisibleTiles(ViewPosition);
-		VisitVisibleTiles(tiles.first, tiles.offset, tiles.rows, tiles.columns, [](Point tile, Point screen) {
-			QueueItemLabel(tile, screen);
+		VisitVisibleTiles(tiles.first, tiles.offset, tiles.rows, tiles.columns, [](Point tile, Point) {
 			UpdateDeadPlayerFlag(tile);
 		});
-		LayOutItemLabels();
+		TakeItemOfLabel();
 		UpdateFloatingNumbers();
 	}
 

@@ -4,6 +4,8 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 # apply()); "+" is a queued bridge action (add_attribute_point) and apply() never reads the bridge.
 # All nodes are built once in _init(); apply() only swaps properties.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
+
 const CLASS_NAMES := {0: "Warrior", 1: "Rogue", 2: "Sorcerer", 3: "Monk", 4: "Bard", 5: "Barbarian", 6: "Warlock"}
 const STAT_NAMES := ["Strength", "Magic", "Dexterity", "Vitality"]
 const STAT_KEYS := ["str", "mag", "dex", "vit"]
@@ -26,6 +28,14 @@ var res_fire_label: Label
 var res_lightning_label: Label
 var life_label: Label
 var mana_label: Label
+
+# A Warlock's demon and those he has bound (plan item 116); hidden for the others.
+var demon_box: VBoxContainer
+var demon_name: Label
+var demon_state: Label
+var demon_numbers: GridContainer
+var demon_labels := {}           # life, damage, to_hit, armor -> Label
+var bound_grid: GridContainer
 
 var apply_count := 0
 
@@ -107,7 +117,73 @@ func _init() -> void:
 	gold_label.add_theme_color_override("font_color", UiTheme.COUNT_TEXT)
 	content.add_child(gold_label)
 
+	_build_demons()
 	visibility_changed.connect(_on_visibility_changed)
+
+func _build_demons() -> void:
+	demon_box = VBoxContainer.new()
+	demon_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	demon_box.add_theme_constant_override("separation", 4)
+	demon_box.visible = false
+	content.add_child(demon_box)
+	var line := ColorRect.new()
+	line.color = UiTheme.GOLD
+	line.custom_minimum_size = Vector2(0, 1)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	demon_box.add_child(line)
+	demon_name = _make_label(16)
+	demon_name.add_theme_color_override("font_color", UiTheme.OWN_DEMON)
+	demon_box.add_child(demon_name)
+	demon_state = _make_label(12)
+	demon_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	demon_box.add_child(demon_state)
+	demon_numbers = _demon_grid(4)
+	for pair in [["life", "Life"], ["damage", "Damage"], ["armor", "Armor"], ["to_hit", "To hit"]]:
+		demon_labels[pair[0]] = _add_pair(demon_numbers, pair[1])
+	bound_grid = _demon_grid(2)
+
+func _demon_grid(columns: int) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = columns
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 4)
+	demon_box.add_child(grid)
+	return grid
+
+func apply_demons(pact: Dictionary) -> void:
+	demon_box.visible = not pact.is_empty()
+	if pact.is_empty():
+		return
+	var alive := bool(pact.get("demon_alive", false))
+	demon_name.text = str(pact.get("demon_name", ""))
+	demon_state.text = demon_words(pact)
+	demon_state.visible = demon_state.text != ""
+	demon_numbers.visible = alive
+	demon_labels["life"].text = "%d / %d" % [pact.get("demon_hp", 0), pact.get("demon_max_hp", 0)]
+	demon_labels["damage"].text = "%d - %d" % [pact.get("demon_dmg_min", 0), pact.get("demon_dmg_max", 0)]
+	demon_labels["to_hit"].text = "%d%%" % pact.get("demon_to_hit", 0)
+	demon_labels["armor"].text = str(pact.get("demon_armor", 0))
+	var rows := [[tr("Bound demons"), "%d / %d" % [pact.get("bound_ones", []).size(), pact.get("limit", 0)]]]
+	for one in pact.get("bound_ones", []):
+		rows.append([str(one["name"]), "%d / %d" % [one["hp"], one["max_hp"]]])
+	if int(pact.get("held_life", 0)) > 0:
+		rows.append([tr("Life they hold"), str(pact["held_life"])])
+	while bound_grid.get_child_count() < rows.size() * 2:
+		_add_pair(bound_grid, "")
+	for i in bound_grid.get_child_count():
+		var label: Label = bound_grid.get_child(i)
+		label.visible = i < rows.size() * 2
+		if label.visible:
+			label.text = rows[i / 2][i % 2]
+
+## Where it is, when it is not beside him; the phone's sheet says the same.
+static func demon_words(pact: Dictionary) -> String:
+	if not pact.get("demon_alive", false):
+		return GameLanguage.say("It is dead. Bind on empty ground calls it back.")
+	if int(pact.get("demon_id", -1)) < 0:
+		return GameLanguage.say("It waits for you outside of Town.")
+	return ""
 
 func _make_label(size: int) -> Label:
 	var lbl := Label.new()
@@ -130,6 +206,7 @@ func bind(m, b) -> void:
 	model = m
 	bridge = b
 	model.character_changed.connect(apply)
+	model.demons_changed.connect(apply_demons)
 	model.want(&"character", visible)
 
 func _on_visibility_changed() -> void:
@@ -148,13 +225,14 @@ func apply(info: Dictionary) -> void:
 	var next_exp: int = int(info.get("next_exp", 0))
 	var pts: int = int(info.get("stat_pts", 0))
 
+	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	name_label.text = str(info.get("name", "Hero"))
-	class_label.text = "Level %d %s" % [level, CLASS_NAMES.get(class_id, "Adventurer")]
-	gold_label.text = "Gold: " + _fmt(gold)
-	xp_label.text = "XP: %s / %s" % [_fmt(exp), _fmt(next_exp)]
+	class_label.text = tr("Level %d %s") % [level, GameLanguage.of_class(CLASS_NAMES.get(class_id, "Adventurer"))]
+	gold_label.text = tr("Gold") + ": " + _fmt(gold)
+	xp_label.text = tr("XP") + ": %s / %s" % [_fmt(exp), _fmt(next_exp)]
 
 	points_label.visible = pts > 0
-	points_label.text = "Points to spend: %d" % pts
+	points_label.text = tr("Points to spend: %d") % pts
 
 	for i in 4:
 		var k: String = STAT_KEYS[i]

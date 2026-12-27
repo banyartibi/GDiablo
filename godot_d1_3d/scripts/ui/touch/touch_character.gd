@@ -2,6 +2,7 @@ extends "res://scripts/ui/touch/touch_page.gd"
 
 ## The hero: who he is and his four attributes on the left, with a plus while he has points to give; the rest on the right.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Card = preload("res://scripts/ui/touch/touch_item_card.gd")
 const CharacterPanel = preload("res://scripts/ui/panels/character_panel.gd")
@@ -15,6 +16,8 @@ var head := ["", ""]
 var experience := ""
 var attributes := []       # [name, now, base where it differs]
 var values := []           # [name, value]
+var demons := []           # a Warlock's: [name, value], his own one's numbers and the life of those he has bound
+var demon_words := ""      # where his own is, when it is not beside him
 var plus: Array[Button_] = []
 
 var _info := {}
@@ -31,13 +34,28 @@ func setup(p_bridge: Object, p_hud: Node) -> void:
 		plus.append(b)
 		add_child(b)
 	hud.model.character_changed.connect(_on_character)
+	hud.model.demons_changed.connect(_on_demons)
+
+
+func _on_demons(pact: Dictionary) -> void:
+	demons = []
+	demon_words = CharacterPanel.demon_words(pact) if not pact.is_empty() else ""
+	if not pact.is_empty():
+		var alive := bool(pact.get("demon_alive", false))
+		demons.append([str(pact.get("demon_name", "")), "%d / %d" % [pact.get("demon_hp", 0), pact.get("demon_max_hp", 0)] if alive else "-"])
+		if alive:
+			demons.append_array([["Damage", "%d-%d" % [pact.get("demon_dmg_min", 0), pact.get("demon_dmg_max", 0)]],
+				["To hit", "%d%%" % pact.get("demon_to_hit", 0)], ["Armor", str(pact.get("demon_armor", 0))]])
+		for one in pact.get("bound_ones", []):
+			demons.append([str(one["name"]), "%d / %d" % [one["hp"], one["max_hp"]]])
+	queue_redraw()
 
 
 func _on_character(info: Dictionary) -> void:
 	_info = info
 	if info.is_empty():
 		return
-	head = [str(info.get("name", "")), "Level %d %s" % [info.get("level", 1), CharacterPanel.CLASS_NAMES.get(int(info.get("class", 0)), "Adventurer")]]
+	head = [str(info.get("name", "")), tr("Level %d %s") % [info.get("level", 1), GameLanguage.of_class(CharacterPanel.CLASS_NAMES.get(int(info.get("class", 0)), "Adventurer"))]]
 	experience = "%s / %s" % [Card.number(int(info.get("exp", 0))), Card.number(int(info.get("next_exp", 0)))]
 	attributes = []
 	var points := int(info.get("stat_pts", 0))
@@ -90,13 +108,19 @@ func _draw() -> void:
 			end -= 6.2 * mm
 		write(attributes[i][1], Vector2(end, y), 3.0, colour, 0.0, HORIZONTAL_ALIGNMENT_RIGHT)
 	if points > 0:
-		write("%d points to give" % points if points > 1 else "One point to give", Vector2(left.get_center().x, left.end.y - 1.8 * mm), TEXT, UiTheme.GOLD_ACTIVE, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+		write(tr("%d points to give") % points if points > 1 else "One point to give", Vector2(left.get_center().x, left.end.y - 1.8 * mm), TEXT, UiTheme.GOLD_ACTIVE, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 
 	var right: Rect2 = layout["right"].grow_individual(-3.0 * mm, -1.5 * mm, -10.0 * mm, -1.5 * mm)       # clear of the cross
-	var high := minf(right.size.y / values.size(), ROW * mm)
-	for i in values.size():
+	var words := 1.0 if demon_words != "" else 0.0
+	var rows := values + demons
+	var high := minf(right.size.y / (rows.size() + words), ROW * mm)
+	if words > 0.0:
+		write(demon_words, Vector2(right.position.x, right.position.y + (rows.size() + 0.5) * high), 1.8, Card.DIM, right.size.x)
+	for i in rows.size():
 		var y := right.position.y + (i + 0.5) * high
+		var its := i >= values.size()      # his demon's, in its colour: the name, and its numbers a step in
+		var in_ := 3.0 * mm if its and i > values.size() and i < values.size() + 4 and demons.size() >= 4 else 0.0
 		if i > 0:
 			draw_line(Vector2(right.position.x, y - high / 2.0), Vector2(right.end.x, y - high / 2.0), Color(UiTheme.GOLD, 0.18), 1.0)
-		write(values[i][0], Vector2(right.position.x, y), 2.3, RESIST.get(values[i][0], UiTheme.TEXT), right.size.x * 0.6)
-		write(values[i][1], Vector2(right.end.x, y), 2.6, UiTheme.COUNT_TEXT, right.size.x * 0.4, HORIZONTAL_ALIGNMENT_RIGHT)
+		write(rows[i][0], Vector2(right.position.x + in_, y), 2.3, UiTheme.OWN_DEMON if its and in_ == 0.0 else RESIST.get(rows[i][0], UiTheme.TEXT), right.size.x * 0.6 - in_)
+		write(rows[i][1], Vector2(right.end.x, y), 2.6, UiTheme.COUNT_TEXT, right.size.x * 0.4, HORIZONTAL_ALIGNMENT_RIGHT)

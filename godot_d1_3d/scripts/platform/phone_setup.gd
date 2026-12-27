@@ -25,6 +25,8 @@ func _init() -> void:
 	var dry_run := OS.get_environment("D1DE_PHONE_DIR")
 	if not OS.has_feature("android") and dry_run == "":
 		if packaged():
+			LastRun.on_pc = true
+			add_child(LastRun.new())
 			var err := prepare_pc(CORE_ZIP, OS.get_user_data_dir().path_join("core"), GamePaths.saves_dir())
 			if err != OK:
 				push_error("[package] the engine's own files could not be unpacked: %s" % error_string(err))

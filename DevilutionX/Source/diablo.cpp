@@ -202,8 +202,6 @@ void LeftMouseCmd(bool bShift)
 {
 	bool bNear;
 
-	assert(!GetMainPanel().contains(MousePosition));
-
 	if (leveltype == DTYPE_TOWN) {
 		CloseGoldWithdraw();
 		CloseStash();
@@ -288,7 +286,9 @@ void LeftMouseDown(uint16_t modState)
 {
 	LastMouseButtonAction = MouseActionType::None;
 
-	if (gmenu_left_mouse(true))
+	// R-5: Godot draws the belt, the panels, the game menu, the shops and the speedbook, and sends what is chosen there as
+	// queued actions. A click that comes here is one on the world, or beside an open menu: nothing of 1996 lies under it.
+	if (gmenu_is_active())
 		return;
 
 	if (control_check_talk_btn())
@@ -297,10 +297,8 @@ void LeftMouseDown(uint16_t modState)
 	if (sgnTimeoutCurs != CURSOR_NONE)
 		return;
 
-	if (MyPlayerIsDead) {
-		control_check_btn_press();
+	if (MyPlayerIsDead)
 		return;
-	}
 
 	if (PauseMode == 2) {
 		return;
@@ -311,65 +309,43 @@ void LeftMouseDown(uint16_t modState)
 	}
 
 	if (spselflag) {
-		SetSpell();
+		spselflag = false;
 		return;
 	}
 
 	if (stextflag != TalkID::None) {
-		CheckStoreBtn();
+		if (qtextflag) {
+			qtextflag = false;
+			if (leveltype == DTYPE_TOWN)
+				stream_stop();
+		}
 		return;
 	}
 
 	const bool isShiftHeld = (modState & host::KeyMod::Shift) != 0;
-	const bool isCtrlHeld = (modState & host::KeyMod::Ctrl) != 0;
 
-	if (!GetMainPanel().contains(MousePosition)) {
-		if (!gmenu_is_active() && !TryIconCurs()) {
-			// R-5: Godot draws the panels, so the engine's panel rectangles must not swallow a world click Godot
-			// forwarded; Godot's panels send their own queued actions instead.
-			if (qtextflag) {
-				qtextflag = false;
-				stream_stop();
-			} else if (!MyPlayer->HoldItem.isEmpty()) {
-				if (!TryOpenDungeonWithMouse()) {
-					Point currentPosition = MyPlayer->position.tile;
-					std::optional<Point> itemTile = FindAdjacentPositionForItem(currentPosition, GetDirection(currentPosition, cursPosition));
-					if (itemTile) {
-						NetSendCmdPItem(true, CMD_PUTITEM, *itemTile, MyPlayer->HoldItem);
-						NewCursor(CURSOR_HAND);
-					}
-				}
-			} else {
-				CheckLvlBtn();
-				if (!lvlbtndown)
-					LeftMouseCmd(isShiftHeld);
+	if (TryIconCurs())
+		return;
+	if (qtextflag) {
+		qtextflag = false;
+		stream_stop();
+	} else if (!MyPlayer->HoldItem.isEmpty()) {
+		if (!TryOpenDungeonWithMouse()) {
+			Point currentPosition = MyPlayer->position.tile;
+			std::optional<Point> itemTile = FindAdjacentPositionForItem(currentPosition, GetDirection(currentPosition, cursPosition));
+			if (itemTile) {
+				NetSendCmdPItem(true, CMD_PUTITEM, *itemTile, MyPlayer->HoldItem);
+				NewCursor(CURSOR_HAND);
 			}
 		}
 	} else {
-		if (!talkflag && !DropGoldFlag && !IsWithdrawGoldOpen && !gmenu_is_active())
-			CheckInvScrn(isShiftHeld, isCtrlHeld);
-		DoPanBtn();
-		CheckStashButtonPress(MousePosition);
-		if (pcurs > CURSOR_HAND && pcurs < CURSOR_FIRSTITEM)
-			NewCursor(CURSOR_HAND);
+		LeftMouseCmd(isShiftHeld);
 	}
 }
 
-void LeftMouseUp(uint16_t modState)
+void LeftMouseUp()
 {
-	gmenu_left_mouse(false);
 	control_release_talk_btn();
-	if (panbtndown)
-		CheckBtnUp();
-	CheckStashButtonRelease(MousePosition);
-	if (chrbtnactive) {
-		const bool isShiftHeld = (modState & host::KeyMod::Shift) != 0;
-		ReleaseChrBtns(isShiftHeld);
-	}
-	if (lvlbtndown)
-		ReleaseLvlBtn();
-	if (stextflag != TalkID::None)
-		ReleaseStoreBtn();
 }
 
 void RightMouseDown(bool isShiftHeld)
@@ -393,11 +369,9 @@ void RightMouseDown(bool isShiftHeld)
 	if (stextflag != TalkID::None)
 		return;
 	if (spselflag) {
-		SetSpell();
+		spselflag = false;
 		return;
 	}
-	if (sbookflag && GetRightPanel().contains(MousePosition))
-		return;
 	if (TryIconCurs())
 		return;
 	if (pcursinvitem != -1) {
@@ -617,7 +591,7 @@ void HandleMouseButtonUp(uint8_t button, uint16_t modState)
 	if (sgbMouseDown == CLICK_LEFT && button == host::MouseButton::Left) {
 		LastMouseButtonAction = MouseActionType::None;
 		sgbMouseDown = CLICK_NONE;
-		LeftMouseUp(modState);
+		LeftMouseUp();
 	} else if (sgbMouseDown == CLICK_RIGHT && button == host::MouseButton::Right) {
 		LastMouseButtonAction = MouseActionType::None;
 		sgbMouseDown = CLICK_NONE;
@@ -671,7 +645,6 @@ void GameEventHandler(const host::Event &event, uint16_t modState)
 		if (ControlMode == ControlTypes::KeyboardAndMouse && invflag)
 			InvalidateInventorySlot();
 		MousePosition = { event.motion.x, event.motion.y };
-		gmenu_on_mouse_move();
 		return;
 	case host::EventType::MouseButtonDown:
 		MousePosition = { event.button.x, event.button.y };
@@ -2050,11 +2023,9 @@ void InitPadmapActions()
 		LeftMouseDown(standGround ? host::KeyMod::Shift : host::KeyMod::None);
 	};
 	auto leftMouseUp = [] {
-		ControllerButtonCombo standGroundCombo = sgOptions.Padmapper.ButtonComboForAction("StandGround");
-		bool standGround = StandToggle || IsControllerButtonComboPressed(standGroundCombo);
 		LastMouseButtonAction = MouseActionType::None;
 		sgbMouseDown = CLICK_NONE;
-		LeftMouseUp(standGround ? host::KeyMod::Shift : host::KeyMod::None);
+		LeftMouseUp();
 	};
 	sgOptions.Padmapper.AddAction(
 	    "LeftMouseClick1",
@@ -2453,6 +2424,14 @@ bool TryIconCurs()
 	}
 
 	return false;
+}
+
+void RunKeyAction(int index, bool pressed)
+{
+	// Letting go always counts: the names of the things on the floor would stay on under the menu.
+	if (pressed && (gmenu_is_active() || sgnTimeoutCurs != CURSOR_NONE))
+		return;
+	sgOptions.Keymapper.RunAction(index, pressed);
 }
 
 void diablo_pause_game()

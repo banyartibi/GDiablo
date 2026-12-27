@@ -314,6 +314,9 @@ func get_idle_2d_player() -> AudioStreamPlayer:
 	sfx_stats["stolen"] += 1
 	return sfx_2d_pool[0]
 
+func has_own(path: String) -> bool:
+	return path.begins_with("sounds/") and ResourceLoader.exists("res://assets/" + path)
+
 func get_or_load_stream(path: String, is_music: bool) -> AudioStreamWAV:
 	if stream_cache.has(path):
 		return stream_cache[path]
@@ -334,6 +337,10 @@ func get_or_load_stream(path: String, is_music: bool) -> AudioStreamWAV:
 					print("[Godot-D1 Audio] Loaded HD Audio Override from disk: ", op)
 					break
 					
+	# This project's own sounds (assets/sounds/), which a package holds in Godot's own form.
+	if not stream and has_own(path):
+		stream = load("res://assets/" + path) as AudioStreamWAV
+
 	# 2. Load directly from MPQ via DiabloBridge GDExtension
 	if not stream and diablo_bridge != null and diablo_bridge.has_method("load_wav_stream"):
 		stream = diablo_bridge.load_wav_stream(path, is_music)

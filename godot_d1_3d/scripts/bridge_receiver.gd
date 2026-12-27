@@ -1,4 +1,6 @@
 extends Node3D
+const Native25DView = preload("res://scripts/native_25d_view.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiFontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
@@ -72,6 +74,7 @@ func _apply_hud_visibility() -> void:
 # Native Godot modal overlay script (D1 pause/gamemenu, dialog/store, death-restart menus).
 # R-5b: the modal system root (row menu / qtext / options / gold dialogs) replaced
 # scenes/modals/native_modal_layer.{gd,tscn}, which is retired.
+const KeyMap = preload("res://scripts/platform/key_map.gd")
 const MODAL_ROOT_SCRIPT = preload("res://scripts/ui/modal_root.gd")
 
 # Native Godot 4K Main Menu & Campfire Scene (D1DE style)
@@ -168,6 +171,7 @@ var video_screen: CanvasLayer = null
 var touch_hud: Node = null
 
 func _ready():
+	GameLanguage.at_start()
 	if LastRun.on:
 		var test = PictureTest.at_start(LastRun.report, LastRun.folder.path_join(PictureTest.FILE))
 		if test != null:
@@ -363,7 +367,7 @@ func _ready():
 		modal_root.call("set_bridge", diablo_bridge, hud.model if hud != null else null)
 		modal_root.call("set_brightness_host", self)
 	
-	show_osd("Diablo: Definitive Edition - in the game, G switches between the new look and Legacy", 4.5)
+	show_osd(tr("Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy") % KeyMap.short("look"), 4.5)
 
 ## A phone without the player's game files (plan item 88): their names and where they go, and no engine.
 ## A page before the game (how the last run crashed, a phone without the game's files); after it this scene starts afresh.
@@ -542,7 +546,7 @@ func _update_loading_screen(delta: float) -> void:
 		var path := RemakeLoadingScreen.image_path(indie, to)
 		if path != "" and path != _ld_path:
 			_apply_loading_look(path, indie)
-			if LastRun.on:
+			if LastRun.speaks():
 				LastRun.step("the engine loads %s, %s, screen %s" % [path.get_file().get_basename(), "Indie" if indie else "Legacy", get_viewport().get_visible_rect().size])
 	elif _loading_hold_armed:
 		_loading_hold_s += delta
@@ -552,7 +556,7 @@ func _update_loading_screen(delta: float) -> void:
 			engine_hold = waits   # plan item 63: the engine's own load is over; only the Remake build holds the screen
 		_loading_hold_armed = waits
 		is_loading = waits
-		if LastRun.on and not waits:
+		if LastRun.speaks() and not waits:
 			LastRun.step("the loading screen goes, level %d" % diablo_bridge.get_current_level())
 	# Plan item 63: the engine's game logic waits while the screen covers the build (a queued bridge action, Rule #6; the
 	# engine releases a hold older than 20 s by itself). Sent on change only.
@@ -930,7 +934,7 @@ func _process_body(delta: float):
 			if new_vs != vsync_enabled:
 				vsync_enabled = new_vs
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if new_vs else DisplayServer.VSYNC_DISABLED)
-				show_osd("V-Sync: " + ("ENABLED (144Hz Smooth)" if new_vs else "DISABLED (Uncapped FPS)"), 2.5)
+				show_osd("V-Sync: ENABLED (144Hz Smooth)" if new_vs else "V-Sync: DISABLED (Uncapped FPS)", 2.5)
 			var new_fps = bool(diablo_bridge.get_show_fps())
 			if new_fps != show_fps:
 				show_fps = new_fps
@@ -944,7 +948,7 @@ func _process_body(delta: float):
 			if new_torch != hero_light_enabled:
 				hero_light_enabled = new_torch
 				update_torch_light()
-				show_osd("Dungeon Soft Torchlight: " + ("ENABLED (Warm Candlelight)" if new_torch else "DISABLED"), 2.5)
+				show_osd("Dungeon Soft Torchlight: ENABLED (Warm Candlelight)" if new_torch else "Dungeon Soft Torchlight: DISABLED", 2.5)
 
 			var new_fog = current_fog_mode
 			if diablo_bridge.has_method("get_d1de_fog_level"):
@@ -964,7 +968,7 @@ func _process_body(delta: float):
 			if new_color != current_color_profile and new_color >= 0 and new_color < color_names.size():
 				current_color_profile = new_color
 				update_shader_params()
-				show_osd("Color Profile: " + color_names[current_color_profile], 2.5)
+				show_osd(tr("Color Profile: %s") % tr(color_names[current_color_profile]), 2.5)
 
 			var new_hdr = current_hdr_level
 			if diablo_bridge.has_method("get_d1de_hdr_level"):
@@ -1200,9 +1204,9 @@ func _unhandled_input(event: InputEvent):
 		# If user is entering text (character name, chat, IP, password) or NOT in-game:
 		# DO NOT intercept letter keys such as G! They must type characters!
 		if not is_text_active and is_ingame:
-			if event.keycode == KEY_G:
+			if KeyMap.action_for(event) == "look":
 				if event.pressed and not event.echo and not modal_panel_owns_keyboard():
-					show_osd("[G] " + toggle_graphics_style())
+					show_osd("[%s] %s" % [KeyMap.short("look"), toggle_graphics_style()])
 				return
 
 	# R-5b final review (C1/C2): the modal keyboard gate — see modal_panel_owns_keyboard(). Not
@@ -1245,8 +1249,7 @@ func _unhandled_input(event: InputEvent):
 					return
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			btn = 2
-		var state = 1 if event.pressed else 0
-		send_input_to_d1(2, btn, state, mpos.x, mpos.y)
+		send_input_to_d1(2, btn, Native25DView._button_state(event), mpos.x, mpos.y)
 	elif event is InputEventKey:
 		var raw_code = event.keycode
 		if raw_code == 0:

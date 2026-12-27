@@ -57,7 +57,7 @@ func set_spells(spells: Array, active_spell: int, active_type: int) -> void:
 			slot.set_price(mana_cost, life_cost)
 			slot.set_highlight(spell_id == active_spell and spell_type == active_type)
 			var card := _card(spell_id, spell_type)
-			slot.tooltip_text = "%s\n%s" % [str(sp.get("name", "")), card if card != "" else "%s: %d" % ["Life" if life_cost > 0 else "Mana", maxi(life_cost, mana_cost)]]
+			slot.tooltip_text = "%s\n%s" % [str(sp.get("name", "")), card if card != "" else "%s: %d" % [tr("Life") if life_cost > 0 else tr("Mana"), maxi(life_cost, mana_cost)]]
 	if hovered_index >= 0 and not (slots[hovered_index] as UiSlot).visible:
 		hovered_index = -1
 	reset_size()

@@ -57,9 +57,9 @@ func update(delta: float, missiles: Array) -> void:
 			continue
 		# The engine's missile id is its index in a std::list, so it shifts whenever an earlier missile ends. A burst
 		# never moves, so it is keyed by its graphic and place instead (item 69: Apocalypse booms, one after the other
-		# on every monster, kept swapping ids, so some were cut short or restarted and some never showed).
+		# on every monster, kept swapping ids, so some were cut short or restarted and some never showed). So is a portal.
 		var burst := MissileFx.BURST.has(g)
-		var key: Variant = burst_key(g, w) if burst else id
+		var key: Variant = burst_key(g, w) if burst or MissileFx.PORTALS.has(g) else id
 		var fx: MissileFx = effects.get(key)
 		var af: int = m.get("anim_frame", 0)
 		if fx != null and (fx.graphic != g or (burst and af < fx.seen_frame)):   # a burst whose frame went back is a new missile there
@@ -69,6 +69,8 @@ func update(delta: float, missiles: Array) -> void:
 			fx = MissileFx.new(g, false)
 			add_child(fx)
 			effects[key] = fx
+			if int(m.get("dir", 0)) == 1:
+				fx.open_already()
 			if MissileFx.LIGHTNING_LIKE.has(g):
 				if chain.is_empty():
 					chain = _lightning(missiles)
@@ -86,10 +88,24 @@ func update(delta: float, missiles: Array) -> void:
 			fx.flow_to(focus + HERO_CHEST)
 	for key: Variant in effects.keys():
 		var fx: MissileFx = effects[key]
-		if fx.seen != _count:
+		if fx.played:
+			fx.move(delta, fx.seen_at, fx.heading)
+		if fx.is_over() if fx.played else fx.seen != _count:
 			fx.queue_free()
 			effects.erase(key)
 	_pick_lights()
+
+## Plays a burst that is no missile of the engine, once: what breaks (plan item 116).
+func play(graphic: int, at: Vector3) -> void:
+	if not in_view(at):
+		return
+	var fx := MissileFx.new(graphic, false)
+	fx.played = true
+	fx.seen_at = at
+	fx.heading = at.x * 2.4 + at.z      # no two barrels fly apart alike
+	add_child(fx)
+	fx.move(0.0, at, fx.heading)
+	effects[fx] = fx
 
 static func _lightning(missiles: Array) -> Array[Vector3]:
 	var out: Array[Vector3] = []

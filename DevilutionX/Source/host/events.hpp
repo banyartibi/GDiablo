@@ -104,6 +104,7 @@ struct Event {
 	struct {
 		uint8_t button = 0; /**< MouseButton:: */
 		uint8_t clicks = 0;
+		uint16_t mod = 0; /**< KeyMod::, what was held at the click */
 		int32_t x = 0;
 		int32_t y = 0;
 	} button;

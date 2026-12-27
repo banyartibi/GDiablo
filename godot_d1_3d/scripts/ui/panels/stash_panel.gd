@@ -157,6 +157,20 @@ func _on_visibility_changed() -> void:
 	if not visible:
 		item_unhovered.emit()
 
+var _k := 1.0          # ui_scale.gd's factor
+
+## Puts the pictures of the things over their cells, `k` times as large as they were built.
+func place_items(k: float) -> void:
+	_k = k
+	for top: int in cell_items:
+		_place(top)
+
+func _place(top: int) -> void:
+	var it: Dictionary = cell_items[top]
+	var room := Vector2(int(it.get("cell_w", 1)), int(it.get("cell_h", 1)))
+	overlays[top].position = Vector2(top % GRID, top / GRID) * (CELL + 2.0) * _k
+	overlays[top].size = (room * (CELL + 2.0) - Vector2(2.0, 2.0)) * _k
+
 func apply(info: Dictionary, items: Array) -> void:
 	apply_count += 1
 
@@ -165,8 +179,8 @@ func apply(info: Dictionary, items: Array) -> void:
 	var page: int = int(info.get("page", 0))
 	var total: int = int(info.get("total_pages", 1))
 	stash_gold = int(info.get("gold", 0))
-	page_label.text = "Page %d / %d" % [page, total]
-	gold_label.text = "Gold: " + _fmt(stash_gold)
+	page_label.text = tr("Page %d / %d") % [page, total]
+	gold_label.text = tr("Gold") + ": " + _fmt(stash_gold)
 	withdraw_button.disabled = stash_gold <= 0
 
 	# Grid: map every covered cell to its item's top-left cell, then position one overlay
@@ -197,8 +211,7 @@ func apply(info: Dictionary, items: Array) -> void:
 		var overlay: TextureRect = overlays[top]
 		var tex: Texture2D = IconProvider.item_icon(bridge, it)
 		overlay.texture = tex
-		overlay.position = Vector2(cx * (CELL + 2.0), cy * (CELL + 2.0))
-		overlay.size = Vector2(cw * CELL + (cw - 1) * 2.0, ch * CELL + (ch - 1) * 2.0)
+		_place(top)
 		overlay.modulate = Color(1, 1, 1) if bool(it.get("can_use", true)) else Color(1, 0.35, 0.35)
 		overlay.visible = tex != null
 

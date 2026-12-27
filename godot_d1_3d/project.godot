@@ -22,6 +22,8 @@ config/name.template="Diablo: Definitive Edition"
 config/use_custom_user_dir.windows=true
 config/custom_user_dir_name.windows="DiabloDefinitiveEdition"
 run/flush_stdout_on_print.android=true
+run/flush_stdout_on_print.windows=true
+run/flush_stdout_on_print.linux=true
 config/icon="res://assets/icons/app_icon.png"
 config/features=PackedStringArray("4.8", "Forward Plus")
 

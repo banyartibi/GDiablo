@@ -3,6 +3,7 @@ extends Control
 ## What the fight tells the player without being touched: the enemy at the top, the experience along the lower edge and the
 ## hero's level over it, worn items under the minimap, and the red edge of low life.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 const UiDurability = preload("res://scripts/ui/components/ui_durability.gd")
 const TouchPart = preload("res://scripts/ui/touch/touch_part.gd")
@@ -66,13 +67,13 @@ func set_target(summary: Dictionary) -> void:
 	enemy_name = str(summary.get("name", "")) if summary.get("has_target", false) else ""
 	enemy_part = clampf(float(summary.get("hp", 0)) / maxf(float(summary.get("max_hp", 1)), 1.0), 0.0, 1.0)
 	var immunes := str(summary.get("immunes", ""))
-	enemy_line = "   ".join([str(summary.get("class_name", "")), "Immune: " + immunes if immunes != "" else ""].filter(func(s): return s != ""))
+	enemy_line = "   ".join([tr(str(summary.get("class_name", ""))), tr("Immune: ") + GameLanguage.all(immunes) if immunes != "" else ""].filter(func(s): return s != ""))
 	_enemy_color = UiTheme.OWN_DEMON if summary.get("is_own", false) else UiTheme.GOLD_ACTIVE if summary.get("is_unique", false) else (Color("8fb0ff") if summary.get("is_champion", false) else UiTheme.TEXT)
 	_text.queue_redraw()
 
 
 func set_xp(level: int, xp: int, next_xp: int) -> void:
-	level_text = "Level %d" % level
+	level_text = tr("Level %d") % level
 	xp_part = clampf(float(xp) / next_xp, 0.0, 1.0) if next_xp > 0 else 0.0
 	_text.queue_redraw()
 

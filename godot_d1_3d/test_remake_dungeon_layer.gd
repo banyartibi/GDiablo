@@ -258,7 +258,39 @@ func _check_objects() -> void:
 		_fail("a despawned torch's Flame should leave the torch list")
 	else:
 		print("  PASS: despawn removes the node")
+	_breaking(layer)
 	layer.free()
+
+# Plan item 116: a barrel, an urn or a pod that breaks flies apart, and the explosive ones burst into fire. In the original both
+# are in the object's own pictures.
+func _breaking(layer) -> void:
+	const FX = RemakeDungeonLayer.FxHost.MissileFx
+	layer.fx_host.focus = Vector3(13, 0, 13)
+	for row: Array in [[57, [FX.GFX_BREAK_BARREL]], [58, [FX.GFX_BREAK_BARREL, FX.GFX_BIG_EXPLOSION]], [99, [FX.GFX_BREAK_POD]],
+			[100, [FX.GFX_BREAK_POD, FX.GFX_BIG_EXPLOSION]], [101, [FX.GFX_BREAK_URN]], [102, [FX.GFX_BREAK_URN, FX.GFX_BIG_EXPLOSION]]]:
+		layer.update_objects([])
+		layer.fx_host.clear()
+		var thing := _obj(60, row[0], 13, 13)
+		layer.update_objects([thing])
+		var before: int = layer.fx_host.effects.size()
+		thing["anim_frame"] = 2
+		layer.update_objects([thing])
+		thing["anim_frame"] = 3
+		layer.update_objects([thing])
+		var played: Array = layer.fx_host.effects.values().map(func(f): return f.graphic)
+		played.sort()
+		var want: Array = row[1].duplicate()
+		want.sort()
+		if before != 0 or played != want:
+			_fail("breaking object type %d plays %s once, not %s" % [row[0], want, played])
+		layer.update_objects([])
+		layer.fx_host.clear()
+		layer.update_objects([thing])
+		if not layer.fx_host.effects.is_empty():
+			_fail("object type %d was broken before we came: nothing plays" % row[0])
+	layer.update_objects([])
+	layer.fx_host.clear()
+	print("  PASS: barrels, urns and pods fly apart, the explosive ones in fire")
 
 func _initialize() -> void:
 	var layer = RemakeDungeonLayer.new()

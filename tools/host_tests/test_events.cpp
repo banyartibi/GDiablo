@@ -81,6 +81,27 @@ HOST_TEST(events_key_message_keeps_character_and_mods)
 	CHECK(released.key.keysym.mod == host::KeyMod::None);
 }
 
+// Shift with a click means "strike from where you stand". On X11 the press of Shift itself comes without Shift, so the
+// click has to bring what is held.
+HOST_TEST(events_mouse_button_message_keeps_mods)
+{
+	const host::Event press = host::MakeMouseButtonEvent(1, 1 | (1 << 1), 320, 176);
+	CHECK(press.type == host::EventType::MouseButtonDown);
+	CHECK(press.button.button == host::MouseButton::Left);
+	CHECK(press.button.mod == host::KeyMod::Shift);
+	CHECK(press.button.x == 320);
+	CHECK(press.button.y == 176);
+	const host::Event cast = host::MakeMouseButtonEvent(3, 1 | ((2 | 4) << 1), 0, 0);
+	CHECK(cast.button.button == host::MouseButton::Right);
+	CHECK(cast.button.mod == (host::KeyMod::Ctrl | host::KeyMod::Alt));
+	const host::Event plain = host::MakeMouseButtonEvent(2, 1, 0, 0);
+	CHECK(plain.button.button == host::MouseButton::Middle);
+	CHECK(plain.button.mod == host::KeyMod::None);
+	const host::Event release = host::MakeMouseButtonEvent(1, 1 << 1, 0, 0);
+	CHECK(release.type == host::EventType::MouseButtonUp);
+	CHECK(release.button.mod == host::KeyMod::Shift);
+}
+
 HOST_TEST(events_controller_messages)
 {
 	const host::Event press = host::MakeControllerEvent(6, host::PadButton::DpadRight, 1, 3, 0);

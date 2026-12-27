@@ -121,11 +121,11 @@ func apply(page: int, entries: Array) -> void:
 		var spell_name: String = str(e.get("name", ""))
 		var level: int = int(e.get("level", 0))
 		var name_lbl: Label = entry_names[i]
-		name_lbl.text = ("%s  (level %d)" % [spell_name, level]) if level > 0 else spell_name
+		name_lbl.text = (tr("%s  (level %d)") % [spell_name, level]) if level > 0 else spell_name
 		var type_text: String = str(e.get("type_text", ""))
 		var detail: String = str(e.get("detail", ""))
 		var detail_lbl: Label = entry_details[i]
-		detail_lbl.text = "  ·  ".join([type_text, "%d life" % life if life > 0 else "", detail].filter(func(t): return t != ""))
+		detail_lbl.text = "  ·  ".join([type_text, tr("%d life") % life if life > 0 else "", detail].filter(func(t): return t != ""))
 		var alpha := 1.0 if bool(e.get("can_cast", true)) else 0.5
 		var c := Color(1.0, 1.0, 1.0, alpha)
 		row.modulate = c

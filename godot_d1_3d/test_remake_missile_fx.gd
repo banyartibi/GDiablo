@@ -108,6 +108,20 @@ func _initialize() -> void:
 		if not Fx.SUPPORTED.has(g) or not fg.is_valid() or (fg.mesh == null and fg.get_child_count() == 0):
 			_fail("engine missile graphic %d has a Remake effect" % g)
 		fg.free()
+	# plan item 116: what is no missile of the engine (a barrel that breaks) plays once and is gone, whatever the engine lists
+	h.update(0.016, [])
+	h.play(Fx.GFX_BREAK_BARREL, Vector3(10, 0, 10))
+	h.play(Fx.GFX_BIG_EXPLOSION, Vector3(10, 0, 10))
+	h.play(Fx.GFX_BREAK_URN, Vector3(500, 0, 500))
+	h.update(0.1, [])
+	if h.effects.size() != 2 or h.lit_count() != 1 or h.drawn_ids().size() != 0:
+		_fail("a barrel that blows up: its pieces and a lit fire, and nothing far away: %d, %d lit" % [h.effects.size(), h.lit_count()])
+	h.update(0.8, [])
+	if h.effects.size() != 1:
+		_fail("the fire is over before the pieces are")
+	h.update(1.0, [])
+	if h.effects.size() != 0:
+		_fail("and then they are gone")
 	# plan item 54: the fire family. A Fireball that bursts (the engine turns the same missile into BigExplosion) is
 	# rebuilt as the burst; every fire graphic lights; a burst fades out (shells and light) after its time.
 	h.update(0.016, [{"id": 7, "type": Fx.GFX_FIREBALL, "world": Vector3(10, 0, 10)}])
@@ -124,6 +138,11 @@ func _initialize() -> void:
 		root.add_child(b)
 		for i in 60:
 			b.drive(1.0 / 60.0, {"world": Vector3.ZERO, "heading": 0.0})
+		if Fx.PIECES.has(g):      # splinters: they lie on the floor a little and give no light
+			if b.light != null or float(b.get_instance_shader_parameter(&"age")) < 0.99 or b.is_over():
+				_fail("pieces %d fly, without a light" % g)
+			b.queue_free()
+			continue
 		if b.light.light_energy > 0.01 or float(b.get_instance_shader_parameter(&"age")) < 0.99:
 			_fail("burst %d has faded out after 1 s" % g)
 		if not _all_end(b.mesh, 1.0):
@@ -165,11 +184,47 @@ func _initialize() -> void:
 		_fail("the Elemental is a figure on the floor whose legs run")
 	hydra.queue_free()
 	runner.queue_free()
+	_portals(h)
 	if _failed:
 		quit(1)
 		return
 	print("ALL PASS: test_remake_missile_fx")
 	quit(0)
+
+## Owner, 2026-12-27: the portals "much better than the original, but like it; there is a red one too".
+func _portals(h: Host) -> void:
+	h.update(0.016, [])
+	var colours := []
+	for g: int in [Fx.GFX_TOWN_PORTAL, Fx.GFX_RED_PORTAL]:
+		var m := {"id": 5, "type": g, "world": Vector3(10, 0, 10), "anim_frame": 1, "dir": 0}
+		h.update(0.016, [m])
+		var fx: Fx = h.effect_for(5)
+		var gate: MeshInstance3D = fx.gate
+		var box := gate.transform * gate.get_aabb()
+		if box.size.y < 2.4 or absf(box.position.y) > 0.02:
+			_fail("a portal is taller than a man and stands on the floor: %s" % box)
+		if not absf(gate.basis.z.normalized().dot(Vector3(0.70710678, 0, 0.70710678))) > 0.999:
+			_fail("and is seen from its front")
+		var young := float(gate.get_instance_shader_parameter(&"age"))
+		h.update(0.4, [m])
+		if young > 0.1 or absf(float(gate.get_instance_shader_parameter(&"age")) - young - 0.4) > 0.001:
+			_fail("it opens")
+		m["id"] = 4               # an earlier missile of the engine's list has ended
+		h.update(0.4, [m])
+		if h.effect_for(4) != fx:
+			_fail("and does not begin anew when its number changes")
+		if fx.light == null or not fx.light.visible:
+			_fail("it gives light")
+		colours.append((gate.material_override as ShaderMaterial).get_shader_parameter(&"body"))
+		h.update(0.016, [])
+		m["dir"] = 1
+		h.update(0.016, [m])
+		if float((h.effect_for(4) as Fx).gate.get_instance_shader_parameter(&"age")) < 5.0:
+			_fail("one the hero comes back to is open already")
+		h.update(0.016, [])
+	if not (colours[0].b > colours[0].r * 2.0 and colours[1].r > colours[1].b * 2.0):
+		_fail("a blue one and a red one: %s" % [colours])
+
 
 func _m(base: Dictionary, id: int, frame: int) -> Dictionary:
 	var m := base.duplicate()

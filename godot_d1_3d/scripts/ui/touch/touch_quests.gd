@@ -71,6 +71,6 @@ func _draw() -> void:
 		write("No quests yet" if list.rows.is_empty() else "Tap a quest", layout["right"].get_center(), TEXT, Card.DIM, right.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	write(str(quest["name"]), right.position + Vector2(0, 1.7 * mm), 3.2, UiTheme.GOLD_ACTIVE, right.size.x)
-	var where := "Level %d" % int(quest.get("level", 0)) if int(quest.get("level", 0)) > 0 else "Tristram"
-	write("%s  -  %s" % ["Done" if bool(quest.get("is_finished", false)) else "Open", where], right.position + Vector2(0, 6.2 * mm), TEXT, Card.DIM, right.size.x)
-	draw_multiline_string(UiTheme.font(), right.position + Vector2(0, 12.0 * mm), story, HORIZONTAL_ALIGNMENT_LEFT, right.size.x, roundi(2.3 * mm), -1, UiTheme.TEXT)
+	var where := tr("Level %d") % int(quest.get("level", 0)) if int(quest.get("level", 0)) > 0 else "Tristram"
+	write("%s  -  %s" % [tr("Done") if bool(quest.get("is_finished", false)) else tr("Open"), where], right.position + Vector2(0, 6.2 * mm), TEXT, Card.DIM, right.size.x)
+	draw_multiline_string(UiTheme.font(), right.position + Vector2(0, 12.0 * mm), tr(story), HORIZONTAL_ALIGNMENT_LEFT, right.size.x, roundi(2.3 * mm), -1, UiTheme.TEXT)

@@ -23,6 +23,7 @@
 #include "engine/render/clx_render.hpp"
 #include "engine/trn.hpp"
 #include "engine/world_tile.hpp"
+#include "effects.h"
 #include "error.h"
 #include "gamemenu.h"
 #include "host/event_queue.hpp"
@@ -46,6 +47,7 @@
 #include "pact/recolour.hpp"
 #include "player.h"
 #include "playerdat.hpp"
+#include "plrmsg.h"
 #include "qol/autopickup.h"
 #include "engine/render_bridge.hpp"
 #include "qol/floatingnumbers.h"
@@ -241,6 +243,11 @@ void StartAttack(Player &player, Direction d, bool includesFirstFrame)
 			skippedAnimationFrames = 2;
 		}
 	}
+
+	// A Warlock may hold little but a staff, so he strikes with it as fast as the Monk (plan item 116). The swing is the
+	// Sorcerer's, longer up to the hit: he skips what it has more, as with a faster weapon, and the hit stays in its picture.
+	if (player._pClass == HeroClass::Warlock && static_cast<PlayerWeaponGraphic>(player._pgfxnum & 0xF) == PlayerWeaponGraphic::Staff)
+		skippedAnimationFrames += player._pAFNum - PlayersAnimData[static_cast<size_t>(HeroClass::Monk)].staffActionFrame;
 
 	auto animationFlags = AnimationDistributionFlags::ProcessAnimationPending;
 	if (player._pmode == PM_ATTACK)
@@ -505,13 +512,23 @@ bool DoWalk(Player &player, int variant)
 	return true;
 }
 
+/** What he wears there is gone: he hears it and reads it (in 1996 it went without a word). */
+void Break(Player &player, inv_body_loc place)
+{
+	if (&player == MyPlayer) {
+		InitDiabloMsg(fmt::format(fmt::runtime(_(/* TRANSLATORS: {:s} is an item he wore */ "Broken: {:s}")), string_view(player.InvBody[place].getName())));
+		PlayOwnSound(OwnSound::ItemBroke);
+	}
+	RemoveEquipment(player, place, true);
+	CalcPlrInv(player, true);
+}
+
 bool WeaponDecay(Player &player, int ii)
 {
 	if (!player.InvBody[ii].isEmpty() && player.InvBody[ii]._iClass == ICLASS_WEAPON && HasAnyOf(player.InvBody[ii]._iDamAcFlags, ItemSpecialEffectHf::Decay)) {
 		player.InvBody[ii]._iPLDam -= 5;
 		if (player.InvBody[ii]._iPLDam <= -100) {
-			RemoveEquipment(player, static_cast<inv_body_loc>(ii), true);
-			CalcPlrInv(player, true);
+			Break(player, static_cast<inv_body_loc>(ii));
 			return true;
 		}
 		CalcPlrInv(player, true);
@@ -539,12 +556,8 @@ bool DamageWeapon(Player &player, unsigned damageFrequency)
 			return false;
 		}
 
-		player.InvBody[INVLOC_HAND_LEFT]._iDurability--;
-		if (player.InvBody[INVLOC_HAND_LEFT]._iDurability <= 0) {
-			RemoveEquipment(player, INVLOC_HAND_LEFT, true);
-			CalcPlrInv(player, true);
+		if (WearDown(player, INVLOC_HAND_LEFT))
 			return true;
-		}
 	}
 
 	if (!player.InvBody[INVLOC_HAND_RIGHT].isEmpty() && player.InvBody[INVLOC_HAND_RIGHT]._iClass == ICLASS_WEAPON) {
@@ -552,12 +565,8 @@ bool DamageWeapon(Player &player, unsigned damageFrequency)
 			return false;
 		}
 
-		player.InvBody[INVLOC_HAND_RIGHT]._iDurability--;
-		if (player.InvBody[INVLOC_HAND_RIGHT]._iDurability == 0) {
-			RemoveEquipment(player, INVLOC_HAND_RIGHT, true);
-			CalcPlrInv(player, true);
+		if (WearDown(player, INVLOC_HAND_RIGHT))
 			return true;
-		}
 	}
 
 	if (player.InvBody[INVLOC_HAND_LEFT].isEmpty() && player.InvBody[INVLOC_HAND_RIGHT]._itype == ItemType::Shield) {
@@ -565,12 +574,8 @@ bool DamageWeapon(Player &player, unsigned damageFrequency)
 			return false;
 		}
 
-		player.InvBody[INVLOC_HAND_RIGHT]._iDurability--;
-		if (player.InvBody[INVLOC_HAND_RIGHT]._iDurability == 0) {
-			RemoveEquipment(player, INVLOC_HAND_RIGHT, true);
-			CalcPlrInv(player, true);
+		if (WearDown(player, INVLOC_HAND_RIGHT))
 			return true;
-		}
 	}
 
 	if (player.InvBody[INVLOC_HAND_RIGHT].isEmpty() && player.InvBody[INVLOC_HAND_LEFT]._itype == ItemType::Shield) {
@@ -578,12 +583,8 @@ bool DamageWeapon(Player &player, unsigned damageFrequency)
 			return false;
 		}
 
-		player.InvBody[INVLOC_HAND_LEFT]._iDurability--;
-		if (player.InvBody[INVLOC_HAND_LEFT]._iDurability == 0) {
-			RemoveEquipment(player, INVLOC_HAND_LEFT, true);
-			CalcPlrInv(player, true);
+		if (WearDown(player, INVLOC_HAND_LEFT))
 			return true;
-		}
 	}
 
 	return false;
@@ -1009,20 +1010,12 @@ void DamageParryItem(Player &player)
 			return;
 		}
 
-		player.InvBody[INVLOC_HAND_LEFT]._iDurability--;
-		if (player.InvBody[INVLOC_HAND_LEFT]._iDurability == 0) {
-			RemoveEquipment(player, INVLOC_HAND_LEFT, true);
-			CalcPlrInv(player, true);
-		}
+		WearDown(player, INVLOC_HAND_LEFT);
 	}
 
 	if (player.InvBody[INVLOC_HAND_RIGHT]._itype == ItemType::Shield) {
 		if (player.InvBody[INVLOC_HAND_RIGHT]._iDurability != DUR_INDESTRUCTIBLE) {
-			player.InvBody[INVLOC_HAND_RIGHT]._iDurability--;
-			if (player.InvBody[INVLOC_HAND_RIGHT]._iDurability == 0) {
-				RemoveEquipment(player, INVLOC_HAND_RIGHT, true);
-				CalcPlrInv(player, true);
-			}
+			WearDown(player, INVLOC_HAND_RIGHT);
 		}
 	}
 }
@@ -1070,17 +1063,7 @@ void DamageArmor(Player &player)
 		return;
 	}
 
-	pi->_iDurability--;
-	if (pi->_iDurability != 0) {
-		return;
-	}
-
-	if (targetHead) {
-		RemoveEquipment(player, INVLOC_HEAD, true);
-	} else {
-		RemoveEquipment(player, INVLOC_CHEST, true);
-	}
-	CalcPlrInv(player, true);
+	WearDown(player, targetHead ? INVLOC_HEAD : INVLOC_CHEST);
 }
 
 bool DoSpell(Player &player)
@@ -2424,6 +2407,20 @@ int CalcStatDiff(Player &player)
 	return diff;
 }
 
+bool WearDown(Player &player, inv_body_loc place)
+{
+	constexpr int NearlyWornOut = 5; // from here on the HUD shows it
+	Item &item = player.InvBody[place];
+	item._iDurability--;
+	if (item._iDurability <= 0) {
+		Break(player, place);
+		return true;
+	}
+	if (item._iDurability == NearlyWornOut && &player == MyPlayer)
+		EventPlrMsg(fmt::format(fmt::runtime(_(/* TRANSLATORS: {:s} is an item he wears */ "Nearly worn out: {:s}")), string_view(item.getName())));
+	return false;
+}
+
 void NextPlrLevel(Player &player)
 {
 	player._pLevel++;
@@ -2520,6 +2517,7 @@ void AddPlrExperience(Player &player, int lvl, int exp)
 		for (int i = newLvl - player._pLevel; i > 0; i--) {
 			NextPlrLevel(player);
 		}
+		PlayOwnSound(OwnSound::LevelUp);
 	}
 
 	NetSendCmdParam1(false, CMD_PLRLEVEL, player._pLevel);
@@ -3252,25 +3250,8 @@ void CheckPlrSpell(bool isShiftHeld, SpellID spellID, SpellType spellType)
 		return;
 	}
 
-	if (ControlMode == ControlTypes::KeyboardAndMouse) {
-		if (pcurs != CURSOR_HAND)
-			return;
-
-		if (GetMainPanel().contains(MousePosition)) // inside main panel
-			return;
-
-		if (
-		    (IsLeftPanelOpen() && GetLeftPanel().contains(MousePosition))      // inside left panel
-		    || (IsRightPanelOpen() && GetRightPanel().contains(MousePosition)) // inside right panel
-		) {
-			if (spellID != SpellID::Healing
-			    && spellID != SpellID::Identify
-			    && spellID != SpellID::ItemRepair
-			    && spellID != SpellID::Infravision
-			    && spellID != SpellID::StaffRecharge)
-				return;
-		}
-	}
+	if (ControlMode == ControlTypes::KeyboardAndMouse && pcurs != CURSOR_HAND)
+		return;
 
 	if (leveltype == DTYPE_TOWN && !GetSpellData(spellID).isAllowedInTown()) {
 		myPlayer.Say(HeroSpeech::ICantCastThatHere);

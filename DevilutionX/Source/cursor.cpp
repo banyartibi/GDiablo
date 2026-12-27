@@ -264,11 +264,6 @@ void CheckCursMove()
 	int sx = MousePosition.x;
 	int sy = MousePosition.y;
 
-	const Rectangle &mainPanel = GetMainPanel();
-	if (mainPanel.contains(MousePosition) && track_isscrolling()) {
-		sy = mainPanel.position.y - 1;
-	}
-
 	if (CurrentZoomMode == ZoomMode::Zoomed_2x) {
 		sx /= 2;
 		sy /= 2;

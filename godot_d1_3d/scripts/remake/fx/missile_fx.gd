@@ -62,6 +62,9 @@ const GFX_ETHEREALIZE := 34
 const GFX_RESURRECT := 36
 const GFX_BONE_SPIRIT := 37
 const GFX_RED_PORTAL := 38
+const PORTALS := [GFX_TOWN_PORTAL, GFX_RED_PORTAL]
+const PORTAL_SIZE := Vector2(3.0, 3.4)
+const PORTAL := preload("res://shaders/remake/remake_portal.gdshader")
 const GFX_DIABLO_APOCALYPSE := 39
 const GFX_BLOOD_STAR_BLUE := 40
 const GFX_BLOOD_STAR_BLUE_EXPLOSION := 41
@@ -99,6 +102,13 @@ const GFX_PACT_RAGED := PACT + 4
 const GFX_PACT_TRADED := PACT + 5
 const GFX_PACT_RITUAL := PACT + 6
 const PACT_LIGHT := Color(1.0, 0.24, 0.1)
+## What is no missile of the engine (plan item 116): the pieces of a barrel, an urn, a pod that breaks. The original has them in
+## the object's own pictures. The host plays them (RemakeFxHost.play()).
+const GFX_BREAK_BARREL := 200
+const GFX_BREAK_URN := 201
+const GFX_BREAK_POD := 202
+const PIECES := [GFX_BREAK_BARREL, GFX_BREAK_URN, GFX_BREAK_POD]
+const PIECES_TIME := 1.5      # s they fly and lie on the floor (remake_fx_solid.gdshader LIE)
 ## Balls of light in flight: graphic -> [core, flame, rim, size, light colour] (the Firebolt's shape in other colours).
 const BALLS := {
 	GFX_HOLY_BOLT: [Color(1.0, 1.0, 0.92), Color(1.0, 0.9, 0.55), Color(0.85, 0.7, 0.3), 0.8, Color(1.0, 0.92, 0.6)],
@@ -151,7 +161,8 @@ const SUPPORTED := [GFX_ARROW, GFX_FIREBALL, GFX_LIGHTNING, GFX_EXPLOSION, GFX_T
 	GFX_DOOM_SERPENTS, GFX_GOLEM, GFX_SPURT, GFX_HORK_SPAWN, GFX_REFLECT, GFX_ORANGE_FLARE, GFX_BLUE_FLARE, GFX_RED_FLARE,
 	GFX_YELLOW_FLARE, GFX_RUNE, GFX_YELLOW_FLARE_EXPLOSION, GFX_BLUE_FLARE_EXPLOSION, GFX_RED_FLARE_EXPLOSION,
 	GFX_BLUE_FLARE_2, GFX_ORANGE_FLARE_EXPLOSION, GFX_BLUE_FLARE_EXPLOSION_2,
-	GFX_PACT_ARROW, GFX_PACT_STRUCK, GFX_PACT_DRAINED, GFX_PACT_RAGED, GFX_PACT_TRADED, GFX_PACT_RITUAL]
+	GFX_PACT_ARROW, GFX_PACT_STRUCK, GFX_PACT_DRAINED, GFX_PACT_RAGED, GFX_PACT_TRADED, GFX_PACT_RITUAL,
+	GFX_BREAK_BARREL, GFX_BREAK_URN, GFX_BREAK_POD]
 ## Graphics drawn as a Lightning segment (the host turns a still one along its chain).
 const LIGHTNING_LIKE := [GFX_LIGHTNING, GFX_THIN_LIGHTNING]
 ## Height of the effect's centre above the floor.
@@ -169,7 +180,7 @@ const HEIGHT := {GFX_ARROW: 0.95, GFX_FIREBALL: 0.9, GFX_LIGHTNING: 0.7, GFX_EXP
 	GFX_BLUE_FLARE: 0.9, GFX_RED_FLARE: 0.9, GFX_YELLOW_FLARE: 0.9, GFX_RUNE: 0.0, GFX_YELLOW_FLARE_EXPLOSION: 0.6,
 	GFX_BLUE_FLARE_EXPLOSION: 0.6, GFX_RED_FLARE_EXPLOSION: 0.7, GFX_BLUE_FLARE_2: 0.9, GFX_ORANGE_FLARE_EXPLOSION: 0.3,
 	GFX_BLUE_FLARE_EXPLOSION_2: 0.7, GFX_PACT_ARROW: 0.95, GFX_PACT_STRUCK: 0.9, GFX_PACT_DRAINED: 0.9, GFX_PACT_RAGED: 0.0,
-	GFX_PACT_TRADED: 0.0, GFX_PACT_RITUAL: 0.0}
+	GFX_PACT_TRADED: 0.0, GFX_PACT_RITUAL: 0.0, GFX_BREAK_BARREL: 0.0, GFX_BREAK_URN: 0.0, GFX_BREAK_POD: 0.0}
 ## Bursts: [seconds to fade out, peak light energy, growth]; the shells swell and fade, the sparks fly out and fall.
 const BURST := {GFX_EXPLOSION: [0.5, 4.0, 1.2], GFX_BIG_EXPLOSION: [0.75, 6.0, 1.5], GFX_FIRE_ARROW_EXPLOSION: [0.4, 3.0, 1.0],
 	GFX_HOLY_BOLT_EXPLOSION: [0.45, 3.5, 1.1], GFX_ACID_SPLAT: [0.4, 2.0, 1.0], GFX_BLOOD_STAR_EXPLOSION: [0.45, 3.0, 1.1],
@@ -179,7 +190,8 @@ const BURST := {GFX_EXPLOSION: [0.5, 4.0, 1.2], GFX_BIG_EXPLOSION: [0.75, 6.0, 1
 	GFX_YELLOW_FLARE_EXPLOSION: [0.5, 4.0, 1.3], GFX_BLUE_FLARE_EXPLOSION: [0.5, 4.0, 1.3], GFX_RED_FLARE_EXPLOSION: [0.45, 5.0, 1.6],
 	GFX_BLUE_FLARE_EXPLOSION_2: [0.5, 5.0, 1.6], GFX_ORANGE_FLARE_EXPLOSION: [0.6, 2.5, 1.2],
 	GFX_PACT_STRUCK: [0.45, 3.0, 1.0], GFX_PACT_DRAINED: [0.75, 2.6, 0.7], GFX_PACT_RAGED: [0.75, 3.5, 0.9], GFX_PACT_TRADED: [0.7, 3.5, 0.9],
-	GFX_PACT_RITUAL: [0.78, 7.0, 1.5]}
+	GFX_PACT_RITUAL: [0.78, 7.0, 1.5],
+	GFX_BREAK_BARREL: [PIECES_TIME, 0.0, 0.0], GFX_BREAK_URN: [PIECES_TIME, 0.0, 0.0], GFX_BREAK_POD: [PIECES_TIME, 0.0, 0.0]}
 const FIRE_TRAIL := 7
 ## Light of the graphics made of parts: graphic -> [colour, energy, range, height above the effect's own].
 const LAMPS := {GFX_FIREBALL: [Color(1.0, 0.55, 0.2), 2.6, 4.0, 0.15], GFX_MAGMA_BALL: [Color(1.0, 0.4, 0.12), 2.6, 3.8, 0.15],
@@ -207,6 +219,7 @@ var seen_at := Vector3.ZERO
 var seen_frame := 0
 var seen := 0
 var heading := 0.0
+var played := false           # by the host itself: it ends when it is over, not when the engine drops it
 var _lamp: Array = []         # colour, energy, range, where
 var _t := 0.0
 var _height := 0.9
@@ -215,6 +228,8 @@ var _rng := RandomNumberGenerator.new()
 var _head: Array[MeshInstance3D] = []
 var _trail: Array[MeshInstance3D] = []
 var _spin: Node3D = null
+var gate: MeshInstance3D = null       # of a portal
+var _pool: MeshInstance3D = null      # and its light on the floor
 static var _lit := {}         # albedo colour -> StandardMaterial3D (arrows, blood): lit by the scene, no glow
 
 static var _materials := {}
@@ -249,9 +264,9 @@ func _build() -> void:
 		GFX_MANA_SHIELD:
 			_build_mana_shield()
 		GFX_TOWN_PORTAL:
-			_build_portal(Color(0.35, 0.55, 1.0), Color(0.25, 0.45, 1.0), Color(0.4, 0.55, 1.0))
+			_build_portal([Color(0.05, 0.13, 0.95), Color(0.22, 0.48, 1.0), Color(0.78, 0.9, 1.0)])
 		GFX_RED_PORTAL:
-			_build_portal(Color(1.0, 0.25, 0.15), Color(0.85, 0.1, 0.05), Color(1.0, 0.3, 0.2))
+			_build_portal([Color(0.8, 0.02, 0.02), Color(1.0, 0.16, 0.05), Color(1.0, 0.82, 0.55)])
 		GFX_RESURRECT, GFX_ETHEREALIZE, GFX_GOLEM:
 			_build_column(COLUMNS[graphic])
 		GFX_REFLECT:
@@ -311,6 +326,11 @@ static func graphic_of(m: Dictionary) -> int:
 
 func is_valid() -> bool:
 	return graphic >= 0
+
+
+## A burst that has run its time.
+func is_over() -> bool:
+	return BURST.has(graphic) and _t >= float((BURST[graphic] as Array)[0])
 
 static func glow_material(c: Color, energy: float, edge: float, flicker: float) -> ShaderMaterial:
 	var key := "%s|%.2f|%.2f|%.2f" % [c.to_html(), energy, edge, flicker]
@@ -379,36 +399,45 @@ func _box(size: Vector3, at: Vector3, mat: Material) -> MeshInstance3D:
 	add_child(mi)
 	return mi
 
-# Town Portal: a standing ring of blue light with a slowly turning swirl inside.
-func _build_portal(ring_c: Color, blade_c: Color, light_c: Color) -> void:
-	var ring := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = 0.42
-	tm.outer_radius = 0.5
-	tm.rings = 24
-	tm.ring_segments = 8
-	ring.mesh = tm
-	ring.material_override = glow_material(ring_c, 3.0, 0.8, 0.2)
-	ring.rotation = Vector3(PI * 0.5, PI * 0.25, 0)
-	ring.scale = Vector3(1.0, 1.0, 1.45)
-	ring.position = Vector3(0, 0.75, 0)
-	add_child(ring)
-	_spin = Node3D.new()
-	_spin.position = Vector3(0, 0.75, 0)
-	_spin.rotation = Vector3(0, PI * 0.25, 0)
-	add_child(_spin)
-	for i in 3:
-		var blade := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.82, 0.05, 0.01)
-		blade.mesh = bm
-		blade.material_override = glow_material(blade_c, 1.4, 1.2, 0.3)
-		blade.rotation = Vector3(0, 0, TAU * float(i) / 6.0)
-		blade.scale = Vector3(1.0, 1.0, 1.0)
-		blade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_spin.add_child(blade)
-	_spin.scale = Vector3(1.0, 1.45, 1.0)
-	_light(light_c, 2.0, 4.0, Vector3(0, 0.8, 0))
+## The Town Portal and the red one (plan item 116): remake_portal.gdshader on a picture that stands on the floor and faces
+## the viewer, and on one that lies before it. It tells the time since it began to open.
+func _build_portal(colours: Array) -> void:
+	gate = _portal_part(PORTAL_SIZE, colours, false)
+	gate.position = Vector3(0, PORTAL_SIZE.y * 0.5, 0)
+	gate.rotation = Vector3(0, PI * 0.25, 0)
+	_pool = _portal_part(Vector2(3.8, 3.8), colours, true)
+	_pool.position = Vector3(0, 0.02, 0)
+	_pool.rotation = Vector3(-PI * 0.5, 0, 0)
+	_light(colours[1], 2.6, 5.0, Vector3(0, 1.2, 0))
+
+
+func _portal_part(size: Vector2, colours: Array, on_floor: bool) -> MeshInstance3D:
+	var key := "portal|%s|%s" % [colours[1], on_floor]
+	if not _materials.has(key):
+		var made := ShaderMaterial.new()
+		made.shader = PORTAL
+		made.set_shader_parameter(&"deep", colours[0])
+		made.set_shader_parameter(&"body", colours[1])
+		made.set_shader_parameter(&"hot", colours[2])
+		made.set_shader_parameter(&"size", size)
+		made.set_shader_parameter(&"on_floor", on_floor)
+		_materials[key] = made
+	var part := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = size
+	part.mesh = quad
+	part.material_override = _materials[key]
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.set_instance_shader_parameter(&"age", 0.0)
+	add_child(part)
+	return part
+
+
+## The portal has long been open (the hero comes back to it).
+func open_already() -> void:
+	if PORTALS.has(graphic):
+		_t = maxf(_t, 10.0)
+
 
 # Plan item 61, the Guardian after the original: a three-headed fire hydra that rises out of a glowing crack in the
 # floor (only its chest and necks show) and spits Firebolts from its mouths (the engine fires them). Dark red scales,
@@ -678,7 +707,7 @@ func move(delta: float, at: Vector3, turn: float) -> void:
 	at.y += _height
 	if at != position:
 		position = at
-	if turn != _turn and graphic != GFX_TOWN_PORTAL and graphic != GFX_RED_PORTAL:
+	if turn != _turn and not PORTALS.has(graphic):
 		_turn = turn
 		rotation = Vector3(0, turn, 0)
 	if mesh != null:
@@ -721,8 +750,9 @@ func move(delta: float, at: Vector3, turn: float) -> void:
 			_head[0].scale = Vector3(0.6 + 0.4 * k, 1.0, 0.6 + 0.4 * k)
 			shine = 2.0 * maxf(k, 0.1)
 		GFX_RED_PORTAL, GFX_TOWN_PORTAL:
-			_spin.rotate_object_local(Vector3(0, 0, 1), delta * 1.6)
-			shine = 2.0 + 0.3 * sin(_t * 3.0)
+			gate.set_instance_shader_parameter(&"age", _t)
+			_pool.set_instance_shader_parameter(&"age", _t)
+			shine = 2.6 * minf(_t / 0.6, 1.0) * (1.0 + 0.10 * sin(_t * 3.0) + 0.05 * sin(_t * 17.0))
 		GFX_ELEMENTAL:
 			# a run cycle (~1.6 strides a second), leaning into the run
 			var ph := _t * 10.0

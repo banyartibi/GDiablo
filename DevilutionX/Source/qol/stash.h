@@ -78,8 +78,6 @@ void CheckStashItem(Point mousePosition, bool isShiftHeld = false, bool isCtrlHe
 bool PasteItemToStashSlot(Point firstSlot);
 void CutItemFromStashSlot(Point slot, bool automaticMove = false);
 bool UseStashItem(uint16_t cii);
-void CheckStashButtonRelease(Point mousePosition);
-void CheckStashButtonPress(Point mousePosition);
 
 void StartGoldWithdraw();
 void WithdrawGoldKeyPress(host::KeyCode vkey);

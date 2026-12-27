@@ -145,13 +145,17 @@ static func portal_icon() -> Texture2D:
 		_cache["portal"] = tex
 	return tex
 
-## Belt slot icon from the old type/name rules, ported as-is; the engine's
-## belt texture (not cached) is the last resort.
+## Belt slot icon: the bag's picture of the item. Without its number (tests, old bridges) by type and English name, and
+## the engine's belt texture (not cached) is the last resort.
 static func belt_icon(bridge, item: Dictionary, slot: int) -> Texture2D:
 	var name_l := str(item.get("name", "")).to_lower()
 	var type := int(item.get("type", 0))
 	if type == 0 or name_l == "":
 		return null
+	if int(item.get("curs_id", 0)) > 0:
+		var own := item_icon(bridge, item)
+		if own != null:
+			return own
 	# Scrolls and oils first: "Scroll of Mana Shield" / "Scroll of Healing" are not potions (owner 2026-12-16).
 	if "scroll" in name_l or type == 8:
 		return potion_icon(3)

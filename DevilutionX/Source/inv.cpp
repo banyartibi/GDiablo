@@ -1347,15 +1347,6 @@ void CheckInvItem(bool isShiftHeld, bool isCtrlHeld)
 	}
 }
 
-void CheckInvScrn(bool isShiftHeld, bool isCtrlHeld)
-{
-	const Point mainPanelPosition = GetMainPanel().position;
-	if (MousePosition.x > 190 + mainPanelPosition.x && MousePosition.x < 437 + mainPanelPosition.x
-	    && MousePosition.y > mainPanelPosition.y && MousePosition.y < 33 + mainPanelPosition.y) {
-		CheckInvItem(isShiftHeld, isCtrlHeld);
-	}
-}
-
 void InvGetItem(Player &player, int ii)
 {
 	auto &item = Items[ii];

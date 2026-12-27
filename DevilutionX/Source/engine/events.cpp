@@ -51,8 +51,11 @@ bool FetchMessage_Real(host::Event *event, uint16_t *modState)
 	case host::EventType::Window:
 	case host::EventType::MouseWheel:
 	case host::EventType::MouseMotion:
+		*event = e;
+		break;
 	case host::EventType::MouseButtonDown:
 	case host::EventType::MouseButtonUp:
+		*modState = e.button.mod;
 		*event = e;
 		break;
 	case host::EventType::KeyDown:

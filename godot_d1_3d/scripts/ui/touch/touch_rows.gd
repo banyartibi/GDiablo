@@ -45,14 +45,14 @@ func apply(payload: Dictionary) -> void:
 		if bool(items[i].get("selectable", true)) or not talk:
 			var row := {"text": text}
 			if price > 0:
-				row["right"] = "%s gold" % Card.number(price)
+				row["right"] = tr("%s gold") % Card.number(price)
 			if not bool(items[i].get("enabled", true)):
 				row["off"] = true
 			rows.append(row)
 			_index.append(i)
 		else:
 			if price > 0:
-				text += "  -  %s gold" % Card.number(price)
+				text += "  -  " + tr("%s gold") % Card.number(price)
 			if rows.is_empty():
 				title.append(text)
 			elif bool(rows[-1].get("heading", false)):

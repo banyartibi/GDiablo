@@ -60,6 +60,7 @@ class Hall:
 		return lerpf(ridge, eave, absf(v) / (half + OVER))
 
 const OVER := 0.24
+const UNDER := Color(0.40, 0.38, 0.38)      # the straw from below
 
 static func build(kind: String) -> Node3D:
 	var root := Node3D.new()
@@ -158,6 +159,12 @@ static func _straw(s: Sheets, h: Hall, side: float, wide: float, lift: float, pa
 			RemakeMeshKit._tri(s.thatch, a, b, c, n, n, n, n, uv.call(i, j), uv.call(i + 1, j), uv.call(i + 1, j + 1))
 			RemakeMeshKit._tri(s.thatch, a, c, d, n, n, n, n, uv.call(i, j), uv.call(i + 1, j + 1), uv.call(i, j + 1))
 	var down := Vector3(0, -thick, 0)
+	s.thatch.set_color(UNDER)
+	for i in nu:   # its underside: seen in the loading picture, which looks up from the street
+		for j in nv:
+			var q := [at.call(i, j) + down, at.call(i + 1, j) + down, at.call(i + 1, j + 1) + down, at.call(i, j + 1) + down]
+			for t in [[0, 1, 2], [0, 2, 3]]:
+				RemakeMeshKit._tri(s.thatch, q[t[0]], q[t[1]], q[t[2]], -n, -n, -n, -n, uv.call(i, j), uv.call(i + 1, j), uv.call(i + 1, j + 1))
 	for i in nu:   # the cut at the eaves
 		var a: Vector3 = at.call(i, nv)
 		var b: Vector3 = at.call(i + 1, nv)
@@ -405,13 +412,16 @@ static func _hip_sheet(s: Sheets, a: Vector3, b: Vector3, rb: Vector3, ra: Vecto
 			p += n * sin(float(i) * 12.9898 + float(j) * 78.233) * 0.035
 		return p
 	var uv := func(p: Vector3) -> Vector2: return Vector2((p - a).dot(along) + a.x * 0.37, slant + (p - a).dot(down.normalized()))
+	var under := Vector3(0, -0.22, 0)
 	for i in cols:
 		for j in steps:
 			var q := [at.call(i, j), at.call(i + 1, j), at.call(i + 1, j + 1), at.call(i, j + 1)]
-			s.thatch.set_color(Color(1, 1, 1))
 			for t in [[0, 1, 2], [0, 2, 3]]:
 				if (q[t[0]] as Vector3).distance_to(q[t[1]]) > 0.001:
+					s.thatch.set_color(Color(1, 1, 1))
 					RemakeMeshKit._tri(s.thatch, q[t[0]], q[t[1]], q[t[2]], n, n, n, n, uv.call(q[t[0]]), uv.call(q[t[1]]), uv.call(q[t[2]]))
+					s.thatch.set_color(UNDER)
+					RemakeMeshKit._tri(s.thatch, q[t[0]] + under, q[t[1]] + under, q[t[2]] + under, -n, -n, -n, -n, uv.call(q[t[0]]), uv.call(q[t[1]]), uv.call(q[t[2]]))
 		var e0: Vector3 = at.call(i, steps)
 		var e1: Vector3 = at.call(i + 1, steps)
 		var out := Vector3(n.x, 0, n.z).normalized()

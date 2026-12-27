@@ -1086,8 +1086,33 @@ void KeymapperOptions::CommitActions()
 	actions.reverse();
 }
 
+int KeymapperOptions::IndexOf(string_view actionKey) const
+{
+	int index = 0;
+	for (const Action &action : actions) {
+		if (action.key == actionKey)
+			return index;
+		index++;
+	}
+	return -1;
+}
+
+void KeymapperOptions::RunAction(int index, bool pressed) const
+{
+	for (const Action &action : actions) {
+		if (index-- != 0)
+			continue;
+		const std::function<void()> &run = pressed ? action.actionPressed : action.actionReleased;
+		if (run && (!action.enable || action.enable()) && !(pressed && talkflag))
+			run();
+		return;
+	}
+}
+
 void KeymapperOptions::KeyPressed(uint32_t key) const
 {
+	if (hostHasKeys && (key & KeymapperMouseButtonMask) == 0)
+		return;
 	if (key >= host::Key::A && key <= host::Key::Z) {
 		key -= 'a' - 'A';
 	}
@@ -1108,6 +1133,8 @@ void KeymapperOptions::KeyPressed(uint32_t key) const
 
 void KeymapperOptions::KeyReleased(host::KeyCode key) const
 {
+	if (hostHasKeys && (static_cast<uint32_t>(key) & KeymapperMouseButtonMask) == 0)
+		return;
 	if (key >= host::Key::A && key <= host::Key::Z) {
 		key = static_cast<host::KeyCode>(static_cast<int32_t>(key) - ('a' - 'A'));
 	}

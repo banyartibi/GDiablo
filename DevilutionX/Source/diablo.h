@@ -89,6 +89,8 @@ bool StartGame(bool bNewGame, bool bSinglePlayer);
 int DiabloMain(int argc, char **argv);
 bool TryIconCurs();
 void diablo_pause_game();
+/** Presses or lets go of an action of the key list (KeymapperOptions::IndexOf) for a host with keys of its own. */
+void RunKeyAction(int index, bool pressed);
 bool diablo_is_focused();
 void diablo_focus_pause();
 void diablo_focus_unpause();

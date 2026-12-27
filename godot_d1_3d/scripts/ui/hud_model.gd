@@ -17,6 +17,7 @@ signal target_changed(summary: Dictionary)
 signal durability_changed(warnings: Array)
 signal inventory_changed(equipment: Array, backpack: Array, gold: int)
 signal character_changed(info: Dictionary)
+signal demons_changed(pact: Dictionary)    # a Warlock's sheet: his demon and the bound ones (get_pact_state); {} for all others
 signal spellbook_changed(page: int, entries: Array)
 signal quests_changed(quests: Array)
 signal stash_changed(info: Dictionary, items: Array)
@@ -182,6 +183,10 @@ func poll(delta: float = 0.0) -> void:
 			_keys[&"character"] = ckey
 			var info: Dictionary = _read("get_character_info", {})
 			_emit_if_changed(&"character", info, func(): character_changed.emit(info))
+		var pact: Dictionary = _read("get_pact_state", {}).duplicate()
+		pact.erase("bindable")         # these two change all the time and are not on the sheet
+		pact.erase("fury")
+		_emit_if_changed(&"demons", pact, func(): demons_changed.emit(pact))
 
 	if wants(&"spellbook"):
 		var bkey = [hashes[3]] if hashes.size() == 6 else key

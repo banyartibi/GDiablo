@@ -72,7 +72,6 @@ std::optional<NumberInputState> GoldDropInputState;
 } // namespace
 
 bool chrbtn[4];
-bool lvlbtndown;
 bool chrbtnactive;
 UiFlags InfoColor;
 int sbooktab;
@@ -81,7 +80,6 @@ bool sbookflag;
 bool chrflag;
 StringOrView InfoString;
 bool panelflag;
-bool panbtndown;
 bool spselflag;
 Rectangle MainPanel;
 Rectangle LeftPanel;
@@ -118,24 +116,8 @@ Rectangle ChrBtnsRect[4] = {
 	{ { 137, 223 }, IncrementAttributeButtonSize }
 };
 
-/** Positions of panel buttons. */
-host::Rect PanBtnPos[8] = {
-	// clang-format off
-	{   9,   9, 71, 19 }, // char button
-	{   9,  35, 71, 19 }, // quests button
-	{   9,  75, 71, 19 }, // map button
-	{   9, 101, 71, 19 }, // menu button
-	{ 560,   9, 71, 19 }, // inv button
-	{ 560,  35, 71, 19 }, // spells button
-	{  87,  91, 33, 32 }, // chat button
-	{ 527,  91, 33, 32 }, // friendly fire button
-	// clang-format on
-};
-
 namespace {
 
-bool PanelButtons[8];
-int PanelButtonIndex;
 char TalkSave[8][MAX_SEND_STR_LEN];
 uint8_t TalkSaveIndex;
 uint8_t NextTalkSave;
@@ -146,24 +128,6 @@ bool WhisperList[MAX_PLRS];
 
 TextInputCursorState ChatCursor;
 std::optional<TextInputState> ChatInputState;
-
-enum panel_button_id : uint8_t {
-	PanelButtonCharinfo,
-	PanelButtonQlog,
-	PanelButtonAutomap,
-	PanelButtonMainmenu,
-	PanelButtonInventory,
-	PanelButtonSpellbook,
-	PanelButtonSendmsg,
-	PanelButtonFriendly,
-};
-
-void SetButtonStateDown(int btnId)
-{
-	PanelButtons[btnId] = true;
-	RedrawComponent(PanelDrawComponent::ControlButtons);
-	panbtndown = true;
-}
 
 int CapStatPointsToAdd(int remainingStatPoints, const Player &player, CharacterAttribute attribute)
 {
@@ -463,21 +427,6 @@ void RemoveGold(Player &player, int goldIndex, int amount)
 	player._pGold = CalculateGold(player);
 }
 
-bool IsLevelUpButtonVisible()
-{
-	if (spselflag || chrflag || MyPlayer->_pStatPts == 0) {
-		return false;
-	}
-	if (stextflag != TalkID::None || IsStashOpen) {
-		return false;
-	}
-	if (QuestLogIsOpen && GetLeftPanel().contains(GetMainPanel().position + Displacement { 0, -74 })) {
-		return false;
-	}
-
-	return true;
-}
-
 } // namespace
 
 void CalculatePanelAreas()
@@ -619,12 +568,6 @@ void InitControlPan()
 			talkButtonDown = false;
 	}
 	panelflag = false;
-	lvlbtndown = false;
-	ClearPanBtn();
-	if (!IsChatAvailable())
-		PanelButtonIndex = 6;
-	else
-		PanelButtonIndex = 8;
 	if (!HeadlessMode)
 		pDurIcons = LoadCel("items\\duricons", 32);
 	for (bool &buttonEnabled : chrbtn)
@@ -641,145 +584,12 @@ void InitControlPan()
 	CalculatePanelAreas();
 }
 
-void ClearPanBtn()
-{
-	for (bool &panelButton : PanelButtons)
-		panelButton = false;
-	RedrawComponent(PanelDrawComponent::ControlButtons);
-	panbtndown = false;
-}
-
-void DoPanBtn()
-{
-	const Point mainPanelPosition = GetMainPanel().position;
-
-	for (int i = 0; i < PanelButtonIndex; i++) {
-		int x = PanBtnPos[i].x + mainPanelPosition.x + PanBtnPos[i].w;
-		int y = PanBtnPos[i].y + mainPanelPosition.y + PanBtnPos[i].h;
-		if (MousePosition.x >= PanBtnPos[i].x + mainPanelPosition.x && MousePosition.x <= x) {
-			if (MousePosition.y >= PanBtnPos[i].y + mainPanelPosition.y && MousePosition.y <= y) {
-				PanelButtons[i] = true;
-				RedrawComponent(PanelDrawComponent::ControlButtons);
-				panbtndown = true;
-			}
-		}
-	}
-	if (!spselflag && MousePosition.x >= 565 + mainPanelPosition.x && MousePosition.x < 621 + mainPanelPosition.x && MousePosition.y >= 64 + mainPanelPosition.y && MousePosition.y < 120 + mainPanelPosition.y) {
-		if ((host::GetModState() & host::KeyMod::Shift) != 0) {
-			Player &myPlayer = *MyPlayer;
-			myPlayer._pRSpell = SpellID::Invalid;
-			myPlayer._pRSplType = SpellType::Invalid;
-			RedrawEverything();
-			return;
-		}
-		DoSpeedBook();
-		gamemenu_off();
-	}
-}
-
-void control_check_btn_press()
-{
-	const Point mainPanelPosition = GetMainPanel().position;
-	int x = PanBtnPos[3].x + mainPanelPosition.x + PanBtnPos[3].w;
-	int y = PanBtnPos[3].y + mainPanelPosition.y + PanBtnPos[3].h;
-	if (MousePosition.x >= PanBtnPos[3].x + mainPanelPosition.x
-	    && MousePosition.x <= x
-	    && MousePosition.y >= PanBtnPos[3].y + mainPanelPosition.y
-	    && MousePosition.y <= y) {
-		SetButtonStateDown(3);
-	}
-	x = PanBtnPos[6].x + mainPanelPosition.x + PanBtnPos[6].w;
-	y = PanBtnPos[6].y + mainPanelPosition.y + PanBtnPos[6].h;
-	if (MousePosition.x >= PanBtnPos[6].x + mainPanelPosition.x
-	    && MousePosition.x <= x
-	    && MousePosition.y >= PanBtnPos[6].y + mainPanelPosition.y
-	    && MousePosition.y <= y) {
-		SetButtonStateDown(6);
-	}
-}
-
 void DoAutoMap()
 {
 	if (!AutomapActive)
 		StartAutomap();
 	else
 		AutomapActive = false;
-}
-
-void CheckBtnUp()
-{
-	bool gamemenuOff = true;
-	const Point mainPanelPosition = GetMainPanel().position;
-
-	RedrawComponent(PanelDrawComponent::ControlButtons);
-	panbtndown = false;
-
-	for (int i = 0; i < 8; i++) {
-		if (!PanelButtons[i]) {
-			continue;
-		}
-
-		PanelButtons[i] = false;
-
-		if (MousePosition.x < PanBtnPos[i].x + mainPanelPosition.x
-		    || MousePosition.x > PanBtnPos[i].x + mainPanelPosition.x + PanBtnPos[i].w
-		    || MousePosition.y < PanBtnPos[i].y + mainPanelPosition.y
-		    || MousePosition.y > PanBtnPos[i].y + mainPanelPosition.y + PanBtnPos[i].h) {
-			continue;
-		}
-
-		switch (i) {
-		case PanelButtonCharinfo:
-			ToggleCharPanel();
-			break;
-		case PanelButtonQlog:
-			CloseCharPanel();
-			CloseGoldWithdraw();
-			CloseStash();
-			if (!QuestLogIsOpen)
-				StartQuestlog();
-			else
-				QuestLogIsOpen = false;
-			break;
-		case PanelButtonAutomap:
-			DoAutoMap();
-			break;
-		case PanelButtonMainmenu:
-			qtextflag = false;
-			gamemenu_handle_previous();
-			gamemenuOff = false;
-			break;
-		case PanelButtonInventory:
-			sbookflag = false;
-			CloseGoldWithdraw();
-			CloseStash();
-			invflag = !invflag;
-			if (DropGoldFlag) {
-				CloseGoldDrop();
-			}
-			break;
-		case PanelButtonSpellbook:
-			CloseInventory();
-			if (DropGoldFlag) {
-				CloseGoldDrop();
-			}
-			sbookflag = !sbookflag;
-			break;
-		case PanelButtonSendmsg:
-			if (talkflag)
-				control_reset_talk();
-			else
-				control_type_message();
-			break;
-		case PanelButtonFriendly:
-			// Toggle friendly Mode
-			NetSendCmd(true, CMD_FRIENDLYMODE);
-			break;
-		}
-	}
-
-	if (gamemenuOff)
-		gamemenu_off();
 }
 
 void FreeControlPan()
@@ -847,26 +657,6 @@ void UpdateInfoText()
 			AddPanelString(fmt::format(fmt::runtime(_("Hit Points {:d} of {:d}")), target._pHitPoints >> 6, target._pMaxHP >> 6));
 		}
 	}
-}
-
-void CheckLvlBtn()
-{
-	if (!IsLevelUpButtonVisible()) {
-		return;
-	}
-
-	const Point mainPanelPosition = GetMainPanel().position;
-	if (!lvlbtndown && MousePosition.x >= 40 + mainPanelPosition.x && MousePosition.x <= 81 + mainPanelPosition.x && MousePosition.y >= -39 + mainPanelPosition.y && MousePosition.y <= -17 + mainPanelPosition.y)
-		lvlbtndown = true;
-}
-
-void ReleaseLvlBtn()
-{
-	const Point mainPanelPosition = GetMainPanel().position;
-	if (MousePosition.x >= 40 + mainPanelPosition.x && MousePosition.x <= 81 + mainPanelPosition.x && MousePosition.y >= -39 + mainPanelPosition.y && MousePosition.y <= -17 + mainPanelPosition.y) {
-		OpenCharPanel();
-	}
-	lvlbtndown = false;
 }
 
 void CheckChrBtns()

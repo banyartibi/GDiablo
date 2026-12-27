@@ -81,11 +81,11 @@ func cancel() -> void:
 
 func title() -> String:
 	if _under < 0:
-		return "Choose skill %d" % (slot + 1)
+		return tr("Choose skill %d") % (slot + 1)
 	var s: Dictionary = _spells[_under]
 	for price in ["life", "mana"]:
 		if int(s.get(price + "_cost", 0)) > 0:
-			return "%s - %d %s" % [s["name"], s[price + "_cost"], price]
+			return tr("%s - %d " + price) % [s["name"], s[price + "_cost"]]
 	return str(s["name"])
 
 

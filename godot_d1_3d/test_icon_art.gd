@@ -72,6 +72,8 @@ func _init() -> void:
 	check("Scroll of Healing gets the scroll icon", IconProvider.belt_icon(null, {"name": "Scroll of Healing", "type": 1}, 0) == IconProvider.potion_icon(3))
 	check("Potion of Mana keeps the mana icon", IconProvider.belt_icon(null, {"name": "Potion of Mana", "type": 3}, 0) == IconProvider.potion_icon(1))
 	# a scroll's graphic is not a potion's: scroll, gold and a sword must differ
+	check("a belt item with its picture's number shows that picture, in any language", IconProvider.belt_icon(null, {"type": 8, "name": "Varázskapu tekercs", "curs_id": 242}, 0) == IconProvider.item_icon(null, {"curs_id": 242})
+		and IconProvider.item_icon(null, {"curs_id": 242}) != null and IconProvider.item_icon(null, {"curs_id": 242}) != IconProvider.item_icon(null, {"curs_id": 13}))
 	var sc := IconProvider.item_icon(null, {"curs_id": 13})
 	var gd := IconProvider.item_icon(null, {"curs_id": 16})
 	check("scroll is one cell", sc != null and sc.get_width() == 112 and sc.get_height() == 112)

@@ -323,7 +323,13 @@ enum class D1BridgeActionType : int {
 	// A phone takes the app away (leave_save.h). arg1 = the number of the request.
 	SaveOnLeave = 62,
 	// Dev only (_DEBUG build, gated by D1DE_DEV_WARP=1 in the extension): DumpClassRules() (engine/dev_class_rules.hpp).
-	DevClassRules = 63
+	DevClassRules = 63,
+	// The keyboard as Godot's key list has it (scripts/key_map.gd). RunKeyAction: arg1 = the action's place in the engine's own
+	// list (KeymapperOptions::IndexOf), arg2 = 1 pressed, 0 let go. SetHostKeys: arg1 = 1, the engine's own list is out of use.
+	RunKeyAction = 64,
+	SetHostKeys = 65,
+	// The item on the floor whose name the mouse is on (arg1, -1 = none): only Godot knows where it draws the names.
+	SetItemLabelUnderMouse = 66
 };
 
 void PushBridgeAction(D1BridgeActionType type, int arg1 = 0, int arg2 = 0, int arg3 = 0, int arg4 = 0);
@@ -574,6 +580,13 @@ struct D1CharacterInfo {
 
 D1CharacterInfo GetCharacterInfo();
 
+/** One that he has bound, for the character sheet (plan item 116). */
+struct D1BoundDemon {
+	std::string name;
+	int hp = 0;
+	int maxHp = 0;
+};
+
 /** What a Warlock's demons are and hold (plan item 105). `here` is false for the other classes. */
 struct D1PactState {
 	bool here = false;
@@ -586,6 +599,13 @@ struct D1PactState {
 	int demonStage = 0;
 	int demonHp = 0;
 	int demonMaxHp = 0;
+	std::string demonName;
+	bool demonAlive = false; // in Town it waits outside: alive, but demonId is -1
+	int demonToHit = 0;
+	int demonMinDamage = 0;
+	int demonMaxDamage = 0;
+	int demonArmor = 0;
+	std::vector<D1BoundDemon> boundOnes; // in the order of `bound`
 	int fury = 0; // Demonic Fury: ticks left
 };
 D1PactState GetPactState();
@@ -613,11 +633,13 @@ struct D1InvItemData {
 	int slotId = 0; // 0..6 for equipment (SLOTXY_HEAD..SLOTXY_CHEST), or 0..39 for backpack index
 	int type = 0;
 	int miscId = 0; // item_misc_id, needed by the native logic layer (D1ItemLogic)
+	int spellId = 0; // the spell of a scroll, book or staff
 	int curs = 0;
 	int cursId = 0;
 	int quality = 0; // 0=normal, 1=magic, 2=unique
 	char name[64] = { 0 };
-	char stats[256] = { 0 };
+	std::string stats;
+	std::vector<std::string> powers; // those lines of `stats` that its prefix, suffix or unique nature adds
 	int cellX = 0;
 	int cellY = 0;
 	int cellW = 1;
@@ -666,6 +688,7 @@ uint32_t GetInventoryVersion();
 struct D1DurabilityWarning {
 	int slotId = 0;       // 0=Head, 6=Chest, 4=HandLeft, 5=HandRight
 	int iconIdx = 0;      // 0=Shield, 1=Sword, 2=Chest, 3=Head, 4=Mace, 5=Axe, 6=Bow, 7=Staff
+	int cursId = 0;       // its picture, as in the bag
 	int frameIdx = 0;     // 0..7 for Red, 8..15 for Gold
 	int durability = 0;
 	int maxDurability = 0;
@@ -833,6 +856,7 @@ struct D1MenuItemInfo {
 	bool enabled = true;
 	bool selectable = true;
 	int price = 0;
+	bool power = false; // a shop's line with what the magic of the item above adds
 };
 std::vector<D1MenuItemInfo> GetCurrentMenuItems();
 int GetCurrentModalSelectionIndex();
@@ -1147,6 +1171,7 @@ void GodotBridgeSelHeroDialog(
 // Native Godot Full DevilutionX Settings Bridge
 struct D1SettingCategory {
 	int id;
+	std::string key; // in diablo.ini: the same in every language
 	std::string name;
 	std::string description;
 };
@@ -1168,6 +1193,7 @@ struct D1SettingEntry {
 /** Ticks a second: the running game's, before the first one what the settings have for it. */
 int GetBridgeSpeed();
 std::vector<D1SettingCategory> GetBridgeSettingsCategories();
+int GetBridgeKeyAction(const char *actionKey); // for RunKeyAction, or -1
 std::vector<D1SettingEntry> GetBridgeSettingsEntries(int categoryId);
 void SetBridgeSettingBool(int categoryId, int entryId, bool value);
 void SetBridgeSettingList(int categoryId, int entryId, int listIndex);

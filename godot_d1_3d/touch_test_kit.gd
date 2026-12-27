@@ -185,6 +185,8 @@ class MockBridge extends RefCounted:
 	func stash_change_page(delta: int) -> void:
 		_did(["page", delta])
 
+	var pact := {}
+	func get_pact_state() -> Dictionary: return pact.duplicate(true)
 	func get_character_info() -> Dictionary:
 		return info.duplicate()
 

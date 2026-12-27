@@ -59,6 +59,7 @@ func _empty() -> Array:
 	return [grid, solid]
 
 func _initialize() -> void:
+	_test_roofs_from_below()
 	# 1. piece_stats
 	var s: Dictionary = RemakeTownLayout.piece_stats(_img(32, Color(0.2, 0.6, 0.2)))
 	if s.tall or not _close(s.floor_color, Color(0.2, 0.6, 0.2)) or not _close(s.top_color, s.floor_color) or s.green < 0.99:
@@ -632,6 +633,32 @@ func _initialize() -> void:
 		quit(0)
 
 # R-10 / R-7: the church grouping, the churchyard and the entrance states (synthetic grids).
+# The loading picture looks at the roofs from the street (plan item 116): straw without an underside let the sky through.
+func _test_roofs_from_below() -> void:
+	for kind: String in RemakeCottageGenerator.SPOTS:
+		var house: Node3D = RemakeCottageGenerator.build(kind)
+		var thatch := house.find_child("Thatch", true, false) as MeshInstance3D
+		if thatch == null:
+			house.free()
+			continue
+		var faces := thatch.mesh.get_faces()
+		var above := []
+		var below := []
+		for i in range(0, faces.size(), 3):
+			var n := (faces[i + 2] - faces[i]).cross(faces[i + 1] - faces[i]).normalized()   # the side that is drawn
+			if n.y > 0.25:
+				above.append(i)
+			elif n.y < -0.25:
+				below.append(i)
+		var open := 0
+		for i in above:
+			var m: Vector3 = (faces[i] + faces[i + 1] + faces[i + 2]) / 3.0
+			if not below.any(func(k): return Geometry3D.ray_intersects_triangle(m, Vector3.DOWN, faces[k], faces[k + 1], faces[k + 2]) != null):
+				open += 1
+		if above.is_empty() or open > 0:
+			_fail("%s: %d of %d pieces of its straw roof cannot be seen from below" % [kind, open, above.size()])
+		house.free()
+
 func _test_church_and_entrances() -> void:
 	var grid := PackedInt32Array()
 	grid.resize(N * N)

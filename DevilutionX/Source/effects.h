@@ -1088,4 +1088,11 @@ void sound_init();
 void ui_sound_init();
 void effects_play_sound(_sfx_id);
 
+/** Sounds of this project (assets/sounds/, made by tools/make_sounds.py), for what the game of 1996 let pass in silence. */
+enum class OwnSound : uint8_t {
+	LevelUp,
+	ItemBroke,
+};
+void PlayOwnSound(OwnSound sound);
+
 } // namespace devilution

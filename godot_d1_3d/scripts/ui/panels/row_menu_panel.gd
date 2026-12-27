@@ -8,6 +8,8 @@ extends PanelContainer
 ## collected; `bridge` is held only for mutations (select_modal_item on hover/selection).
 
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
+const ItemTooltip = preload("res://scripts/ui/components/ui_item_tooltip.gd")
+const UiScale = preload("res://scripts/ui/ui_scale.gd")
 
 signal row_pressed(idx: int)
 signal row_hovered(idx: int)
@@ -33,6 +35,7 @@ var _page_first := 0
 var _page_max := 0
 
 var _death_style := StyleBoxEmpty.new()
+var _panel_style := UiTheme.panel_style()
 var _dead := false
 
 func set_bridge(b) -> void:
@@ -45,7 +48,7 @@ func _init() -> void:
 	grow_vertical = Control.GROW_DIRECTION_BOTH
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_NONE
-	add_theme_stylebox_override("panel", UiTheme.panel_style())
+	add_theme_stylebox_override("panel", _panel_style)
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 28)
@@ -154,7 +157,7 @@ func _apply_page(page: Dictionary) -> void:
 	_page_first = int(page.get("first", 0))
 	_page_max = int(page.get("max", 0))
 	page_bar.visible = has_pages()
-	page_label.text = "%d - %d of %d" % [_page_first + 1, _page_first + PAGE_ITEMS, _page_max + PAGE_ITEMS]
+	page_label.text = tr("%d - %d of %d") % [_page_first + 1, _page_first + PAGE_ITEMS, _page_max + PAGE_ITEMS]
 	previous_button.disabled = not can_scroll(-1)
 	next_button.disabled = not can_scroll(1)
 
@@ -163,7 +166,7 @@ func apply(payload: Dictionary) -> void:
 	var store_gold := int(payload.get("store_gold", -1))
 	if store_gold >= 0:
 		gold_label.visible = true
-		gold_label.text = "Your Gold: %s" % _format_number(store_gold)
+		gold_label.text = tr("Your Gold: %s") % _format_number(store_gold)
 	else:
 		gold_label.visible = false
 	_apply_page(payload.get("page", {}))
@@ -177,14 +180,14 @@ func _apply_chrome(dead: bool, hellfire: bool, mtype: int) -> void:
 	_dead = dead
 	if dead:
 		title_label.text = "HELLFIRE" if hellfire else "DIABLO"
-		title_label.add_theme_font_size_override("font_size", 34)
+		UiScale.put(title_label, &"font_size", 34)
 		title_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.12, 1.0))
 		add_theme_stylebox_override("panel", _death_style)
 	else:
 		title_label.text = "Game Menu" if mtype == 1 else ""
-		title_label.add_theme_font_size_override("font_size", 20)
+		UiScale.put(title_label, &"font_size", 20)
 		title_label.add_theme_color_override("font_color", UiTheme.GOLD_ACTIVE)
-		add_theme_stylebox_override("panel", UiTheme.panel_style())
+		add_theme_stylebox_override("panel", _panel_style)
 
 func select_row(idx: int) -> void:
 	if bridge != null and bridge.has_method("select_modal_item"):
@@ -228,7 +231,7 @@ func _build_rows(items: Array, sel: int) -> void:
 			lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			lbl.custom_minimum_size = Vector2(ROWS_W - ROWS_BAR_ROOM, 0)
 			lbl.add_theme_font_override("font", UiTheme.font())
-			lbl.add_theme_color_override("font_color", UiTheme.KEY_TEXT)
+			lbl.add_theme_color_override("font_color", ItemTooltip.COLOR_MAGIC if d.get("power", false) else UiTheme.KEY_TEXT)
 			lbl.add_theme_font_size_override("font_size", 14)
 			lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			rows_container.add_child(lbl)
@@ -289,7 +292,7 @@ func _build_rows(items: Array, sel: int) -> void:
 					name_lbl.add_theme_color_override("font_color", UiTheme.TEXT)
 				hbox.add_child(name_lbl)
 				var price_lbl := Label.new()
-				price_lbl.text = "%s Gold" % _format_number(price)
+				price_lbl.text = tr("%s Gold") % _format_number(price)
 				price_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 				price_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 				price_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -313,7 +316,8 @@ func _build_rows(items: Array, sel: int) -> void:
 			target_h += ch + 8.0 # v_separation
 	if target_h > 0.0:
 		target_h -= 8.0 # no trailing separation
-	rows_scroll.custom_minimum_size = Vector2(ROWS_W, clampf(target_h, 42.0, 360.0))
+	UiScale.put(rows_scroll, &"minimum", Vector2(ROWS_W, clampf(target_h, 42.0, 360.0)))
+	UiScale.fit(self, float(get_meta(UiScale.FACTOR, 1.0)))      # the new rows
 
 ## Thousands separators, as the engine's FormatInteger (and the old layer) draw them.
 func _format_number(n: int) -> String:

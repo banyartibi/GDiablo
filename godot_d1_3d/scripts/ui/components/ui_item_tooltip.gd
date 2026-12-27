@@ -3,6 +3,7 @@ extends PanelContainer
 # hovered item; the border and divider are recoloured with the item's quality. Built once in
 # _init(); show_item()/hide_item() only swap properties. Never takes mouse events.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 
 const COLOR_NORMAL := Color(0.92, 0.90, 0.85)
@@ -10,9 +11,19 @@ const COLOR_MAGIC := Color(0.38, 0.68, 1.0)
 const COLOR_UNIQUE := Color(1.0, 0.84, 0.30)
 const COLOR_UNUSABLE := Color(1.0, 0.32, 0.32)
 const KEEP_OFF_PX := 6.0
+const LINES := 18
+## What the engine's text leaves out, by the engine's _iMiscId.
+const ABOUT := {
+	2: "Restores all life", 3: "Restores part of your life", 6: "Restores part of your mana", 7: "Restores all mana", 10: "Raises strength for good",
+	11: "Raises magic for good", 12: "Raises dexterity for good", 13: "Raises vitality for good", 18: "Restores part of life and mana", 19: "Restores all life and mana",
+	21: "Casts its spell once", 22: "Casts its spell once", 24: "Teaches its spell", 31: "Raises a weapon's chance to hit", 32: "Greatly raises a weapon's chance to hit",
+	33: "Raises a weapon's damage", 34: "Greatly raises a weapon's damage, not a bow's", 35: "Lowers what an item asks for", 36: "Restores part of an item's durability",
+	37: "Raises an item's durability", 38: "Makes an item indestructible", 39: "Raises armor", 40: "Greatly raises armor", 44: "Raises all attributes for good",
+	47: "A trap of fire", 48: "A trap of lightning", 49: "A trap of much lightning", 50: "A trap of much fire", 51: "A trap that turns to stone",
+}
 
 var title_label: Label
-var stats_label: Label
+var stat_labels: Array[Label] = []      # one for each line; the last takes what is left
 var divider: ColorRect
 var keep_off := Callable()    # returns the places (Rect2) no tooltip may cover, from the top down: the frame rate
 
@@ -41,14 +52,21 @@ func _init() -> void:
 	divider.focus_mode = Control.FOCUS_NONE
 	box.add_child(divider)
 
-	stats_label = Label.new()
-	stats_label.add_theme_font_override("font", UiTheme.font())
-	stats_label.add_theme_font_size_override("font_size", 13)
-	stats_label.add_theme_color_override("font_color", UiTheme.TEXT)
-	stats_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	stats_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stats_label.focus_mode = Control.FOCUS_NONE
-	box.add_child(stats_label)
+	var lines := VBoxContainer.new()
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lines.add_theme_constant_override("separation", 3)
+	box.add_child(lines)
+	for i in LINES:
+		var line := Label.new()
+		line.add_theme_font_override("font", UiTheme.font())
+		line.add_theme_font_size_override("font_size", 13)
+		line.add_theme_color_override("font_color", UiTheme.TEXT)
+		line.autowrap_mode = TextServer.AUTOWRAP_OFF
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.focus_mode = Control.FOCUS_NONE
+		line.visible = false
+		lines.add_child(line)
+		stat_labels.append(line)
 
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
@@ -102,6 +120,9 @@ static func format_stats(raw: String) -> String:
 
 ## The old right-click hint for items whose stats string is blank.
 static func default_stats(item: Dictionary) -> String:
+	var misc := int(item.get("misc_id", 0))
+	if ABOUT.has(misc):
+		return ABOUT[misc] + "\n" + ("[Right Click] Read" if misc in [21, 22, 24] else "[Right Click] Use" if misc > 24 else "[Right Click] Drink")
 	var t := int(item.get("type", 0))
 	match t:
 		1:
@@ -152,9 +173,8 @@ func show_item(item: Dictionary, at: Vector2) -> void:
 		col = COLOR_UNUSABLE
 	title_label.text = item_name
 	title_label.add_theme_color_override("font_color", col)
-	stats_label.text = stats
-	stats_label.visible = stats != ""
-	divider.visible = stats_label.visible
+	_show_lines(stats, item.get("powers", []))
+	divider.visible = stats != ""
 	divider.color = Color(col.r, col.g, col.b, 0.6)
 	if _style != null:
 		_style.border_color = Color(col.r, col.g, col.b, 0.8)
@@ -168,6 +188,25 @@ func show_item(item: Dictionary, at: Vector2) -> void:
 	var max_x := maxf(vp.x - size.x - 12.0, 12.0)
 	x = clampf(x, 12.0, max_x)
 	_stand(Vector2(x, y))
+
+# What a prefix, a suffix or a unique item's nature adds is blue (owner, 2026-12-27): it did not stand out from the rest.
+func _show_lines(stats: String, powers: Array) -> void:
+	var lines := stats.split("\n", false)
+	if lines.size() > LINES:
+		lines = lines.slice(0, LINES - 1) + PackedStringArray(["\n".join(lines.slice(LINES - 1))])
+	for i in LINES:
+		var label := stat_labels[i]
+		label.visible = i < lines.size()
+		label.text = GameLanguage.line(lines[i]) if label.visible else ""
+		var colour := COLOR_MAGIC if label.visible and is_power(lines[i], powers) else UiTheme.TEXT
+		if label.get_theme_color("font_color") != colour:
+			label.add_theme_color_override("font_color", colour)
+
+static func is_power(line: String, powers: Array) -> bool:
+	return line.trim_prefix(FLOOR_MARK) in powers
+
+func stats_text() -> String:
+	return "\n".join(stat_labels.filter(func(l): return l.visible).map(func(l): return l.text))
 
 func _stand(at: Vector2) -> void:
 	if keep_off.is_valid():
@@ -183,7 +222,7 @@ func hide_item() -> void:
 # `char_info` (get_character_info) marks unmet requirements.
 func show_ground_item(item_data: Dictionary, char_info: Dictionary, at: Vector2) -> void:
 	show_item({"name": str(item_data.get("name", "Item")), "quality": int(item_data.get("quality", 0)),
-		"stats_formatted": "\n".join(PackedStringArray(ground_lines(item_data, char_info))), "can_use": true}, at)
+		"stats_formatted": "\n".join(PackedStringArray(ground_lines(item_data, char_info))), "powers": ground_powers(item_data), "can_use": true}, at)
 	# centred directly above the ground label, below it near the top edge (as the old ground tooltip)
 	var vp := get_viewport_rect().size if is_inside_tree() else Vector2(1920, 1080)
 	var x := clampf(at.x - size.x * 0.5, 12.0, maxf(vp.x - size.x - 12.0, 12.0))
@@ -192,11 +231,16 @@ func show_ground_item(item_data: Dictionary, char_info: Dictionary, at: Vector2)
 		y = at.y + 24.0
 	_stand(Vector2(x, y))
 
+const FLOOR_MARK := "• "
+
+static func ground_powers(d: Dictionary) -> Array:
+	return Array(str(d.get("magic_desc", "")).split(" | ")).map(func(p): return p.strip_edges()).filter(func(p): return p != "")
+
 static func ground_lines(d: Dictionary, char_info: Dictionary) -> Array:
 	var lines: Array = []
 	var type_desc := str(d.get("type_desc", ""))
 	if type_desc != "":
-		lines.append("★ %s ★" % type_desc.to_upper())
+		lines.append("★ %s ★" % GameLanguage.say(type_desc).to_upper())
 	var min_dam: int = int(d.get("min_dam", 0))
 	var max_dam: int = int(d.get("max_dam", 0))
 	var ac: int = int(d.get("ac", 0))
@@ -212,16 +256,14 @@ static func ground_lines(d: Dictionary, char_info: Dictionary) -> Array:
 		var need: int = int(d.get(r[0], 0))
 		if need > 0:
 			var have: int = int(char_info.get(r[1], 0))
-			var txt := "%s: %d" % [r[2], need]
+			var txt := "%s: %d" % [GameLanguage.say(r[2]), need]
 			reqs.append(("(! " + txt + " !)") if have > 0 and have < need else txt)
 	if not reqs.is_empty():
-		lines.append("Requires: " + " • ".join(PackedStringArray(reqs)))
-	var magic := str(d.get("magic_desc", ""))
-	for mp in magic.split(" | "):
-		if mp.strip_edges() != "":
-			lines.append("• " + mp.strip_edges())
+		lines.append(GameLanguage.say("Requires: ") + " • ".join(PackedStringArray(reqs)))
+	for power in ground_powers(d):
+		lines.append(FLOOR_MARK + power)
 	var val: int = int(d.get("value", 0))
 	if val > 0:
-		lines.append("Sell Value: %d Gold" % val)
+		lines.append(GameLanguage.say("Sell Value: %d Gold") % val)
 	lines.append("[ Left Click to Pick Up ]")
 	return lines

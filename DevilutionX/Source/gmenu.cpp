@@ -28,25 +28,6 @@ namespace devilution {
 
 namespace {
 
-// Width of the slider menu item, including the label.
-constexpr int SliderItemWidth = 490;
-
-// Horizontal dimensions of the slider value
-constexpr int SliderValueBoxLeft = 16 + SliderItemWidth / 2;
-constexpr int SliderValueBoxWidth = 287;
-
-constexpr int SliderValueBorderWidth = 2;
-constexpr int SliderValueLeft = SliderValueBoxLeft + SliderValueBorderWidth;
-constexpr int SliderValueWidth = SliderValueBoxWidth - 2 * SliderValueBorderWidth;
-constexpr int SliderMarkerWidth = 27;
-
-constexpr int SliderFillMin = SliderMarkerWidth / 2;
-constexpr int SliderFillMax = SliderValueWidth - SliderMarkerWidth / 2 - 1;
-
-constexpr int GMenuTop = 117;
-constexpr int GMenuItemHeight = 45;
-
-bool isDraggingSlider;
 TMenuItem *sgpCurrItem;
 void (*gmenu_current_option)();
 int sgCurrentMenuIdx;
@@ -56,7 +37,6 @@ void GmenuUpDown(bool isDown)
 	if (sgpCurrItem == nullptr) {
 		return;
 	}
-	isDraggingSlider = false;
 	int i = sgCurrentMenuIdx;
 	if (sgCurrentMenuIdx != 0) {
 		while (i != 0) {
@@ -98,14 +78,6 @@ void GmenuLeftRight(bool isRight)
 	sgpCurrItem->fnMenu(false);
 }
 
-int GmenuGetLineWidth(TMenuItem *pItem)
-{
-	if (pItem->isSlider())
-		return SliderItemWidth;
-
-	return GetLineWidth(_(pItem->pszStr), GameFont46, 2);
-}
-
 void GameMenuMove()
 {
 	static AxisDirectionRepeater repeater;
@@ -114,23 +86,6 @@ void GameMenuMove()
 		GmenuLeftRight(moveDir.x == AxisDirectionX_RIGHT);
 	if (moveDir.y != AxisDirectionY_NONE)
 		GmenuUpDown(moveDir.y == AxisDirectionY_DOWN);
-}
-
-bool GmenuMouseIsOverSlider()
-{
-	int uiPositionX = GetUIRectangle().position.x;
-	if (MousePosition.x < SliderValueLeft + uiPositionX) {
-		return false;
-	}
-	if (MousePosition.x >= SliderValueLeft + SliderValueWidth + uiPositionX) {
-		return false;
-	}
-	return true;
-}
-
-int GmenuGetSliderFill()
-{
-	return clamp(MousePosition.x - SliderValueLeft - GetUIRectangle().position.x, SliderFillMin, SliderFillMax);
 }
 
 } // namespace
@@ -236,7 +191,6 @@ void gmenu_init_menu()
 	sgpCurrItem = nullptr;
 	gmenu_current_option = nullptr;
 	sgCurrentMenuIdx = 0;
-	isDraggingSlider = false;
 }
 
 bool gmenu_is_active()
@@ -247,7 +201,6 @@ bool gmenu_is_active()
 void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)())
 {
 	PauseMode = 0;
-	isDraggingSlider = false;
 	sgpCurrentMenu = pItem;
 	gmenu_current_option = gmFunc;
 	if (gmenu_current_option != nullptr) {
@@ -307,65 +260,6 @@ bool gmenu_presskeys(host::KeyCode vkey)
 		break;
 	default:
 		break;
-	}
-	return true;
-}
-
-bool gmenu_on_mouse_move()
-{
-	if (!isDraggingSlider)
-		return false;
-
-	const uint16_t step = sgpCurrItem->sliderSteps() * (GmenuGetSliderFill() - SliderFillMin) / (SliderFillMax - SliderFillMin);
-	sgpCurrItem->setSliderStep(step);
-	sgpCurrItem->fnMenu(false);
-
-	return true;
-}
-
-bool gmenu_left_mouse(bool isDown)
-{
-	if (!isDown) {
-		if (isDraggingSlider) {
-			isDraggingSlider = false;
-			return true;
-		}
-		return false;
-	}
-
-	if (sgpCurrentMenu == nullptr) {
-		return false;
-	}
-	const Point uiPosition = GetUIRectangle().position;
-	if (MousePosition.y >= GetMainPanel().position.y) {
-		return false;
-	}
-	if (MousePosition.y - (GMenuTop + uiPosition.y) < 0) {
-		return true;
-	}
-	int i = (MousePosition.y - (GMenuTop + uiPosition.y)) / GMenuItemHeight;
-	if (i >= sgCurrentMenuIdx) {
-		return true;
-	}
-	TMenuItem *pItem = &sgpCurrentMenu[i];
-	if (!pItem->enabled()) {
-		return true;
-	}
-	int w = GmenuGetLineWidth(pItem);
-	uint16_t screenWidth = GetScreenWidth();
-	if (MousePosition.x < screenWidth / 2 - w / 2) {
-		return true;
-	}
-	if (MousePosition.x > screenWidth / 2 + w / 2) {
-		return true;
-	}
-	sgpCurrItem = pItem;
-	PlaySFX(IS_TITLEMOV);
-	if (pItem->isSlider()) {
-		isDraggingSlider = GmenuMouseIsOverSlider();
-		gmenu_on_mouse_move();
-	} else {
-		sgpCurrItem->fnMenu(true);
 	}
 	return true;
 }

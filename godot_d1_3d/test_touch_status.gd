@@ -452,7 +452,7 @@ func test_danger() -> void:
 
 func test_worn_items() -> void:
 	hud.model.durability_changed.emit([{"icon_idx": 0, "status": 1}, {"icon_idx": 2, "status": 2}])
-	_check(touch.status.worn == [["Helm", false], ["Weapon", true]], "what is nearly worn out, and what is in greater need")
+	_check(touch.status.worn == [["Shield", false], ["Armor", true]], "what is nearly worn out, and what is in greater need")
 	hud.model.durability_changed.emit([])
 	_check(touch.status.worn.is_empty(), "mended")
 

@@ -34,7 +34,6 @@ constexpr Size SidePanelSize { 320, 352 };
 
 extern bool DropGoldFlag;
 extern bool chrbtn[4];
-extern bool lvlbtndown;
 extern bool chrbtnactive;
 extern UiFlags InfoColor;
 extern int sbooktab;
@@ -43,7 +42,6 @@ extern bool sbookflag;
 extern bool chrflag;
 extern StringOrView InfoString;
 extern bool panelflag;
-extern bool panbtndown;
 extern bool spselflag;
 const Rectangle &GetMainPanel();
 const Rectangle &GetLeftPanel();
@@ -51,7 +49,6 @@ const Rectangle &GetRightPanel();
 bool IsLeftPanelOpen();
 bool IsRightPanelOpen();
 extern OptionalOwnedClxSpriteList pDurIcons;
-extern host::Rect PanBtnPos[8];
 
 void CalculatePanelAreas();
 bool IsChatAvailable();
@@ -83,25 +80,9 @@ void control_update_life_mana();
 
 void InitControlPan();
 
-/**
- * Clears panel button flags.
- */
-void ClearPanBtn();
-
-/**
- * Checks if the mouse cursor is within any of the panel buttons and flag it if so.
- */
-void DoPanBtn();
-
-void control_check_btn_press();
 void DoAutoMap();
 
 
-/**
- * Check if the mouse is within a control panel button that's flagged.
- * Takes apropiate action if so.
- */
-void CheckBtnUp();
 void FreeControlPan();
 
 /**
@@ -109,8 +90,6 @@ void FreeControlPan();
  */
 void UpdateInfoText();
 
-void CheckLvlBtn();
-void ReleaseLvlBtn();
 void CheckChrBtns();
 void ReleaseChrBtns(bool addAllStatPoints);
 void control_drop_gold(host::KeyCode vkey);

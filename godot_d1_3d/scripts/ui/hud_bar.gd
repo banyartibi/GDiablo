@@ -11,7 +11,8 @@ const UiLine = preload("res://scripts/ui/components/ui_line.gd")
 const UiEnemyBar = preload("res://scripts/ui/components/ui_enemy_bar.gd")
 const UiDurability = preload("res://scripts/ui/components/ui_durability.gd")
 
-const LEFT_KEYS := ["1", "2", "3", "4", "Q", "W", "E", "T"]
+const KeyMap = preload("res://scripts/platform/key_map.gd")
+const LEFT_ACTIONS := ["quick_1", "quick_2", "quick_3", "quick_4", "potion_life", "potion_mana", "potion_rejuv", "town_portal"]
 
 signal left_slot_pressed(idx: int, button: int)
 signal belt_slot_pressed(idx: int, button: int, shift: bool)
@@ -58,13 +59,11 @@ func _init() -> void:
 
 	for i in range(8):
 		var slot := UiSlot.new()
-		slot.set_key_label(LEFT_KEYS[i])
 		slot.pressed.connect(_on_left.bind(i))
 		left_slots.append(slot)
 		add_child(slot)
 	for i in range(8):
 		var slot := UiSlot.new()
-		slot.set_key_label("F%d" % (i + 1))
 		slot.pressed.connect(_on_belt.bind(i))
 		right_slots.append(slot)
 		add_child(slot)
@@ -82,7 +81,6 @@ func _init() -> void:
 	add_child(level_label)
 
 	level_up_button = Button.new()
-	level_up_button.text = "+ Level up"
 	level_up_button.visible = false
 	level_up_button.focus_mode = Control.FOCUS_NONE
 	level_up_button.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -95,8 +93,28 @@ func _init() -> void:
 	durability = UiDurability.new()
 	add_child(durability)
 
+	follow_keys()
 	resized.connect(func(): layout_for(size))
 	layout_for(Vector2(1920, 1080))
+
+var _keys_shown := 0             # KeyMap.revision
+var _belt: Array = []            # what was applied last, to say it again with other keys
+var _potions := {}
+var _portal := {}
+var _skills: Array = [-1, -1, []]
+
+## The slots' letters and tips say the keys the player has set.
+func follow_keys() -> void:
+	if _keys_shown == KeyMap.revision:
+		return
+	KeyMap.keys("")                  # they may still be unread
+	_keys_shown = KeyMap.revision
+	for i in 8:
+		left_slots[i].set_key_label(KeyMap.short(LEFT_ACTIONS[i]))
+		right_slots[i].set_key_label(KeyMap.short("belt_%d" % (i + 1)))
+	apply_belt(_belt)
+	apply_quick(_potions, _portal)
+	apply_skills(_skills[0], _skills[1], _skills[2])
 
 func _on_left(button: int, idx: int) -> void:
 	left_slot_pressed.emit(idx, button)
@@ -148,8 +166,9 @@ func layout_for(screen: Vector2) -> void:
 	enemy_bar.size = Vector2(round(screen.x * 0.30), 60)
 	enemy_bar.position = Vector2(round(screen.x * 0.35), m)
 
-	durability.position = Vector2(_right_origin.x, _right_origin.y - 40.0)
-	durability.size = Vector2(block_w, 32)
+	durability.fit(_slot)
+	durability.position = Vector2(_right_origin.x, _right_origin.y - _slot - 8.0)
+	durability.size = Vector2(block_w, _slot)
 
 ## The highest point of the bar's lower part: orbs, slot blocks, level-up button and durability warnings.
 func hud_top() -> float:
@@ -166,18 +185,19 @@ func apply_vitals(hp: int, max_hp: int, mana: int, max_mana: int) -> void:
 	mana_orb.set_values(mana, max_mana)
 	_mana = mana
 	_life = hp
-	life_orb.tooltip_text = "Life %d / %d" % [hp, max_hp]
-	mana_orb.tooltip_text = "Mana %d / %d" % [mana, max_mana]
+	life_orb.tooltip_text = tr("Life %d / %d") % [hp, max_hp]
+	mana_orb.tooltip_text = tr("Mana %d / %d") % [mana, max_mana]
 	_refresh_skill_usable()
 
 func apply_xp(level: int, xp: int, next_xp: int, stat_points: int) -> void:
-	level_label.text = "Level %d" % level
+	level_label.text = tr("Level %d") % level
 	xp_line.set_ratio(float(xp) / float(next_xp) if next_xp > 0 else 0.0)
-	xp_line.tooltip_text = "Experience %d / %d" % [xp, next_xp]
+	xp_line.tooltip_text = tr("Experience %d / %d") % [xp, next_xp]
 	level_up_button.visible = stat_points > 0
-	level_up_button.text = "+ Level up (%d)" % stat_points
+	level_up_button.text = tr("+ Level up (%d)") % stat_points
 
 func apply_belt(items: Array) -> void:
+	_belt = items
 	for i in range(8):
 		var item: Dictionary = items[i] if i < items.size() and items[i] is Dictionary else {}
 		var slot = right_slots[i]
@@ -187,21 +207,23 @@ func apply_belt(items: Array) -> void:
 		slot.set_count(cnt if cnt > 1 else 0)
 		slot.set_usable(bool(item.get("can_use", true)))
 		if tex != null:
-			slot.tooltip_text = "%s\n%s\n[F%d] Hotkey" % [str(item.get("name", "")), _belt_action(item), i + 1]
+			slot.tooltip_text = "%s\n%s" % [str(item.get("name", "")), _belt_action(item)]
+			if KeyMap.short("belt_%d" % (i + 1)) != "":
+				slot.tooltip_text += "\n" + tr("[%s] Hotkey") % KeyMap.short("belt_%d" % (i + 1))
 		else:
-			slot.tooltip_text = "Belt %d  [F%d]" % [i + 1, i + 1]
+			slot.tooltip_text = KeyMap.title("belt_%d" % (i + 1)) + KeyMap.behind("belt_%d" % (i + 1))
 
 # What clicking the belt item does (as the old HUD's tooltip said).
-static func _belt_action(item: Dictionary) -> String:
+func _belt_action(item: Dictionary) -> String:
 	var type := int(item.get("type", 0))
 	var name_l := str(item.get("name", "")).to_lower()
 	if type == 8:
-		return "[LMB] Read Scroll\n[RMB] Read Scroll"
+		return tr("[LMB] Read Scroll\n[RMB] Read Scroll")
 	if type == 9:
-		return "[LMB] Apply Oil\n[RMB] Apply Oil"
+		return tr("[LMB] Apply Oil\n[RMB] Apply Oil")
 	if type == 10 or "rune" in name_l:
-		return "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-	return "[LMB] Drink / Move\n[RMB] Drink"
+		return tr("[LMB] Inscribe Rune\n[RMB] Inscribe Rune")
+	return tr("[LMB] Drink / Move\n[RMB] Drink")
 
 func _smart(slot, tex: Texture2D, count: int, available: bool) -> void:
 	slot.set_icon(tex)
@@ -209,27 +231,30 @@ func _smart(slot, tex: Texture2D, count: int, available: bool) -> void:
 	slot.modulate = Color(1, 1, 1, 1) if available else Color(1, 1, 1, 0.45)
 
 func apply_quick(potions: Dictionary, portal: Dictionary) -> void:
-	# Q: healing potion (scroll art when the best heal is a healing scroll)
+	_potions = potions
+	_portal = portal
+	# healing potion (scroll art when the best heal is a healing scroll)
 	var t := int(potions.get("hp_best_type", 0))
 	var heal_tex: Texture2D = IconProvider.potion_icon(3) if t == 8 else IconProvider.potion_icon(0)
 	var heal_count := int(potions.get("hp_count", 0))
 	_smart(left_slots[4], heal_tex, heal_count, heal_count > 0)
-	left_slots[4].tooltip_text = "Healing [Q]"
+	left_slots[4].tooltip_text = tr("Healing") + KeyMap.behind("potion_life")
 
 	var mana_count := int(potions.get("mana_count", 0))
 	_smart(left_slots[5], IconProvider.potion_icon(1), mana_count, mana_count > 0)
-	left_slots[5].tooltip_text = "Mana [W]"
+	left_slots[5].tooltip_text = tr("Mana") + KeyMap.behind("potion_mana")
 
 	var rejuv_count := int(potions.get("rejuv_count", 0))
 	_smart(left_slots[6], IconProvider.potion_icon(2), rejuv_count, rejuv_count > 0)
-	left_slots[6].tooltip_text = "Rejuvenation [E]"
+	left_slots[6].tooltip_text = tr("Rejuvenation") + KeyMap.behind("potion_rejuv")
 
 	var portal_count := int(portal.get("scroll_count", 0)) + int(portal.get("charge_count", 0))
 	var portal_ok: bool = (bool(portal.get("has_spell", false)) and bool(portal.get("can_cast_spell", false))) or portal_count > 0
 	_smart(left_slots[7], IconProvider.portal_icon(), portal_count, portal_ok)
-	left_slots[7].tooltip_text = "Town Portal [T]"
+	left_slots[7].tooltip_text = tr("Town Portal") + KeyMap.behind("town_portal")
 
 func apply_skills(active_spell: int, active_type: int, spells: Array) -> void:
+	_skills = [active_spell, active_type, spells]
 	for i in range(4):
 		var sp: Dictionary = {}
 		var found := false
@@ -244,12 +269,12 @@ func apply_skills(active_spell: int, active_type: int, spells: Array) -> void:
 			slot.set_icon(IconProvider.spell_icon(bridge, int(sp.get("id", 0)), int(sp.get("type", 0))))
 			slot.set_price(int(sp.get("mana_cost", 0)), int(sp.get("life_cost", 0)))
 			slot.set_highlight(int(sp.get("id", -2)) == active_spell and int(sp.get("type", -2)) == active_type)
-			slot.tooltip_text = "%s  [%d]" % [str(sp.get("name", "")), i + 1]
+			slot.tooltip_text = str(sp.get("name", "")) + KeyMap.behind(LEFT_ACTIONS[i])
 		else:
 			slot.set_icon(null)
 			slot.set_price(0, 0)
 			slot.set_highlight(false)
-			slot.tooltip_text = "Empty: press S to bind  [%d]" % (i + 1)
+			slot.tooltip_text = (tr("Empty: press %s to bind") % KeyMap.short("speedbook") if KeyMap.short("speedbook") != "" else tr("Empty")) + KeyMap.behind(LEFT_ACTIONS[i])
 	_refresh_skill_usable()
 
 func _refresh_skill_usable() -> void:

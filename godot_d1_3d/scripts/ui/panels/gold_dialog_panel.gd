@@ -118,10 +118,10 @@ func apply(info: Dictionary) -> void:
 ## withdraw prompt is stash.cpp's fixed sentence.
 func _prompt_text(kind: int, max_gold: int) -> String:
 	if kind == 2:
-		return "How many gold pieces do you want to withdraw?"
+		return tr("How many gold pieces do you want to withdraw?")
 	if max_gold == 1:
-		return "You have 1 gold piece. How many do you want to remove?"
-	return "You have %s gold pieces. How many do you want to remove?" % _format_number(max_gold)
+		return tr("You have 1 gold piece. How many do you want to remove?")
+	return tr("You have %s gold pieces. How many do you want to remove?") % _format_number(max_gold)
 
 func append_digit(d: int) -> void:
 	if _text.length() >= MAX_DIGITS:

@@ -83,8 +83,6 @@ void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)());
  */
 void gmenu_update();
 bool gmenu_presskeys(host::KeyCode vkey);
-bool gmenu_on_mouse_move();
-bool gmenu_left_mouse(bool isDown);
 
 /**
  * @brief Set the TMenuItem slider position based on the given value

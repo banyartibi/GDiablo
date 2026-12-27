@@ -5,6 +5,7 @@ extends "res://scripts/ui/touch/touch_pane.gd"
 signal done
 signal test_asked                  # picture_test.gd
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
 const LastRun = preload("res://scripts/platform/last_run.gd")
@@ -21,7 +22,7 @@ const GROUND := Color(0.02, 0.018, 0.024)
 const DIM := Color("9a8f78")
 
 var report := {}
-var hungarian := OS.get_locale_language() == "hu"
+var hungarian := GameLanguage.hungarian()
 var copy := Button_.new()
 var try_picture := Button_.new()
 var go_on := Button_.new()

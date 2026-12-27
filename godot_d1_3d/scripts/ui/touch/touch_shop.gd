@@ -80,7 +80,7 @@ func apply(goods: Dictionary, p_title: String, gold: int) -> void:
 
 
 func _row(good: Dictionary) -> Dictionary:
-	return {"text": str(good["name"]) + (" (worn)" if bool(good.get("worn", false)) else ""), "right": Card.number(int(good["price"])),
+	return {"text": tr("%s (worn)") % good["name"] if bool(good.get("worn", false)) else str(good["name"]), "right": Card.number(int(good["price"])),
 		"right_red": not bool(good.get("affordable", true)), "picture": IconProvider.item_icon(bridge, good), "colour": Card.colour_of(good)}
 
 
@@ -107,7 +107,7 @@ func _show() -> void:
 	card.show_item(good, Card.worn_like(good, _equipment) if _kind in ["buy", "sell"] and not bool(good.get("worn", false)) else {}, [])
 	button.visible = _chosen >= 0 and _found.is_empty()
 	if button.visible:
-		button.text = "%s %s" % [WORDS.get(_kind, ""), Card.number(int(good["price"]))]
+		button.text = "%s %s" % [tr(WORDS.get(_kind, "")), Card.number(int(good["price"]))]
 	_wake()
 	queue_redraw()
 
@@ -149,4 +149,4 @@ func _draw() -> void:
 	frame(left, false, PANEL)
 	frame(right, false, PANEL)
 	write(title, Vector2(left.position.x + (PAD + 0.5) * mm, left.position.y + (0.8 + TITLE / 2.0) * mm), TEXT, UiTheme.GOLD_ACTIVE, left.size.x - (PAD + 1.0) * 2.0 * mm)
-	write("Your gold: %s" % Card.number(_gold), Vector2(right.position.x + (PAD + 0.5) * mm, right.position.y + 4.0 * mm), 2.3, UiTheme.COUNT_TEXT, close.position.x - right.position.x - 4.0 * mm)
+	write(tr("Your gold: %s") % Card.number(_gold), Vector2(right.position.x + (PAD + 0.5) * mm, right.position.y + 4.0 * mm), 2.3, UiTheme.COUNT_TEXT, close.position.x - right.position.x - 4.0 * mm)

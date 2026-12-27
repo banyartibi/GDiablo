@@ -4,6 +4,8 @@ extends "res://scripts/ui/touch/touch_part.gd"
 ## under the enemy when one is shown there. They are the engine's own ("Up to level 12", "Town Portal"); while its line has
 ## a monster's name, they come from the stairs themselves.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
+
 const SIZE_MM := 2.6
 const TOP_MM := 3.6          # the middle of the words; an enemy has the same place (touch_status.gd)
 const UNDER_ENEMY_MM := 12.0
@@ -65,18 +67,18 @@ static func words(level: int, trigger: Dictionary) -> String:
 	match int(trigger["msg"]):
 		0:
 			if level == 15:
-				return "Down to Diablo"
+				return GameLanguage.say("Down to Diablo")
 			if level >= CRYPT:
-				return "Down to Crypt level %d" % (level - CRYPT + 2)
-			return "Down to level %d" % (level - NEST + 2 if level >= NEST else level + 1)
+				return GameLanguage.say("Down to Crypt level %d") % (level - CRYPT + 2)
+			return GameLanguage.say("Down to level %d") % (level - NEST + 2 if level >= NEST else level + 1)
 		1:
 			if level in [1, NEST, CRYPT]:
-				return "Up to town"
+				return GameLanguage.say("Up to town")
 			if level > CRYPT:
-				return "Up to Crypt level %d" % (level - CRYPT)
-			return "Up to Nest level %d" % (level - NEST) if level > NEST else "Up to level %d" % (level - 1)
+				return GameLanguage.say("Up to Crypt level %d") % (level - CRYPT)
+			return GameLanguage.say("Up to Nest level %d") % (level - NEST) if level > NEST else GameLanguage.say("Up to level %d") % (level - 1)
 		6:
-			return "Up to town"
+			return GameLanguage.say("Up to town")
 	return ""
 
 

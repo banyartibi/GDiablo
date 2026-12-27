@@ -32,6 +32,13 @@ void SetModState(uint16_t mods);
 Event MakeKeyEvent(uint32_t code, uint32_t state, int32_t character, uint32_t modBits);
 
 /**
+ * The bridge's mouse button message as an event: `code` 1 = left, 2 = middle, 3 = right; `state` bit 0 = pressed, above it
+ * the modBits of MakeKeyEvent(). A click brings its own: the last key message may not know of a held Shift (on X11 the
+ * press of Shift itself comes without it), and one frame may bring the click and the release of Shift.
+ */
+Event MakeMouseButtonEvent(uint32_t code, uint32_t state, int32_t x, int32_t y);
+
+/**
  * The bridge's gamepad messages as events, `device` being Godot's number of the pad:
  * 6 = button (`code` = PadButton::, `state` 1/0), 7 = axis (`code` = PadAxis::, `value` -32768..32767),
  * 8 = pad added (`code` = its layout, see Event::cdevice), 9 = pad removed.

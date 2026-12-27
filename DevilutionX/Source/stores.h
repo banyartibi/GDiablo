@@ -61,6 +61,7 @@ struct D1StoreLineInfo {
 	std::string text;
 	bool selectable = false;
 	int price = 0;
+	bool power = false; // what the magic of the item above adds
 };
 std::vector<D1StoreLineInfo> GetStoreDialogLines();
 
@@ -162,7 +163,5 @@ void StorePrior();
 void StoreNext();
 void TakePlrsMoney(int cost);
 void StoreEnter();
-void CheckStoreBtn();
-void ReleaseStoreBtn();
 
 } // namespace devilution

@@ -69,10 +69,14 @@ This is a fan project in the making. The Windows package has so far been tested 
 | `F1`–`F8` | potion belt |
 | `1`–`4`, `F9`–`F12` | quick-cast; with the Speedbook open, `1`–`4` binds the spell under the mouse |
 | `S` | Speedbook |
+| left / right button | walk, strike, pick up (the thing or its name) / cast |
+| `Shift` + left / right button | strike / cast from where the hero stands |
 | `C` `I` `B` `J`/`L` `Tab` `M` | character, inventory, spellbook, quests, automap, message log |
 | `Q` `W` `E` `T` | healing, mana, rejuvenation potion, town portal |
 | mouse wheel | zoom |
 | `Esc` | menu and options (light, effects, quality, sound) |
+
+The keys can be changed: main menu → Settings → Keymapping.
 
 There are no debug-only keys. A new one goes behind `D1DE_DEBUG_KEYS=1` and is listed here.
 
@@ -128,6 +132,8 @@ How it works inside (threads, the bridge between the core and Godot, the rendere
 * **[DevilutionX](https://github.com/diasurgical/devilutionX)** by the Diasurgical team and its contributors: the reverse engineered Diablo engine
   this game stands on. **The copy in `DevilutionX/` is modified:** SDL is out, it runs inside Godot, and the Warlock is new. It is under the
   [Sustainable Use License](DevilutionX/LICENSE.md): free of charge and for non-commercial use only. That goes for GDiablo as a whole.
+* **GDiablo's own part** (the Godot project, the bridge, the tools, all the new art) is by banyartibi, under the same
+  [Sustainable Use License](LICENSE.md): play it, change it, share it, free of charge and for non-commercial use.
 * **[Godot Engine](https://godotengine.org)** (MIT).
 * The other libraries and the font, with their licences: [LICENSES.txt](assets/LICENSES.txt).
 * **Diablo and Hellfire** are the work and the trademarks of Blizzard Entertainment and their owners. GDiablo is a free fan project. It is not

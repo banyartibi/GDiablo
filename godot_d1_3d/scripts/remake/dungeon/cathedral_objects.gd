@@ -27,6 +27,9 @@ const MEN := [[1, 0, 0.0], [2, 0, 0.0, &"impaled_2"], [3, 0, 0.0, &"impaled_3"],
 const WOMEN := [[1, 0, 0.0], [2, 0, 0.0, &"impaled_6"], [3, 0, 0.0, &"impaled_7"]]
 const TORN := [[1, 0, 0.0], [2, 0, 0.0, &"torn_2"], [3, 0, 0.0, &"torn_3"], [4, 0, 0.0, &"torn_4"], [5, 0, 0.0, &"torn_5"], [6, 0, 0.0, &"torn_6"]]
 
+## Break in a burst of fire: OBJ_BARRELEX, OBJ_PODEX, OBJ_URNEX.
+const EXPLOSIVE := [58, 100, 102]
+
 const BY_TYPE := {
 	0: {"kind": &"brazier"},                              # OBJ_L1LIGHT, the Cathedral's fire on a pole
 	1: {"kind": &"door"},                                 # OBJ_L1LDOOR (nw edge of its cell)

@@ -843,6 +843,17 @@ void PollGodotBridgeInput()
 #endif
 			break;
 		}
+		case D1BridgeActionType::RunKeyAction:
+			if (gbRunGame)
+				RunKeyAction(job.a, job.b != 0);
+			break;
+		case D1BridgeActionType::SetHostKeys:         sgOptions.Keymapper.SetHostHasKeys(job.a != 0); break;
+		case D1BridgeActionType::SetItemLabelUnderMouse: {
+			ScopedBridgeStateLock lock;
+			if (IsBridgeSafeToRead())
+				SetItemLabelUnderMouse(job.a);
+			break;
+		}
 		case D1BridgeActionType::DevClassRules: {
 #ifdef _DEBUG
 			std::string rules = DumpClassRules();
@@ -948,7 +959,12 @@ void PollGodotBridgeInput()
 			} else if (job.a == 30 && MyPlayer != nullptr) { // an enchanted shrine with these dice
 				SetRndSeed(static_cast<uint32_t>(job.b) * 7919 + 1);
 				DevEnchantedShrine(*MyPlayer);
-			}
+			} else if (job.a == 31 && MyPlayer != nullptr && job.b / 1000 < NUM_INVLOC) // place * 1000 + the durability of what he wears there
+				MyPlayer->InvBody[job.b / 1000]._iDurability = job.b % 1000;
+			else if (job.a == 32 && MyPlayer != nullptr && job.b >= 0 && job.b < NUM_INVLOC) // what he wears there takes a blow
+				WearDown(*MyPlayer, static_cast<inv_body_loc>(job.b));
+			else if (job.a == 33 && MyPlayer != nullptr) // so much experience, as for a monster of his level
+				AddPlrExperience(*MyPlayer, MyPlayer->_pLevel, job.b);
 #endif
 			break;
 		}
@@ -973,11 +989,7 @@ void PollGodotBridgeInput()
 				ev.motion.y = msg.y;
 				host::PushEvent(ev);
 			} else if (msg.type == 2) { // Mouse Button
-				ev.type = (msg.state != 0) ? host::EventType::MouseButtonDown : host::EventType::MouseButtonUp;
-				ev.button.button = (msg.code == 1) ? host::MouseButton::Left : ((msg.code == 2) ? host::MouseButton::Middle : host::MouseButton::Right);
-				ev.button.x = msg.x;
-				ev.button.y = msg.y;
-				host::PushEvent(ev);
+				host::PushEvent(host::MakeMouseButtonEvent(msg.code, msg.state, msg.x, msg.y));
 			} else if (msg.type == 3) { // Key
 				ev = host::MakeKeyEvent(msg.code, msg.state, msg.x, static_cast<uint32_t>(msg.y));
 				host::SetModState(ev.key.keysym.mod);
@@ -1182,7 +1194,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 30)
+	if (command < 1 || command > 33)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;
@@ -2119,8 +2131,19 @@ D1PactState GetPactState()
 	state.demonStage = demon.stage;
 	state.demonHp = demon.life >> 6;
 	state.demonMaxHp = demon.maxLife >> 6;
+	state.demonName = std::string(pgettext("monster", MonstersData[MT_PACT1 + demon.stage].name));
+	state.demonAlive = HasDemon(player);
+	const DemonNumbers numbers = OwnDemon(player._pLevel);
+	state.demonToHit = numbers.toHit;
+	state.demonMinDamage = FuryActive(player) ? FuriousDamage(numbers.leastDamage) : numbers.leastDamage;
+	state.demonMaxDamage = FuryActive(player) ? FuriousDamage(numbers.mostDamage) : numbers.mostDamage;
+	state.demonArmor = numbers.armour;
 	state.fury = FuryLeft();
 	state.bound = BoundDemons();
+	for (const int id : state.bound) {
+		const Monster &monster = Monsters[id];
+		state.boundOnes.push_back({ std::string(monster.name()), monster.hitPoints >> 6, monster.maxHitPoints >> 6 });
+	}
 	for (size_t i = 0; leveltype != DTYPE_TOWN && i < ActiveMonsterCount; i++) {
 		if (CanBind(player, Monsters[ActiveMonsters[i]]) == BindResult::Ok)
 			state.bindable.push_back(ActiveMonsters[i]);
@@ -2572,13 +2595,19 @@ static std::string SanitizeUtf8(std::string_view sv)
 	return out;
 }
 
-static std::string FormatItemStats(const Item &item)
+/** `powers` gets the lines that are its magic. */
+static std::string FormatItemStats(const Item &item, std::vector<std::string> &powers)
 {
 	std::string res;
 	auto addLine = [&](const std::string &line) {
 		if (line.empty()) return;
 		if (!res.empty()) res += "\n";
 		res += line;
+	};
+
+	auto addPower = [&](item_effect_type power) {
+		powers.push_back(SanitizeUtf8(PrintItemPower(power, item).str()));
+		addLine(powers.back());
 	};
 
 	if (MyPlayer != nullptr)
@@ -2607,17 +2636,17 @@ static std::string FormatItemStats(const Item &item)
 	}
 	if (item._iIdentified) {
 		if (item._iPrePower != -1) {
-			addLine(std::string(PrintItemPower(item._iPrePower, item).str()));
+			addPower(static_cast<item_effect_type>(item._iPrePower));
 		}
 		if (item._iSufPower != -1) {
-			addLine(std::string(PrintItemPower(item._iSufPower, item).str()));
+			addPower(static_cast<item_effect_type>(item._iSufPower));
 		}
 		if (item._iMagical == ITEM_QUALITY_UNIQUE && item._iUid >= 0) {
 			addLine("Unique Item");
 			const UniqueItem &uitem = UniqueItems[item._iUid];
 			for (const auto &power : uitem.powers) {
 				if (power.type == IPL_INVALID) break;
-				addLine(std::string(PrintItemPower(power.type, item).str()));
+				addPower(power.type);
 			}
 		}
 	} else {
@@ -2639,6 +2668,7 @@ static D1InvItemData ConvertItemToInvData(const Item &item, int slotId, int cell
 	data.slotId = slotId;
 	data.type = static_cast<int>(item._itype);
 	data.miscId = static_cast<int>(item._iMiscId);
+	data.spellId = static_cast<int>(item._iSpell);
 	data.curs = item._iCurs;
 	data.cursId = PictureOf(item) + CURSOR_FIRSTITEM;
 	data.quality = static_cast<int>(item._iMagical);
@@ -2648,10 +2678,7 @@ static D1InvItemData ConvertItemToInvData(const Item &item, int slotId, int cell
 	std::memcpy(data.name, cleanName.data(), nameLen);
 	data.name[nameLen] = '\0';
 
-	std::string statsStr = FormatItemStats(item);
-	size_t statsLen = std::min(statsStr.size(), sizeof(data.stats) - 1);
-	std::memcpy(data.stats, statsStr.data(), statsLen);
-	data.stats[statsLen] = '\0';
+	data.stats = FormatItemStats(item, data.powers);
 
 	data.cellX = cellX;
 	data.cellY = cellY;
@@ -2884,6 +2911,7 @@ std::vector<D1DurabilityWarning> GetPlayerDurabilityWarnings()
 		w.durability = item._iDurability;
 		w.maxDurability = item._iMaxDur;
 		w.iconIdx = GetDurIconIndex(item, slot);
+		w.cursId = PictureOf(item) + CURSOR_FIRSTITEM;
 
 		if (item._iDurability <= durabilityThresholdRed) {
 			w.status = 2; // Critical / Red
@@ -4702,7 +4730,7 @@ std::vector<D1MenuItemInfo> GetCurrentMenuItems()
 		// Dialog / store: stext lines.
 		auto lines = devilution::GetStoreDialogLines();
 		for (const auto &s : lines)
-			out.push_back(D1MenuItemInfo{ s.text, true, s.selectable, s.price });
+			out.push_back(D1MenuItemInfo{ s.text, true, s.selectable, s.price, s.power });
 	} else if (t == 1) {
 		// Pause / death-restart: gamemenu items.
 		auto items = devilution::GetCurrentGamemenuItems();
@@ -4886,7 +4914,7 @@ D1AutomapRgba GetMinimapRgba(int width, int height)
 
 	// The hero is in the middle of the engine's view, the name of the level in its top left corner.
 	const int left = (gnScreenWidth - width) / 2;
-	const int top = std::clamp((gnScreenHeight - GetMainPanel().size.height) / 2 - height / 2, 0, static_cast<int>(gnViewportHeight) - height);
+	const int top = (gnViewportHeight - height) / 2;
 	result.width = width;
 	result.height = height;
 	result.rgba.resize(static_cast<size_t>(width) * height * 4, 0);
@@ -5651,6 +5679,11 @@ int GetBridgeSpeed()
 	return sgGameInitInfo.nTickRate != 0 ? sgGameInitInfo.nTickRate : *sgOptions.Gameplay.tickRate;
 }
 
+int GetBridgeKeyAction(const char *actionKey)
+{
+	return sgOptions.Keymapper.IndexOf(actionKey);
+}
+
 std::vector<D1SettingCategory> GetBridgeSettingsCategories()
 {
 	std::vector<D1SettingCategory> result;
@@ -5659,6 +5692,7 @@ std::vector<D1SettingCategory> GetBridgeSettingsCategories()
 		auto *cat = categories[i];
 		D1SettingCategory sc;
 		sc.id = static_cast<int>(i);
+		sc.key = std::string(cat->GetKey());
 		sc.name = std::string(cat->GetName());
 		sc.description = std::string(cat->GetDescription());
 		result.push_back(sc);

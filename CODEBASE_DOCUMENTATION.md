@@ -33,7 +33,7 @@ Instead of rewriting Diablo 1's game logic of several hundred thousand lines and
   * `g_DirectInputMutex`: a thread-safe ring buffer for input messages arriving from Godot (`g_DirectInputQueue`).
   * `g_AudioEventMutex`: protects the audio event queue that `poll_audio_events()` drains.
   * Atomics: `g_D1LevelTransitioning` and `g_D1TransitionScopeDepth` (transition state), `g_NativeItemFallbacks` (native item-use watchdog), and `g_BridgeLastActionSeed` / `…Type` / `…Seq` (parity observability: the RNG state and type of the last drained job, and a release-ordered counter).
-  * **No engine picture in play (2026-12-22, plan item 90):** `UpdateGameFrame()` (`engine/frame_update.cpp`) runs once per engine frame and only decides: where missiles are between two ticks, where the item labels lie and which one is under the mouse, the info text, the life and mana values, the game menu's key repeat. The 1996 scene, HUD, panels, stores and menus have no drawing code any more. What the core still draws goes to Godot as single pictures (sprites, level pieces, the automap, spell and item icons) or, for videos, cutscenes and the start menus, as a frame.
+  * **No engine picture in play (2026-12-22, plan item 90):** `UpdateGameFrame()` (`engine/frame_update.cpp`) runs once per engine frame and only decides: where missiles are between two ticks, which item's label is under the mouse (Godot says so, `set_item_label_under_mouse()`), the info text, the life and mana values, the game menu's key repeat. The 1996 scene, HUD, panels, stores and menus have no drawing code any more. What the core still draws goes to Godot as single pictures (sprites, level pieces, the automap, spell and item icons) or, for videos, cutscenes and the start menus, as a frame.
   * `IsBridgeSafeToRead()`: a critical safety gate! It returns `false` unless the game is running (`gbRunGame`), there is no level transition (`g_D1LevelTransitioning`), the screen has faded in (`sgbFadedIn`), `MyPlayer` exists, and the player is neither loading (`PM_NEWLVL`) nor changing level (`_pLvlChanging`). This prevents garbage-memory reads and crashes.
   * `ScopedBridgeStateLock`: **the gate alone is not enough.** `IsBridgeSafeToRead()` only checks whether reading is allowed right now; it does not hold the reader, and it does not stop the engine thread from freeing the memory in the meantime. Every bridge function that reads live engine state must open `ScopedBridgeStateLock` **first**, and only then check the safety gate together with it. (2026-11-29: this lock was missing from `GetBeltItemsLive`, `GetAvailableSpells`, `GetQuestsInfo`, `IsQTextActive`, `GetQTextLines`, `GetQTextTitle` — the Godot main thread calls all of them every frame from `_process()` in `d1de_hud.gd`, while the engine thread writes the same state.)
   * `g_NextHitIsCrit`: `std::atomic<bool>` + `exchange(false)`. A plain `bool` read–clear pair could drop a critical hit or report the same one twice, because the engine thread writes it in between.
@@ -119,6 +119,12 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
 
 **Indie after the original (item 92, first round, 2026-12-22).** The measure is the 1996 picture: `scripts/look_pairs.sh` shoots the same place in Legacy and Indie and `tools/look_colors.py` compares hue, saturation and brightness of floor, wall, liquid and plants.
 * **Light:** the hero carries a shadow-casting lantern; a dungeon wall reads the engine's light map in front of its face and a part of its own cell's.
+* **Languages:** the game's language is the engine's ([Language] Code in `diablo.ini`). `scripts/ui/game_language.gd` gives Godot the project's own
+  Hungarian texts (`scripts/ui/hungarian_texts.gd`, English → Hungarian) and follows the engine (`follow()`); controls translate themselves, drawn text
+  goes through `tr()` or `GameLanguage.say()`. A new text needs its Hungarian there: `test_game_language.gd` finds what is missing. The engine's own
+  options are translated in `DevilutionX/Translations/hu.po` (then `msgfmt -o assets/hu.gmo DevilutionX/Translations/hu.po`).
+* **What an item's powers add** is blue: item dictionaries have `powers` (those lines of `stats` that a prefix, a suffix or a unique item adds), rows of
+  `get_current_menu_items()` have `power`. `get_settings_categories()` rows have `key`, the name in `diablo.ini`, the same in every language.
 * **Item Labels:** Esc → Options, the engine's "Show Item Labels" (`scripts/ui/engine_setting.gd` finds an engine option by its name). A phone switches it on once (`touch_hud.gd` `show_labels_once()`, `touch_labels_given` in `user://d1de_view.cfg`).
 * **Floor Mist:** Esc → Options and main menu → Settings → Definitive Edition; `floor_mist` beside `look` in `user://d1de_view.cfg`, on by default, applied to the level on screen (`remake_dungeon_layer.gd`).
 * **Walls** (`cathedral_kit.gd`): Cathedral blind arches over two cells (`arcade_half()` in the builder pairs the cells), Hell's flesh in a frame of bone, faceted rock in the Caves whose shape comes from the world position, so it runs on over the cells. `RemakeMeshKit.flat_uv` marks dressed stone for `remake_crypt_stone.gdshader`; set it back after use.
@@ -240,7 +246,7 @@ The class is the engine's (Rule #8); Godot only shows what it says.
 | `pact/pact_save` | the file `pact` in his save: his spells' levels, his demon, the bound ones |
 | `pact/recolour` | Legacy, worked out in memory (Rule #12): dark red for his demon and serpents, lighter shades for the Sorcerer's sprite on him, red for the cloud of his spells |
 
-- **Bridge:** `get_pact_state()` (own demon, bound, bindable, what is locked, fury), `get_player_held_life()`, `pact` in `get_active_missiles()`, `life_cost` in the spell lists.
+- **Bridge:** `get_pact_state()` (own demon, bound, bindable, what is locked, fury; `demon_name`, `demon_alive`, `demon_to_hit`, `demon_dmg_min`, `demon_dmg_max`, `demon_armor` and `bound_ones` for the character sheet), `get_player_held_life()`, `pact` in `get_active_missiles()`, `life_cost` in the spell lists.
 - **Godot:** `scripts/remake/pact_marks.gd` (rings, the glow of Demonic Fury), `fx/missile_fx.gd` + `fx/fx_parts.gd` (his effects), figures `tools/figures/heroes.py` `warlock()` and the monster kinds 138 to 140, icons `tools/hud_icon_art/spells.py` 16, 17 and 52 to 56.
 - **Tests:** `test_warlock_*_engine.gd` on `warlock_play.gd` / `warlock_binding.gd` (engine without a picture), `test_warlock_fx.gd`, `test_pact_marks.gd`; `test_class_rules_engine.gd` holds the six older classes to their old values.
 
@@ -455,6 +461,11 @@ This section lists the core methods only. About 225 methods are bound; the autho
 
 ### 5.5 Input control
 * `void send_input(int type, int code, int state, int x, int y)`: sends a mouse move (1), click (2), key (3), zoom (4, 5) or gamepad event (6-9, see §8) to DevilutionX.
+  With a click the bits of `state` are: 1 pressed, 2 Shift, 4 Ctrl, 8 Alt. A click that gets there is always one on the world: the belt, the
+  panels, the game menu, the shops and the speedbook are Godot's, and the engine no longer looks for buttons of 1996 under the mouse (item 116).
+* `bool run_key_action(String key, bool pressed)`: runs an entry of the engine's Keymapper by its key in `diablo.ini` ("Toggle Automap").
+  `set_host_keys(bool on)`: Godot decides about the keys (`scripts/platform/key_map.gd`); the engine's own key table is not asked then.
+* `void set_item_label_under_mouse(int item_id)`: the name on the floor that the mouse is on (-1 none); it counts as the item itself.
 * `void send_key_event(int keycode, bool pressed)`: sends a key press; takes one of Godot's `KEY_` codes or the engine's own code (`host/keys.hpp`).
 
 ---
@@ -472,7 +483,7 @@ Cinzel), root `scenes/ui/hud_root.tscn` (`scripts/ui/hud_root.gd`):
    Signals fire only on change; components update in place (no tear-down / rebuild).
 2. **Bar** (`hud_bar.gd`): life and mana orbs in the corners, a 2x4 block each side at 21 % from the edge
    (quick-cast `1`–`4` over smart `Q` `W` `E` `T`; belt `F1`–`F4` over `F5`–`F8`), thin gold XP line with the
-   level, level-up button, enemy health bar, durability tiles. Belt use keeps the native item-use handover.
+   level, level-up button, enemy health bar, durability tiles (picture and points left; `curs_id` in `get_player_durability_warnings()`). Belt use keeps the native item-use handover.
 3. **Side panels** (`panel_manager.gd`, `panels/`): left = character (`C`), quest log (`J`/`L`), spellbook
    (`B`) or stash (opened by the engine's stash object); right = inventory (`I`). Left and right can be open
    together (`set_ui_panels(left, right)`); `Esc` closes them. While Godot draws the panels the engine's own
@@ -490,6 +501,9 @@ Not yet in the new style (R-5b): shops, NPC dialogue, the gold-split dialog and 
 ---
 
 ## 7. 🔊 Native Spatial Audio System (`audio_manager.gd`)
+
+This project's own sounds are `assets/sounds/*.wav`, made by `tools/make_sounds.py`. The engine asks for them with `PlayOwnSound()` (`effects.h`): the
+level-up and a thing that breaks. `get_or_load_stream()` takes them from the project, everything else from the player's MPQ (item 116).
 
 The game's sound is handled by Godot's native audio engine, which intercepts DevilutionX's sound calls:
 * **Music system (Music Crossfade):**
@@ -509,10 +523,14 @@ The game's sound is handled by Godot's native audio engine, which intercepts Dev
 >
 > **Note:** Every visual setting (HDR, fog, color profile, relief, upscaler, wet floor, torchlight) is configured in **Esc → Options**; effect toggles have no hotkeys. Debug toggles exist only when the game is started with `D1DE_DEBUG_KEYS=1` (engine invariant #7). The keys below are the modern-HUD bindings; the classic HUD no longer shows.
 
+The keys are those at first. The player changes them in main menu → Settings → Keymapping (`scripts/platform/key_map.gd`; stored in `user://d1de_keys.cfg`).
+
 | Key | Function |
 |---|---|
 | **Mouse wheel** | Zoom: 0.75x, 1.0x, 1.25x, 1.5x, 2.0x, 2.5x |
 | **Mouse wheel**, `Page Up` / `Page Down`, `Up` / `Down` past the edge | In a shop: scroll a list of more than four items |
+| **Shift** + left / right button | Strike / cast from where the hero stands |
+| Left button on a name | Picks up the thing it belongs to |
 | **[C]** | Open / close the character sheet |
 | **[I]** | Open / close the inventory |
 | **[J] / [L]** | Open / close the quest log (left panel) |
@@ -599,6 +617,9 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
 ./scripts/build_android.sh [mobile|forward_plus]   # builds that engine, then build/<version>/DiabloDefinitiveEdition-<version>-android.apk, signed with the debug key
 ./scripts/phone.sh check|install|push|start|probe|heat|chooser|pull|log   # the phone on the cable
 ```
+* The PC packages write into `logs/` of the player's folder (Windows: `%APPDATA%\DiabloDefinitiveEdition\logs`; the runs before stand beside
+  `godot.log`): the graphics card and its driver, `LastRun.step()` for each part of a level's building, and every 15 s the memory left, the
+  graphics memory and the frame rate. Each line is flushed at once (item 116).
 * `scripts/platform/last_run.gd` (item 104): a mark while the game is in front, `LastRun.step()` in the log during a load, and after a crash `touch_crash_note.gd` before the engine starts. In a dry run
 * `scripts/platform/picture_test.gd` (item 104): the parts of the Indie Town drawn one at a time, for a phone whose graphics driver ends the app; the course is kept in a file beside the mark. Page: `scripts/ui/touch/touch_picture_test.gd`, from the crash note.
 * `tools/make_app_icon.py`: the app's icon (whole and Android's two layers), a devil's head traced from simple bodies, no picture read.

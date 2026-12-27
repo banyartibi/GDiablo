@@ -83,9 +83,9 @@ func _show() -> void:
 		var info: Dictionary = bridge.get_spell_info(chosen[0], chosen[1])
 		lines.append(str(info.get("type_text", "")))
 		if int(info.get("life_cost", 0)) > 0:
-			lines.append("%d life" % int(info["life_cost"]))
+			lines.append(tr("%d life") % int(info["life_cost"]))
 		if int(info.get("mana", 0)) > 0:
-			lines.append("%d mana" % int(info["mana"]))
+			lines.append(tr("%d mana") % int(info["mana"]))
 		if str(info.get("detail", "")) != "":
 			lines.append_array(wrapped(str(info["detail"]).replace(" - ", "-"), TEXT, layout["left"].size.x - 3.0 * mm))
 		if not bool(info.get("can_cast", true)):

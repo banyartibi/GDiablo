@@ -497,5 +497,5 @@ func _draw_left() -> void:
 	write(Card.number(_gold), Vector2(centre, y + 5.2 * mm), 3.2, UiTheme.TEXT, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	if not _info.is_empty():
 		var half := left.size.x / 2.0 - 2.0 * mm
-		write("Armor %d" % int(_info.get("armor", 0)), Vector2(left.position.x + left.size.x * 0.26, y + 10.6 * mm), TEXT, UiTheme.TEXT, half, HORIZONTAL_ALIGNMENT_CENTER)
-		write("Damage %d-%d" % [_info.get("dmg_min", 0), _info.get("dmg_max", 0)], Vector2(left.position.x + left.size.x * 0.72, y + 10.6 * mm), TEXT, UiTheme.TEXT, half, HORIZONTAL_ALIGNMENT_CENTER)
+		write(tr("Armor %d") % int(_info.get("armor", 0)), Vector2(left.position.x + left.size.x * 0.26, y + 10.6 * mm), TEXT, UiTheme.TEXT, half, HORIZONTAL_ALIGNMENT_CENTER)
+		write(tr("Damage %d-%d") % [_info.get("dmg_min", 0), _info.get("dmg_max", 0)], Vector2(left.position.x + left.size.x * 0.72, y + 10.6 * mm), TEXT, UiTheme.TEXT, half, HORIZONTAL_ALIGNMENT_CENTER)

@@ -5,6 +5,12 @@ GDiablo is a free fan project, for non-commercial use. It contains no game data 
 works of Blizzard Entertainment and their owners, who did not make, support or approve this project.
 
 ====================================================================================================
+GDiablo's own part: the Godot project, the bridge, the tools and all the new art
+Copyright 2026 banyartibi
+Under the Sustainable Use License 1.0, the text of which stands below (for DevilutionX); the licensor of this part is banyartibi.
+====================================================================================================
+
+====================================================================================================
 DevilutionX (the Diablo engine), modified for GDiablo
 https://github.com/diasurgical/devilutionX
 This copy was changed: SDL was taken out, it runs inside Godot, and the Warlock class was added.

@@ -7,8 +7,11 @@ extends CanvasLayer
 # It owns every panel (left: character, quest log, spellbook, stash; right: inventory), the tooltips, the speedbook
 # and the held-item cursor; the gothic d1de_hud it replaced was deleted at the end of R-5 (Task 11).
 
+const SPELL_IDENTIFY := 5   # SpellID::Identify
 const HudModel = preload("res://scripts/ui/hud_model.gd")
 const HudBar = preload("res://scripts/ui/hud_bar.gd")
+const UiScale = preload("res://scripts/ui/ui_scale.gd")
+const KeyMap = preload("res://scripts/platform/key_map.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 const ItemLogic = preload("res://scripts/logic/d1_item_logic.gd")
 const RngClass = preload("res://scripts/logic/d1_rng.gd")
@@ -188,6 +191,12 @@ func _layout_panels(s: Vector2) -> void:
 	var top := 112.0   # below the FPS / OSD line (y ~ 90) in the top-left corner
 	var bottom: float = bar.left_block_rect().position.y - 44.0
 	var h: float = maxf(320.0, bottom - top)
+	var k := 1.0 if touch else UiScale.of(s)
+	for p: Control in [character_panel, stash_panel, spellbook_panel, quest_panel, inventory_panel, message_log, speedbook, tooltip]:
+		if p:
+			UiScale.fit(p, k)
+	inventory_panel.place_items(k)
+	stash_panel.place_items(k)
 	# Panels size to their content (height 0 = minimum), the quest log and spellbook up to the space above the bar.
 	for p in [character_panel, stash_panel]:
 		if p:
@@ -196,7 +205,7 @@ func _layout_panels(s: Vector2) -> void:
 	for p in [spellbook_panel, quest_panel]:
 		if p:
 			p.position = Vector2(m, top)
-			p.size = Vector2(p.custom_minimum_size.x, minf(h, 620.0))
+			p.size = Vector2(p.custom_minimum_size.x, minf(h, 620.0 * k))
 	if inventory_panel:
 		var w: float = inventory_panel.custom_minimum_size.x
 		inventory_panel.position = Vector2(s.x - m - w, top)
@@ -208,7 +217,7 @@ func place_message_log() -> void:
 	var width: float = message_log.custom_minimum_size.x
 	var right: float = inventory_panel.position.x if inventory_panel.visible else bar.xp_line.size.x
 	var top := 112.0
-	var height: float = clampf(bar.left_block_rect().position.y - 44.0 - top, 320.0, 620.0)
+	var height: float = clampf(bar.left_block_rect().position.y - 44.0 - top, 320.0, 620.0 * width / MessageLog.WIDTH)
 	message_log.position = Vector2(maxf(right - 16.0 - width, 16.0), top)
 	message_log.size = Vector2(width, height)
 
@@ -248,12 +257,20 @@ func set_bridge(bridge) -> void:
 	speedbook.bridge = bridge
 	message_line.set_bridge(bridge)
 	cursor.bridge = bridge
+	_held.clear()
+	_tell_whose_keys()
+
+# The engine's own key list rests while this HUD has the keyboard.
+func _tell_whose_keys() -> void:
+	if _bm("set_host_keys"):
+		diablo_bridge.set_host_keys(not touch)
 
 ## On a phone the touch HUD (scripts/ui/touch/) stands in the bar's place; model, panels and messages stay these.
 func set_touch(on: bool) -> void:
 	touch = on
 	_live = false
 	bar.visible = false
+	_tell_whose_keys()
 	if on:
 		panels.left_views.clear()   # its own sheets show what PanelManager has open
 		panels.right_view = null
@@ -276,6 +293,7 @@ func _in_game() -> bool:
 	return not _bm("is_game_running") or diablo_bridge.is_game_running()
 
 func _process(delta: float) -> void:
+	bar.follow_keys()
 	var live := visible and _in_game()
 	if bar_wanted() != live:
 		_live = live
@@ -421,59 +439,20 @@ func _input(event: InputEvent) -> void:
 		if vp:
 			vp.set_input_as_handled()
 
-# The bar's gameplay keys, as the old d1de_hud.gd _input had them (Rule #7). Returns true when handled.
+# The keys of the game (Rule #7), as the player set them (KeyMap). Returns true when handled.
 func _handle_key(ev: InputEventKey) -> bool:
-	if not ev.pressed or ev.echo:
+	if not ev.pressed:
+		return _let_go(KeyMap.code_of(ev))
+	if ev.echo:
 		return false
 	if _bm("is_game_running") and not diablo_bridge.is_game_running():
 		return false
 	if _bm("is_text_input_active") and diablo_bridge.is_text_input_active():
 		return false
+	var action := KeyMap.action_for(ev)
+	if action != "" and action != "look":        # that one is bridge_receiver.gd's
+		return _do(action, KeyMap.code_of(ev))
 	var kc := ev.keycode
-	if kc == KEY_Q or kc == KEY_W or kc == KEY_E:
-		if _bm("use_smart_potion"):
-			diablo_bridge.use_smart_potion([KEY_Q, KEY_W, KEY_E].find(kc))
-		return true
-	if kc == KEY_T:
-		if _bm("use_smart_town_portal"):
-			diablo_bridge.use_smart_town_portal()
-		return true
-	if kc >= KEY_1 and kc <= KEY_4:
-		var slot_idx := kc - KEY_1
-		if _speedbook_bind(slot_idx):
-			return true
-		if _bm("quick_cast_hotkey"):
-			diablo_bridge.quick_cast_hotkey(slot_idx)
-		return true
-	if kc >= KEY_F1 and kc <= KEY_F8:
-		_use_hud_belt_slot(kc - KEY_F1)
-		return true
-	if kc >= KEY_F9 and kc <= KEY_F12:
-		if _bm("quick_cast_hotkey"):
-			diablo_bridge.quick_cast_hotkey(kc - KEY_F1)
-		return true
-	if kc == KEY_S:
-		_toggle_speedbook()
-		return true
-	if kc == KEY_C:
-		panels.toggle_left(PanelManager.LEFT_CHARACTER)
-		return true
-	if kc == KEY_I:
-		panels.toggle_right(PanelManager.RIGHT_INVENTORY)
-		return true
-	if kc == KEY_B:
-		panels.toggle_left(PanelManager.LEFT_SPELLBOOK)
-		return true
-	if kc == KEY_J or kc == KEY_L:
-		panels.toggle_left(PanelManager.LEFT_QUESTS)
-		return true
-	if kc == KEY_M:
-		if not _modal_active():
-			message_log.toggle()
-		return true
-	if kc == KEY_TAB:
-		send_key(9)   # automap (SDL key 9), as the old HUD did
-		return true
 	if kc == KEY_ESCAPE and _cancel_targeting():
 		return true
 	if kc == KEY_ESCAPE and speedbook.visible:
@@ -489,6 +468,63 @@ func _handle_key(ev: InputEventKey) -> bool:
 		panels.close_all()
 		return true
 	return false
+
+func _do(action: String, keycode: int) -> bool:
+	match action:
+		"potion_life", "potion_mana", "potion_rejuv":
+			if _bm("use_smart_potion"):
+				diablo_bridge.use_smart_potion(["potion_life", "potion_mana", "potion_rejuv"].find(action))
+		"town_portal":
+			if _bm("use_smart_town_portal"):
+				diablo_bridge.use_smart_town_portal()
+		"speedbook":
+			_toggle_speedbook()
+		"character":
+			panels.toggle_left(PanelManager.LEFT_CHARACTER)
+		"inventory":
+			panels.toggle_right(PanelManager.RIGHT_INVENTORY)
+		"spellbook":
+			panels.toggle_left(PanelManager.LEFT_SPELLBOOK)
+		"quests":
+			panels.toggle_left(PanelManager.LEFT_QUESTS)
+		"messages":
+			if not _modal_active():
+				message_log.toggle()
+		_ when action.begins_with("quick_") and action.get_slice("_", 1).is_valid_int():
+			var slot := int(action.get_slice("_", 1)) - 1
+			if not (slot < 4 and _speedbook_bind(slot)) and _bm("quick_cast_hotkey"):
+				diablo_bridge.quick_cast_hotkey(slot)
+		_ when action.begins_with("belt_"):
+			_use_hud_belt_slot(int(action.get_slice("_", 1)) - 1)
+		_:
+			if action == "close":
+				if _modal_active():
+					return false              # it is a key of the dialog then
+				speedbook.close()
+				message_log.close()
+				panels.close_all()
+			_hold(KeyMap.engine_action(action), keycode)
+	return true
+
+# What the engine does itself hears of the key's press and of its end: some last as long as the key is held.
+var _held := {}            # keycode -> the engine's action
+
+func _hold(name_there: String, keycode: int) -> void:
+	if not _held.has(keycode) and _bm("run_key_action"):
+		_held[keycode] = name_there
+		diablo_bridge.run_key_action(name_there, true)
+
+func _let_go(keycode: int) -> bool:
+	if not _held.has(keycode):
+		return false
+	diablo_bridge.run_key_action(_held[keycode], false)
+	_held.erase(keycode)
+	return true
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:      # the end of a key is not told to a window in the back
+		for keycode in _held.keys():
+			_let_go(keycode)
 
 # A store, a dialog, the game menu, the gold question.
 func _modal_active() -> bool:
@@ -614,7 +650,7 @@ func _use_hud_belt_slot(idx: int) -> void:
 		var type = item.get("type", 0)
 		var iname = str(item.get("name", "")).to_lower()
 		# Scrolls of Identify and oils target an item in the inventory: open it right away.
-		if not touch and ((type == 8 and ("identify" in iname)) or type == 9):
+		if not touch and ((type == 8 and (int(item.get("spell_id", 0)) == SPELL_IDENTIFY or "identify" in iname)) or type == 9):
 			open_inventory()
 		_shadow_use(item)
 		fx = _native_handover(item)

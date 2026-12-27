@@ -183,6 +183,12 @@ func test_routes() -> void:
 	check("store: scroll follows focus", modal.row_menu_panel.rows_scroll.follow_focus)
 	check("store: scroll holds the rows container", modal.row_menu_panel.rows_scroll.get_child(0) == modal.row_menu_panel.rows_container)
 	check("store: gold label shows 'Your Gold: 2,500'", modal.row_menu_panel.gold_label.visible and modal.row_menu_panel.gold_label.text == "Your Gold: 2,500")
+	var shop_rows = load("res://scripts/ui/panels/row_menu_panel.gd").new()
+	root_node.add_child(shop_rows)
+	shop_rows.apply({"mtype": 2, "store_gold": 5, "sel": 0, "items": [{"text": "Bronze Bow of readiness", "price": 40}, {"text": "quick attack", "selectable": false, "power": true},
+		{"text": "Damage: 1-4", "selectable": false}]})
+	check("store: what an item's magic adds is blue", shop_rows.row_controls.slice(1).map(func(l): return l.get_theme_color("font_color") == shop_rows.ItemTooltip.COLOR_MAGIC) == [true, false])
+	shop_rows.queue_free()
 	check("store: talk title empty (header row carries the speaker)", modal.row_menu_panel.title_label.text == "")
 
 	# Game menu (mtype 1, 5 items incl. Quit Game).

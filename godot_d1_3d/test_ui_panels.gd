@@ -16,6 +16,33 @@ func check(label: String, condition: bool) -> void:
 		failures += 1
 		print("FAIL  ", label)
 
+## Plan item 116: "where are my little demon's stats?" A Warlock's sheet has them, below his own.
+func _demons(hud, mb) -> void:
+	var box: Control = hud.character_panel.demon_box
+	hud.model.poll()
+	check("no demon on a Warrior's sheet", not box.visible)
+	mb.pact = {"held_life": 9, "full_max_life": 90, "limit": 2, "bound": [4], "bindable": [], "demon_id": 0, "demon_stage": 0, "demon_hp": 15, "demon_max_hp": 20,
+		"fury": 0, "demon_name": "Hellspawn", "demon_alive": true, "demon_to_hit": 51, "demon_dmg_min": 2, "demon_dmg_max": 6, "demon_armor": 6,
+		"bound_ones": [{"name": "Fallen One", "hp": 3, "max_hp": 4}]}
+	hud.model.poll()
+	var text := _texts(box)
+	check("a Warlock's has it: %s" % [text], box.visible and ["Hellspawn", "15 / 20", "2 - 6", "51%", "6", "Fallen One", "3 / 4", "1 / 2"].all(func(t): return t in text))
+	mb.pact["demon_hp"] = 7
+	hud.model.poll()
+	check("its life goes along", "7 / 20" in _texts(box))
+	mb.pact["demon_alive"] = false
+	mb.pact["demon_id"] = -1
+	hud.model.poll()
+	check("a dead one says how it comes back", not "7 / 20" in _texts(box) and _texts(box).any(func(t): return "Bind" in t))
+	mb.pact = {}
+	hud.model.poll()
+	check("and it is gone with the hero", not box.visible)
+
+
+func _texts(box: Control) -> Array:
+	return box.find_children("*", "Label", true, false).filter(func(l): return l.visible and l.get_parent().visible and l.text != "").map(func(l): return l.text)   # the tree does not run yet
+
+
 class MockBridge extends RefCounted:
 	var calls: Array = []
 	var held := false
@@ -28,6 +55,8 @@ class MockBridge extends RefCounted:
 		"dmg_min": 4, "dmg_max": 12, "to_hit": 70, "armor": 25, "res_magic": 0, "res_fire": 10, "res_lightning": 0,
 		"hp": 80, "max_hp": 90, "mana": 5, "max_mana": 10}
 	var hashes := PackedInt64Array([1, 2, 3, 4, 5, 6])
+	var pact := {}
+	func get_pact_state() -> Dictionary: return pact.duplicate(true)
 	func _c(n: String, a: Array = []) -> void: calls.append([n, a])
 	func called(n: String) -> Array:
 		return calls.filter(func(c): return c[0] == n)
@@ -141,6 +170,8 @@ func _initialize() -> void:
 	mb.hashes[2] = 100
 	hud.model.poll()
 	check("plus hidden at the stat maximum", not cp.plus_buttons[1].visible)
+
+	_demons(hud, mb)
 
 	# level-up button opens the character sheet (closed first)
 	_key(hud, KEY_C)

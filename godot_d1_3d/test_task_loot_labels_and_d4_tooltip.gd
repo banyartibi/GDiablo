@@ -138,7 +138,7 @@ func _run_tests():
 	assert(hud.tooltip.visible == true, "Diablo IV tooltip card must become visible on hover")
 	assert(hud.tooltip.title_label.text == "Short Bow", "Tooltip title must be 'Short Bow'")
 
-	var stats_text = hud.tooltip.stats_label.text
+	var stats_text = hud.tooltip.stats_text()
 	assert(stats_text.contains("TWO-HANDED BOW"), "Tooltip must display category banner 'TWO-HANDED BOW'")
 	assert(stats_text.contains("DAMAGE: 1 - 4"), "Tooltip must display primary stat 'DAMAGE: 1 - 4'")
 	assert(stats_text.contains("Durability: 30 / 30"), "Tooltip must display durability 'Durability: 30 / 30'")

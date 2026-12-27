@@ -123,6 +123,33 @@ func _test_page() -> void:
 	page.free()
 
 
+# 2026-12-27: a player's Windows froze as a whole, and there was nothing to read afterwards. A package on a PC writes where
+# it is, what the machine has left and how fast it goes, and each line is in the file at once.
+func _test_pc() -> void:
+	var was := LastRun.on
+	LastRun.on = false
+	LastRun.on_pc = false
+	_check(not LastRun.speaks(), "started from the project it writes no steps")
+	LastRun.on_pc = true
+	_check(LastRun.speaks() and LastRun.report.is_empty(), "a package on a PC writes them, and shows no phone's note")
+	var line := LastRun.step_text("Town: built")
+	_check(line.begins_with(LastRun.STEP) and line.ends_with(": Town: built") and RegEx.create_from_string(" [1-9][0-9]* MB free").search(line) != null, "a step tells the memory left: %s" % line)
+	var node := LastRun.new()
+	root.add_child(node)
+	var clock: Timer = node.get_child(0) if node.get_child_count() == 1 else null
+	_check(clock != null and clock.wait_time <= 15.0 and not clock.is_stopped() and not clock.one_shot, "and it goes on writing while he plays")
+	_check("FPS" in LastRun.pulse_text(), "with how fast it goes: %s" % LastRun.pulse_text())
+	node.free()
+	LastRun.on_pc = false
+	node = LastRun.new()
+	root.add_child(node)
+	_check(node.get_child_count() == 0, "not so on the phone, which has its own way")
+	node.free()
+	LastRun.on = was
+	for system in ["windows", "linux"]:
+		_check(ProjectSettings.get_setting("application/run/flush_stdout_on_print." + system, false) == true, "on %s each line is written at once" % system)
+
+
 func glass_of(page: Control) -> Rect2:
 	return Rect2(Vector2.ZERO, page.size)
 
@@ -135,6 +162,7 @@ func _init() -> void:
 	_test_words()
 	_test_androids_log()
 	_test_page()
+	_test_pc()
 	for d in [_dir.path_join("logs"), _dir]:
 		for f in DirAccess.get_files_at(d):
 			DirAccess.remove_absolute(d.path_join(f))
