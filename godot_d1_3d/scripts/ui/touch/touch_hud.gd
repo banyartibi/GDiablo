@@ -62,6 +62,7 @@ var life: Small = null
 var rejuv: Small = null
 var mana: Small = null
 var portal: Small = null
+var names: Small = null         # the names of the things on the floor, on and off
 var menu: Small = null
 var bag: Small = null
 var hero: Small = null
@@ -140,6 +141,7 @@ func setup(p_bridge: Object, p_hud: Node, engine_turn: Callable, view := Callabl
 		potion.at_once = true
 	portal = _small("portal", func(): bridge.use_smart_town_portal())
 	portal.picture = IconProvider.portal_icon()
+	names = _small("names", func(): EngineSetting.set_bool(bridge, "Gameplay", "Show Item Labels", not bridge.is_item_label_highlight_enabled()))
 	menu = _small("menu", func(): hud.send_key(ESC))
 	bag = _small("bag", func(): hud.panels.show_both(PanelManager.LEFT_NONE, PanelManager.RIGHT_INVENTORY))
 	hero = _small("hero", func(): hud.panels.show_both(PanelManager.LEFT_CHARACTER, PanelManager.RIGHT_NONE))
@@ -213,7 +215,7 @@ func place(screen: Vector2, px_mm: float, safe: Rect2) -> void:
 	main.put(layout["main"], layout["mm"])
 	for skill in skills:
 		skill.put(layout["skill%d" % skill.slot], layout["mm"])
-	for small: Small in [life, rejuv, mana, portal, menu, bag, hero]:
+	for small: Small in [life, rejuv, mana, portal, names, menu, bag, hero]:
 		small.put(layout[String(small.name)], layout["mm"])
 	choice.fit(screen, layout["mm"])
 	sheet.place(screen, px_mm, safe)
@@ -299,6 +301,8 @@ func tick() -> void:
 		_top_taken = top_taken
 		covered.emit(top_taken)
 	stick.bare = _pad
+	if names.visible:
+		names.show_glyph("tag" if bridge.is_item_label_highlight_enabled() else "tag_off")
 	way.follow(main.visible and main.kind == "stairs", main.cell, status.enemy_name != "", _screen)
 	status.visible = now == Turn.FIGHT
 	if status.visible:

@@ -216,7 +216,8 @@ void fragment() {
 	float deep = 0.0;
 	if (gory > 0.5) {
 		// a spilt sheet: it runs over slabs and joints alike, thick and wet in the middle, a dark crust where it ends
-		float much = texture(blood_map, world_pos.xz / REMAKE_LIGHT_CELLS).r;
+		vec3 spill = texture(blood_map, world_pos.xz / REMAKE_LIGHT_CELLS).rgb;
+		float much = spill.r;
 		float swirl = fbm(p * 1.35 + 17.0);
 		float sheet = much - 0.22 - 0.74 * swirl - 0.26 * vnoise(p * 7.5) - 0.10 * smoothstep(0.86, 1.0, s.h) * vnoise(p * 2.3);
 		float drops = smoothstep(0.80, 0.84, vnoise(p * 15.0 + 5.0)) * smoothstep(0.30, 0.55, much);
@@ -229,6 +230,10 @@ void fragment() {
 		clot = 0.76 + 0.48 * vnoise(p * 4.1 + 3.0) - 0.30 * vnoise(p * 23.0);
 		c = mix(c, mix(GORE_DRY, GORE_WET, fresh) * clot * mix(1.0, 0.68, s.joint), blood * 0.97);
 		deep *= 1.0 - 0.6 * raft;
+		// plan item 114: seepage in the Catacombs, a dark blue-grey film that lies in the joints first and shines
+		float seep = smoothstep(0.0, 0.10, spill.b - 0.24 - 0.70 * fbm(p * 1.15 + 61.0) - 0.22 * vnoise(p * 6.0 + 9.0) + 0.10 * s.joint);
+		c = mix(c, c * vec3(0.60, 0.68, 0.78) + vec3(0.012, 0.018, 0.028), seep * (1.0 - blood));
+		puddle = max(puddle, seep * 0.35);
 	}
 
 	float damp = wetness * (0.25 + 0.5 * s.joint);

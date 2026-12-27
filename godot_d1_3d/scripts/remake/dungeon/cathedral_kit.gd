@@ -222,6 +222,8 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 		return _hive_wall(edge, seed, tall)
 	if theme == THEME_HELL:
 		return _spine_wall(edge, seed, tall, (at.y if edge == Edge.NW else at.x) % 2 == 0)
+	if variant == &"door_bay":
+		return _church_bay(edge, seed, false)
 	if variant in ARCADE_HALVES:
 		return _arcade_wall(edge, seed, String(variant).ends_with("_b"), StringName(String(variant).trim_suffix("_a").trim_suffix("_b")))
 	var root := Node3D.new()
@@ -230,7 +232,9 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 	if theme == THEME_CRYPT and variant == &"" and not tall and seeded_rng(seed, edge, 30).randf() < CRYPT_STATUE_CHANCE:
 		variant = &"statue"
 	var catacombs := theme == THEME_CATACOMBS
-	if catacombs and variant == &"" and not tall:
+	if variant == &"plain":   # what stands before it needs no company (piece_structure.gd THINGS)
+		variant = &""
+	elif catacombs and variant == &"" and not tall:
 		var roll := seeded_rng(seed, edge, 11).randf()
 		if roll < CATACOMBS_NICHE_CHANCE:
 			variant = &"niche"
@@ -254,6 +258,11 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 			var ci := 1 + rng.randi() % maxi(n_courses - 1, 1)
 			var ca0 := rng.randf_range(0.08, 0.55)
 			cracks[ci] = [ca0, ca0 + rng.randf_range(0.22, 0.36), rng.randf_range(0.06, 0.10)]
+	elif variant == &"collapsed":   # plan item 114: the face fell out from the plinth up, widest in the middle; the cap holds
+		for ci in int(ceilf((body_top - PLINTH_HEIGHT) / COURSE_HEIGHT - 0.001)):
+			var wide: float = [0.58, 0.66, 0.44, 0.30][mini(ci, 3)] + rng.randf_range(-0.05, 0.05)
+			var from := clampf(0.5 - wide * 0.5 + rng.randf_range(-0.07, 0.07), 0.04, 0.96 - wide)
+			cracks[ci] = [from, from + wide, rng.randf_range(0.17, 0.22)]
 
 	_dress(DRESS_TRIM * Vector2(1.0, 0.92))
 	_prism(st, edge, 0.0, 1.0, 0.0, PLINTH_HEIGHT, 0.0, t + PLINTH_PROUD, 0.03)
@@ -321,14 +330,18 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 
 # Item 92, after the original: the Cathedral's walls carry a row of blind round arches, one to a megatile (two cells),
 # between piers with a capital. This is one half; `mirrored` turns it into the other. Its archways are the same arch cut
-# through the wall (`kind` &"arch"), its grates the same with iron bars in it (&"fence", the engine's name for them).
-const ARCADE_HALVES: Array[StringName] = [&"arcade_a", &"arcade_b", &"arch_a", &"arch_b", &"fence_a", &"fence_b"]
+# through the wall (`kind` &"arch"), its grates the same with iron bars in it (&"fence", the engine's name for them). &"apse" is the
+# deep niche a cross or a knight stands in (plan item 111): half round behind the arch, vaulted, with a floor of its own.
+const ARCADE_HALVES: Array[StringName] = [&"arcade_a", &"arcade_b", &"arch_a", &"arch_b", &"fence_a", &"fence_b", &"apse_a", &"apse_b"]
 const ARCADE_PIER := 0.16          # half a pier; the next arch's half stands beside it
 const ARCADE_SPRING := 1.12
 const ARCADE_RADIUS := 1.0 - ARCADE_PIER
 const ARCADE_RECESS := 0.14
 const ARCADE_RING := 0.13          # the arch stones' length
 const ARCADE_STONES := 6
+const APSE_DEPTH := 0.55           # from the wall's face to the niche's back, in the arch's middle: a little behind the wall, where nobody sees it
+const APSE_SIDES := 7              # of one half, along the round
+const APSE_ROWS := 5               # of its vault
 const GRATE_BARS := 3              # upright bars in one half
 const GRATE_CROSSBARS := [0.34, 0.86, 1.38]
 const GRATE_THICKNESS := 0.055
@@ -339,6 +352,7 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 	var st := new_st()
 	var t := WALL_THICKNESS
 	var blind := kind == &"arcade"
+	var deep := kind == &"apse"
 	var back := t - ARCADE_RECESS if blind else 0.0
 	var body_top := WALL_HEIGHT - CORNICE_HEIGHT
 	# along the edge from the pier (0) to the arch's middle (1), whichever way the half faces
@@ -364,6 +378,8 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 		var q := Vector2(1.0 + ARCADE_RADIUS * cos(a1), ARCADE_SPRING + ARCADE_RADIUS * sin(a1))
 		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, al.call(p.x), p.y, t), _p(edge, al.call(q.x), q.y, t),
 			_p(edge, al.call(q.x), body_top, t), _p(edge, al.call(p.x), body_top, t)]), _p(edge, 0.0, 0.0, 1.0))
+		if deep:
+			continue               # its vault begins at the arch
 		var mid := (a0 + a1) * 0.5
 		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, al.call(p.x), p.y, back), _p(edge, al.call(q.x), q.y, back),
 			_p(edge, al.call(q.x), q.y, t), _p(edge, al.call(p.x), p.y, t)]), _p(edge, -cos(mid) * (-1.0 if mirrored else 1.0), -sin(mid), 0.0))
@@ -389,10 +405,12 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 			var e := (w - u).normalized()
 			var nn := Vector2(e.y, -e.x)
 			nn = nn if nn.dot(o) > 0.0 else -nn
-			var d_in := back if k == 0 else t - 0.01
+			var d_in := back if k == 0 and not deep else t - 0.01
 			RemakeMeshKit.add_polygon(st, PackedVector3Array([front[k], front[(k + 1) % 4],
 				_p(edge, al.call(1.0 + w.x), ARCADE_SPRING + w.y, d_in), _p(edge, al.call(1.0 + u.x), ARCADE_SPRING + u.y, d_in)]),
 				_p(edge, nn.x * (-1.0 if mirrored else 1.0), nn.y, 0.0))
+	if deep:
+		_apse(st, edge, al, t)
 	# the pier: a flat shaft on the wall, its capital at the springing
 	_dress(DRESS_TRIM)
 	var shaft: Vector2 = run.call(0.0, ARCADE_PIER * 0.72)
@@ -422,6 +440,29 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 			_prism(iron, edge, rail.x, rail.y, y - g, y + g, t * 0.5 - g * 1.5, t * 0.5 + g * 1.5, 0.008)
 		add_part(root, "Bars", iron, metal_material(IRON))
 	return root
+
+# Half of the niche behind an arch, from the pier to the arch's middle (`al` as in _arcade_wall): the round wall, its vault, its floor.
+static func _apse(st: SurfaceTool, edge: int, al: Callable, t: float) -> void:
+	var at := func(side: int, w: float, y: float) -> Vector3:      # w: the arch's half width at that height
+		var a := PI * 0.5 * float(side) / float(APSE_SIDES)
+		return _p(edge, al.call(1.0 - w * cos(a)), y, t - APSE_DEPTH * w / ARCADE_RADIUS * sin(a))
+	var rows: Array[Vector2] = [Vector2(ARCADE_RADIUS, 0.0), Vector2(ARCADE_RADIUS, ARCADE_SPRING)]      # (half width, height)
+	for i in range(1, APSE_ROWS + 1):
+		var a := PI * 0.5 * float(i) / float(APSE_ROWS)
+		rows.append(Vector2(ARCADE_RADIUS * cos(a), ARCADE_SPRING + ARCADE_RADIUS * sin(a)))
+	var heart := _p(edge, al.call(1.0), 0.0, t)
+	_dress(DRESS_BACK)
+	for r in rows.size() - 1:
+		for i in APSE_SIDES:
+			var q := PackedVector3Array([at.call(i, rows[r].x, rows[r].y), at.call(i + 1, rows[r].x, rows[r].y)])
+			q.append_array(PackedVector3Array([at.call(i + 1, rows[r + 1].x, rows[r + 1].y), at.call(i, rows[r + 1].x, rows[r + 1].y)]))
+			var n := (q[1] - q[0]).cross(q[3] - q[0] if rows[r + 1].x > 0.001 else q[2] - q[0])
+			var to := heart + Vector3(0.0, minf(q[0].y, ARCADE_SPRING), 0.0) - q[0]
+			RemakeMeshKit.add_polygon(st, q, n if n.dot(to) > 0.0 else -n)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.8))
+	for i in APSE_SIDES:
+		var up := Vector3(0.0, 0.015, 0.0)
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([heart + up, at.call(i, ARCADE_RADIUS, up.y), at.call(i + 1, ARCADE_RADIUS, up.y)]), Vector3.UP)
 
 # The pier that closes a corner of the Cathedral's walls, after the original: a round shaft on a square foot, its capital,
 # and the wall's stone above (the Crypt's: square and banded). It fills the square between a wall that comes along x and one along y, both from behind.
@@ -536,6 +577,8 @@ static func build_arch(edge: int, seed: int) -> Node3D:
 
 # Square-headed doorway: piers, lintel and a proud surround of alternating quoins with a keystone.
 static func build_door_frame(edge: int, seed: int) -> Node3D:
+	if theme == THEME_CATHEDRAL:
+		return _church_bay(edge, seed, true)
 	var rng := seeded_rng(seed, edge, 4)
 	var h := WALL_HEIGHT
 	var t := WALL_THICKNESS
@@ -569,6 +612,8 @@ static func build_door_frame(edge: int, seed: int) -> Node3D:
 # "Hinge" sits on the hinge line and carries the leaf, so set_door_open() turns it about y. Open, the leaf
 # swings into the cell (towards +depth).
 static func build_door_leaf(edge: int, seed: int) -> Node3D:
+	if theme == THEME_CATHEDRAL:
+		return _church_leaf(edge, seed)
 	var rng := seeded_rng(seed, edge, 5)
 	var t := WALL_THICKNESS
 	var w := DOOR_A1 - DOOR_A0 - 0.02
@@ -614,6 +659,142 @@ static func build_door_leaf(edge: int, seed: int) -> Node3D:
 	_box(iron, edge, ra - 0.012, ra + 0.012, ry + 0.03, ry + 0.06, ht, ht + 0.035, 0.003)   # staple
 	add_part(hinge, "Iron", iron, metal_material(IRON))
 	return root
+
+# The Cathedral's door, after the original (owner 2026-12-27): round-headed, in an arch of the arcade, of reddish planks held by three
+# battens, with an iron ring. The original's is one cell wide under an arch of two; here the arch is as high as every door's opening
+# (DOOR_HEIGHT, item 77), so the megatile has two narrow ones: the doorway, and beside it a blind one (`open` false, variant &"door_bay").
+const CHURCH_DOOR_RADIUS := 0.39
+const CHURCH_DOOR_SPRING := DOOR_HEIGHT - CHURCH_DOOR_RADIUS
+const CHURCH_DOOR_RING := 0.085
+const CHURCH_OAK := Color(0.235, 0.160, 0.145)
+const CHURCH_BATTEN := Color(0.325, 0.228, 0.205)
+static func _church_bay(edge: int, seed: int, open: bool) -> Node3D:
+	var rng := seeded_rng(seed, edge, 4)
+	var root := Node3D.new()
+	root.name = "CathedralDoorFrame" if open else "CathedralDoorBay"
+	var st := new_st()
+	var t := WALL_THICKNESS
+	var r := CHURCH_DOOR_RADIUS
+	var ys := CHURCH_DOOR_SPRING
+	var back := 0.0 if open else t - ARCADE_RECESS
+	var body_top := WALL_HEIGHT - CORNICE_HEIGHT
+	var foot := PLINTH_HEIGHT * 0.55
+	for side in 2:
+		var pier := Vector2(0.0, 0.5 - r) if side == 0 else Vector2(0.5 + r, 1.0)
+		_dress(DRESS_FACE)
+		_prism(st, edge, pier.x, pier.y, foot, body_top, 0.0, t, 0.0)
+		_dress(DRESS_TRIM * Vector2(1.0, 0.92))
+		if open:
+			_prism(st, edge, pier.x, pier.y, 0.0, foot, 0.0, t + PLINTH_PROUD, 0.03)
+		_dress(DRESS_TRIM)
+		_prism(st, edge, pier.x + (0.02 if side == 1 else 0.0), pier.y - (0.02 if side == 0 else 0.0), foot, ys - 0.11, t - 0.02, t + 0.04, 0.015)
+		_prism(st, edge, pier.x, pier.y, ys - 0.12, ys - 0.01, back, t + 0.075, 0.025)   # the capital the arch springs from
+	if open:
+		_dress(DRESS_TRIM * Vector2(1.0, 0.92))
+		_prism(st, edge, 0.5 - r, 0.5 + r, 0.0, 0.018, 0.0, t, 0.0)
+	else:
+		_dress(DRESS_TRIM * Vector2(1.0, 0.92))
+		_prism(st, edge, 0.0, 1.0, 0.0, foot, 0.0, t + PLINTH_PROUD, 0.03)
+		_dress(DRESS_BACK)
+		_prism(st, edge, 0.5 - r, 0.5 + r, foot, body_top, 0.0, back, 0.0)
+	var at := func(a: float, k: float) -> Vector2: return Vector2(0.5 + k * cos(a), ys + k * sin(a))
+	var n := 14
+	_dress(DRESS_FACE)
+	for i in n:   # the wall over the arch and its underside
+		var a0 := PI * float(i) / float(n)
+		var a1 := PI * float(i + 1) / float(n)
+		var p: Vector2 = at.call(a0, r)
+		var q: Vector2 = at.call(a1, r)
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, p.x, p.y, t), _p(edge, q.x, q.y, t), _p(edge, q.x, body_top, t), _p(edge, p.x, body_top, t)]), _p(edge, 0.0, 0.0, 1.0))
+		var mid := (a0 + a1) * 0.5
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, p.x, p.y, back), _p(edge, q.x, q.y, back), _p(edge, q.x, q.y, t), _p(edge, p.x, p.y, t)]), _p(edge, -cos(mid), -sin(mid), 0.0))
+	var stones := 9
+	for i in stones:
+		_dress(DRESS_TRIM * Vector2(1.0, rng.randf_range(0.88, 1.08)))
+		var a0 := PI * float(i) / float(stones) + 0.02
+		var a1 := PI * float(i + 1) / float(stones) - 0.02
+		var df := t + rng.randf_range(0.035, 0.055)
+		var ring := PackedVector2Array([at.call(a0, r), at.call((a0 + a1) * 0.5, r), at.call(a1, r), at.call(a1, r + CHURCH_DOOR_RING), at.call((a0 + a1) * 0.5, r + CHURCH_DOOR_RING), at.call(a0, r + CHURCH_DOOR_RING)])
+		for half: Array in [[0, 1, 4, 5], [1, 2, 3, 4]]:
+			var face := PackedVector3Array()
+			for k: int in half:
+				face.append(_p(edge, ring[k].x, ring[k].y, df))
+			RemakeMeshKit.add_polygon(st, face, _p(edge, 0.0, 0.0, 1.0))
+		var cen: Vector2 = at.call((a0 + a1) * 0.5, r + CHURCH_DOOR_RING * 0.5)
+		for k in 6:
+			var u := ring[k]
+			var w := ring[(k + 1) % 6]
+			var e := (w - u).normalized()
+			var nn := Vector2(e.y, -e.x)
+			nn = nn if nn.dot((u + w) * 0.5 - cen) > 0.0 else -nn
+			RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, u.x, u.y, df), _p(edge, w.x, w.y, df), _p(edge, w.x, w.y, t - 0.01), _p(edge, u.x, u.y, t - 0.01)]), _p(edge, nn.x, nn.y, 0.0))
+	_dress(DRESS_TRIM)
+	_prism(st, edge, 0.0, 1.0, body_top, WALL_HEIGHT, 0.0, t + CORNICE_PROUD, 0.03)
+	_dress()
+	add_part(root, "Stone", st, stone_material(BASE_BLOOD))
+	return root
+
+static func _church_leaf(edge: int, seed: int) -> Node3D:
+	var rng := seeded_rng(seed, edge, 5)
+	var ht := LEAF_THICKNESS * 0.5
+	var r := CHURCH_DOOR_RADIUS - 0.01
+	var w := r * 2.0
+	var root := Node3D.new()
+	root.name = "CathedralDoorLeaf"
+	var hinge := Node3D.new()
+	hinge.name = "Hinge"
+	hinge.position = _p(edge, 0.5 - r, 0.0, WALL_THICKNESS * 0.62)
+	hinge.set_meta("open_sign", -1.0 if edge == Edge.NE else 1.0)   # as in build_door_leaf()
+	root.add_child(hinge)
+	var top := func(a: float) -> float: return CHURCH_DOOR_SPRING + sqrt(maxf(r * r - (a - r) * (a - r), 0.0))
+	var wood := new_st()
+	var planks := 5
+	for i in planks:
+		var a0 := w * float(i) / float(planks) + 0.004
+		var a1 := w * float(i + 1) / float(planks) - 0.004
+		var d := ht + rng.randf_range(-0.006, 0.006)
+		var shape := PackedVector2Array([Vector2(a0, 0.03), Vector2(a1, 0.03)])
+		for k in 5:
+			var a := lerpf(a1, a0, float(k) / 4.0)
+			shape.append(Vector2(a, top.call(a)))
+		_board(wood, edge, shape, -d, d)
+	add_part(hinge, "Planks", wood, wood_material(CHURCH_OAK))
+	var bar := new_st()
+	for y: float in [0.24, 0.98, 1.66]:
+		_box(bar, edge, 0.012, w - 0.012, y, y + 0.115, ht - 0.005, ht + 0.032, 0.008)
+	add_part(hinge, "Battens", bar, wood_material(CHURCH_BATTEN))
+	var iron := new_st()
+	for y: float in [0.24, 0.98, 1.66]:
+		for i in planks:
+			var a := w * (float(i) + 0.5) / float(planks)
+			_box(iron, edge, a - 0.013, a + 0.013, y + 0.044, y + 0.070, ht + 0.028, ht + 0.042, 0.005)
+	var ring := Vector2(w - 0.13, 0.84)
+	for i in 10:   # the ring hangs from its staple
+		var a0 := TAU * float(i) / 10.0
+		var a1 := TAU * float(i + 1) / 10.0
+		var q := PackedVector2Array([ring + Vector2(cos(a0), sin(a0)) * 0.052, ring + Vector2(cos(a1), sin(a1)) * 0.052, ring + Vector2(cos(a1), sin(a1)) * 0.076, ring + Vector2(cos(a0), sin(a0)) * 0.076])
+		_board(iron, edge, q, ht + 0.020, ht + 0.042)
+	_box(iron, edge, ring.x - 0.022, ring.x + 0.022, ring.y + 0.045, ring.y + 0.100, ht - 0.005, ht + 0.050, 0.006)
+	add_part(hinge, "Iron", iron, metal_material(IRON))
+	return root
+
+# A flat convex shape (along the edge, height) with its two faces and its rim.
+static func _board(st: SurfaceTool, edge: int, shape: PackedVector2Array, d0: float, d1: float) -> void:
+	var cen := Vector2.ZERO
+	for p in shape:
+		cen += p / float(shape.size())
+	for d: float in [d0, d1]:
+		var face := PackedVector3Array()
+		for p in shape:
+			face.append(_p(edge, p.x, p.y, d))
+		RemakeMeshKit.add_polygon(st, face, _p(edge, 0.0, 0.0, 1.0 if d == d1 else -1.0))
+	for k in shape.size():
+		var u := shape[k]
+		var v := shape[(k + 1) % shape.size()]
+		var e := (v - u).normalized()
+		var n := Vector2(e.y, -e.x)
+		n = n if n.dot((u + v) * 0.5 - cen) > 0.0 else -n
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, u.x, u.y, d0), _p(edge, v.x, v.y, d0), _p(edge, v.x, v.y, d1), _p(edge, u.x, u.y, d1)]), _p(edge, n.x, n.y, 0.0))
 
 # Swing a door leaf: t = 0 closed .. 1 open (90 degrees into the cell).
 static func set_door_open(leaf: Node3D, t: float) -> void:
@@ -723,6 +904,48 @@ static func build_floor(seed: int, blood: float) -> Node3D:
 			RemakeMeshKit.add_blob(rubble, p, Vector3(r, 0.014, r * rng.randf_range(0.7, 1.1)), rng, 1, 0.25)
 		add_part(root, "Rubble", rubble, stone_material(BASE_BLOOD))
 	return root
+
+# Plan item 114: stones on a cell's floor, `amount` 1 to 10 (piece_dressing.gd). They lie low, people walk over them; before a wall
+# (`walls`: its edges) the thick of them is heaped against its foot.
+static func build_rubble(seed: int, amount: int, walls: Array) -> Node3D:
+	var rng := seeded_rng(seed, 0, 41)
+	var root := Node3D.new()
+	root.name = "Rubble"
+	var st := new_st()
+	var heap := not walls.is_empty() and amount >= 5
+	var k := 1.35 if theme == THEME_CATHEDRAL else 1.0   # its mist lies over the floor
+	_dress(DRESS_TRIM)
+	for i in 2 + amount * 2:
+		var big := i < amount * 0.7
+		var r := (rng.randf_range(0.055, 0.095) if big else rng.randf_range(0.022, 0.045)) * k
+		var p := Vector3(rng.randf_range(0.14, 0.86), r * 0.45, rng.randf_range(0.14, 0.86))
+		if heap:
+			var out := WALL_THICKNESS + 0.10 + 0.5 * rng.randf() * rng.randf()
+			var edge: int = walls[i % walls.size()]
+			p = _p(edge, clampf(0.5 + rng.randfn(0.0, 0.20), 0.14, 0.86), 0.0, out)
+			p.y = r * 0.45 + maxf(0.0, 0.40 - (out - WALL_THICKNESS) * 1.15) * (rng.randf_range(0.3, 1.0) if big else rng.randf_range(0.0, 0.8)) * amount * 0.1
+			r *= 1.25 if big else 1.0
+		if big:
+			var b := Basis.from_euler(Vector3(rng.randf_range(-0.45, 0.45), rng.randf() * TAU, rng.randf_range(-0.45, 0.45)))
+			_stone(st, Transform3D(b, p), Vector3(r, r * rng.randf_range(0.5, 0.75), r * rng.randf_range(0.6, 0.9)))
+		else:
+			RemakeMeshKit.add_blob(st, p, Vector3(r, r * 0.6, r * rng.randf_range(0.7, 1.0)), rng, 0, 0.3)
+	_dress()
+	add_part(root, "Rubble", st, stone_material(BASE_BLOOD))
+	return root
+
+# A broken block: a box whose corners are all a little off, flat faces.
+static func _stone(st: SurfaceTool, xf: Transform3D, h: Vector3) -> void:
+	var c: Array[Vector3] = []
+	for k in 8:
+		var s := Vector3(-1.0 if k & 1 == 0 else 1.0, -1.0 if k & 2 == 0 else 1.0, -1.0 if k & 4 == 0 else 1.0)
+		c.append(xf * (s * h * (0.80 + 0.20 * absf(sin(xf.origin.x * 91.0 + xf.origin.z * 57.0 + float(k) * 2.3)))))
+	for f: Array in [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]:
+		var pts := PackedVector3Array([c[f[0]], c[f[1]], c[f[2]], c[f[3]]])
+		var n := (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized()
+		if n.dot((pts[0] + pts[2]) * 0.5 - xf.origin) < 0.0:
+			n = -n
+		RemakeMeshKit.add_polygon(st, pts, n)
 
 # A flight of STAIR_STEPS steps across the cell. down: from the floor into a dark stairwell, the lowest step at
 # the edge; up: rising towards the edge. Side curbs on both sides.

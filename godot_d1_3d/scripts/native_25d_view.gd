@@ -1749,6 +1749,7 @@ func _sync_remake_dungeon_layer(grid: PackedInt32Array, solidity: PackedByteArra
 	# Plan item 2: the gate runs before the (sliced) build — verify_walkability is a pure pass over the
 	# decoded cells, so a level that fails it never spends a build, and the failure line keeps its shape.
 	var cells := RemakeCathedralReader.cell_structure(remake_megatiles)
+	RemakePieceDressing.dress(cells, grid, RemakeCathedralKit.THEME_CATHEDRAL)
 	# plan item 83: the stairs as one set piece over the engine's footprint
 	RemakeStairsKit.mark(cells, RemakeStairsKit.find_sets(remake_megatiles, diablo_bridge.get_level_triggers() if diablo_bridge.has_method("get_level_triggers") else [],
 		RemakeCathedralKit.THEME_CATHEDRAL, last_level_idx))
@@ -1877,7 +1878,7 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		(&"water" if theme == RemakeCathedralKit.THEME_CAVES and _remake_set_level() == SL_POISONWATER   # Poisoned Water's pool
 			else &"lava" if theme in [RemakeCathedralKit.THEME_CAVES, RemakeCathedralKit.THEME_HELL, RemakeCathedralKit.THEME_CRYPT]
 			else &"water" if theme == RemakeCathedralKit.THEME_HIVE else &""),
-		theme == RemakeCathedralKit.THEME_HELL, theme == RemakeCathedralKit.THEME_CRYPT)
+		theme == RemakeCathedralKit.THEME_HELL, theme == RemakeCathedralKit.THEME_CRYPT, RemakePieceStructure.THINGS.get(theme, {}))
 	for col: Vector2i in spirals:
 		var d: Dictionary = cells[col.y * 112 + col.x]
 		d["nw"] = &""
@@ -1887,6 +1888,7 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		d["floor"] = &"stone"
 		d["spiral"] = spirals[col]
 		d["spiral_start"] = PI * 0.5   # the trigger is at +y (world +z) of the column
+	RemakePieceDressing.dress(cells, grid, theme)
 	RemakeStairsKit.mark(cells, stair_sets)
 	# doors: the engine's door objects say which cell and edge
 	var objects: Array = diablo_bridge.get_active_objects() if diablo_bridge.has_method("get_active_objects") else []
@@ -1927,6 +1929,7 @@ func _sync_remake_piece_layer(grid: PackedInt32Array, solidity: PackedByteArray,
 		"set_pieces": _remake_piece_set_pieces(theme, level, grid),
 		"blocked": blocked,
 		"tall_cells": {},
+		"pieces": grid,
 	}, Vector2i(get_viewport().get_visible_rect().size))
 	layer.set_palette_gamma(palette_gamma)
 	remake_dungeon_layer = layer

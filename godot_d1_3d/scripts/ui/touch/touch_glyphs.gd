@@ -73,6 +73,14 @@ static func _shapes(on: CanvasItem, glyph: String, dim: float, shadow: bool) -> 
 			if not shadow:
 				fill.call([Vector2(-0.36, -0.30), Vector2(0.36, -0.30), Vector2(0.34, -0.12), Vector2(0.09, -0.10), Vector2(0.09, 0.30), Vector2(-0.09, 0.30), Vector2(-0.09, -0.10), Vector2(-0.34, -0.12)], Color(0.10, 0.09, 0.09))
 				fill.call([Vector2(-0.05, -0.98), Vector2(0.05, -0.98), Vector2(0.05, -0.32), Vector2(-0.05, -0.32)], STEEL_DARK)
+		"tag", "tag_off":              # a name on the floor, and struck out
+			fill.call([Vector2(-0.98, 0), Vector2(-0.56, -0.50), Vector2(0.98, -0.50), Vector2(0.98, 0.50), Vector2(-0.56, 0.50)], Color("efe3c6"))
+			if not shadow:
+				on.draw_circle(Vector2(-0.60, 0), 0.12, Color(0.25, 0.17, 0.10, dim))
+				for line in [[-0.20, 0.78], [0.12, 0.50]]:
+					fill.call([Vector2(-0.30, line[0] - 0.07), Vector2(line[1], line[0] - 0.07), Vector2(line[1], line[0] + 0.07), Vector2(-0.30, line[0] + 0.07)], LEATHER_DARK)
+			if glyph == "tag_off":
+				fill.call([Vector2(-0.80, 0.74), Vector2(0.66, -0.90), Vector2(0.84, -0.74), Vector2(-0.62, 0.90)], Color("d8402c"))
 		"book":
 			fill.call(_rounded(Rect2(-0.80, -0.92, 1.60, 1.84), 0.14), LEATHER)
 			if not shadow:

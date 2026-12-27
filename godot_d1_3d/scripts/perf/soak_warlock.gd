@@ -88,7 +88,13 @@ func _bind(want: int) -> void:
 			break
 		bridge.dev_debug_command(FILL, 0)
 		var goats: Array = bridge.get_active_monsters_data().filter(func(m): return m["is_alive"] and int(m["type"]) == GOAT and not bound.has(m["id"]))
-		if goats.is_empty():
+		# levels 4 to 6 have goats of their own, first in the list and behind some wall far away (2026-12-27: 30 casts at one): only a near one counts
+		var him: Vector2 = Vector2(bridge.get_player_tile_pos())
+		var far := func(m: Dictionary) -> float: return him.distance_to(Vector2(m["pos_x"], m["pos_y"]))
+		goats.sort_custom(func(a, b): return far.call(a) < far.call(b))
+		if n == 0 and not goats.is_empty():
+			print("[SOAK] the level has %d goats of its own, the nearest %.0f cells away" % [goats.size(), far.call(goats[0])])
+		if goats.is_empty() or far.call(goats[0]) > 8.0:
 			bridge.dev_debug_command(SPAWN_TYPE, GOAT + 1000 + 1000000)
 		else:
 			bridge.cast_at_cell(0, Vector2i(roundi(goats[0]["pos_x"]), roundi(goats[0]["pos_y"])))

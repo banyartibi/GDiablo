@@ -61,11 +61,14 @@ static func arcade_half(cells: Array, tall_cells: Dictionary, bad: Dictionary, x
 	var kind := _edge_kind(_cell(cells, x, y), key)
 	if not ARCADES.has(kind):
 		return &""
+	if kind == &"wall" and _edge_kind(_cell(cells, there.x, there.y), key) == &"door" and not tall_cells.has(here) and not bad.has(here):
+		return &"door_bay"   # beside a door: its arch's blind twin
 	for c: Vector2i in [here, there]:
 		var d := _cell(cells, c.x, c.y)
 		if _edge_kind(d, key) != kind or tall_cells.has(c) or bad.has(c) or d.has("stair_part"):
 			return &""
-	return StringName(ARCADES[kind] + ("_a" if along % 2 == 0 else "_b"))
+	var arch: String = "apse" if bool(_cell(cells, x, y).get("apse", false)) else ARCADES[kind]
+	return StringName(arch + ("_a" if along % 2 == 0 else "_b"))
 
 static func _is_wall(w: StringName) -> bool:
 	return w == &"wall" or w == &"wall_tall"
@@ -150,7 +153,8 @@ static func build_state(cells: Array, solidity: PackedByteArray, level_seed: int
 		"bad": bad, "mismatches": mismatches,
 		"root": root, "struct_root": struct_root, "floor_root": floor_root, "door_root": door_root,
 		"doors": {}, "door_leaves": {}, "walls": {},
-		"furniture": {},   # Vector2i cell -> kind (cathedral_props.gd): what stands in the level's own pieces
+		"furniture": {},   # Vector2i cell -> [kind (cathedral_props.gd), where on the cell]: what stands in the level's own pieces
+		"wall_things": {}, # Vector2i wall cell -> [kind, &"nw" | &"ne"]: what stands in its niche or hangs on it (Cathedral)
 		"chunks": {},   # Vector2i chunk -> bin (Material -> arrays, _bin_add): floors, liquids, merged flights
 		"struct_chunks": {},   # Hell: merged fence structure, same layout; its bins carry each vertex's cell (UV2)
 		"fade_cells": {},      # Hell: Vector2i cell -> true for cells whose structure went into a chunk
@@ -315,7 +319,9 @@ static func _build_row(state: Dictionary, y: int) -> void:
 				t = _lap(prof, "bad_cells", t)
 			continue
 		if c.has("stands"):
-			(state["furniture"] as Dictionary)[cell] = c["stands"]
+			(state["furniture"] as Dictionary)[cell] = [c["stands"], c.get("stands_at", Vector2(0.5, 0.5))]
+		if c.has("wall_thing"):
+			(state["wall_things"] as Dictionary)[cell] = [c["wall_thing"], &"nw" if _is_wall(_edge_kind(c, "nw")) else &"ne"]
 		var floor_kind: StringName = c.get("floor", &"void")
 		var has_floor := floor_kind != &"void" and floor_kind != &"dirt"
 		# floor
@@ -351,6 +357,14 @@ static func _build_row(state: Dictionary, y: int) -> void:
 			elif not rock:
 				_add_ground(chunk, state["terrain"], x, y)
 			counts["floors"] += 1
+			if c.has("rubble") and (state["terrain"] as Dictionary).is_empty():   # plan item 114, piece_dressing.gd
+				var at: Array = []
+				for e: Array in [["nw", Kit.Edge.NW], ["ne", Kit.Edge.NE]]:
+					if _is_wall(_edge_kind(c, e[0])):
+						at.append(e[1])
+				var stones := Kit.build_rubble(cseed, int(c["rubble"]), at)
+				_merge_piece(stones, origin, chunk)
+				stones.free()
 		if profile:
 			t = _lap(prof, "floor", t)
 		# structure
@@ -364,7 +378,7 @@ static func _build_row(state: Dictionary, y: int) -> void:
 			var half := arcade_half(cells, tall_cells, bad, x, y, "nw" if e == 0 else "ne") if Kit.theme == Kit.THEME_CATHEDRAL else &""
 			match kind:
 				&"wall":
-					pieces.append(Kit.build_wall(edge, es, tall_cells.has(cell), half, cell))
+					pieces.append(Kit.build_wall(edge, es, tall_cells.has(cell), c.get("wall_variant", half), cell))
 					xfs.append(Transform3D.IDENTITY)
 				&"wall_tall":
 					pieces.append(Kit.build_wall(edge, es, true, &"", cell))
@@ -483,6 +497,7 @@ static func finish(state: Dictionary) -> Dictionary:
 	stats["mesh_instances"] = _count_instances(root)
 	stats["fade_cells"] = (state.get("fade_cells", {}) as Dictionary).size()
 	return {"root": root, "doors": state["doors"], "door_leaves": state["door_leaves"], "walls": walls, "furniture": state["furniture"],
+		"wall_things": state["wall_things"],
 		"fade_cells": state.get("fade_cells", {}), "mismatches": mismatches, "stats": stats}
 
 # ---------------------------------------------------------------------------------------------------------

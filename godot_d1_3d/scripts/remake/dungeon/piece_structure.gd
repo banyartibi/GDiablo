@@ -20,6 +20,25 @@ extends RefCounted
 const GRID := 112
 const SOLID_BIT := 1
 
+# Pieces the engine calls solid because of what stands on them (plan item 112): theme -> piece -> what is different in its cell. The
+# Catacombs' two scaffolds are four wall pieces long (drlg_l2.cpp BIG3, always as 417 419 413 415, and BIG4, 421 422 425 426) with their
+# feet in the cells before them; the one filled row beside the first wall piece is the scaffold's top, not a fence.
+const STANDS := {"floor": &"stone", "object": true}
+const THRONE := {"wall_thing": &"throne_demon", "wall_variant": &"plain"}
+const PLAIN := {"wall_variant": &"plain"}
+const ROCKS := {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"crypt_rocks", "stands_at": Vector2(1.1, 0.95)}
+const POUR := {"stands": &"lava_pour", "stands_at": Vector2.ZERO}   # on the pillar, which stands on the cell's corner
+const THINGS := {&"catacombs": {
+	417: {"ne": &""}, 419: {"wall_thing": &"broken_scaffold"}, 414: STANDS, 416: STANDS, 420: STANDS,
+	421: {"nw": &""}, 422: {"wall_thing": &"scaffold"}, 424: STANDS, 427: STANDS, 428: STANDS},
+	# The Crypt (plan item 114): thrones and winged statues at the walls (megatiles 199 to 202), a throne's step (605, 609), stones that came
+	# down (155, 160, 169 to 171), pillars lava runs down (148, 161) and broken ones (160, 192). Without this the solid floor pieces,
+	# which have the lava's own flags, were drawn as one-cell pools of it.
+	&"crypt": {602: THRONE, 604: PLAIN, 605: STANDS, 606: THRONE, 607: PLAIN, 609: STANDS, 610: {"wall_variant": &"statue"}, 614: {"wall_variant": &"statue"},
+	464: STANDS, 480: STANDS, 512: ROCKS, 513: STANDS, 515: STANDS, 516: ROCKS, 517: STANDS, 519: STANDS, 520: ROCKS, 523: STANDS,
+	434: POUR, 483: POUR, 479: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"lava_stump"},
+	575: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"pillar_stump"}}}
+
 # <theme>.min: `blocks` little-endian uint16 per piece (10 for Cathedral, Catacombs and Caves, 16 for Town and
 # Hell); a micro-tile is empty when its low 12 bits are 0. Returns two bytes per piece (0-based piece index p):
 # [2p] the left half's filled rows above the floor, [2p + 1] the right half's.
@@ -102,12 +121,14 @@ static func classify(piece: int, heights: PackedByteArray, sol: PackedByteArray,
 # below 0 is outside the map). `stairs` maps Vector2i cells to &"stairs_down" / &"stairs_up" (from the engine's
 # level triggers); those cells take that floor kind. A wall end with no wall on either side along its run is a pier
 # (`column`), not a one-cell stub, when `piers` is on.
-static func cell_structure(piece_grid: PackedInt32Array, heights: PackedByteArray, sol: PackedByteArray, stairs: Dictionary = {}, piers: bool = true, caps: bool = false, liquid: StringName = &"", fill_liquid: bool = false, posts: bool = false) -> Array:
+static func cell_structure(piece_grid: PackedInt32Array, heights: PackedByteArray, sol: PackedByteArray, stairs: Dictionary = {}, piers: bool = true, caps: bool = false, liquid: StringName = &"", fill_liquid: bool = false, posts: bool = false, things: Dictionary = {}) -> Array:
 	var out: Array = []
 	out.resize(GRID * GRID)
 	for i in out.size():
 		var piece := piece_grid[i] if i < piece_grid.size() else -1
 		out[i] = classify(piece, heights, sol, &"stone", liquid, fill_liquid) if piece >= 0 else {"nw": &"", "ne": &"", "column": false, "floor": &"void"}
+		if things.has(piece):
+			(out[i] as Dictionary).merge(things[piece], true)
 	for c in stairs:
 		var cell: Vector2i = c
 		if cell.x >= 0 and cell.y >= 0 and cell.x < GRID and cell.y < GRID:
@@ -363,6 +384,7 @@ static func _open_within(open: PackedByteArray, x: int, y: int, r: int) -> bool:
 # The Catacombs draw the solid mass between rooms as wall pieces too (their halves are filled), so a solid cell none
 # of whose eight neighbours is walkable is buried rock: drawn as void (the first capture had ~10,000 wall cells and a
 # 25 s build on level 5 before this).
+# Where something stands on the floor (THINGS) there is a floor: the wall behind it is seen.
 # bury_as (Hell): a buried cell within LIQUID_KEEP of walkable floor becomes that liquid instead of void: the original
 # draws Hell's solid mass (wall pieces included) as the blood-red sea seen past the fences.
 static func _bury_fill(cells: Array, piece_grid: PackedInt32Array, sol: PackedByteArray, bury_as: StringName = &"") -> void:
@@ -370,7 +392,7 @@ static func _bury_fill(cells: Array, piece_grid: PackedInt32Array, sol: PackedBy
 	open.resize(GRID * GRID)
 	for i in open.size():
 		var p := piece_grid[i] if i < piece_grid.size() else -1
-		open[i] = 1 if p >= 0 and not is_solid(sol, p) else 0
+		open[i] = 1 if (p >= 0 and not is_solid(sol, p)) or bool((cells[i] as Dictionary).get("object", false)) else 0
 	var keep_r := HELL_LIQUID_KEEP if bury_as != &"" else LIQUID_KEEP
 	var dist := _open_distance(open, keep_r)
 	for y in GRID:

@@ -1,6 +1,6 @@
 extends "res://scripts/ui/touch/touch_part.gd"
 
-## A round button that does one thing: a potion, the town portal, the menu, the bag, the hero.
+## A round button that does one thing: a potion, the town portal, the names on the floor, the menu, the bag, the hero.
 
 const Glyphs = preload("res://scripts/ui/touch/touch_glyphs.gd")
 
@@ -19,6 +19,12 @@ func show_count(p_count: int, p_usable: bool) -> void:
 	count = p_count
 	usable = p_usable
 	queue_redraw()
+
+
+func show_glyph(name_: String) -> void:
+	if name_ != glyph:
+		glyph = name_
+		queue_redraw()
 
 
 func mark(on: bool) -> void:

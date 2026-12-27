@@ -13,6 +13,7 @@ const DIR := "res://assets/objects/"
 
 static var _data := {}
 static var _material: ShaderMaterial = null
+static var _fading: ShaderMaterial = null
 static var _fire: ShaderMaterial = null
 static var _quad: ArrayMesh = null
 
@@ -32,6 +33,17 @@ static func material() -> ShaderMaterial:
 		_material = ShaderMaterial.new()
 		_material.shader = SH_OBJECT
 	return _material
+
+
+# The see-through twin, for what belongs to a wall and fades with it (the instance's "fade", as the walls' own twin has it).
+static func fading_material(alpha: float) -> ShaderMaterial:
+	if _fading == null:
+		var s := Shader.new()
+		s.code = SH_OBJECT.code.replace("shader_type spatial;", "shader_type spatial;\nrender_mode blend_mix, depth_draw_opaque;\n#define REMAKE_OBJECT_FADE")
+		_fading = ShaderMaterial.new()
+		_fading.shader = s
+	_fading.set_shader_parameter("fade_alpha", alpha)
+	return _fading
 
 
 static func fire_material() -> ShaderMaterial:

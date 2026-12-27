@@ -153,7 +153,7 @@ func _test_furniture() -> void:
 		_fail("furniture: walls in its place (mismatches %s)" % [res["mismatches"]])
 	if (res["stats"] as Dictionary)["floors"] != (bare["stats"] as Dictionary)["floors"]:
 		_fail("furniture: no floor under it")
-	if res.get("furniture", {}) != {Vector2i(22, 23): &"sealed_sarcophagus", Vector2i(24, 23): &"king_tomb"}:
+	if res.get("furniture", {}) != {Vector2i(22, 23): [&"sealed_sarcophagus", Vector2(0.5, 0.5)], Vector2i(24, 23): [&"king_tomb", Vector2(0.5, 0.5)]}:
 		_fail("furniture: %s" % str(res.get("furniture", {})))
 	(res["root"] as Node).free()
 	(bare["root"] as Node).free()
@@ -169,6 +169,31 @@ func _table_solidity(cells: Array) -> PackedByteArray:
 		if Builder.blocks(c):
 			s[i] = 1
 	return s
+
+# Plan item 111: the original's deep vaulted niches (megatiles 107..112), what stands in them, and the burial slabs (94, 95).
+# The builder names the thing with its wall cell and edge; the wall is as solid as any other.
+func _test_niches() -> void:
+	for part: Array in [[107, &"nw", &"apse", &"stone_cross"], [108, &"ne", &"apse", &"stone_cross"], [109, &"nw", &"apse", &""], [110, &"ne", &"apse", &""],
+			[111, &"nw", &"apse", &"stone_knight"], [112, &"ne", &"apse", &"stone_knight"], [94, &"nw", &"arcade", &"burial_slabs"], [95, &"ne", &"arcade", &"burial_slabs"]]:
+		var r := _room()
+		var cells: Array = r["cells"]
+		var nw: bool = part[1] == &"nw"
+		var at := Vector2i(20, 22) if nw else Vector2i(22, 20)
+		for q in 4:
+			cells[(at.y + q / 2) * 112 + at.x + q % 2] = Tiles.CELL[part[0]][q]
+		var other := at + (Vector2i(0, 1) if nw else Vector2i(1, 0))
+		var halves := [Builder.arcade_half(cells, {}, {}, at.x, at.y, part[1]), Builder.arcade_half(cells, {}, {}, other.x, other.y, part[1])]
+		if halves != [StringName(part[2] + "_a"), StringName(part[2] + "_b")]:
+			_fail("megatile %d: its wall is %s, want %s" % [part[0], str(halves), part[2]])
+		var res := Builder.build(cells, r["solid"], 7)
+		var want := {} if part[3] == &"" else {at: [part[3], part[1]]}
+		if res.get("wall_things", {}) != want:
+			_fail("megatile %d: %s stands at its wall, want %s" % [part[0], str(res.get("wall_things", {})), str(want)])
+		if not (res["mismatches"] as Array).is_empty():
+			_fail("megatile %d: mismatches %s" % [part[0], res["mismatches"]])
+		(res["root"] as Node).free()
+	if not _failed:
+		print("  PASS: niches with a cross, a knight or nothing in them, slabs on the wall")
 
 func _test_double_door() -> void:
 	var r := _room()
@@ -457,6 +482,7 @@ func _initialize() -> void:
 	_test_verify()
 	_test_lamp_stands_free()
 	_test_furniture()
+	_test_niches()
 	_test_double_door()
 	_test_fixture()
 	_test_floor_under_structure()

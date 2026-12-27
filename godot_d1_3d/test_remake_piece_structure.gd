@@ -100,6 +100,7 @@ func _initialize() -> void:
 	var bad := Builder.verify_walkability(cells, solidity)
 	_check(bad.is_empty(), "the builder's walkability gate passes on the derived structure (%d mismatches)" % bad.size())
 	_test_hell(h, sol)
+	_test_things()
 	_test_engine_sol()
 
 	if _failed:
@@ -187,6 +188,50 @@ func _test_hell(h: PackedByteArray, sol: PackedByteArray) -> void:
 # Item 82 (2026-12-21): DevilutionX corrects a few pieces right after loading a level's .sol (gendung.cpp
 # LoadLevelSOLData); the raw MPQ file lacks those fixes. Hell's piece 210 is walkable to the engine, but the raw
 # file marks it solid, so the Remake drew it as a one-cell lava pool and counted a walkability mismatch for it.
+# Plan item 112 (owner 2026-12-27): a scaffold stands before a wall. The engine calls its cells solid, but the floor goes on under it
+# and the wall behind it is a wall: the cells were drawn as nothing and the wall, with no walkable cell beside it, as buried rock.
+func _test_things() -> void:
+	var floor_row := [7, 8]
+	var mn := PackedByteArray()
+	for p in [[[0, 0], [0, 0], [0, 0], [0, 0], floor_row], [[0, 0], [11, 0], [12, 0], [13, 0], floor_row], [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]],
+			[[0, 0], [11, 0], [12, 0], [13, 61], floor_row], [[0, 0], [11, 0], [12, 0], [13, 0], floor_row], [[0, 0], [0, 0], [0, 0], [0, 0], floor_row]]:
+		mn.append_array(_piece(p))
+	var h := PS.parse_min(mn, BLOCKS)
+	var sol := PackedByteArray([0, 1, 1, 1, 1, 1])          # floor, wall, rock, a wall with the scaffold's top beside it, a wall with its middle, its feet
+	var things := {3: {"ne": &""}, 4: {"wall_thing": &"scaffold"}, 5: PS.STANDS}
+	var grid := PackedInt32Array()
+	grid.resize(GRID * GRID)
+	grid.fill(2)
+	for y in range(10, 30):
+		grid[y * GRID + 10] = 1
+		for x in range(11, 20):
+			grid[y * GRID + x] = 0
+	grid[14 * GRID + 10] = 3
+	grid[15 * GRID + 10] = 4
+	for y in [15, 16, 17]:
+		grid[y * GRID + 11] = 5
+	var cells := PS.cell_structure(grid, h, sol, {}, true, true, &"", false, false, things)
+	var at := func(x: int, y: int) -> Dictionary: return cells[y * GRID + x]
+	var gaps := []
+	for y in range(10, 30):
+		var c: Dictionary = at.call(10, y)
+		if c["nw"] != &"wall" or c["ne"] != &"" or c["floor"] != &"stone" or (y > 10 and c.get("cap", false)):
+			gaps.append([y, c])
+	_check(gaps.is_empty(), "the wall runs on behind a scaffold, with no column in it %s" % [gaps])
+	_check(range(15, 18).all(func(y): return at.call(11, y)["floor"] == &"stone"), "the floor runs on under it")
+	_check(at.call(10, 15).get("wall_thing", &"") == &"scaffold" and not at.call(10, 14).has("wall_thing"), "it stands at the wall's cell that says so")
+	var solidity := PackedByteArray()
+	solidity.resize(GRID * GRID)
+	for i in grid.size():
+		solidity[i] = 1 if PS.is_solid(sol, grid[i]) else 0
+	_check(Builder.verify_walkability(cells, solidity).is_empty(), "the walkability gate passes")
+	_check(at.call(5, 5)["floor"] == &"void" and at.call(9, 15)["floor"] == &"void", "the rock behind stays rock")
+	var cata: Dictionary = PS.THINGS[&"catacombs"]
+	for run: Array in [[417, 419, 413, 415], [421, 422, 425, 426]]:     # the two scaffolds' wall pieces, in their order along the wall
+		_check(run.filter(func(p): return cata.get(p, {}).has("wall_thing")) == [run[1]], "one thing in every run of wall pieces %s" % [run])
+	_check([414, 416, 420, 424, 427, 428].all(func(p): return cata.get(p, {}) == PS.STANDS), "all feet of both are known")
+
+
 func _test_engine_sol() -> void:
 	var raw := PackedByteArray()
 	raw.resize(500)

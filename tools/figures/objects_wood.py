@@ -2,7 +2,7 @@
 import numpy as np
 
 from objects_stone import BONE, OBJECTS as _S, skull
-from sculpt import Fig, Part, euler, fbm, stain, step
+from sculpt import Fig, Part, box, euler, fbm, stain, step
 from thing import Shape, Thing, arc, cracks, worn
 
 OBJECTS = {}
@@ -488,4 +488,162 @@ def wall_banner():
         T.tube([(s * .30, 1.62, z + .001), (s * .30, 1.64, z + .04), (s * .30, 1.60, z + .06)], .011, M, 'metal', .5, .4, 5)
         T.tube([(s * .36, 1.60, z + .05), (s * .41, 1.62, z + .05), (s * .42, 1.57, z + .05)], [.014, .012, .003], M, 'metal', .5, .4, 5)
     cloth(T, -.27, .27, 1.59, .62, z + .055, 4)
+    return T
+
+
+# ---- the Catacombs' scaffolds (plan item 112) ----------------------------------------------------------------------------------------
+# +x along the wall, +z into the room, as they stand; four legs in the cells before the wall, 2.5 long and 1.1 deep.
+OAK = (.250, .208, .165)
+
+
+def beam(S, a, b, w, t, tone=1.0, up=(0, 1, 0)):
+    """A squared timber from a to b, w wide and t thick; up: which way its thickness looks."""
+    a, b = np.array(a, float), np.array(b, float)
+    d = (b - a) / np.linalg.norm(b - a)
+    side = np.cross(np.array(up, float) if abs(np.dot(d, up)) < .95 else np.array([0, 0, 1.]), d)
+    side /= np.linalg.norm(side)
+    M, h = np.stack([side, np.cross(d, side), d], 1), (w / 2, t / 2, np.linalg.norm(b - a) / 2)
+    m = w + t
+    return S.fn(lambda p: box(p, (a + b) / 2, h, M, .006), tuple(np.array(OAK) * tone), np.minimum(a, b) - m, np.maximum(a, b) + m, .004)
+
+
+def old_wood(v, n, c, a):
+    """Grey, dirty towards the floor."""
+    return c * (.72 + .56 * fbm(v * 9.0)[:, None]) * (.62 + .38 * step(.0, .45, v[:, 1]))[:, None]
+
+
+def rubble(T, stones):
+    for i, (x, z, r) in enumerate(stones):
+        P = Shape('stone', 'stone', .85, res=1.3).bx((x, r * .55, z), (r, r * .62, r * .8), (.33, .31, .30), rot=(37 * i, 12 - 9 * i, 21 * i), rnd=r * .22)
+        P.cut = worn(.012, 9, i)
+        T.bake(P)
+
+
+@thing
+def scaffold():
+    """A platform of loose boards on four legs, tied by rails and one long brace."""
+    T = Thing('scaffold', 'none', .0135, 4200)
+    S = Shape('frame', 'wood', .8)
+    X, Z, H = 1.14, .47, 1.44
+    for x in (-X, X):
+        for z in (-Z, Z):
+            beam(S, (x * 1.02, 0, z * 1.05), (x, H + (.10 if (x, z) == (X, -Z) else .0), z), .092, .085, .92 + .10 * (x > 0), (0, 0, 1))
+        beam(S, (x, H - .055, -Z - .12), (x, H - .055, Z + .12), .070, .095, .86)
+        beam(S, (x + .05, .62, -Z - .07), (x + .05, .55, Z + .09), .045, .080, .95)
+    beam(S, (-X - .08, H - .15, Z + .055), (X + .10, H - .16, Z + .055), .045, .090, .90)
+    beam(S, (-X - .10, H - .15, -Z - .05), (X + .08, H - .14, -Z - .05), .045, .090, .82)
+    beam(S, (-X - .05, .86, Z + .095), (X + .13, .17, Z + .085), .040, .095, 1.08)                       # the brace on the front
+    beam(S, (-X + .1, .20, -Z + .05), (X - .1, 1.05, -Z + .04), .040, .085, .80)
+    beam(S, (-.10, 0, Z - .10), (-.16, .52, Z - .02), .065, .060, .88, (0, 0, 1))                        # a stump
+    S.cut, S.paint = worn(.010, 11), old_wood
+    T.bake(S)
+    B = Shape('boards', 'wood', .8)
+    for i, (z, x0, x1, dy, tone) in enumerate(((-.50, -1.22, 1.30, 0, 1.02), (-.315, -1.36, 1.20, .006, .90), (-.13, -1.25, 1.34, -.003, 1.10), (.055, -1.31, 1.17, .008, .96), (.24, -1.18, 1.31, 0, 1.06), (.43, -1.38, 1.26, .010, .92))):
+        beam(B, (x0, H + .018 + dy, z), (x1, H + .018 - dy, z + (.012, -.02, .01, .015, -.01, .02)[i]), .158, .038, tone)
+    B.cut, B.paint = worn(.007, 13, 3), old_wood
+    T.bake(B)
+    rubble(T, ((-.55, .10, .11), (.32, -.18, .085), (.62, .22, .06)))
+    return T
+
+
+@thing
+def broken_scaffold():
+    """Its twin has come down: the legs stand, the boards lie across the frame."""
+    T = Thing('broken_scaffold', 'none', .0135, 4200)
+    S = Shape('frame', 'wood', .8)
+    X, Z = 1.14, .47
+    beam(S, (-X, 0, -Z), (-X + .03, 1.46, -Z - .02), .092, .085, .95, (0, 0, 1))
+    beam(S, (X, 0, -Z), (X - .02, 1.36, -Z), .092, .085, .88, (0, 0, 1))
+    beam(S, (-X, 0, Z), (-X - .05, 1.12, Z + .03), .092, .085, 1.04, (0, 0, 1))
+    beam(S, (X, 0, Z), (X + .10, .66, Z + .06), .092, .085, .96, (0, 0, 1))
+    beam(S, (-X - .10, 1.36, -Z + .05), (X + .06, 1.24, -Z + .05), .045, .092, .86)                      # the back rail still holds
+    beam(S, (-X - .02, 1.02, -Z - .10), (-X - .02, .98, Z + .14), .045, .085, .92)
+    beam(S, (X + .04, .58, -Z - .08), (X + .06, .50, Z + .15), .045, .085, .90)
+    beam(S, (-X - .12, .74, Z + .10), (X + .16, .30, Z + .12), .042, .092, 1.05)
+    beam(S, (-.42, 0, -.12), (-.30, .98, -.26), .070, .062, .84, (0, 0, 1))
+    beam(S, (.34, 0, -.02), (.20, .80, -.20), .070, .062, .90, (0, 0, 1))
+    S.cut, S.paint = worn(.010, 11, 5), old_wood
+    T.bake(S)
+    B = Shape('boards', 'wood', .8)
+    for a, b, w, tone, up in (((-1.12, 1.40, -.36), (.72, .30, .40), .155, 1.06, (.2, 1, .35)), ((-.86, 1.33, -.40), (1.02, .56, .10), .150, .93, (.2, 1, .2)),
+                              ((-.98, .10, .62), (-.52, 1.24, -.30), .145, 1.10, (0, .3, 1)), ((-.70, .05, .55), (-.18, 1.16, -.34), .140, .96, (0, .3, 1)),
+                              ((.18, .04, .74), (1.34, .22, .44), .150, 1.00, (0, 1, .1)), ((-.45, .035, .30), (.86, .06, .66), .150, .88, (0, 1, 0)),
+                              ((.52, .03, .70), (1.06, 1.12, -.30), .140, 1.04, (0, .3, 1))):
+        beam(B, a, b, w, .036, tone, up)
+    B.cut, B.paint = worn(.007, 13, 8), old_wood
+    T.bake(B)
+    rubble(T, ((-.10, .28, .13), (.42, .06, .10), (-.72, .22, .075), (.76, .34, .065)))
+    return T
+
+
+# ---- what hangs on the Cathedral's walls and holds them up (plan item 114) -------------------------------------------------------------
+# x along the wall, 0 where the two cells of the wall meet; the wall's face is z = 0 and the room lies at -z.
+@thing
+def tapestry():
+    """An old hanging: a horned moon over a row of hooded people, torn off at the foot."""
+    T = Thing('tapestry', 'left', .0115, 5200)
+    R = np.random.RandomState(4)
+    X, TOP, FOOT, nx, ny = .62, 1.94, .42, 40, 44
+    ragged = np.convolve(R.rand(nx + 4), [.25, .5, .25], 'same')[2:nx + 2]
+    rows = []
+    for i in range(ny):
+        u = i / (ny - 1)
+        rows.append([[-X + 2 * X * j / (nx - 1), TOP + (FOOT + .34 * ragged[j] ** 2 - TOP) * u, -.050 - .016 * np.sin(j * .62) * (.25 + .75 * u) - .010 * u] for j in range(nx)])
+
+    def paint(v, n, c, a):
+        x, y = v[:, 0], v[:, 1]
+        c = np.array([.115, .150, .150]) * (.70 + .60 * fbm(v * 7.0)[:, None])
+        pale, rust = np.array([.52, .46, .35]), np.array([.30, .070, .055])
+        for i in range(6):                                              # the people, each a cloak and a hood
+            px, top = -.475 + .19 * i, 1.02 + .055 * np.sin(i * 2.3)
+            w = .030 + .040 * np.clip((top - .10 - y) / .30, 0, 1)
+            body = (np.abs(x - px) < w) & (y < top - .06) & (y > .60)
+            hood = ((x - px) / .042) ** 2 + ((y - top + .035) / .058) ** 2 < 1
+            face = ((x - px) / .020) ** 2 + ((y - top + .030) / .026) ** 2 < 1
+            c = np.where((body | hood)[:, None], pale * (.62 + .10 * (i % 3)), c)
+            c = np.where(face[:, None], c * .22, c)
+        r1, r2 = np.hypot(x, y - 1.47), np.hypot(x, y - 1.56)           # the moon that is a pair of horns
+        c = np.where(((r1 < .205) & (r2 > .165))[:, None], pale * 1.02, c)
+        c = np.where(((np.abs(x) < .012) & (y > 1.12) & (y < 1.27))[:, None], pale * .85, c)
+        c = np.where(((np.abs(x) > X - .075) | (y > TOP - .085))[:, None], rust * (.75 + .5 * fbm(v * 12.0)[:, None]), c)
+        c = np.where(((np.abs(np.abs(x) - X + .082) < .010) & (y < TOP - .08))[:, None], pale * .70, c)
+        return c * 1.15 * (.58 + .42 * step(.40, 1.25, y))[:, None] * (.74 + .44 * fbm(v * 3.1 + 5.0))[:, None]
+    T.sheet(rows, .006, (.12, .15, .15), 'cloth', .92, paint)
+    T.tube([(-X - .07, TOP + .010, -.050), (0, TOP + .004, -.052), (X + .07, TOP + .010, -.050)], .017, (.19, .155, .125), 'wood', .8, 0, 6)
+    for s in (-1, 1):
+        T.block((s * (X - .06), TOP + .015, -.035), (.016, .030, .035), (.13, .125, .12), kind='metal', rough=.6, metal=.35)
+    return T
+
+
+@thing
+def dead_torch():
+    """An iron ring on the wall and the burnt-out torch that hangs askew in it."""
+    T = Thing('dead_torch', 'left', .0095, 1500)
+    I = (.135, .128, .125)
+    T.block((0, 1.06, -.012), (.050, .100, .014), I, kind='metal', rough=.6, metal=.35)
+    T.tube([(0, 1.08, -.02), (0, 1.09, -.10), (0, 1.07, -.15)], .014, I, 'metal', .6, .35, 6)
+    c = np.array([.0, 1.07, -.17])
+    T.tube([c + [.052 * np.cos(a), .010 * np.sin(a * 2), .052 * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 13)[:-1]], .011, I, 'metal', .6, .35, 6, True)
+    S = Shape('stick', 'wood', .85)
+    S.rc((-.17, .74, -.15), (.13, 1.33, -.19), .021, .030, tuple(np.array(OAK) * .72))
+    S.el((.15, 1.375, -.193), (.062, .085, .062), (.075, .060, .055), .02, rot=(0, 0, -27)).el((.185, 1.455, -.198), (.034, .050, .034), (.050, .040, .038), .02)
+    S.cut = worn(.012, 16, 4)
+    T.bake(S)
+    for x, y, ln in ((.105, 1.31, .15), (.165, 1.33, .10), (.205, 1.38, .13)):       # charred rag
+        T.tube([(x, y, -.225), (x + .012, y - ln * .6, -.232), (x + .004, y - ln, -.226)], [.013, .010, .003], (.20, .070, .055), 'cloth', .9, 0, 5)
+    return T
+
+
+@thing
+def shoring():
+    """Two timbers and a head piece that keep a cracked arch from coming down."""
+    T = Thing('shoring', 'left', .0135, 1600)
+    S = Shape('frame', 'wood', .8)
+    beam(S, (-.27, 0, -.62), (-.17, 1.72, -.10), .115, .100, .96, (0, 0, 1))
+    beam(S, (.22, 0, -.66), (.17, 1.72, -.10), .115, .100, 1.05, (0, 0, 1))
+    beam(S, (-.36, 1.755, -.085), (.37, 1.775, -.085), .130, .100, .88)
+    beam(S, (-.26, .60, -.50), (.23, .74, -.44), .040, .085, .92)
+    beam(S, (-.40, .030, -.70), (.36, .030, -.72), .120, .060, .80)
+    S.cut, S.paint = worn(.010, 11, 2), old_wood
+    T.bake(S)
     return T

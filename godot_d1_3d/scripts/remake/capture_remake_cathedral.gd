@@ -987,6 +987,9 @@ func _run() -> void:
 	if OS.get_environment("CAPTURE_MODE") == "lair":
 		await _capture_lair()
 		return
+	if OS.get_environment("CAPTURE_MODE") == "niches":
+		await _capture_niches()
+		return
 	if OS.get_environment("CAPTURE_MODE") == "questmaps":
 		await _capture_questmaps()
 		return
@@ -1195,6 +1198,50 @@ func _capture_lair() -> void:
 	for at: Array in [["lair_sarcophagus", Vector2i(30, 39)], ["lair_king", Vector2i(39, 48)]]:
 		await _look_at_cell(at[1])
 		_shot(at[0])
+	print("[CAPTURE] done")
+	quit(0)
+
+
+# ---- CAPTURE_MODE=niches (plan item 111) with CAPTURE_LEVELS=1,2,...: what stands in the Cathedral's wall niches, one of each kind and
+# edge, without the dark and in both looks; then one with the hero beside it. Prints how many a level has.
+func _capture_niches() -> void:
+	view.set_art_style(view.ArtStyle.INDIE)
+	await _dbg(4, 0)
+	var seen := {}
+	for level: int in LEVELS:
+		await _warp(level)
+		await _wait(1.5)
+		if not _layer_live():
+			print("[CAPTURE] FAIL: level %d has no layer" % level)
+			continue
+		var cells: Array = view.remake_dungeon_layer._cells
+		var count := {}
+		var todo := []
+		for i in cells.size():
+			var c: Dictionary = cells[i]
+			var kind: String = str(c.get("wall_thing", "")) + ("_ne" if c.get("ne", &"") == &"wall" else "_nw")
+			if c.has("wall_thing"):
+				count[kind] = int(count.get(kind, 0)) + 1
+				if not seen.has(kind):
+					seen[kind] = true
+					todo.append([kind, Vector2i(i % 112, i / 112)])
+		print("[CAPTURE] niches level=%d %s" % [level, str(count)])
+		for at: Array in todo:
+			await _look_at_cell(at[1])
+			RenderingServer.global_shader_parameter_set("remake_light_map_enabled", 0.0)      # a new look switches it on again
+			await _wait(0.3)
+			_shot("l%d_%s" % [level, at[0]])
+			view.set_art_style(view.ArtStyle.LEGACY)
+			await _wait(1.5)
+			_shot("l%d_%s_legacy" % [level, at[0]])
+			view.set_art_style(view.ArtStyle.INDIE)
+			await _wait(0.5)
+		RenderingServer.global_shader_parameter_set("remake_light_map_enabled", 1.0)
+		view.camera_look_offset = Vector2.ZERO
+		if not todo.is_empty() and OS.get_environment("CAPTURE_WALK") != "":
+			var left := await _hop_to(todo[0][1] + Vector2i(1, 1), 2.5, 25)
+			print("[CAPTURE] beside %s, %.1f cells away" % [todo[0][0], left])
+			_shot("l%d_hero_%s" % [level, todo[0][0]])
 	print("[CAPTURE] done")
 	quit(0)
 

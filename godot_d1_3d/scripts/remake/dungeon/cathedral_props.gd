@@ -21,7 +21,9 @@ const KINDS: Array[StringName] = [&"brazier", &"skull_fire", &"lever", &"skull_l
 	&"impaled_6", &"impaled_7", &"torn_1", &"torn_2", &"torn_3", &"torn_4", &"torn_5", &"torn_6", &"beheaded_body", &"torch_wall", &"torch_bracket",
 	&"sarcophagus", &"sealed_sarcophagus", &"king_tomb", &"crypt_sarcophagus", &"flame_hole", &"water_pool", &"trap_hole", &"bookcase", &"low_shelf", &"weapon_rack", &"armor_stand", &"barrel",
 	&"pod", &"urn", &"shrine", &"goat_shrine", &"cauldron", &"blood_fountain", &"pure_fountain", &"murky_fountain", &"tear_fountain", &"pedestal",
-	&"altar_boy", &"circle_star", &"circle_rings", &"lazarus_stand", &"mushroom_patch", &"crypt_lamp"]
+	&"altar_boy", &"circle_star", &"circle_rings", &"lazarus_stand", &"mushroom_patch", &"crypt_lamp",
+	&"stone_cross", &"stone_knight", &"burial_slabs", &"scaffold", &"broken_scaffold",
+	&"tapestry", &"dead_torch", &"wall_breach", &"shoring", &"crypt_rocks", &"throne_demon", &"lava_stump", &"pillar_stump", &"lava_pour"]
 # Kinds that hang on a wall: modelled on the room face of the wall on the cell's ne edge, turned for a nw one.
 const WALL_KINDS: Array[StringName] = [&"torch_wall", &"torch_bracket", &"trap_hole", &"wall_banner"]
 

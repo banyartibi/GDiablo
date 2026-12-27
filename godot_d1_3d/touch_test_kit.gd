@@ -364,6 +364,9 @@ class MockBridge extends RefCounted:
 	func set_touch_controls(_on: bool) -> void:
 		pass
 
+	func is_item_label_highlight_enabled() -> bool:
+		return true
+
 	func get_touch_target() -> Dictionary:
 		return {"kind": "none", "cell": Vector2i(-1, -1)}
 

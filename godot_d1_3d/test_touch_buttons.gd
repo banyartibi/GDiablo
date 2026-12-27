@@ -73,6 +73,9 @@ class MockBridge extends RefCounted:
 	func get_level_triggers() -> Array:
 		return []
 
+	func is_item_label_highlight_enabled() -> bool:
+		return true
+
 	func get_touch_target() -> Dictionary:
 		asked += 1
 		return {"kind": kind, "cell": Vector2i(-1, -1)}

@@ -465,6 +465,8 @@ func _initialize() -> void:
 
 	await _check_objects()
 	_test_furniture()
+	_test_wall_things()
+	_test_scaffolds()
 	await _test_async_build()
 	await _test_hell_cell_fade()
 
@@ -537,6 +539,108 @@ func _test_hell_cell_fade() -> void:
 # while still building, yields between generator calls, fires build_finished once, and a build outside
 # the tree stays synchronous with the same world. The room here is 40x40 so the builder's work is far
 # over one frame's budget and the sliced build has to yield.
+# What stands or hangs in a wall's niche (the builder's "wall_things") is a model that belongs to its wall: on the wall's edge, in the
+# middle of the arch, part of the still picture, and it turns see-through with the wall.
+func _test_wall_things() -> void:
+	var layer = RemakeDungeonLayer.new()
+	var level := _big_room_level()
+	var cells: Array = (level["cells"] as Array).duplicate()
+	var free := func(c: Vector2i, key: String) -> bool:
+		var d: Dictionary = cells[c.y * 112 + c.x]
+		return d.get(key, &"") == &"wall" and d.get("nw" if key == "ne" else "ne", &"") == &"" and not d.get("column", false)
+	var put := {}
+	for i in cells.size():
+		var c := Vector2i(i % 112, i / 112)
+		if c.x % 2 != 0 or c.y % 2 != 0 or c.x > 108 or c.y > 108:
+			continue
+		if not put.has("ne") and free.call(c, "ne") and free.call(c + Vector2i(1, 0), "ne"):
+			put["ne"] = c
+			cells[i] = RemakeCathedralTiles.CELL[108][0]
+			cells[i + 1] = RemakeCathedralTiles.CELL[108][1]
+		elif not put.has("nw") and free.call(c, "nw") and free.call(c + Vector2i(0, 1), "nw"):
+			put["nw"] = c
+			cells[i] = RemakeCathedralTiles.CELL[94][0]
+			cells[i + 112] = RemakeCathedralTiles.CELL[94][2]
+	level["cells"] = cells
+	layer.build(level, Vector2i(640, 360))
+	if put.size() != 2:
+		_fail("wall things: the test's room has no wall for them (%s)" % str(put))
+		layer.dispose()
+		return
+	for key: String in put:
+		var cell: Vector2i = put[key]
+		var things := (layer.world as Node3D).find_children("ObjectStoneCross*" if key == "ne" else "ObjectBurialSlabs*", "", true, false)
+		if things.size() != 1:
+			_fail("wall things: %d stand at the %s wall, want 1" % [things.size(), key])
+			continue
+		var n := things[0] as Node3D
+		var off := n.position - Vector3(cell.x, 0, cell.y)
+		var along := off.x if key == "ne" else off.z
+		var out := off.z if key == "ne" else off.x
+		if absf(along - 1.0) > 0.001 or out < 0.1 or out > 0.6:
+			_fail("wall things: at the %s wall it stands %s from the cell's corner" % [key, off])
+		var front := n.transform.basis * Vector3(0, 0, 1)
+		if not front.is_equal_approx(Vector3(0, 0, 1) if key == "ne" else Vector3(1, 0, 0)):
+			_fail("wall things: at the %s wall it looks to %s" % [key, front])
+		if layer.set_piece_root == null or not (layer.set_piece_root as Node3D).is_ancestor_of(n):
+			_fail("wall things: no part of the set pieces, the still picture of weak phones leaves it out")
+		var mask := PackedByteArray()
+		mask.resize(GRID * GRID)
+		mask[cell.y * GRID + cell.x] = 1
+		var lg := PackedByteArray()
+		lg.resize(GRID * GRID)
+		var meshes := n.find_children("*", "MeshInstance3D", true, false)
+		for on: bool in [true, false]:
+			for i in 4:
+				layer._update_fade(0.1, mask if on else PackedByteArray())
+			for mi: MeshInstance3D in meshes:
+				var m := mi.material_override as ShaderMaterial
+				var f: Variant = mi.get_instance_shader_parameter("fade")
+				if on and (m == null or m.shader.code.find("blend_mix") < 0 or f == null or float(f) < 0.999 or not is_equal_approx(m.get_shader_parameter("fade_alpha"), RemakeDungeonLayer.FADE_ALPHA)):
+					_fail("wall things: at the %s wall it stays solid when its wall turns see-through" % key)
+				elif not on and (m != RemakeObjectStore.material() or float(f) > 0.001):
+					_fail("wall things: at the %s wall it does not come back with its wall" % key)
+	layer.dispose()
+	if not _failed:
+		print("  PASS: what stands in a niche belongs to its wall")
+
+# Plan item 112: a scaffold of the Catacombs stands before four wall cells, over the three cells its feet block, a step from the wall.
+func _test_scaffolds() -> void:
+	var layer = RemakeDungeonLayer.new()
+	var level := _big_room_level()
+	var cells: Array = (level["cells"] as Array).duplicate()
+	var put := {}
+	for i in range(0, cells.size() - 4 * 112):
+		for key in ["ne", "nw"]:
+			var step := 1 if key == "ne" else 112
+			if not put.has(key) and i % 112 < 108 and range(4).all(func(k): return cells[i + k * step].get(key, &"") == &"wall" and cells[i + k * step].get("nw" if key == "ne" else "ne", &"") == &""):
+				put[key] = Vector2i(i % 112, i / 112)
+				cells[i + step] = cells[i + step].duplicate()
+				cells[i + step]["wall_thing"] = &"scaffold" if key == "ne" else &"broken_scaffold"
+	level["cells"] = cells
+	layer.build(level, Vector2i(640, 360))
+	if put.size() != 2:
+		_fail("scaffolds: the test's room has no wall for them (%s)" % str(put))
+	for key: String in put:
+		var things := (layer.world as Node3D).find_children("ObjectScaffold*" if key == "ne" else "ObjectBrokenScaffold*", "", true, false)
+		if things.size() != 1:
+			_fail("scaffolds: %d at the %s wall, want 1" % [things.size(), key])
+			continue
+		var n := things[0] as Node3D
+		var box := AABB()
+		for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = n.transform * mi.transform * mi.mesh.get_aabb()
+			box = b if box.size == Vector3.ZERO else box.merge(b)
+		var from := box.position - Vector3(put[key].x, 0, put[key].y)
+		var to := from + box.size
+		var along := Vector2(from.x, to.x) if key == "ne" else Vector2(from.z, to.z)
+		var out := Vector2(from.z, to.z) if key == "ne" else Vector2(from.x, to.x)
+		if along.x < 0.9 or along.y > 4.1 or out.x < 0.45 or out.y > 2.15 or to.y < 1.3 or to.y > 1.8:
+			_fail("scaffolds: at the %s wall it reaches %s along the wall, %s from it, %.2f high" % [key, along, out, to.y])
+	layer.dispose()
+	if not _failed:
+		print("  PASS: a scaffold stands before its wall")
+
 # What stands in a level's own pieces (the builder's "furniture") becomes a model in the middle of its cell.
 func _test_furniture() -> void:
 	var layer = RemakeDungeonLayer.new()   # outside the tree: straight through

@@ -68,6 +68,9 @@ class MockBridge extends RefCounted:
 	func has_hover_item() -> bool:
 		return false
 
+	func is_item_label_highlight_enabled() -> bool:
+		return true
+
 	func get_touch_target() -> Dictionary:
 		asked += 1
 		return {"kind": kind, "cell": Vector2i(-1, -1)}

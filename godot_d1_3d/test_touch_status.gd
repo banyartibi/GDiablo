@@ -32,6 +32,7 @@ class MockBridge extends RefCounted:
 	var way := Vector2i(-1, -1)
 	var says := {}             # the engine's words for what is chosen
 	var level := 13
+	var names := true         # the engine's switch "Show Item Labels"
 	var asked := 0
 	var mana := 50
 	var seq := 0
@@ -75,9 +76,25 @@ class MockBridge extends RefCounted:
 	func get_player_continuous_pos() -> Dictionary:
 		return {"tile_x": HERO.x, "tile_y": HERO.y}
 
+	func is_item_label_highlight_enabled() -> bool:
+		return names
+
 	func get_touch_target() -> Dictionary:
 		asked += 1
 		return {"kind": kind, "cell": way}
+
+	func get_settings_categories() -> Array:
+		return [{"id": 3, "name": "Gameplay"}]
+
+	func get_settings_entries(_category: int) -> Array:
+		return [{"id": 9, "key": "Show Item Labels", "name": "Show Item Labels", "type": 0, "bool_val": names}]
+
+	func set_setting_bool(category: int, id: int, on: bool) -> void:
+		calls.append(["set", category, id, on])
+		names = on
+
+	func save_settings() -> void:
+		calls.append(["save"])
 
 	func has_hover_item() -> bool:
 		return not says.is_empty()
@@ -214,6 +231,7 @@ func _initialize() -> void:
 	test_potions()
 	test_portal()
 	test_corner()
+	test_names()
 	test_enemy()
 	test_experience()
 	test_level()
@@ -289,6 +307,23 @@ func test_corner() -> void:
 	_check(not touch.hero.marked, "no mark without points")
 	hud.model.xp_changed.emit(6, 100, 200, 5)
 	_check(touch.hero.marked, "a mark while points can be given")
+
+
+# Beside the portal: the names of the things on the floor on and off, the same switch as in the options.
+func test_names() -> void:
+	bridge.take()
+	_check(touch.names.visible and touch.names.glyph == "tag", "the names are on")
+	_tap(touch.names.at)
+	_check(bridge.take() == [["set", 3, 9, false], ["save"]], "a tap switches them off, and that is kept")
+	touch.tick()
+	_check(touch.names.glyph == "tag_off", "the button shows it")
+	_tap(touch.names.at)
+	_check(bridge.take() == [["set", 3, 9, true], ["save"]], "the next one on again")
+	bridge.names = false
+	touch.tick()
+	_check(touch.names.glyph == "tag_off", "switched in the options, the button follows")
+	bridge.names = true
+	touch.tick()
 
 
 func test_enemy() -> void:

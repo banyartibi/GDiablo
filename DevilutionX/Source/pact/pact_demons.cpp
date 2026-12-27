@@ -282,7 +282,8 @@ bool IsDemonFor(const Player &player, _monster_id type)
 	if (MonstersData[type].monsterClass == MonsterClass::Demon)
 		return true;
 	return player._pClass == HeroClass::Warlock
-	    && IsAnyOf(type, MT_RFALLSP, MT_DFALLSP, MT_YFALLSP, MT_BFALLSP, MT_RFALLSD, MT_DFALLSD, MT_YFALLSD, MT_BFALLSD, MT_BIGFALL, MT_NECRMORB, MT_FIREBAT);
+	    && IsAnyOf(type, MT_RFALLSP, MT_DFALLSP, MT_YFALLSP, MT_BFALLSP, MT_RFALLSD, MT_DFALLSD, MT_YFALLSD, MT_BFALLSD, MT_BIGFALL,
+	        MT_HORNED, MT_MUDRUN, MT_FROSTC, MT_OBLORD, MT_NECRMORB, MT_FIREBAT);
 }
 
 bool IsDemonFor(const Player &player, const Monster &monster)

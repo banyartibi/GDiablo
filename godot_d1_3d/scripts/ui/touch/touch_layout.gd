@@ -8,7 +8,8 @@ const RING := 2.0          # life and mana round the stick
 const MAIN_R := 7.5
 const SKILL_R := 4.5
 const POTION_R := 3.75
-const PORTAL_R := 3.5
+const PORTAL_R := 3.5      # and the switch of the things' names beside it
+const ENEMY_HALF := 18.5   # the enemy's bar at the top (touch_status.gd) with a margin
 const CORNER_R := 3.25
 const MAP := Vector2(23.0, 17.0)
 const EDGE := 2.5          # to the edge of the usable screen
@@ -105,6 +106,10 @@ static func make(screen: Vector2, px_mm: float, safe: Rect2) -> Dictionary:
 
 	l["map"] = Rect2(top_right + Vector2(-MAP.x - EDGE, EDGE) * mm, MAP * mm)
 	circle.call("portal", l["map"].position + Vector2(-PORTAL_R - GAP * 1.5, PORTAL_R) * mm, PORTAL_R)
+	var beside := Vector2(-PORTAL_R * 2.0 - GAP * 1.5, 0) * mm                       # left of the portal, or under it where
+	if l["portal"]["at"].x + beside.x - PORTAL_R * mm < screen.x / 2.0 + ENEMY_HALF * mm:       # the enemy's bar would be in the way
+		beside = Vector2(0, PORTAL_R * 2.0 + GAP * 1.5) * mm
+	circle.call("names", l["portal"]["at"] + beside, PORTAL_R)
 	x = room.position.x + (CORNER_R + EDGE) * mm
 	for button in ["menu", "bag", "hero"]:
 		circle.call(button, Vector2(x, room.position.y + (CORNER_R + EDGE) * mm), CORNER_R)

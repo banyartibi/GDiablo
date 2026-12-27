@@ -154,6 +154,7 @@ func _play() -> void:
 	await _pick_up()
 	await _drink()
 	await _cast()
+	await _name_tag()
 	await _map()
 	await _kill()
 	await _stairs(start)
@@ -230,6 +231,14 @@ func _cast() -> void:
 	_finger(1, at + Vector2(-6.0, -3.0) * touch.layout["mm"], false)
 	_check(await _until(func(): return bridge.get_player_mana() < mana, 2.0), "let go: the bolt flies, mana %d, then %d" % [mana, bridge.get_player_mana()])
 	_check(not touch.aim_mark.visible, "the mark is gone")
+
+
+# Plan item 110: the tag beside the portal turns the engine's own switch, the one in the options.
+func _name_tag() -> void:
+	var on: bool = bridge.is_item_label_highlight_enabled()
+	for want in [not on, on]:
+		await _tap(touch.names.at)
+		_check(await _until(func(): return bridge.is_item_label_highlight_enabled() == want, 2.0), "a tap on the tag: the names of the things on the floor are %s" % ("on" if want else "off"))
 
 
 func _map() -> void:

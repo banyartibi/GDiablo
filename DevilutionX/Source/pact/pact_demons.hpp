@@ -37,7 +37,7 @@ bool IsOwnDemon(const Monster &monster);
 /** What fights for him, his own demon or a bound one: led by MinionAi(), its blows give him life, it and he do not hurt each other. */
 bool IsPactMinion(const Monster &monster);
 
-/** The Fallen, the Necromorb and the Firebat are animals, but to a Warlock they are demons as well. */
+/** The Fallen, the Horned Demon and its kin, the Necromorb and the Firebat are animals, but to a Warlock they are demons as well. */
 bool IsDemonFor(const Player &player, _monster_id type);
 bool IsDemonFor(const Player &player, const Monster &monster);
 

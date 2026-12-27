@@ -8,6 +8,10 @@ shader_type spatial;
 #include "res://shaders/remake/remake_figure_grain.gdshaderinc"
 
 uniform float glow_energy = 2.0;
+#ifdef REMAKE_OBJECT_FADE          // what belongs to a wall that turns see-through (object_store.gd fading_material())
+uniform float fade_alpha = 0.62;
+instance uniform float fade = 0.0;
+#endif
 
 varying vec3 rp;
 varying vec3 world_pos;
@@ -48,4 +52,7 @@ void fragment() {
 	METALLIC = metal;
 	SPECULAR = 0.4 * light;
 	EMISSION = c * mt.z * glow_energy * light;
+#ifdef REMAKE_OBJECT_FADE
+	ALPHA = mix(1.0, fade_alpha, clamp(fade, 0.0, 1.0));
+#endif
 }

@@ -19,7 +19,9 @@ const CROWDED := [&"barrel", &"pod", &"urn"]
 const REACH := {&"sarcophagus": 1.5, &"sealed_sarcophagus": 1.5, &"king_tomb": 2.5, &"crypt_sarcophagus": 1.6, &"blood_fountain": 1.6, &"pure_fountain": 2.1, &"murky_fountain": 2.0, &"tear_fountain": 1.2,
 	&"goat_shrine": 1.2, &"circle_star": 1.7, &"circle_rings": 1.7, &"altar_boy": 1.5, &"weapon_rack": 1.4, &"angel_statue": 1.5, &"beheaded_body": 1.1,
 	&"crucifix": 1.2, &"mushroom_patch": 1.4, &"burning_cross": 1.0, &"shrine": 1.1, &"cauldron": 1.0, &"pod": 1.4, &"barrel": 1.2, &"urn": 1.2, &"bookcase": 1.0,
-	&"impaled_6": 1.2, &"impaled_7": 1.0, &"impaled_3": 1.0, &"torn_4": 1.2, &"torn_2": 1.0, &"lazarus_stand": 0.9, &"low_shelf": 1.0}
+	&"impaled_6": 1.2, &"impaled_7": 1.0, &"impaled_3": 1.0, &"torn_4": 1.2, &"torn_2": 1.0, &"lazarus_stand": 0.9, &"low_shelf": 1.0,
+	&"scaffold": 1.4, &"broken_scaffold": 1.4, &"throne_demon": 0.95, &"shoring": 0.85, &"lava_stump": 0.8, &"pillar_stump": 0.85, &"lava_pour": 0.9}
+const IN_WALLS: Array[StringName] = [&"stone_cross", &"stone_knight", &"burial_slabs"]     # plan item 111
 
 var _failed := false
 
@@ -104,6 +106,24 @@ func _test_frames_decide() -> void:
 		_fail("the story books come in three colours")
 	if Objects.look_of({"type": 9999}) != {} or Objects.look_of({}) != {}:
 		_fail("an unknown type has no look")
+
+
+# Plan item 111: what stands in the Cathedral's niches and hangs in its walls: under the arch (1.96 high), a slab flat on the stone.
+func _test_in_walls() -> void:
+	for kind in IN_WALLS:
+		if not kind in Props.KINDS or not Store.has(kind):
+			_fail("%s is no object of this look" % kind)
+			continue
+		var n := Props.build(kind, 7)
+		var parts: Array[MeshInstance3D] = []
+		_meshes(n, parts)
+		var box := parts[0].transform * parts[0].mesh.get_aabb()
+		for mi in parts:
+			box = box.merge(mi.transform * mi.mesh.get_aabb())
+		var flat := kind == &"burial_slabs"
+		if box.end.y < 1.2 or box.end.y > 1.75 or box.position.z < (-0.1 if flat else -0.45) or box.end.z > (0.15 if flat else 0.45):
+			_fail("%s reaches %s, it stands or hangs under an arch" % [kind, box])
+		n.free()
 
 
 func _test_models() -> void:
@@ -249,6 +269,7 @@ func _initialize() -> void:
 	_test_every_type()
 	_test_frames_decide()
 	_test_models()
+	_test_in_walls()
 	_test_states()
 	_test_fires()
 	_test_places()

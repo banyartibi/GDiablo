@@ -268,7 +268,7 @@ func _build_content(level: Dictionary, tree: SceneTree) -> void:
 	Kit.set_theme(theme, look)
 	var prof := {}   # D1DE_PERF=1 (item 82): phase -> usec of main-thread work; "frames" = slices yielded
 	var pt := Time.get_ticks_usec()
-	var st := Builder.build_state(_cells, solidity, int(level.get("seed", 0)), level.get("tall_cells", {}), Kit.Blood.lay(level.get("pieces", PackedInt32Array())))
+	var st := Builder.build_state(_cells, solidity, int(level.get("seed", 0)), level.get("tall_cells", {}), Kit.Blood.lay(level.get("pieces", PackedInt32Array()), theme))
 	_pending_root = st["root"]
 	pt = _phase(prof, "state", pt)
 	var slices := 0
@@ -311,6 +311,7 @@ func _build_content(level: Dictionary, tree: SceneTree) -> void:
 	pt = _phase(prof, "objects", pt)
 	_blocked = level.get("blocked", PackedByteArray())
 	_place_furniture(built["furniture"])
+	_place_wall_things(built["wall_things"])
 	_dress_set_pieces(level.get("set_pieces", []), int(level.get("seed", 0)))
 	pt = _phase(prof, "set_pieces", pt)
 	add_engine_lights(level.get("lights", []))
@@ -573,7 +574,8 @@ func _leave_still(cell: Vector2i, f: float) -> void:
 	if still == null:
 		return
 	if walls.has(cell):
-		still.fade(walls[cell][0], f)
+		for g: Node3D in walls[cell]:
+			still.fade(g, f)
 		return
 	var at := cell / Builder.CHUNK
 	var others := _fade_now.keys().any(func(c: Vector2i) -> bool: return c != cell and c / Builder.CHUNK == at)
@@ -770,11 +772,35 @@ func _place_furniture(furniture: Dictionary) -> void:
 		return
 	_make_set_piece_root()
 	for cell: Vector2i in furniture:
-		var node := Props.build(furniture[cell], hash(cell))
+		var node := Props.build(furniture[cell][0], hash(cell))
 		if node == null:
 			continue
-		node.position = Vector3(cell.x + 0.5, 0.0, cell.y + 0.5)
+		var at: Vector2 = furniture[cell][1]
+		node.position = Vector3(cell.x + at.x, 0.0, cell.y + at.y)
 		set_piece_root.add_child(node, true)
+
+# What stands in a wall's niche or hangs on it (cathedral_tiles.gd "wall_thing"): in the middle of the arch, which is where the wall's
+# first cell ends. It belongs to that cell's wall and turns see-through with it.
+# From there, along the wall and out of it: a slab on the arch's stone, a scaffold on the floor a step before the wall (over the cells it
+# blocks, piece_structure.gd THINGS), all others a little before the niche.
+const WALL_THING_AT := {&"burial_slabs": Vector2(0.0, 0.18), &"scaffold": Vector2(0.6, 1.3), &"broken_scaffold": Vector2(0.6, 1.3),
+	&"tapestry": Vector2(0.0, 0.34), &"dead_torch": Vector2(0.0, 0.24), &"wall_breach": Vector2(0.0, 0.215), &"shoring": Vector2(0.0, 0.36), &"throne_demon": Vector2(0.0, 0.92)}
+func _place_wall_things(things: Dictionary) -> void:
+	if things.is_empty():
+		return
+	_make_set_piece_root()
+	for cell: Vector2i in things:
+		var kind: StringName = things[cell][0]
+		var node := Props.build(kind, hash(cell))
+		if node == null:
+			continue
+		var at: Vector2 = WALL_THING_AT.get(kind, Vector2(0.0, 0.40))
+		var ne: bool = things[cell][1] == &"ne"
+		node.position = Vector3(cell.x, 0.0, cell.y) + (Vector3(1.0 + at.x, 0.0, at.y) if ne else Vector3(at.y, 0.0, 1.0 + at.x))
+		node.rotation.y = 0.0 if ne else PI * 0.5
+		set_piece_root.add_child(node, true)
+		if walls.has(cell):
+			(walls[cell] as Array).append_array(node.find_children("*", "MeshInstance3D", true, false))
 
 func _make_set_piece_root() -> void:
 	if set_piece_root == null:
@@ -1094,12 +1120,12 @@ func _update_fade(delta: float, trans_mask: PackedByteArray) -> void:
 		if (before <= 0.0) != (f <= 0.0) or (before >= 1.0) != (f >= 1.0):
 			_leave_still(cell, f)
 		if walls.has(cell):
-			var mi := (walls[cell] as Array)[0] as MeshInstance3D
-			if before <= 0.0 and f > 0.0:
-				_set_fading(mi, true)
-			mi.set_instance_shader_parameter("fade", f)
-			if f <= 0.0:
-				_set_fading(mi, false)
+			for mi: MeshInstance3D in walls[cell]:
+				if before <= 0.0 and f > 0.0:
+					_set_fading(mi, true)
+				mi.set_instance_shader_parameter("fade", f)
+				if f <= 0.0:
+					_set_fading(mi, false)
 		elif _cell_fade_bytes.size() == GRID * GRID:
 			var b := int(round(f * 255.0))
 			if _cell_fade_bytes[cell.y * GRID + cell.x] != b:
@@ -1133,6 +1159,9 @@ func _is_column_cell(cell: Vector2i) -> bool:
 	return bool(c.get("column", false))
 
 static func _set_fading(mi: MeshInstance3D, on: bool) -> void:
+	if mi.material_override != null:                  # a model in the wall's niche
+		mi.material_override = ObjectStore.fading_material(FADE_ALPHA) if on else ObjectStore.material()
+		return
 	for s in mi.mesh.get_surface_count():
 		var m := mi.mesh.surface_get_material(s) as ShaderMaterial
 		if m == null or m.shader != Kit.SH_STONE:

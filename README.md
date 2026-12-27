@@ -91,6 +91,7 @@ the keyboard.
 | Big button, bottom right | what its picture shows: attack, talk, open, pick up, take the stairs (where they lead stands at the top); hold it to go on attacking |
 | Four skills round it | tap: cast at the nearest enemy; drag: aim; hold: choose another spell |
 | Potions, portal | drink; Town Portal |
+| The tag beside the portal | the names of the things on the floor on and off |
 | Top left | menu, bag, character |
 | Bag, stash, shops | tap an item, its buttons do the rest |
 | Small map | tap: the big map |

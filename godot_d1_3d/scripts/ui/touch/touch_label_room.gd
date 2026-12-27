@@ -3,7 +3,7 @@ extends RefCounted
 ## Where the names of the things on the floor may stand on a phone (plan item 88): beside the touch controls and whole on
 ## the glass. The game view (native_25d_view.gd) asks once a frame for every name; all in px of the screen.
 
-const CIRCLES := ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana", "portal", "menu", "bag", "hero"]
+const CIRCLES := ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana", "portal", "names", "menu", "bag", "hero"]
 const GAP_MM := 0.5          # between a name and a control
 const EDGE_MM := 1.0
 const NUMBERS_MM := 2.6      # life and mana in numbers over the stick's ring (touch_stick.gd)

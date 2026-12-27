@@ -10,7 +10,7 @@ const SCAVENGER := 16
 const LAIR := "lair.json"
 ## One of every way to fight: monster type -> its name in the report.
 const FAMILIES := {
-	4: "Fallen One", 29: "Hidden", 34: "Flesh Clan", 42: "Flesh Clan archer", 41: "Familiar", 52: "Overlord", 60: "Magma Demon",
+	4: "Fallen One", 29: "Hidden", 34: "Flesh Clan", 42: "Flesh Clan archer", 41: "Familiar", 52: "Overlord", 60: "Magma Demon", 64: "Horned Demon",
 	76: "Red Storm", 81: "Winged-Demon", 85: "Slayer", 89: "Cave Viper", 93: "Black Knight", 101: "Succubus", 105: "Counselor",
 	106: "Magistrate", 107: "Cabalist", 108: "Advocate", 80: "Devil Kin Brute", 117: "Hork Spawn", 119: "Necromorb",
 	127: "Firebat", 130: "Crypt Demon", 131: "Hellbat"}
@@ -66,9 +66,9 @@ func _rules() -> void:
 	_check(now.call("warlock/bind_refused") == [1, 1, 1, 1, 1], "never one with a name, one that talks, one in stone, one he cannot see, one that is already his %s" % [now.call("warlock/bind_refused")])
 	# life lost: by his demon under his own Fireball, by him under its arrow and its claws; by a Zombie under its arrow
 	_check(now.call("warlock/harmless") == [0, 0, 0, 1, 0], "he and what he has bound do not hurt each other, nor does his Stone Curse take it %s" % [now.call("warlock/harmless")])
-	# the same sixty blows with triple damage to demons, in percent of those without: Fallen One, Devil Kin Brute, Necromorb, Firebat, Flesh Clan, Scavenger
-	_check(now.call("warlock/triple") == [300, 300, 300, 300, 300, 100], "to a Warlock the Fallen, the Necromorb and the Firebat are demons too %s" % [now.call("warlock/triple")])
-	_check(now.call("warrior/triple") == [100, 100, 100, 100, 300, 100], "to a Warrior they are animals %s" % [now.call("warrior/triple")])
+	# the same sixty blows with triple damage to demons, in percent of those without: Fallen One, Devil Kin Brute, Necromorb, Firebat, Horned Demon, Flesh Clan, Scavenger
+	_check(now.call("warlock/triple") == [300, 300, 300, 300, 300, 300, 100], "to a Warlock the Fallen, the Necromorb, the Firebat and the Horned Demon are demons too %s" % [now.call("warlock/triple")])
+	_check(now.call("warrior/triple") == [100, 100, 100, 100, 100, 300, 100], "to a Warrior they are animals %s" % [now.call("warrior/triple")])
 	_check(now.call("warlock/demon_armour") == [1, 1, 0], "armour against demons helps against them (Fallen One, Flesh Clan, Scavenger) %s" % [now.call("warlock/demon_armour")])
 	_check(now.call("warrior/demon_armour") == [0, 1, 0], "a Warrior's does not %s" % [now.call("warrior/demon_armour")])
 	var least := []

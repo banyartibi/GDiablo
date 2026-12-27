@@ -215,6 +215,17 @@ func _blocks_passage(root: Node3D, nw: bool, w: float, h: float) -> bool:
 			return true
 	return false
 
+# True when something stands in the middle of the edge at this height: a ray through the wall meets a triangle.
+func _stops_ray(root: Node3D, nw: bool, height: float) -> bool:
+	var from := Vector3(-2.0, height, 0.503) if nw else Vector3(0.503, height, -2.0)
+	var dir := Vector3.RIGHT if nw else Vector3.BACK
+	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var f := mi.mesh.get_faces()
+		for i in range(0, f.size(), 3):
+			if Geometry3D.ray_intersects_triangle(from, dir, f[i], f[i + 1], f[i + 2]) != null:
+				return true
+	return false
+
 func _test_kit_determinism(kit: GDScript) -> void:
 	var was_failed := _failed
 	_failed = false
@@ -285,7 +296,10 @@ func _test_door_clearance(kit: GDScript) -> void:
 			var nw: bool = edge == kit.Edge.NW
 			var frame: Node3D = kit.build_door_frame(edge, 7)
 			# the opening between the jambs is clear up to `clear`
-			if _blocks_passage(frame, nw, float(kit.DOOR_A1 - kit.DOOR_A0) - 0.04, clear):
+			# the Cathedral's opening is round at the top (owner 2026-12-27): room for the head in its middle, for the shoulders all over
+			var round_top: bool = theme == kit.THEME_CATHEDRAL
+			if _blocks_passage(frame, nw, 0.36 if round_top else float(kit.DOOR_A1 - kit.DOOR_A0) - 0.04, clear - (0.03 if round_top else 0.0)) \
+					or (round_top and _blocks_passage(frame, nw, float(kit.DOOR_A1 - kit.DOOR_A0) - 0.04, 1.75)):
 				_fail("%s door frame (edge %d) blocks the opening below %.2f" % [theme, edge, clear])
 			var fb := _kit_aabb_free(frame)
 			if fb.end.y > float(kit.WALL_HEIGHT) + 0.001:
@@ -296,6 +310,49 @@ func _test_door_clearance(kit: GDScript) -> void:
 	kit.set_theme(kit.THEME_CATHEDRAL)
 	if not _failed:
 		print("  PASS: door openings clear the tallest hero + %.2f in every theme; leaves fit, frames under the wall top" % HEADROOM)
+	_failed = _failed or was_failed
+
+# Owner 2026-12-27 ("don't the Cathedral's doors stray too far from Legacy?"): there a door is a round-headed plank door of reddish wood in an
+# arch of the arcade. Every other theme keeps the square one.
+func _test_church_door(kit: GDScript) -> void:
+	var was_failed := _failed
+	_failed = false
+	var rise := func(leaf: Node3D) -> float:   # how much higher the leaf is in its middle than at its sides
+		var side := 0.0
+		var mid := 0.0
+		var b := _kit_aabb(leaf)
+		for mi: MeshInstance3D in leaf.find_children("*", "MeshInstance3D", true, false):
+			var xf := (mi.get_parent() as Node3D).transform * mi.transform
+			for s in mi.mesh.get_surface_count():
+				for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+					var w := xf * v
+					var a := (w.x - b.position.x) / b.size.x
+					if a < 0.04 or a > 0.96:
+						side = maxf(side, w.y)
+					elif absf(a - 0.5) < 0.12:
+						mid = maxf(mid, w.y)
+		return mid - side
+	for theme in [kit.THEME_CATHEDRAL, kit.THEME_CATACOMBS, kit.THEME_CRYPT]:
+		kit.set_theme(theme)
+		var leaf: Node3D = kit.build_door_leaf(kit.Edge.NE, 7)
+		var up: float = rise.call(leaf)
+		if (theme == kit.THEME_CATHEDRAL) != (up > 0.25):
+			_fail("%s: a door leaf rises %.2f to its middle" % [theme, up])
+		leaf.free()
+	kit.set_theme(kit.THEME_CATHEDRAL)
+	for edge in [kit.Edge.NW, kit.Edge.NE]:
+		var bay: Node3D = kit.build_wall(edge, 7, false, &"door_bay")
+		var frame: Node3D = kit.build_door_frame(edge, 7)
+		var b := _kit_aabb(bay)
+		var f := _kit_aabb(frame)
+		if absf(b.end.y - f.end.y) > 0.01 or absf(b.size.x - f.size.x) > 0.03 or absf(b.size.z - f.size.z) > 0.03:
+			_fail("the wall beside a door (edge %d) is no twin of its frame: %s, %s" % [edge, b, f])
+		if not _stops_ray(bay, edge == kit.Edge.NW, 1.2) or _stops_ray(frame, edge == kit.Edge.NW, 1.2):
+			_fail("edge %d: the arch beside a door is open, or the doorway is walled up" % edge)
+		bay.free()
+		frame.free()
+	if not _failed:
+		print("  PASS: the Cathedral's doors are round-headed, with a blind arch beside them")
 	_failed = _failed or was_failed
 
 func _test_kit() -> void:
@@ -310,10 +367,12 @@ func _test_kit() -> void:
 	_test_kit_determinism(kit)
 	_test_door(kit)
 	_test_door_clearance(kit)
+	_test_church_door(kit)
 	_test_hell_scale(kit)
 	_test_hell_tusks(kit)
 	_test_arcade(kit)
 	_test_open_arches(kit)
+	_test_apse(kit)
 	_test_corner_post(kit)
 	_test_hell_bone_frame(kit)
 	_test_caves_slope(kit)
@@ -453,6 +512,48 @@ func _test_arcade(kit: GDScript) -> void:
 			_fail("a Cathedral piece left the dressed-stone UV on")
 	if not _failed:
 		print("  PASS: Cathedral arcade (recess between piers, both halves, both edges)")
+	_failed = _failed or was_failed
+
+# Plan item 111: the deep niche of the original, a vaulted hollow behind the arch with a floor of its own: a cross or a knight stands in it.
+func _test_apse(kit: GDScript) -> void:
+	var was_failed := _failed
+	_failed = false
+	var t: float = kit.WALL_THICKNESS
+	for edge in [kit.Edge.NW, kit.Edge.NE]:
+		var nw: bool = edge == kit.Edge.NW
+		for half in [&"apse_a", &"apse_b"]:
+			var w: Node3D = kit.build_wall(edge, 7, false, half)
+			var v := _vertices(w)
+			for p in v:                            # behind the wall's edge the niche only, and nothing over the wall or beside the cell
+				var along := p.z if nw else p.x
+				var out := p.x if nw else p.z
+				if out < -0.3 or out > 0.5 or along < -0.05 or along > 1.05 or p.y < -0.05 or p.y > float(kit.WALL_HEIGHT) + 0.05 or (out < -0.05 and p.y > 1.97):
+					_fail("%s: a corner of it at %s" % [half, p])
+					break
+			var to_mid := func(a: float) -> float: return a if half == &"apse_a" else 1.0 - a
+			var last := t
+			for a: float in [0.3, 0.6, 0.98]:      # deeper towards the middle
+				var d := _face_depth(v, nw, to_mid.call(a), 0.8)
+				if d > last - 0.05:
+					_fail("%s: at %.2f the niche is at %.3f, want it deeper than %.3f" % [half, a, d, last])
+				last = d
+			if last > -0.2 or last < -0.3:
+				_fail("%s: the niche's back is at %.3f, want about -0.23" % [half, last])
+			var high := _face_depth(v, nw, to_mid.call(0.98), 1.8)
+			if high < last + 0.1 or high > t:
+				_fail("%s: the vault comes forward to %.3f under its crown, the back is at %.3f" % [half, high, last])
+			for at in [[0.07, 0.8], [0.2, 2.1], [0.95, 2.2]]:
+				var d := _face_depth(v, nw, to_mid.call(at[0]), at[1])
+				if d < t - 0.001:
+					_fail("%s: the pier or the wall over the arch at %s stands at %.3f, want the face %.2f" % [half, at, d, t])
+			var ground := INF
+			for p in v:                            # the niche's floor, as far back as it goes
+				ground = minf(ground, p.x if nw else p.z) if p.y < 0.03 else ground
+			if ground > -0.2:
+				_fail("%s: its floor ends at %.3f, the niche goes back to %.3f" % [half, ground, last])
+			w.free()
+	if not _failed:
+		print("  PASS: Cathedral niche (deep, vaulted, with a floor, both halves, both edges)")
 	_failed = _failed or was_failed
 
 # 2026-12-23, after the original (owner: "a rácsos boltívek helyett alacsonyabb fal van"): the Cathedral's archways and its

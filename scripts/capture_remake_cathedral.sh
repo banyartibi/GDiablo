@@ -22,6 +22,8 @@ set -uo pipefail
 #       is restored byte for byte, and only the new clone slots are kept.
 #   CAPTURE_MODE=clone_verify ./scripts/capture_remake_cathedral.sh           # list names, load every clone, print level
 #
+#   CAPTURE_MODE=niches CAPTURE_LEVELS=1,5 ./scripts/capture_remake_cathedral.sh   # what stands at the walls (plan items 111, 112, 114)
+#
 # Output: scratch/remake_cathedral/capture/ (local only: the 2D NPCs in the shots are the game's art, Rule #12).
 # It plays a REAL save; every *.hsv and diablo.ini is backed up first and restored and verified on exit.
 

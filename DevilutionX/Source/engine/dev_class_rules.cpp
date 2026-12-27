@@ -928,7 +928,7 @@ void DemonsToHim(Json &json)
 		player.position.tile = { 5, 6 };
 		player._pIMinDam = player._pIMaxDam = 200;
 		Numbers triple;
-		for (const _monster_id type : { MT_RFALLSP, MT_BIGFALL, MT_NECRMORB, MT_FIREBAT, MT_NGOATMC, MT_NSCAV }) {
+		for (const _monster_id type : { MT_RFALLSP, MT_BIGFALL, MT_NECRMORB, MT_FIREBAT, MT_HORNED, MT_NGOATMC, MT_NSCAV }) {
 			std::array<int64_t, 2> damage {};
 			for (const bool on : { false, true }) {
 				player._pIFlags = on ? ItemSpecialEffect::TripleDemonDamage : ItemSpecialEffect::None;

@@ -212,6 +212,16 @@ sprites' depth view (`remake_depth_view(CAMERA_VISIBLE_LAYERS)`, `remake_view.gd
 distances are read there; at or below `REMAKE_LIGHT_DARK` (`remake_lightmap.gdshaderinc`) it writes the pattern's mean colour. A normal map is
 paid twice, SSAO's normal pass runs the whole fragment code. Never compare the light with a number of its own. Test: `test_remake_view_cost`.
 
+- **At a wall** (items 111 and 112): a cell's `wall_thing` names the model that stands in its niche or before it. The Cathedral has it in
+  `cathedral_tiles.gd` (with `apse` for the deep niche), the Catacombs in `piece_structure.gd` `THINGS`, the table of pieces that are solid
+  because of what stands on them. `remake_dungeon_layer.gd` `_place_wall_things()` puts it there (`WALL_THING_AT`), and it fades with its wall.
+  Pictures: `CAPTURE_MODE=niches CAPTURE_LEVELS=1,5 ./scripts/capture_remake_cathedral.sh`.
+- **What a piece carries on its wall or floor** (item 114): `piece_dressing.gd` `dress()` adds it to the cells by piece number: `RUBBLE` (1 to 10, built
+  into the floor's mesh by `cathedral_kit.gd` `build_rubble()`), `WALLS` (a `wall_thing`, or the wall variant `collapsed`). Blood and damp are not in
+  that table: `cathedral_blood.gd` `lay()` writes them into one map (red, green: blood; blue: damp) that the floor's shader reads. Test: `test_remake_piece_dressing`.
+- **The Cathedral's doors** (item 115): `build_door_frame()` / `build_door_leaf()` make the round-headed ones for this theme only; the cell beside a door gets
+  the wall variant `door_bay` (`cathedral_level_builder.gd` `arcade_half()`), the blind twin of its arch.
+
 Tests: `test_indie_objects`, `test_remake_cathedral_props`, `test_remake_cathedral_set_pieces`, `test_remake_dungeon_layer`.
 
 ### 3.6 The Warlock (`DevilutionX/Source/pact/`, plan item 105, 2026-12-26)
@@ -606,6 +616,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   * `touch_stick.gd` feeds the engine's own gamepad play (`joypad_forwarder.gd`), so the hero walks and finds targets as with a pad.
   * `touch_main.gd` asks `get_touch_target()` what a press would do now and shows that; `touch_main(pressed)` does it and goes on while held.
   * `touch_way.gd`: while that button shows the stairs, where they lead, at the top in the middle: the engine's own words, or the same made from the level's triggers while a monster's name has the engine's line. (On the PC `hud_root.gd` shows them over the stairs, `_place_hover()`.)
+  * The tag beside the portal (item 110) turns the engine's "Show Item Labels", the option of the menu; struck out while the names are off.
   * `touch_skill.gd`: `cast_at_nearest(slot)`, `cast_at_cell(slot, cell)` with `touch_aim_mark.gd` in the world. Slots are the spell hotkeys 1 to 4.
   * `touch_label_room.gd` keeps the names of the things on the floor and of the townsmen out from under the controls and on the glass; the game view asks it in
     `_snap_item_labels()`.

@@ -9,7 +9,7 @@ const SCREENS := {
 	"tablet, 4:3": [Vector2(2048, 1536), 10.4],
 }
 const DIAMETERS := {"stick": 21.0, "main": 15.0, "skill0": 9.0, "skill1": 9.0, "skill2": 9.0, "skill3": 9.0, "life": 7.5, "rejuv": 7.5,
-	"mana": 7.5, "portal": 7.0, "menu": 6.5, "bag": 6.5, "hero": 6.5}
+	"mana": 7.5, "portal": 7.0, "names": 7.0, "menu": 6.5, "bag": 6.5, "hero": 6.5}
 
 var _fails := 0
 
@@ -34,6 +34,7 @@ func _init() -> void:
 		_test_sizes(name, l, mm)
 		_test_overlap(name, l, mm)
 		_test_inside(name, l, safe)
+		_test_top(name, l, screen, mm)
 		_test_reach(name, l, mm, safe)
 		_test_sheet_fits(name, screen, mm, safe)
 	_test_order()
@@ -71,6 +72,14 @@ func _test_overlap(name: String, l: Dictionary, mm: float) -> void:
 func _test_inside(name: String, l: Dictionary, safe: Rect2) -> void:
 	var out := DIAMETERS.keys().filter(func(p): return not safe.grow(-_reach(l, p)).has_point(l[p]["at"]))
 	_ok(out.is_empty() and safe.encloses(l["map"]), "%s: clear of the camera hole and the edges (out: %s)" % [name, out])
+
+
+# The enemy's name and bar have the top's middle (touch_status.gd: 34 mm wide, down to 10 mm).
+func _test_top(name: String, l: Dictionary, screen: Vector2, mm: float) -> void:
+	var enemy := Rect2(screen.x / 2.0 - 17.5 * mm, 0, 35.0 * mm, 10.0 * mm)
+	var under := ["names", "portal", "hero"].filter(func(p): return l[p]["at"].distance_to(l[p]["at"].clamp(enemy.position, enemy.end)) < l[p]["r"])
+	_ok(under.is_empty(), "%s: room for the enemy's bar at the top (in its way: %s)" % [name, under])
+	_ok(l["names"]["at"].distance_to(l["portal"]["at"]) < 8.6 * mm, "%s: the names' switch beside the portal" % name)
 
 
 func _test_reach(name: String, l: Dictionary, mm: float, safe: Rect2) -> void:
