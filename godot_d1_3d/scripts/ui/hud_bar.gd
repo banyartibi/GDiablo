@@ -10,6 +10,7 @@ const UiOrb = preload("res://scripts/ui/components/ui_orb.gd")
 const UiLine = preload("res://scripts/ui/components/ui_line.gd")
 const UiEnemyBar = preload("res://scripts/ui/components/ui_enemy_bar.gd")
 const UiDurability = preload("res://scripts/ui/components/ui_durability.gd")
+const UiDemons = preload("res://scripts/ui/components/ui_demons.gd")
 
 const KeyMap = preload("res://scripts/platform/key_map.gd")
 const LEFT_ACTIONS := ["quick_1", "quick_2", "quick_3", "quick_4", "potion_life", "potion_mana", "potion_rejuv", "town_portal"]
@@ -17,6 +18,7 @@ const LEFT_ACTIONS := ["quick_1", "quick_2", "quick_3", "quick_4", "potion_life"
 signal left_slot_pressed(idx: int, button: int)
 signal belt_slot_pressed(idx: int, button: int, shift: bool)
 signal level_up_pressed
+signal demons_pressed
 
 var bridge = null
 
@@ -29,6 +31,7 @@ var level_label: Label
 var level_up_button: Button
 var enemy_bar: Control
 var durability: Control
+var demons: Control              # only a Warlock has it
 
 var quick_spell_data: Array = [{}, {}, {}, {}]
 
@@ -93,6 +96,10 @@ func _init() -> void:
 	durability = UiDurability.new()
 	add_child(durability)
 
+	demons = UiDemons.new()
+	demons.pressed.connect(func(): demons_pressed.emit())
+	add_child(demons)
+
 	follow_keys()
 	resized.connect(func(): layout_for(size))
 	layout_for(Vector2(1920, 1080))
@@ -153,6 +160,8 @@ func layout_for(screen: Vector2) -> void:
 	life_orb.size = Vector2(d, d)
 	mana_orb.position = Vector2(screen.x - m - d, orb_y)
 	mana_orb.size = Vector2(d, d)
+	demons.fit(maxf(roundf(_slot * 1.35), 38.0))      # between the life orb and the slots, on the orb's foot
+	demons.position = Vector2(m + d + 2.0 * _gap, orb_y + d - demons.size.y)
 
 	xp_line.position = Vector2(0, screen.y - xp_h)
 	xp_line.size = Vector2(screen.x, xp_h)
@@ -287,3 +296,6 @@ func apply_target(summary: Dictionary) -> void:
 
 func apply_durability(warnings: Array) -> void:
 	durability.apply(warnings)
+
+func apply_pact(pact: Dictionary) -> void:
+	demons.apply(pact)

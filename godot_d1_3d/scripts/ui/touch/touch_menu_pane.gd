@@ -49,6 +49,11 @@ func _arrange() -> void:
 	pass
 
 
+## The dark part under the panel, from and to.
+func shade() -> Vector2:
+	return Vector2(panel.position.x - 1.5 * mm, size.x)
+
+
 func word(english: String, in_hungarian: String) -> String:
 	return in_hungarian if hungarian else english
 
@@ -101,5 +106,6 @@ func _draw_caption(blocks: Array, above := 0.0) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(panel.position.x - 1.5 * mm, 0, size.x - panel.position.x + 1.5 * mm, size.y), SHADE)
+	var dark := shade()
+	draw_rect(Rect2(dark.x, 0, dark.y - dark.x, size.y), SHADE)
 	write(title, Vector2(panel.position.x + mm, panel.position.y + HEADER / 2.0 * mm), MENU_HEAD, UiTheme.GOLD_ACTIVE, close.position.x - panel.position.x - 2.0 * mm)

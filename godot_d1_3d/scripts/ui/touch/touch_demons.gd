@@ -21,11 +21,11 @@ func there() -> bool:
 	var now := Time.get_ticks_msec()
 	if now - _looked >= LOOK_MS:
 		_looked = now
-		_show_pact(bridge.get_pact_state() if bridge.has_method("get_pact_state") else {})
+		show_pact(bridge.get_pact_state() if bridge.has_method("get_pact_state") else {})
 	return words != ""
 
 
-func _show_pact(pact: Dictionary) -> void:
+func show_pact(pact: Dictionary) -> void:
 	var bound: int = pact.get("bound", []).size()
 	var new_words := "%d/%d" % [bound, pact.get("limit", 0)] if not pact.is_empty() else ""
 	var new_own := 0.0
@@ -37,6 +37,11 @@ func _show_pact(pact: Dictionary) -> void:
 	own = new_own
 	faint = bound == 0
 	queue_redraw()
+
+
+## The mouse is over it (the PC's sign, ui_demons.gd).
+func light(on: bool) -> void:
+	_set_held(on)
 
 
 func _draw() -> void:

@@ -656,7 +656,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   * `touch_stick.gd` feeds the engine's own gamepad play (`joypad_forwarder.gd`), so the hero walks and finds targets as with a pad.
   * `touch_main.gd` asks `get_touch_target()` what a press would do now and shows that; `touch_main(pressed)` does it and goes on while held.
   * `touch_way.gd`: while that button shows the stairs, where they lead, at the top in the middle: the engine's own words, or the same made from the level's triggers while a monster's name has the engine's line. (On the PC `hud_root.gd` shows them over the stairs, `_place_hover()`.)
-  * `touch_demons.gd` (item 122): a Warlock's demons beside the hero's button, "bound/limit" at a demon's head, faded at 0; the ring is his own demon's life. Nobody else has it.
+  * `touch_demons.gd` (item 122): a Warlock's demons beside the hero's button, "bound/limit" at a demon's head, faded at 0; the ring is his own demon's life. Nobody else has it. The PC's bar shows the same picture beside the life orb (`components/ui_demons.gd`, fed by `hud_model.gd` `pact_changed`, five times a second).
   * The tag beside the portal (item 110) turns the engine's "Show Item Labels", the option of the menu; struck out while the names are off.
   * `touch_skill.gd`: `cast_at_nearest(slot)`, `cast_at_cell(slot, cell)` with `touch_aim_mark.gd` in the world. Slots are the spell hotkeys 1 to 4.
   * `touch_label_room.gd` keeps the names of the things on the floor and of the townsmen out from under the controls and on the glass; the game view asks it in
@@ -676,7 +676,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
     happens or nothing, the hand is empty afterwards, and `get_item_answer()` says why not (`no_room`, `no_floor`, `cannot_wear`, `which`, `busy`, `nothing`).
   * **What waits for a target** (`get_cursor_id()` 2 to 10): identify, repair and oil are answered in the bag (`use_cursor_on_item(container, index)`), the rest on the
     level (`touch_target.gd` is the line at the top; `touch_world.gd` sends `use_cursor_at(cell)`, or walks to the trap). Nothing is taken from a pointer.
-  * **The menus** (stage 4) are panes that take the place of the PC's in `main_menu.gd` (`use_panes()`), which keeps the flow: `touch_menus.gd` (all together,
+  * **The menus** (stage 4) are panes that take the place of the PC's in `main_menu.gd` (`use_panes()`), which keeps the flow, and tell the scene behind what they leave free (`set_room()`: all seven heroes stand there): `touch_menus.gd` (all together,
     Back), `touch_main_menu.gd`, `touch_heroes.gd`, `touch_new_hero.gd`, `touch_question.gd`. `touch_options.gd` is one screen for the main menu and the game
     (in `modal_root.gd` by `use_panels()`); its `HIDDEN_KEYS` says which engine options a phone does not show, and why.
   * **Videos:** `touch_video.gd` stands in `video_screen.gd`; no finger reaches the engine, whose videos end at any key or click.

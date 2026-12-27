@@ -41,6 +41,8 @@ func place(screen: Vector2, px_mm: float, safe: Rect2) -> void:
 		return
 	for pane in [main, heroes, new_hero]:
 		pane.place(Layout.menu(screen, px_mm, safe))
+	# the seven heroes stand in the middle of what the panel leaves of the scene
+	_menu.backdrop.set_room(heroes.free.position.x / screen.x, heroes.shade().x / screen.x)
 	question.place(Layout.sheet(screen, px_mm, safe, true))
 	options.place(screen, px_mm, safe)
 

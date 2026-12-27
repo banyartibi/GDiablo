@@ -53,6 +53,7 @@ func _initialize() -> void:
 				and sheet.stat_labels[0].get_theme_font_size("font_size") == roundi(small_font * k))
 		check("both are on the screen, over the bar and beside each other", Rect2(Vector2.ZERO, screen).encloses(bag.get_rect())
 				and bag.get_rect().end.y < hud.bar.left_block_rect().position.y and not bag.get_rect().intersects(sheet.get_rect()))
+	await _demons(hud, sheet)
 	sheet.visible = false
 	hud.stash_panel.visible = true
 	await _lay(hud, FULL_HD)
@@ -60,6 +61,17 @@ func _initialize() -> void:
 	await _shops()
 	print("ALL PASS" if failures == 0 else "FAILED: %d" % failures)
 	quit(1 if failures > 0 else 0)
+
+
+# A Warlock's sheet: the lines of his bound ones come after the panel got its size (until 0.2.7 they stayed small for that).
+func _demons(hud, sheet) -> void:
+	await _lay(hud, QHD)
+	var ones := range(3).map(func(i): return {"name": "Overlord", "hp": 100 + i, "max_hp": 120})
+	sheet.apply_demons({"held_life": 99, "limit": 3, "bound": [4, 5, 6], "bound_ones": ones, "demon_id": 0, "demon_hp": 278, "demon_max_hp": 278,
+		"demon_name": "Hellspawn", "demon_alive": true, "demon_to_hit": 95, "demon_dmg_min": 16, "demon_dmg_max": 42, "demon_armor": 35})
+	var letters: Array = sheet.bound_grid.get_children().filter(func(l): return l.visible).map(func(l): return l.get_theme_font_size("font_size"))
+	var others: int = sheet.demon_labels["life"].get_theme_font_size("font_size")
+	check("the lines of the bound ones are as large as the others %s, %d" % [letters, others], letters.size() == 10 and letters.all(func(n): return n == others))
 
 
 # The picture of the thing at `cell` lies on its two by three cells.

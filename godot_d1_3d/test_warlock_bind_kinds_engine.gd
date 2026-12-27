@@ -26,6 +26,7 @@ func _init() -> void:
 			DirAccess.make_dir_absolute(there)
 			DirAccess.copy_absolute(first.path_join("diablo.ini"), there.path_join("diablo.ini"))
 			set_option(there, "Speed", "50") # ticks in a second, 20 in the common game
+			set_option(there, "Randomize Quests", "0") # else the second a game begins in chooses them, and with them who stands on a level
 			games[there] = beside(game, there)
 		var lairs := []
 		for there in games:
@@ -125,12 +126,21 @@ func _families(sixth: int) -> void:
 			set_life(z, 0)
 		var ends := []                   # it cannot be near both without a walk
 		for walk: Array in [way, back]:
-			if _go(walk) and _until(func(): return away(monster(id)) <= 3, 5000):
-				ends.append(at(monster(id)))
+			# he stops at every cell, and then it may stroll off again: beside him once in the second half of the way, or at its end
+			_go(walk.slice(0, walk.size() / 2))
+			_beside = Vector2i.ZERO
+			_follower = id
+			if _go(walk.slice(walk.size() / 2)) and (_beside != Vector2i.ZERO or _until(func(): return away(monster(id)) <= 3, 5000)):
+				ends.append(_beside if _beside != Vector2i.ZERO else at(monster(id)))
+			_follower = -1
 		_check(ends.size() == 2, "%s goes with him: beside him at %s; he at %s, it at %s" % [FAMILIES[type], ends, hero(), at(monster(id))])
 		dev(GOD, 0)
 		set_life(id, 0)
 		OS.delay_msec(100)
+
+
+var _follower := -1        # watched while he walks: where it was last beside him
+var _beside := Vector2i.ZERO
 
 
 ## Cell by cell, as a finger steers him: one command alone can end after a step.
@@ -138,7 +148,10 @@ func _go(way: Array) -> bool:
 	for cell: Vector2i in way:
 		for n in 3:
 			bridge.walk_to_tile(cell.x, cell.y)
-			if _until(func(): return hero() == cell, 700):
+			if _until(func():
+				if _follower >= 0 and away(monster(_follower)) <= 3:
+					_beside = at(monster(_follower))
+				return hero() == cell, 700):
 				break
 	return hero() == way.back()
 

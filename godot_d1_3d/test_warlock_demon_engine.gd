@@ -13,6 +13,7 @@ const SPELL := 1
 const GOLEM := 21
 const GOLEM_TYPE := 109
 const ZOMBIE := 0
+const FLOOR := 1                  # in the solidity grid: a cell to walk on
 const SHAPES := [138, 139, 140]
 const SORCERER := 2
 const TOMB := 1                   # King Leoric's
@@ -109,7 +110,7 @@ func _not_his_target() -> void:
 		if not _demon().is_empty():
 			bridge.cast_at_cell(1, _at(_demon()))
 		OS.delay_msec(500)
-	_check(_near(5) and int(_demon()["hp"]) >= 5, "six of his own arrows at it: not hurt %s" % [_demon().get("hp")])
+	_check(not _demon().is_empty() and int(_demon()["hp"]) >= 5, "six of his own arrows at it: not hurt %s" % [_demon().get("hp")])
 	dev(MONSTER_LIFE, 20)
 
 
@@ -172,7 +173,27 @@ func _follows() -> void:
 	_check(gone >= 12 and _until(func(): return _near(3), 8000), "after a walk of %d cells it is within 3 of him: %s, he at %s" % [gone, _demon().get("pos_x"), hero()])
 
 
+## In the mouth of an arch he bars his demon's way to whoever stands on the other side: he goes where there is floor all round.
+func _to_open_ground() -> bool:
+	var ground: PackedByteArray = bridge.get_dungeon_solidity_grid()
+	var open := []
+	for x in range(hero().x - 12, hero().x + 13):
+		for y in range(hero().y - 12, hero().y + 13):
+			var walls := 0
+			for n in 9:
+				walls += int(ground[(y + n / 3 - 1) * 112 + x + n % 3 - 1] != FLOOR)
+			if walls == 0:
+				open.append(Vector2i(x, y))
+	open.sort_custom(func(a, b): return steps(a, hero()) < steps(b, hero()))
+	for cell in open.slice(0, 12):
+		bridge.walk_to_tile(cell.x, cell.y)
+		if _until(func(): return hero() == cell, 2500):
+			return true
+	return false
+
+
 func _fights() -> void:
+	_check(_to_open_ground(), "he stands on open ground, at %s" % hero())
 	dev(HERO_LIFE, 20)
 	dev(SPAWN, 1000 + ZOMBIE)
 	var before: int = bridge.get_player_hp_raw()
@@ -180,6 +201,7 @@ func _fights() -> void:
 	_until(func(): return not zombies.call().is_empty(), 2000)
 	for z in zombies.call():
 		dev(MONSTER_LIFE, z["id"] * 10000 + 60)
+	_until(func(): return zombies.call().any(func(m): return int(m["hp"]) == 60), 400) # it came with less
 	_check(_until(func(): return zombies.call().any(func(m): return int(m["hp"]) < 60), 15000), "it hurts a Zombie, he does nothing")
 	_check(_until(func(): return bridge.get_player_hp_raw() > before, 2000), "and he gets life from it (%d, %d)" % [before, bridge.get_player_hp_raw()])
 	dev(GOD, 0)

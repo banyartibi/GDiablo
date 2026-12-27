@@ -282,7 +282,7 @@ func _menus(which: PackedStringArray) -> void:
 		menus.back()
 	if "new" in which or "keyboard" in which:
 		await _tap(menus.heroes.create.get_global_rect().get_center())
-		await _tap(menus.new_hero.classes[1].get_global_rect().get_center())
+		await _tap(menus.new_hero.classes[int(OS.get_environment("TOUCH_CLASS")) if OS.has_environment("TOUCH_CLASS") else 1].get_global_rect().get_center())
 		await _wait(1.0)
 		await _shot("new")
 		if "keyboard" in which:

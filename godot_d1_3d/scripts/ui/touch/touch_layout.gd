@@ -34,7 +34,8 @@ const SHEET_NEEDS := Vector2(104.0, 60.0)
 const NARROW := 120.0      # below this many mm across every margin is thin
 
 const MENU_NEEDS := Vector2(104.0, 62.0)
-const MENU_WIDE := Vector2(62.0, 84.0)         # the menus' panel, at least and at most
+const MENU_WIDE := Vector2(54.0, 76.0)         # the menus' panel, at least and at most
+const MENU_SHARE := 0.42                       # of the width: the seven heroes stand beside it (owner, 2026-12-27)
 const MENU_HIGH := 92.0
 
 ## Screens from a small phone to a big tablet, corner to corner in inches; the owner's phone where that is not known.
@@ -166,7 +167,7 @@ static func menu(screen: Vector2, px_mm: float, safe: Rect2) -> Dictionary:
 	var whole := (safe if safe.has_area() else Rect2(Vector2.ZERO, screen))
 	var mm := px_mm * clampf(minf(whole.size.x / px_mm / MENU_NEEDS.x, whole.size.y / px_mm / MENU_NEEDS.y), MIN_FACTOR, 1.0)
 	var room := whole.grow(-2.0 * mm)
-	var wide := clampf(room.size.x * 0.52, MENU_WIDE.x * mm, MENU_WIDE.y * mm)
+	var wide := clampf(room.size.x * MENU_SHARE, MENU_WIDE.x * mm, MENU_WIDE.y * mm)
 	var high := minf(room.size.y, MENU_HIGH * mm)
 	var panel := Rect2(room.end.x - wide, room.position.y + (room.size.y - high) / 2.0, wide, high)
 	return {"mm": mm, "panel": panel, "free": Rect2(room.position, Vector2(room.size.x - wide - 3.0 * mm, room.size.y)),

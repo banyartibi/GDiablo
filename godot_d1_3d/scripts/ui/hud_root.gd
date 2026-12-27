@@ -81,9 +81,11 @@ func _init() -> void:
 	model.skills_changed.connect(_on_skills_changed)
 	model.target_changed.connect(bar.apply_target)
 	model.durability_changed.connect(bar.apply_durability)
+	model.pact_changed.connect(bar.apply_pact)
 	bar.left_slot_pressed.connect(_on_left_slot_pressed)
 	bar.belt_slot_pressed.connect(_on_belt_slot_pressed)
 	bar.level_up_pressed.connect(open_character)
+	bar.demons_pressed.connect(func(): panels.toggle_left(PanelManager.LEFT_CHARACTER))
 	UiTheme.no_focus(bar)
 	message_line = MessageLine.new()
 	add_child(message_line)
@@ -270,6 +272,7 @@ func set_touch(on: bool) -> void:
 	touch = on
 	_live = false
 	bar.visible = false
+	model.want(&"pact", not on)     # touch_demons.gd asks for itself
 	_tell_whose_keys()
 	if on:
 		panels.left_views.clear()   # its own sheets show what PanelManager has open
@@ -387,6 +390,8 @@ func _over_hud(p: Vector2) -> bool:
 	for c in [inventory_panel, character_panel, spellbook_panel, quest_panel, stash_panel, speedbook, message_log]:
 		if c.visible and c.get_global_rect().has_point(p):
 			return true
+	if bar.demons.visible and bar.demons.get_global_rect().has_point(p):
+		return true
 	return bar.left_block_rect().has_point(p) or bar.right_block_rect().has_point(p)
 
 # Optimistic potion delta from a native item-use prediction (_shadow_use); other nodes find the HUD by the d1de_hud group.

@@ -331,6 +331,8 @@ void DeltaSyncCloseObj(Object &object);
 void DeltaSyncBreakObj(Object &object);
 void SyncBreakObj(const Player &player, Object &object);
 void SyncObjectAnim(Object &object);
+/** The mushroom patch of the level gives another one when the Black Mushroom it gave is nowhere: not on the hero, in his stash or on this floor. */
+void RegrowLostMushroom();
 /**
  * @brief Updates the text drawn in the info box to describe the given object
  * @param object The currently highlighted object

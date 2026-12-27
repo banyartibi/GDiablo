@@ -18,6 +18,7 @@ signal durability_changed(warnings: Array)
 signal inventory_changed(equipment: Array, backpack: Array, gold: int)
 signal character_changed(info: Dictionary)
 signal demons_changed(pact: Dictionary)    # a Warlock's sheet: his demon and the bound ones (get_pact_state); {} for all others
+signal pact_changed(pact: Dictionary)      # the same for the sign on the bar, a few times in a second
 signal spellbook_changed(page: int, entries: Array)
 signal quests_changed(quests: Array)
 signal stash_changed(info: Dictionary, items: Array)
@@ -29,6 +30,7 @@ signal modal_changed(kind: int, payload: Dictionary)
 
 const OPTIMISTIC_TTL_MS := 1500
 const TARGET_LINGER_S := 2.5
+const PACT_MS := 200
 
 # R-5b modal route values. These MUST equal modal_root.gd's ROUTE_* constants: the model is the
 # data layer's leaf and never preloads modal_root (the coupling is these integers only, and both
@@ -41,7 +43,7 @@ const MODAL_ROUTE_GOLD := 3
 var bridge = null
 var _caps := {}
 var _wanted := {&"vitals": true, &"xp": true, &"belt": true, &"quick": true, &"skills": true,
-	&"target": true, &"durability": true, &"hover": true}
+	&"target": true, &"durability": true, &"hover": true, &"pact": true}
 var _last := {}          # topic -> last emitted value
 var _keys := {}          # topic -> last cheap key the topic was fetched for
 var _optimistic := {}    # {hp, mana, seq, until}
@@ -90,6 +92,12 @@ func _emit_if_changed(topic: StringName, value, emitter: Callable) -> void:
 
 func _read(m: String, default):
 	return bridge.call(m) if _bm(m) else default
+
+func _read_pact() -> Dictionary:
+	var pact: Dictionary = _read("get_pact_state", {}).duplicate()
+	pact.erase("bindable")         # these two change all the time, and neither the sheet nor the sign shows them
+	pact.erase("fury")
+	return pact
 
 func poll(delta: float = 0.0) -> void:
 	if bridge == null:
@@ -183,10 +191,13 @@ func poll(delta: float = 0.0) -> void:
 			_keys[&"character"] = ckey
 			var info: Dictionary = _read("get_character_info", {})
 			_emit_if_changed(&"character", info, func(): character_changed.emit(info))
-		var pact: Dictionary = _read("get_pact_state", {}).duplicate()
-		pact.erase("bindable")         # these two change all the time and are not on the sheet
-		pact.erase("fury")
-		_emit_if_changed(&"demons", pact, func(): demons_changed.emit(pact))
+		var sheet := _read_pact()
+		_emit_if_changed(&"demons", sheet, func(): demons_changed.emit(sheet))
+
+	if wants(&"pact") and Time.get_ticks_msec() >= int(_keys.get(&"pact", 0)):
+		_keys[&"pact"] = Time.get_ticks_msec() + PACT_MS
+		var pact := _read_pact()
+		_emit_if_changed(&"pact", pact, func(): pact_changed.emit(pact))
 
 	if wants(&"spellbook"):
 		var bkey = [hashes[3]] if hashes.size() == 6 else key

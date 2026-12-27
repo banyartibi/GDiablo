@@ -41,11 +41,14 @@ const CLASS_GEAR := [
 ]
 
 # Camera shots: focus point, texels per world pixel at 1080 rows, and how far the focus moves to screen right
-# (world units) so the subject sits beside the menu panel instead of under it.
-const SHOT_MENU := {"focus": Vector3(20.5, 3.2, 22.5), "texel": 1.25, "shift": -4.5}
-const SHOT_HEROES := {"focus": Vector3(21.6, 1.15, 27.6), "texel": 3.0, "shift": 2.6}
+# (world units) so the subject sits beside the menu panel instead of under it. `heroes`: how much set_room() counts.
+const SHOT_MENU := {"focus": Vector3(20.5, 3.2, 22.5), "texel": 1.25, "shift": -4.5, "heroes": 0.0}
+const SHOT_HEROES := {"focus": Vector3(21.6, 1.15, 27.6), "texel": 3.0, "shift": 2.6, "heroes": 1.0}
+
+const HEROES_WIDE := 7.6      # world units: the ring of seven from edge to edge, with some air
 
 var viewport: SubViewport
+var room := Vector2.ZERO    # from, to: the part of the screen's width that a phone's panel leaves free for the heroes; the PC has none
 var camera: Camera3D
 var world: Node3D
 var heroes := {}            # class id -> RemakeCharacter
@@ -153,6 +156,12 @@ func snap_camera() -> void:
 	_apply_camera()
 
 
+## A phone's panel leaves this part of the width free (0 to 1): the heroes come into its middle, all of them.
+func set_room(from: float, to: float) -> void:
+	room = Vector2(from, to)
+	_apply_camera()
+
+
 # --- per frame ---
 
 func _process(delta: float) -> void:
@@ -178,6 +187,7 @@ func _current_shot() -> Dictionary:
 		"focus": (_shot_from["focus"] as Vector3).lerp(_shot_to["focus"], e),
 		"texel": lerpf(_shot_from["texel"], _shot_to["texel"], e),
 		"shift": lerpf(_shot_from["shift"], _shot_to["shift"], e),
+		"heroes": lerpf(_shot_from["heroes"], _shot_to["heroes"], e),
 	}
 
 
@@ -191,7 +201,14 @@ func _apply_camera() -> void:
 		return
 	var s := _current_shot()
 	var texel: float = float(s["texel"]) * float(vp.y) / 1080.0
-	var focus: Vector3 = (s["focus"] as Vector3) + SCREEN_RIGHT * float(s["shift"])
+	var shift: float = s["shift"]
+	if room != Vector2.ZERO:
+		var near: float = s["heroes"]
+		var fits: float = minf(texel, (room.y - room.x) * vp.x / (HEROES_WIDE * RemakeProjection.PX_PER_UNIT))
+		texel = lerpf(texel, fits, near)
+		var middle: float = ((room.x + room.y) * 0.5 - 0.5) * vp.x / (fits * RemakeProjection.PX_PER_UNIT)
+		shift = lerpf(shift, (FIRE - SHOT_HEROES["focus"] as Vector3).dot(SCREEN_RIGHT) - middle, near)
+	var focus: Vector3 = (s["focus"] as Vector3) + SCREEN_RIGHT * shift
 	RemakeProjection.configure_camera(camera, vp, texel, focus)
 
 

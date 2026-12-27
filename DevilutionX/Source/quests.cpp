@@ -639,6 +639,8 @@ void ResyncQuests()
 					QuestDialogTable[TOWN_HEALER][Q_MUSHROOM] = TEXT_MUSH3;
 				} else if (Quests[Q_MUSHROOM]._qvar1 >= QS_BRAINGIVEN) {
 					QuestDialogTable[TOWN_HEALER][Q_MUSHROOM] = TEXT_NONE;
+				} else if (!gbIsMultiplayer) {
+					RegrowLostMushroom(); // Adria still waits for it
 				}
 			}
 		}

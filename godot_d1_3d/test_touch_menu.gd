@@ -397,6 +397,23 @@ func test_language() -> void:
 	await _frames()
 
 
+# Owner, 2026-12-27: the panels took more than half of the screen, and the Warlock stood under one.
+func _in_sight(shape: String, page: String, screen: Vector2) -> void:
+	var pane = {"main": menus.main, "heroes": menu.character_select, "new": menu.character_create}[page]
+	_check(pane.panel.size.x < screen.x * 0.5, "%s, %s: the panel takes less than half of the screen (%d %%)" % [shape, page, roundi(pane.panel.size.x / screen.x * 100.0)])
+	var shade: Vector2 = pane.shade()              # from, to
+	menu.backdrop.snap_camera()
+	var picture: Vector2 = menu.backdrop.viewport.size
+	var hidden := []
+	for c in 7:
+		var feet: Vector3 = menu.backdrop.hero_position(c)
+		for side in [-0.55, 0.55]:                 # his body, and the ring round the chosen one
+			var x: float = menu.backdrop.camera.unproject_position(feet + menu.backdrop.SCREEN_RIGHT * side).x / picture.x * screen.x
+			if x < 0.0 or x > screen.x or (x > shade.x and x < shade.y):
+				hidden.append([c, roundi(x)])
+	_check(hidden.is_empty(), "%s, %s: all seven heroes stand beside it (dark from %d to %d) %s" % [shape, page, shade.x, shade.y, hidden])
+
+
 func test_sizes() -> void:
 	print("-- sizes")
 	for shape: String in SHAPES:
@@ -420,6 +437,8 @@ func test_sizes() -> void:
 					var under: bool = page == "question" and (a.get_parent() == menus.question) != (b.get_parent() == menus.question)
 					if a != b and not under and a.get_global_rect().intersects(b.get_global_rect()):
 						_check(false, "%s, %s: %s lies on %s" % [shape, page, a.text, b.text])
+			if page != "question":
+				_in_sight(shape, page, screen)
 			if page == "heroes":
 				var list = menu.character_select.list
 				_check(list.row_mm >= 9.0 and list.mm == px_mm and list.size.y >= 2.5 * 9.0 * px_mm, "%s: at least two and a half rows of 9 mm" % shape)

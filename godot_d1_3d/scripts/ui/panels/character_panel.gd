@@ -141,6 +141,8 @@ func _build_demons() -> void:
 	for pair in [["life", "Life"], ["damage", "Damage"], ["armor", "Armor"], ["to_hit", "To hit"]]:
 		demon_labels[pair[0]] = _add_pair(demon_numbers, pair[1])
 	bound_grid = _demon_grid(2)
+	for n in 5:                    # how many are bound, three of them, the life they hold: made here, so that they grow with the panel
+		_add_pair(bound_grid, "")
 
 func _demon_grid(columns: int) -> GridContainer:
 	var grid := GridContainer.new()
@@ -169,8 +171,6 @@ func apply_demons(pact: Dictionary) -> void:
 		rows.append([str(one["name"]), "%d / %d" % [one["hp"], one["max_hp"]]])
 	if int(pact.get("held_life", 0)) > 0:
 		rows.append([tr("Life they hold"), str(pact["held_life"])])
-	while bound_grid.get_child_count() < rows.size() * 2:
-		_add_pair(bound_grid, "")
 	for i in bound_grid.get_child_count():
 		var label: Label = bound_grid.get_child(i)
 		label.visible = i < rows.size() * 2

@@ -30,6 +30,8 @@ class MockBridge extends RefCounted:
 	var native_calls := []
 	var stat_pts := 0
 	var target := {}
+	var pact := {}
+	var pact_reads := 0
 
 	func _c(name: String, args: Array = []) -> void:
 		calls.append([name, args])
@@ -85,6 +87,9 @@ class MockBridge extends RefCounted:
 		return [{"id": 1, "type": 1, "name": "Firebolt", "mana_cost": 6, "hotkey": "F1"}]
 	func get_target_monster_summary(id: int = -1) -> Dictionary: return target.duplicate()
 	func get_player_durability_warnings() -> Array: return []
+	func get_pact_state() -> Dictionary:
+		pact_reads += 1
+		return pact.duplicate(true)
 	func get_cursor_id() -> int: return 1
 	func use_belt_slot(idx: int) -> void:
 		_c("use_belt_slot", [idx]); seq += 1
@@ -114,6 +119,52 @@ func _count_children(n: Node) -> int:
 	for ch in n.get_children(true):
 		c += 1 + _count_children(ch)
 	return c
+
+## Plan item 122 on the PC (owner, 2026-12-27): a Warlock's bound demons counted beside the life orb.
+func _demons(hud, bridge) -> void:
+	var sign_: Control = hud.bar.demons
+	hud.bar.visible = true
+	var look := func(pact: Dictionary) -> void:
+		bridge.pact = pact
+		hud.model.reset()
+		hud.model.poll()
+	var one := {"held_life": 9, "limit": 1, "bound": [], "bound_ones": [], "bindable": [3], "fury": 0, "demon_id": 0, "demon_hp": 15,
+		"demon_max_hp": 20, "demon_name": "Hellspawn", "demon_alive": true}
+	look.call({})
+	check("nobody but a Warlock has the demons' sign", not sign_.visible)
+	check("nor does it take a click there", not hud._over_hud(sign_.get_global_rect().get_center()))
+	look.call(one)
+	check("none bound: 0/1, faded", sign_.visible and sign_.picture.words == "0/1" and sign_.picture.faint)
+	check("the ring is the life of his own", is_equal_approx(sign_.picture.own, 0.75))
+	look.call(one.merged({"limit": 3, "bound": [7, 9]}, true))
+	check("two of three", sign_.picture.words == "2/3" and not sign_.picture.faint)
+	check("its tip says both (%s)" % sign_.tooltip_text, "2 / 3" in sign_.tooltip_text and "Hellspawn" in sign_.tooltip_text and "15 / 20" in sign_.tooltip_text)
+	look.call(one.merged({"demon_alive": false, "demon_id": -1, "demon_hp": 0}, true))
+	check("his own is dead: no ring, and the tip says how it comes back", sign_.picture.own == 0.0 and "15 / 20" not in sign_.tooltip_text and "Bind" in sign_.tooltip_text)
+	check("the mouse on it is not on the world", hud._over_hud(sign_.get_global_rect().get_center()))
+
+	hud.panels.set_left(0)
+	sign_.gui_input.emit(_mouse(MOUSE_BUTTON_LEFT))
+	check("a click opens the page with their numbers", hud.panels.left == hud.PanelManager.LEFT_CHARACTER)
+	sign_.gui_input.emit(_mouse(MOUSE_BUTTON_LEFT))
+	check("and another closes it", hud.panels.left == hud.PanelManager.LEFT_NONE)
+
+	# the engine is asked a few times in a second, not in every frame
+	bridge.pact_reads = 0
+	for n in 20:
+		hud.model.poll(0.001)
+	check("twenty frames ask the engine once at most (%d)" % bridge.pact_reads, bridge.pact_reads <= 1)
+	bridge.pact = one.merged({"bound": [7]}, true)
+	await create_timer(0.3).timeout
+	hud.model.poll(0.001)
+	check("a new one shows in a moment", sign_.picture.words == "1/1")
+	hud.set_touch(true)
+	bridge.pact_reads = 0
+	hud.model.reset()
+	hud.model.poll()
+	check("a phone has its own button for it", bridge.pact_reads == 0)
+	hud.set_touch(false)
+
 
 func _initialize() -> void:
 	var hud = HudRootScene.instantiate()
@@ -222,7 +273,7 @@ func _initialize() -> void:
 	for res in [Vector2(1280, 720), Vector2(1920, 1080), Vector2(2560, 1440), Vector2(3440, 1440)]:
 		hud.bar.layout_for(res)
 		var screen := Rect2(Vector2.ZERO, res)
-		var rects := [hud.bar.life_orb.get_rect(), hud.bar.left_block_rect(), hud.bar.right_block_rect(), hud.bar.mana_orb.get_rect()]
+		var rects := [hud.bar.life_orb.get_rect(), hud.bar.left_block_rect(), hud.bar.right_block_rect(), hud.bar.mana_orb.get_rect(), hud.bar.demons.get_rect()]
 		var ok := true
 		for a in range(rects.size()):
 			if not screen.encloses(rects[a]):
@@ -231,6 +282,7 @@ func _initialize() -> void:
 				if rects[a].intersects(rects[b]):
 					ok = false
 		check("layout has no overlap at %dx%d" % [res.x, res.y], ok)
+		check("the demons' sign stays under the bar's upper edge at %dx%d" % [res.x, res.y], hud.bar.demons.position.y >= hud.bar.hud_top() and hud.bar.demons.size.x >= 40.0)
 		check("left block starts ~21%% in at %dx%d" % [res.x, res.y], absf(rects[1].position.x / res.x - 0.21) <= 0.02)
 
 	# belt icons follow the model, in place
@@ -297,6 +349,8 @@ func _initialize() -> void:
 	check("a price in life on the button", hud.bar.left_slots[0].badge_label.text == "2" and hud.bar.left_slots[0].usable)
 	hud.bar.apply_vitals(2, 90, 0, 5)
 	check("one point is always left", not hud.bar.left_slots[0].usable)
+
+	await _demons(hud, bridge)
 
 	hud.queue_free()
 	print("test_ui_hud_bar: %d failure(s)" % failures)

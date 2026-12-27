@@ -774,6 +774,8 @@ void PreyRules(Json &json)
 	const size_t count = std::exchange(ActiveMonsterCount, 1);
 	const auto first = std::exchange(ActiveMonsters[0], static_cast<int>(MonsterSlot));
 	Numbers seen;
+	// what he sees through a grating or past one of the level's own monsters his demon may have no way to
+	const auto onFoot = [&minion](Point here, Point there) { return LineClear([&minion](Point cell) { return IsTileAvailable(minion, cell); }, here, there); };
 	for (const bool inSight : { true, false }) {
 		const auto place = [&]() -> bool {
 			for (int x = 16; x < 96; x++) {
@@ -783,7 +785,7 @@ void PreyRules(Json &json)
 						continue;
 					for (int dx = -5; dx <= 5; dx++) {
 						const Point there { x + dx, y + 5 };
-						if (!IsTileWalkable(there) || LineClearMissile(here, there) != inSight)
+						if (!IsTileWalkable(there) || LineClearMissile(here, there) != inSight || (inSight && !onFoot(here, there)))
 							continue;
 						MyPlayer->position.tile = here;
 						minion.position.tile = here;

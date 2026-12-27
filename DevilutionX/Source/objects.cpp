@@ -2205,6 +2205,11 @@ void OperateMushroomPatch(const Player &player, Object &mushroomPatch)
 	}
 }
 
+bool IsMushroom(const Item &item)
+{
+	return !item.isEmpty() && item.IDidx == IDI_MUSHROOM;
+}
+
 void OperateInnSignChest(const Player &player, Object &questContainer, bool sendmsg)
 {
 	if (ActiveItemCount >= MAXITEMS) {
@@ -4836,6 +4841,26 @@ void SyncBreakObj(const Player &player, Object &object)
 		BreakBarrel(player, object, true, false);
 	} else if (object.IsCrux()) {
 		BreakCrux(object, false);
+	}
+}
+
+void RegrowLostMushroom()
+{
+	Player &myPlayer = *MyPlayer;
+	if (IsMushroom(myPlayer.HoldItem) || HasInventoryItemWithId(myPlayer, IDI_MUSHROOM))
+		return;
+	if (std::any_of(Stash.stashList.begin(), Stash.stashList.end(), IsMushroom))
+		return;
+	for (uint8_t i = 0; i < ActiveItemCount; i++) {
+		if (IsMushroom(Items[ActiveItems[i]]))
+			return;
+	}
+	for (int i = 0; i < ActiveObjectCount; i++) {
+		Object &object = Objects[ActiveObjects[i]];
+		if (object._otype == OBJ_MUSHPATCH && object._oSelFlag == 0) {
+			object._oSelFlag = 3;
+			object._oAnimFrame = 1;
+		}
 	}
 }
 
