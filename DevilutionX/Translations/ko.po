@@ -11693,8 +11693,8 @@ msgstr "약해진 악마를 속박합니다. 빈 땅에 쓰면 자신의 악마�
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "절대 빗나가지 않습니다. 빼앗은 생명력의 {:d}%를 얻습니다."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "뱀 {:d}마리가 각각 적 하나를 공격합니다. 피해의 {:d}%를 생명력으로 돌려받습니다."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "뱀의 수: {:d}, 주문 레벨 3, 7, 15, 20에서 하나씩 늘어납니다. 각각 적 하나를 공격합니다. 피해의 {:d}%를 생명력으로 돌려받습니다. 뱀이 많을수록 대가는 커지고 이 비율은 낮아집니다."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}초 동안 악마가 더 빨라지고 피해를 {:d}% 더 주며, 그 피해의 {:d}% 대신 {:d}%를 생명력으로 돌려받습니다."

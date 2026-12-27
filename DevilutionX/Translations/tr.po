@@ -12134,8 +12134,8 @@ msgstr "Zayıflamış bir iblisi bağlar. Boş zeminde: kendi iblisini çağır�
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Asla ıskalamaz. Aldığı canın %{:d} kadarını kazanırsın."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} yılan, her biri bir düşmana vurur. Hasarlarının %{:d} kadarı can olarak geri döner."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Yılan sayısı: {:d}; 3, 7, 15 ve 20. büyü seviyelerinde bir tane daha. Her biri bir düşmana vurur. Hasarlarının %{:d} kadarı can olarak geri döner. Yılan sayısı arttıkça bedel yükselir, bu oran düşer."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} saniye boyunca iblislerin daha hızlıdır ve %{:d} daha fazla hasar verir; bu hasarın %{:d} yerine %{:d} kadarı can olarak geri döner."

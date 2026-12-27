@@ -11680,8 +11680,8 @@ msgstr "弱った悪魔を束縛する。何もない地面では自分の悪魔
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "必ず命中する。奪ったライフの{:d}%を得る。"
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d}匹の蛇がそれぞれ敵1体を襲う。ダメージの{:d}%がライフとして戻る。"
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "蛇の数：{:d}。スペルレベル3、7、15、20で1匹ずつ増える。それぞれが敵1体を襲う。ダメージの{:d}%がライフとして戻る。蛇が増えるほど代償は高く、この割合は低くなる。"
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒間、悪魔が速くなり、ダメージが{:d}%増える。その{:d}%ではなく{:d}%がライフとして戻る。"

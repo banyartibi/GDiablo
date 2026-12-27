@@ -11624,8 +11624,8 @@ msgstr "Подчинява отслабен демон. На празно мяс
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Никога не пропуска. Получаваш {:d}% от отнетия живот."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} змии, всяка поразява по един враг. {:d}% от щетите им се връщат като живот."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Змии: {:d}, още по една на 3, 7, 15 и 20 ниво на заклинанието. Всяка поразява по един враг. {:d}% от щетите им се връщат като живот. С повече змии цената е по-висока, а този дял – по-малък."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "За {:d} секунди демоните ти са по-бързи и нанасят {:d}% повече щети, а вместо {:d}% от тях ти се връщат {:d}% като живот."

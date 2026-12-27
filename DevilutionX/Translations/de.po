@@ -12157,8 +12157,8 @@ msgstr "Bindet einen geschwächten Dämon. Auf leerem Boden: ruft deinen eigenen
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Verfehlt nie. Du erhältst {:d}% des entzogenen Lebens."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} Schlangen, jede trifft einen Feind. Du erhältst {:d}% ihres Schadens als Leben zurück."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Schlangen: {:d}, eine mehr auf Zauberlevel 3, 7, 15 und 20. Jede trifft einen Feind. Du erhältst {:d}% ihres Schadens als Leben zurück. Mit mehr Schlangen ist der Preis höher und dieser Anteil kleiner."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} Sekunden lang sind deine Dämonen schneller und richten {:d}% mehr Schaden an, und statt {:d}% erhältst du {:d}% davon als Leben zurück."

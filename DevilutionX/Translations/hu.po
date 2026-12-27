@@ -3004,12 +3004,8 @@ msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Mindig talál. A levett élet {:d}%-át megkapod."
 
 #: Source/pact/pact_spells.cpp
-msgid ""
-"{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as "
-"life."
-msgstr ""
-"{:d} kígyó, mindegyik egy ellenségre csap le. Sebzésük {:d}%-át életként "
-"visszakapod."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Kígyók száma: {:d}, eggyel több a 3., 7., 15. és 20. varázsszinten. Mindegyik egy ellenségre csap le. Sebzésük {:d}%-át életként visszakapod. Több kígyónál az ár magasabb, ez az arány kisebb."
 
 #: Source/pact/pact_spells.cpp
 msgid ""

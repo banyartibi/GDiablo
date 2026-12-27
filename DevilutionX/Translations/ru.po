@@ -12168,8 +12168,8 @@ msgstr "Подчиняет ослабленного демона. На пуст�
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Никогда не промахивается. Вы получаете {:d}% отнятого здоровья."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "Змей: {:d}, каждая поражает одного врага. {:d}% их урона возвращается в виде здоровья."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Змей: {:d}, ещё по одной на уровнях заклинания 3, 7, 15 и 20. Каждая поражает одного врага. {:d}% их урона возвращается в виде здоровья. Чем больше змей, тем выше цена и тем меньше эта доля."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} сек. ваши демоны быстрее и наносят на {:d}% больше урона, и вместо {:d}% вам возвращается {:d}% его в виде здоровья."

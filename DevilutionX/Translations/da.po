@@ -10873,8 +10873,8 @@ msgstr "Binder en svækket dæmon. På tom jord: kalder din egen dæmon. På en 
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Rammer altid. Du får {:d}% af det liv, den tager."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} slanger, der hver rammer én fjende. Du får {:d}% af deres skade tilbage som liv."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Slanger: {:d}, én mere på maginiveau 3, 7, 15 og 20. Hver rammer én fjende. Du får {:d}% af deres skade tilbage som liv. Med flere slanger er prisen højere og denne andel mindre."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder er dine dæmoner hurtigere og gør {:d}% mere skade, og i stedet for {:d}% får du {:d}% af den tilbage som liv."

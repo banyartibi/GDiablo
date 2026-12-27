@@ -11575,8 +11575,8 @@ msgstr "Binder en försvagad demon. På tom mark: kallar på din egen demon. På
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Missar aldrig. Du får {:d}% av livet den tar."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} ormar, var och en träffar en fiende. Du får tillbaka {:d}% av deras skada som liv."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Ormar: {:d}, en till på trollformelsnivå 3, 7, 15 och 20. Var och en träffar en fiende. Du får tillbaka {:d}% av deras skada som liv. Med fler ormar är priset högre och denna andel mindre."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder är dina demoner snabbare och gör {:d}% mer skada, och i stället för {:d}% får du tillbaka {:d}% av den som liv."

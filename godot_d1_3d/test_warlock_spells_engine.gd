@@ -115,8 +115,10 @@ func _paid() -> void:
 	_check(fell == 90 * 64 * 2 / 100 and int(info()["hp"]) == 88, "a cast takes 2%% of his life (%d, %d left)" % [fell, info()["hp"]])
 	_check(bridge.get_player_mana_raw() == mana, "and no mana")
 	OS.delay_msec(700)
+	_check(_until(func(): return bridge.get_active_missiles().is_empty(), 6000), "the arrow is gone") # a late hit would give life back
 	dev(HERO_LIFE, 2)
-	_check(_cast(at + Vector2i(4, 0)) == 0 and int(info()["hp"]) == 2, "with 2 life nothing starts")
+	fell = _cast(at + Vector2i(4, 0))
+	_check(fell == 0 and int(info()["hp"]) == 2, "with 2 life nothing starts (%d, %d left)" % [fell, info()["hp"]])
 	var said := str(bridge.get_messages(0))
 	_check(said.contains("Not enough life") or said.contains("Nincs elég életed"), "he is told why")
 	_check(not _arrow()["can_cast"], "and the book says so")

@@ -11750,8 +11750,8 @@ msgstr "Asservit un démon affaibli. Sur un sol vide : appelle votre propre dém
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Ne rate jamais. Vous recevez {:d}% de la vie prise."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} serpents, chacun frappe un ennemi. Vous récupérez {:d}% de leurs dégâts en vie."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Serpents : {:d}, un de plus aux niveaux de sort 3, 7, 15 et 20. Chacun frappe un ennemi. Vous récupérez {:d}% de leurs dégâts en vie. Avec plus de serpents, le prix est plus élevé et cette part plus faible."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Pendant {:d} secondes, vos démons sont plus rapides et infligent {:d}% de dégâts en plus, et au lieu de {:d}% vous en récupérez {:d}% en vie."

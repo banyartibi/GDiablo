@@ -11351,8 +11351,8 @@ msgstr "Zniewala osłabionego demona. Na pustej ziemi: przywołuje twojego włas
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Nigdy nie chybia. Otrzymujesz {:d}% odebranego życia."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "Liczba węży: {:d}, każdy trafia jednego wroga. Odzyskujesz {:d}% ich obrażeń jako życie."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Liczba węży: {:d}, o jednego więcej na poziomach czaru 3, 7, 15 i 20. Każdy trafia jednego wroga. Odzyskujesz {:d}% ich obrażeń jako życie. Przy większej liczbie węży cena jest wyższa, a ten udział mniejszy."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Przez {:d} s twoje demony są szybsze i zadają o {:d}% więcej obrażeń, a zamiast {:d}% odzyskujesz z nich {:d}% jako życie."

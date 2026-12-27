@@ -54,7 +54,7 @@ func _init() -> void:
 ## Item 134 (owner, 2026-12-27): every card says what comes back to him as life.
 func _says(spell: int) -> void:
 	var note: String = bridge.get_spell_info(spell, SPELL).get("note", "")
-	var numbers: Array = {DRAIN_LIFE: ["50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%"], DOOM_SERPENTS: ["3 ", "15%"], BLOOD_ARROW: ["15%"]}.get(spell, [])
+	var numbers: Array = {DRAIN_LIFE: ["50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%"], DOOM_SERPENTS: [" 1,", " 3, 7, 15 ", " 20.", "20%"], BLOOD_ARROW: ["15%"]}.get(spell, [])
 	_check(note.length() > 20 and numbers.all(func(n): return note.contains(n)), "its card says what it does and gives back: %s" % note)
 
 
@@ -321,15 +321,16 @@ func _serpents() -> int:
 func _seek() -> void:
 	dev(NO_DEMON, 0)
 	var known: Dictionary = bridge.get_spell_info(DOOM_SERPENTS, SPELL)
-	_check(known["life_cost"] == 9 or known["life_cost"] == 10, "a tenth of his life %s" % [known])
+	_check(known["life_cost"] == 4, "4%% of his life %s" % [known])
 	_check(known["detail"].contains(" - "), "what they do: %s" % known["detail"])
 	dev(HERO_LIFE, 80)
 	var before := _raw()
 	bridge.cast_at_cell(0, hero() + Vector2i(1, 1))
-	_check(_until(func(): return _serpents() == 3, 1500), "three serpents")
-	_check(before - _raw() == _price(10), "for a tenth of his life")
+	_check(_until(func(): return _serpents() == 1, 1500), "one serpent at spell level 1")
+	_check(before - _raw() == _price(4), "for 4% of his life")
 	_check(_until(func(): return bridge.get_active_missiles().is_empty(), 6000), "with nobody there they end by themselves %s" % [bridge.get_active_missiles()])
 
+	dev(LEARN, DOOM_SERPENTS * 100 + 7)
 	var three: Array = spawn(FALLEN_ONE, 3)
 	for id in three:
 		dev(STONE, id)
@@ -346,16 +347,19 @@ func _seek() -> void:
 		if n == 0:
 			_check(hurt.size() >= 2, "each seeks one of its own: %s" % hurt)
 	_check(hurt.size() == 3, "all three are hit: %s" % hurt)
-	for id in three:
+	for id in three.slice(1):
 		set_life(id, 0)
+	# more serpents with the spell's level, for a higher price, and a smaller share comes back (owner, 2026-12-28)
+	for step in [[1, 1, 4, 20], [3, 2, 7, 18], [7, 3, 9, 15], [15, 4, 10, 12], [20, 5, 11, 10]]:
+		dev(LEARN, DOOM_SERPENTS * 100 + step[0])
+		_strike_one(three[0], step[1], step[2], step[3])
+	set_life(three[0], 0)
 
 	var zombie: int = spawn(ZOMBIE)[0]
 	dev(STONE, zombie)
 	set_life(zombie, 300)
-	dev(LEARN, DOOM_SERPENTS * 100 + 4)
 	dev(HERO_LIFE, 80)
 	bridge.cast_at_nearest(0)
-	_check(_until(func(): return _serpents() == 4 or hp(zombie) < 295, 1500), "four at spell level 4")
 	_check(_until(func(): return hp(zombie) < 295, 5000), "a Zombie, whom no magic hurts, is hurt (%d)" % hp(zombie))
 	set_life(zombie, 0)
 	_until(func(): return bridge.get_active_missiles().is_empty(), 6000)
@@ -365,6 +369,23 @@ func _seek() -> void:
 	_until(func(): return _serpents() > 0, 1500)
 	_check(save_and_load(), "saved and loaded while they fly")
 	_check(_until(func(): return bridge.get_active_missiles().is_empty(), 7000), "they end there too")
+
+
+## All serpents of one cast on one enemy that stands still: how many, what they cost and what comes back, in percent.
+func _strike_one(id: int, count: int, price: int, share: int) -> void:
+	set_life(id, 900)
+	dev(HERO_LIFE, 40)
+	var before := _raw()
+	bridge.cast_at_nearest(0)
+	var most := [0]
+	_until(func():
+		most[0] = maxi(most[0], _serpents())
+		return most[0] == count, 1500)
+	_until(func(): return bridge.get_active_missiles().is_empty(), 6000)
+	var hurt := 900 - hp(id)
+	var back := (_raw() - before + _price(price)) / 64.0
+	_check(most[0] == count and bridge.get_spell_info(DOOM_SERPENTS, SPELL).get("note", "").contains("%d%%" % share), "%d of them, and the card says %d%%" % [count, share])
+	_check(hurt > 0 and absf(back - hurt * share / 100.0) < 0.2, "for %d%% of his life; %.2f of %d come back" % [price, back, hurt])
 
 
 ## Half of his Vitality counts for the chance to hit (owner, 2026-12-27): about two arrows in three instead of one in twenty.

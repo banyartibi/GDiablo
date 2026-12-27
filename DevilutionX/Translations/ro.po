@@ -10533,8 +10533,8 @@ msgstr "Leagă un demon slăbit. Pe pământ gol: îți cheamă propriul demon. 
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Nu ratează niciodată. Primești {:d}% din viața luată."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} șerpi, fiecare lovește un dușman. Primești înapoi ca viață {:d}% din daunele lor."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Șerpi: {:d}, încă unul la nivelurile de vrajă 3, 7, 15 și 20. Fiecare lovește un dușman. Primești înapoi ca viață {:d}% din daunele lor. Cu mai mulți șerpi prețul e mai mare, iar această parte mai mică."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Timp de {:d} secunde demonii tăi sunt mai rapizi și fac cu {:d}% mai multe daune, iar în loc de {:d}% primești înapoi {:d}% din ele ca viață."

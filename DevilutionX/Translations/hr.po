@@ -10835,8 +10835,8 @@ msgstr "Veže oslabljenog demona. Na praznom tlu: doziva tvog vlastitog demona. 
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Nikad ne promašuje. Dobivaš {:d}% oduzetog života."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "Broj zmija: {:d}, svaka pogađa jednog neprijatelja. {:d}% njihove štete vraća ti se kao život."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Broj zmija: {:d}, jedna više na razinama čarolije 3, 7, 15 i 20. Svaka pogađa jednog neprijatelja. {:d}% njihove štete vraća ti se kao život. S više zmija cijena je viša, a taj udio manji."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Tijekom {:d} sekundi tvoji su demoni brži i nanose {:d}% više štete, a umjesto {:d}% vraća ti se {:d}% kao život."

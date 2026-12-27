@@ -11879,8 +11879,8 @@ msgstr "Somete a un demonio debilitado. En suelo vacío: llama a tu propio demon
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Nunca falla. Obtienes el {:d}% de la vida que quita."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} serpientes, cada una golpea a un enemigo. Recuperas el {:d}% de su daño como vida."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Serpientes: {:d}, una más en los niveles de hechizo 3, 7, 15 y 20. Cada una golpea a un enemigo. Recuperas el {:d}% de su daño como vida. Con más serpientes el coste es mayor y esta parte menor."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Durante {:d} segundos tus demonios son más rápidos y hacen un {:d}% más de daño, y en vez del {:d}% recuperas el {:d}% como vida."

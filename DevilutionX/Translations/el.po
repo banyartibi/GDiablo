@@ -11932,8 +11932,8 @@ msgstr "Δεσμεύει έναν εξασθενημένο δαίμονα. Σε 
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Δεν αστοχεί ποτέ. Παίρνεις {:d}% της ζωής που αφαιρεί."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} φίδια, το καθένα χτυπά έναν εχθρό. Παίρνεις πίσω {:d}% της ζημιάς τους ως ζωή."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Φίδια: {:d}, ένα ακόμη στα επίπεδα ξορκιού 3, 7, 15 και 20. Το καθένα χτυπά έναν εχθρό. Παίρνεις πίσω {:d}% της ζημιάς τους ως ζωή. Με περισσότερα φίδια το κόστος είναι υψηλότερο και αυτό το ποσοστό μικρότερο."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Για {:d} δευτερόλεπτα οι δαίμονές σου είναι ταχύτεροι και κάνουν {:d}% περισσότερη ζημιά, και αντί για {:d}% παίρνεις πίσω {:d}% της ως ζωή."

@@ -6,7 +6,7 @@ const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
 
 const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks 20% of your life and each bound one 10%. You get 5% of the damage of your blows back as life, and 10% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need, but not towards what armor needs."
 
-const NOTE := "3 serpents, each strikes one enemy. You get 15% of their damage back as life."
+const NOTE := "Serpents: 1, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get 20% of their damage back as life. With more serpents the price is higher and this share lower."
 
 var failures := 0
 

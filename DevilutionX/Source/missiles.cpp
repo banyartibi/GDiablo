@@ -271,7 +271,7 @@ bool MonsterMHit(int pnum, int monsterId, int mindam, int maxdam, int dist, Miss
 	if (&player == MyPlayer)
 		ApplyMonsterDamage(damageType, monster, dam);
 	if (player._pClass == HeroClass::Warlock)
-		GiveLife(player, IsPactMissile(t) ? StolenByPactMissile(dam) : StolenByHero(dam));
+		GiveLife(player, StolenByMissile(player, t, dam));
 
 	if (monster.hitPoints >> 6 <= 0) {
 		M_StartKill(monster, player);

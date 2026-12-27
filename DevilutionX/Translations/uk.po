@@ -12029,8 +12029,8 @@ msgstr "Підкорює ослабленого демона. На порожн�
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Ніколи не схибить. Ви отримуєте {:d}% відібраного життя."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "Змій: {:d}, кожна вражає одного ворога. {:d}% їхньої шкоди повертається як життя."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Змій: {:d}, ще по одній на рівнях чар 3, 7, 15 і 20. Кожна вражає одного ворога. {:d}% їхньої шкоди повертається як життя. Що більше змій, то вища ціна й менша ця частка."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} с ваші демони швидші й завдають на {:d}% більше шкоди, а замість {:d}% вам повертається {:d}% її як життя."

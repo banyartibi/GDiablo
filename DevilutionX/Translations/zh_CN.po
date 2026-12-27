@@ -11095,8 +11095,8 @@ msgstr "束缚一只虚弱的恶魔。对空地使用：召唤自己的恶魔。
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "必定命中。你获得所吸取生命的{:d}%。"
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d}条毒蛇，各攻击一名敌人。其伤害的{:d}%转为生命返还。"
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "毒蛇数量：{:d}，法术等级3、7、15和20时各增加一条。每条攻击一名敌人。其伤害的{:d}%转为生命返还。毒蛇越多，代价越高，返还比例越低。"
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒内，你的恶魔速度更快，伤害提高{:d}%，且其中转为生命返还的比例由{:d}%变为{:d}%。"

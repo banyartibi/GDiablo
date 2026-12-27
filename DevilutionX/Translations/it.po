@@ -12107,8 +12107,8 @@ msgstr "Soggioga un demone indebolito. Su terreno vuoto: chiama il tuo demone pe
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Non manca mai. Ottieni il {:d}% della vita sottratta."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "{:d} serpenti, ognuno colpisce un nemico. Recuperi il {:d}% del loro danno come vita."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Serpenti: {:d}, uno in più ai livelli di magia 3, 7, 15 e 20. Ognuno colpisce un nemico. Recuperi il {:d}% del loro danno come vita. Con più serpenti il prezzo è più alto e questa parte più bassa."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Per {:d} secondi i tuoi demoni sono più veloci e fanno il {:d}% di danno in più, e invece del {:d}% ne recuperi il {:d}% come vita."

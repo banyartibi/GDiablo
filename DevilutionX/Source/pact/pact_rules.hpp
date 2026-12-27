@@ -26,15 +26,16 @@ enum class PactSpell {
 /** The part of his full life that his demons hold while they live. */
 int HeldLife(int fullMaxLife, bool ownDemon, int boundCount);
 
-/** What a spell costs; at least one point. */
-int LifeCost(PactSpell spell, int fullMaxLife);
+/** What a spell costs; at least one point. Only the price of Doom Serpents grows with the spell's level. */
+int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel = 1);
 
 /** One point is always left to him: no spell kills him. */
 bool CanPay(int life, int cost);
 
 /** What his blows and common spells give back to him, what Blood Arrow and Doom Serpents, which he pays with life, and what the hits of his demons, more in their fury. */
 int StolenByHero(int damage);
-int StolenByPactMissile(int damage);
+int StolenByBloodArrow(int damage);
+int StolenBySerpent(int damage, int spellLevel);
 int StolenByDemon(int damage, bool furious);
 
 /** Least and most damage of a Blood Arrow, in whole points. */
@@ -52,7 +53,7 @@ int FuriousDamage(int damage);
 int RitualDamage(int demonLife, int heroLevel, int spellLevel);
 int RitualLife(int demonLife);
 
-/** Doom Serpents: how many, and least and most damage of each, in whole points. */
+/** Doom Serpents: how many (the card says the levels too, SpellCard()), and least and most damage of each, in whole points. */
 int SerpentCount(int spellLevel);
 std::pair<int, int> SerpentDamage(int vitality, int heroLevel, int spellLevel);
 

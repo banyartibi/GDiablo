@@ -11492,8 +11492,8 @@ msgstr "Spoutá oslabeného démona. Na prázdné zemi: přivolá tvého vlastn�
 msgid "Never misses. You get {:d}% of the life it takes."
 msgstr "Nikdy nemine. Získáš {:d}% odebraných životů."
 
-msgid "{:d} serpents, each strikes one enemy. You get {:d}% of their damage back as life."
-msgstr "Počet hadů: {:d}, každý zasáhne jednoho nepřítele. {:d}% jejich poškození se ti vrátí jako životy."
+msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
+msgstr "Počet hadů: {:d}, o jednoho víc na úrovni kouzla 3, 7, 15 a 20. Každý zasáhne jednoho nepřítele. {:d}% jejich poškození se ti vrátí jako životy. S více hady je cena vyšší a tento podíl nižší."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Po {:d} sekund jsou tvoji démoni rychlejší a působí o {:d}% větší poškození a místo {:d}% se ti z něj vrací {:d}% jako životy."

@@ -52,8 +52,8 @@ std::string SpellCard(const Player &player, SpellID spell);
 /** He knows Blood Arrow from the start, and always. */
 void KnowFirstSpell(Player &player);
 
-/** Those of his spells that fly and can miss: Blood Arrow and Doom Serpents. */
-bool IsPactMissile(MissileID missile);
+/** What of the damage of a missile of his comes back to him as life. */
+int StolenByMissile(const Player &player, MissileID missile, int damage);
 
 /** A pact spell hurts what is immune or resistant to magic too, but only half as much. */
 bool PiercesImmunity(MissileID missile);
