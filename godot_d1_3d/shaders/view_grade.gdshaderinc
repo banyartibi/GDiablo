@@ -1,0 +1,77 @@
+// Global brightness, gamma and colour profile (Rule #4): for the composited game view (view_brightness.gdshader) and, on a phone,
+// for the names that lie on the screen itself (view_name.gdshader). `col` is linear, as the game view's picture is.
+
+uniform float brightness : hint_range(0.4, 2.5) = 1.30;
+uniform float gamma : hint_range(0.4, 2.5) = 1.30;
+uniform int color_profile : hint_range(0, 4) = 0; // 0: Vanilla, 1: Dark Gothic, 2: Hellish Crimson, 3: Crypt Cyan, 4: Noir
+uniform bool is_town = false;
+
+// Distinct, Rich Color Grading Profiles
+vec3 apply_color_grading(vec3 c, int profile) {
+    if (profile == 0) {
+        return c; // Vanilla 1996 Classic 32-bit
+    }
+
+    if (profile == 1) {
+        if (is_town) {
+            // In Town, preserve bright open-air daytime sunlit ambiance instead of dark dungeon crushing
+            vec3 col = c;
+            col.r = pow(col.r, 0.98) * 1.02; // Warm sunlight golden tint
+            col.g = pow(col.g, 0.99) * 1.01;
+            col.b = pow(col.b, 1.02) * 0.96; // Tame excessive cold cyan/blue
+            return clamp(col, 0.0, 1.0);
+        }
+        // Dark Gothic: True grimdark dungeon contrast, deep inky shadows, rich torchlit highlights
+        vec3 col = c;
+        col = (col * (2.8 * col + 0.15)) / (col * (2.8 * col + 0.85) + 0.12);
+        col.r = pow(col.r, 1.04) * 0.96;
+        col.g = pow(col.g, 1.01) * 0.98;
+        col.b = pow(col.b, 0.95) * 1.07;
+        return clamp(col, 0.0, 1.0);
+    } else if (profile == 2) {
+        if (is_town) {
+            vec3 col = c;
+            col.r = pow(col.r, 0.98) * 1.02;
+            return clamp(col, 0.0, 1.0);
+        }
+        // Hellish Crimson - Warm, rich blood-dungeon ambiance
+        vec3 graded = c;
+        graded.r = pow(graded.r, 0.91) * 1.12;
+        graded.g = pow(graded.g, 1.04) * 0.92;
+        graded.b = pow(graded.b, 1.09) * 0.84;
+        return clamp(graded, 0.0, 1.0);
+    } else if (profile == 3) {
+        if (is_town) {
+            return c; // In Town, never freeze Tristram daylight into chilling crypt cyan!
+        }
+        // Crypt Cyan - Chilling, eerie spectral cold dungeon ambiance
+        vec3 graded = c;
+        graded.r = pow(graded.r, 1.10) * 0.84;
+        graded.g = pow(graded.g, 0.96) * 1.04;
+        graded.b = pow(graded.b, 0.91) * 1.18;
+        return clamp(graded, 0.0, 1.0);
+    } else if (profile == 4) {
+        if (is_town) {
+            return c;
+        }
+        // Desaturated Noir - Dramatic, stark grimdark monochrome with subtle tint
+        float l = dot(c, vec3(0.299, 0.587, 0.114));
+        vec3 graded = mix(vec3(l), c, 0.28);
+        graded = pow(graded, vec3(1.10)) * 1.08;
+        return clamp(graded, 0.0, 1.0);
+    }
+
+    return c;
+}
+
+vec3 view_grade(vec3 col) {
+	// Gamma power curve: lifts shadows and midtones smoothly without blowing out highlights
+	if (abs(gamma - 1.0) > 0.005) {
+		col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / max(gamma, 0.05)));
+	}
+	col = col * brightness;
+	if (color_profile > 0) {
+		col = apply_color_grading(col, color_profile);
+	}
+	return col;
+}

@@ -1,0 +1,133 @@
+# GDiablo – Diablo on Godot
+
+**Diablo (1996) and its expansion Hellfire as a Definitive Edition, running on the modern Godot 4.8 engine, on Windows, Linux and Android.**
+
+The rules are the original's: monsters, items, spells, levels and quests come from the [DevilutionX](https://github.com/diasurgical/devilutionX)
+core, which runs inside the game. What you see and touch is new: the picture, the light, the HUD, the menus, the controls. And there is a new
+class to play, the **Warlock**.
+
+![The main menu: the heroes at the fire before the cathedral](docs/images/menu.jpg)
+
+> You need your own copy of Diablo: the file `DIABDAT.MPQ` from the CD or from GOG.com. Hellfire's files are optional.
+> No game data is in this repository or in its packages.
+
+| ![Hell](docs/images/hell.jpg) | ![The Cathedral](docs/images/cathedral.jpg) |
+|---|---|
+| Hell, level 14 | The Cathedral, level 3 |
+
+*Every picture here shows the project's own art, drawn by the game.*
+
+## What is in it
+
+* **Two looks, one key (`G`).**
+  * **Definitive Edition:** new art made for this project. Town, all dungeons (Hellfire's Hive and Crypt too), heroes, monsters, items and
+    spells are 3D models and effects, with light and shadows from torches, fires and spells.
+  * **Legacy:** the original pixels of 1996 from your own game file, smoothed and lit by Godot.
+* **A modern HUD:** life and mana, potion belt, quick-cast bar, Speedbook, stash, automap, message log, new menus. In both looks.
+* **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
+* **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
+* The new menus and texts are in English and Hungarian.
+
+### The Warlock
+
+* **He fights with demons and pays with life.** One demon of his own goes with him to every level but Town and grows with him (new shapes at
+  levels 15 and 30). With *Bind* he takes weakened demons of the level into his service. Every demon locks a part of his life while it lives.
+* **His spells cost life, not mana:** Blood Arrow from the start; Drain Life, Demonic Fury, Trade Places, Blood Ritual and Doom Serpents from
+  his own five books. He gets life back from his blows and from those of his demons.
+* **He holds** staves and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs.
+* **He cannot bind** animals and undead, the Butcher, Diablo, Na-Krul, or any monster that has a name or talks. A monster weak enough wears a
+  red ring that beats. On leaving the level the bound ones stay behind.
+* Single player, with Diablo alone or with Hellfire. *Warlock Class* in the settings takes him out of the list of new heroes.
+
+## Download and play
+
+The packages are under [Releases](../../releases):
+
+| System | Package | Needs |
+|---|---|---|
+| Windows, 64-bit | `...-windows.zip`: unpack it, start `DiabloDefinitiveEdition.exe` | Vulkan graphics card with its current driver. The program is not signed, so Windows may ask first ("More info", "Run anyway") |
+| Linux, 64-bit | `...-linux.tar.gz`: unpack it, start `./DiabloDefinitiveEdition.x86_64` | Vulkan, glibc 2.35 or newer (Ubuntu 22.04, Debian 12 and later) |
+| Android, arm64 | `...-android.apk` | Vulkan. Install a new version over the old one: removing the app removes your heroes too |
+
+**Your game files.** On a PC the first start looks for `DIABDAT.MPQ` beside the program, in DevilutionX's and GOG's folders and among your
+downloads, and copies what it finds; otherwise it asks. On a phone it opens the file chooser. Hellfire's four files (`hellfire.mpq`,
+`hfmonk.mpq`, `hfmusic.mpq`, `hfvoice.mpq`) can be added later.
+
+**Your heroes** are in `%APPDATA%\DiabloDefinitiveEdition` on Windows, in `~/.local/share/diasurgical/devilution` on Linux, and in the app's own
+folder on Android. Leaving the app on a phone saves the game.
+
+This is a fan project in the making. The Windows package has so far been tested under Wine only; reports from real PCs are welcome under
+[Issues](../../issues).
+
+## Controls
+
+### Keyboard and mouse
+
+| Key | What it does |
+|---|---|
+| `G` | Legacy / Definitive Edition look |
+| `F1`–`F8` | potion belt |
+| `1`–`4`, `F9`–`F12` | quick-cast; with the Speedbook open, `1`–`4` binds the spell under the mouse |
+| `S` | Speedbook |
+| `C` `I` `B` `J`/`L` `Tab` `M` | character, inventory, spellbook, quests, automap, message log |
+| `Q` `W` `E` `T` | healing, mana, rejuvenation potion, town portal |
+| mouse wheel | zoom |
+| `Esc` | menu and options (light, effects, quality, sound) |
+
+There are no debug-only keys. A new one goes behind `D1DE_DEBUG_KEYS=1` and is listed here.
+
+### Gamepad (Xbox names)
+
+Left stick or d-pad walks, right stick moves the pointer. **B** attack / talk, **Y** open / pick up, **X** cast, **A** choose the spell,
+**LB / RB** healing / mana potion, **LT / RT** character / inventory, left stick click: automap. Hold **BACK** with A/B/X/Y for the four quick
+spells, or with LT / RT for quests / spellbook. Hold **START** and press d-pad up for the game menu. Shops and options still need the mouse or
+the keyboard.
+
+### Touch
+
+| Finger | What it does |
+|---|---|
+| Joystick, bottom left | walk; the ring round it is life (left) and mana (right) |
+| Big button, bottom right | what its picture shows: attack, talk, open, pick up, take the stairs (where they lead stands at the top); hold it to go on attacking |
+| Four skills round it | tap: cast at the nearest enemy; drag: aim; hold: choose another spell |
+| Potions, portal | drink; Town Portal |
+| Top left | menu, bag, character |
+| Bag, stash, shops | tap an item, its buttons do the rest |
+| Small map | tap: the big map |
+| Anywhere else | tap a monster, an item, a chest, a townsman, stairs; two fingers zoom |
+
+## Building from the source
+
+Everything is built on Linux.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+./build_gdextension.sh                      # the DevilutionX core as a Godot extension
+./run_d1_godot3d.sh                         # play from the source
+./scripts/build_desktop.sh windows          # a package in build/<version>/ (or: linux)
+./scripts/build_android.sh                  # the APK
+```
+
+* The Godot 4.8 editor goes to `tools/godot4/godot4`, a [godot-cpp](https://github.com/godotengine/godot-cpp) checkout for 4.8 to
+  `godot-cpp-4.8/`. The first build downloads the core's libraries. SDL is not needed.
+* Windows packages need `g++-mingw-w64-x86-64` and `libz-mingw-w64-dev`; Android needs the SDK with NDK r29. All packages need Godot's export
+  templates.
+* Your `DIABDAT.MPQ` goes to `~/.local/share/diasurgical/devilution/`.
+
+```bash
+./scripts/check_all.sh            # parse gate, engine-free test suites, source gates
+./scripts/run_tests.sh --all      # with the suites that drive the engine (needs your game files)
+```
+
+How it works inside (threads, the bridge between the core and Godot, the renderers, the art made by code) is in
+[CODEBASE_DOCUMENTATION.md](CODEBASE_DOCUMENTATION.md). In code and there the Definitive Edition look is called *Indie*.
+
+## Credits and licences
+
+* **[DevilutionX](https://github.com/diasurgical/devilutionX)** by the Diasurgical team and its contributors: the reverse engineered Diablo engine
+  this game stands on. **The copy in `DevilutionX/` is modified:** SDL is out, it runs inside Godot, and the Warlock is new. It is under the
+  [Sustainable Use License](DevilutionX/LICENSE.md): free of charge and for non-commercial use only. That goes for GDiablo as a whole.
+* **[Godot Engine](https://godotengine.org)** (MIT).
+* The other libraries and the font, with their licences: [LICENSES.txt](assets/LICENSES.txt).
+* **Diablo and Hellfire** are the work and the trademarks of Blizzard Entertainment and their owners. GDiablo is a free fan project. It is not
+  made, supported or approved by Blizzard Entertainment, and it is of no use without your own copy of the game.

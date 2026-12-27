@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://c34e8f19g2j1a"]
+
+[ext_resource type="Script" path="res://scripts/bridge_receiver.gd" id="1_recv"]
+
+[sub_resource type="Environment" id="Environment_d1"]
+background_mode = 1
+background_color = Color(0.01, 0.01, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1.0, 1.0, 1.0, 1)
+ambient_light_energy = 1.0
+tonemap_mode = 0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.85
+glow_strength = 1.15
+glow_bloom = 0.40
+glow_blend_mode = 0
+glow_hdr_threshold = 0.95
+glow_hdr_scale = 2.0
+glow_hdr_luminance_cap = 16.0
+
+[node name="Main3D" type="Node3D" node_paths=PackedStringArray("camera", "world_env")]
+script = ExtResource("1_recv")
+camera = NodePath("GameView/Camera3D")
+world_env = NodePath("GameView/WorldEnvironment")
+
+[node name="GameView" type="SubViewport" parent="."]
+size = Vector2i(2560, 1440)
+use_hdr_2d = true
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="GameView"]
+environment = SubResource("Environment_d1")
+
+[node name="Camera3D" type="Camera3D" parent="GameView"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.8)
+fov = 60.0

@@ -1,0 +1,149 @@
+extends SceneTree
+
+# R-5 new HUD: side panel, item tooltip, inventory panel and the model's inventory topic (plan
+# 2026-12-06-r5-new-hud.md, Task 7). Engine-free.
+
+const HudModel = preload("res://scripts/ui/hud_model.gd")
+const InventoryPanel = preload("res://scripts/ui/panels/inventory_panel.gd")
+const UiItemTooltip = preload("res://scripts/ui/components/ui_item_tooltip.gd")
+const UiSidePanel = preload("res://scripts/ui/components/ui_side_panel.gd")
+
+var failures := 0
+
+func check(label: String, condition: bool) -> void:
+	if condition:
+		print("PASS  ", label)
+	else:
+		failures += 1
+		print("FAIL  ", label)
+
+class MockBridge extends RefCounted:
+	var calls: Array = []
+	var hashes := PackedInt64Array([11, 22, 33, 44, 55, 66])
+	var backpack: Array = [
+		{"slot_id": 0, "name": "Short Bow", "curs_id": 0, "cell_x": 2, "cell_y": 0, "cell_w": 2, "cell_h": 3, "quality": 0, "can_use": true, "stats": "Damage: 1-4"},
+		{"slot_id": 1, "name": "Potion of Healing", "type": 1, "curs_id": 0, "cell_x": 5, "cell_y": 0, "cell_w": 1, "cell_h": 1, "quality": 0, "can_use": true, "stats": ""},
+	]
+	var equipment: Array = [{"slot_id": 0, "name": "Cap", "curs_id": 0, "quality": 1, "can_use": true, "stats": "Armor: 3"}]
+	var backpack_calls := 0
+	var cursor := 1
+	func _c(n: String, a: Array = []) -> void: calls.append([n, a])
+	func called(n: String) -> Array:
+		return calls.filter(func(c): return c[0] == n)
+	func is_game_running() -> bool: return true
+	func get_hud_state_hashes() -> PackedInt64Array: return hashes
+	func get_inventory_version() -> int: return 1
+	func get_last_action_seq() -> int: return 1
+	func get_player_backpack() -> Array:
+		backpack_calls += 1
+		return backpack.duplicate(true)
+	func get_player_equipment() -> Array: return equipment.duplicate(true)
+	func get_player_gold() -> int: return 1234
+	func get_belt_items() -> Array: return []
+	func get_cursor_id() -> int: return cursor
+	func click_inventory_slot(t: int, i: int, s: bool = false, c: bool = false) -> void: _c("click_inventory_slot", [t, i, s, c])
+	func use_inventory_slot(t: int, i: int) -> void: _c("use_inventory_slot", [t, i])
+	func cancel_targeting_cursor() -> void: _c("cancel_targeting_cursor")
+	func get_item_texture(_c: int): return null
+
+class MockHud extends Node:
+	var used: Array = []
+	func use_inventory_item(slot_type: int, idx: int, item: Dictionary) -> void:
+		used.append([slot_type, idx, item.get("name", "")])
+
+func _count_children(n: Node) -> int:
+	var c := 0
+	for ch in n.get_children(true):
+		c += 1 + _count_children(ch)
+	return c
+
+func _initialize() -> void:
+	var mb := MockBridge.new()
+	var model = HudModel.new()
+	root.add_child(model)
+	model.set_bridge(mb)
+	var hud := MockHud.new()
+	root.add_child(hud)
+	var inv = InventoryPanel.new()
+	root.add_child(inv)
+	inv.bind(model, mb, hud)
+
+	check("inventory panel is a side panel", inv is PanelContainer and inv.has_signal("close_requested"))
+	check("7 equipment slots and 40 cells", inv.equip_slots.size() == 7 and inv.cells.size() == 40)
+
+	# hidden panel fetches nothing; showing it fetches once
+	inv.visible = false
+	for i in range(10):
+		model.poll()
+	check("hidden panel fetches nothing", mb.backpack_calls == 0)
+	inv.visible = true
+	model.poll()
+	model.poll()
+	check("shown panel fetches once", mb.backpack_calls == 1)
+	check("apply ran once", inv.apply_count == 1)
+
+	# 2x3 item covers six cells, potion one
+	var covered := true
+	for c in [2, 3, 12, 13, 22, 23]:
+		if inv.cell_owner[c] != 2:
+			covered = false
+	check("2x3 item covers six cells", covered and inv.cell_owner[4] == -1 and inv.cell_owner[32] == -1)
+	check("1x1 item covers its cell", inv.cell_owner[5] == 5)
+	check("gold label", inv.gold_label.text.contains("1,234"))
+	check("equipment slot 0 has the cap", inv.equip_items[0].get("name", "") == "Cap")
+
+	var before := _count_children(inv)
+	inv.apply(mb.equipment, mb.backpack, 99)
+	inv.apply([], [], 0)
+	inv.apply(mb.equipment, mb.backpack, 1234)
+	check("apply twice keeps child count", _count_children(inv) == before)
+
+	# Review Focus 5: two clicks in one frame push two actions and no rebuild
+	var applies: int = inv.apply_count
+	var inv_signals := [0]
+	model.inventory_changed.connect(func(_e, _b, _g): inv_signals[0] += 1)
+	inv.cells[5].pressed.emit(MOUSE_BUTTON_LEFT)
+	inv.cells[5].pressed.emit(MOUSE_BUTTON_LEFT)
+	check("double click pushes two actions", mb.called("click_inventory_slot").size() == 2)
+	check("no rebuild until hash changes", inv.apply_count == applies)
+	model.poll()
+	check("no signal while the hash is unchanged", inv_signals[0] == 0)
+	mb.hashes[0] = 12
+	mb.backpack[1]["cell_x"] = 6
+	model.poll()
+	check("hash change emits inventory_changed once", inv_signals[0] == 1 and inv.apply_count == applies + 1)
+	check("moved potion follows the data", inv.cell_owner[6] == 6 and inv.cell_owner[5] == -1)
+
+	# right click uses through the HUD (native handover lives there), equipment left click
+	inv.cells[13].pressed.emit(MOUSE_BUTTON_RIGHT)
+	check("right click on an item uses it via the HUD", hud.used.size() == 1 and hud.used[0][0] == 1 and hud.used[0][2] == "Short Bow")
+	inv.equip_slots[0].pressed.emit(MOUSE_BUTTON_LEFT)
+	var eq_clicks: Array = mb.called("click_inventory_slot").filter(func(c): return c[1][0] == 0)
+	check("equipment left click", eq_clicks.size() == 1 and eq_clicks[0][1][1] == 0)
+	mb.cursor = 2
+	mb.calls.clear()
+	inv.cells[13].pressed.emit(MOUSE_BUTTON_RIGHT)
+	check("right click while targeting cancels instead of using", mb.called("cancel_targeting_cursor").size() == 1 and hud.used.size() == 1)
+	mb.cursor = 1
+
+	# tooltip
+	var tip = UiItemTooltip.new()
+	root.add_child(tip)
+	tip.show_item({"name": "Cap of the Owl", "quality": 1, "stats": "Armor: 3\nMagic +5", "can_use": true}, Vector2(100, 100))
+	check("tooltip shows name and stats", tip.visible and tip.title_label.text == "Cap of the Owl" and tip.stats_label.text.contains("Magic +5"))
+	check("magic name is blue", tip.title_label.get_theme_color("font_color").b > 0.8)
+	tip.hide_item()
+	check("tooltip hides", not tip.visible)
+	tip.show_item({"name": "Potion of Healing", "type": 1, "stats": "", "quality": 0, "can_use": true}, Vector2.ZERO)
+	check("potion without stats gets the use hint", tip.stats_label.text.contains("Drink"))
+
+	var sp = UiSidePanel.new()
+	sp.title = "Test"
+	root.add_child(sp)
+	var closed := [false]
+	sp.close_requested.connect(func(): closed[0] = true)
+	sp.close_button.pressed.emit()
+	check("side panel close button", closed[0] and sp.title_label.text == "Test")
+
+	print("test_ui_inventory: %d failure(s)" % failures)
+	quit(1 if failures > 0 else 0)

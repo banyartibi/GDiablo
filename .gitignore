@@ -1,0 +1,92 @@
+# Build artifacts
+DevilutionX/build/
+DevilutionX/build_debug/
+*.o
+*.a
+*.so
+*.dll
+*.d
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Godot engine binary & cache (>100MB files blocked by GitHub)
+# NOTE: `tools/` is NOT ignored wholesale -- the verification gate
+# (verify_pbr_invariants.py) is load-bearing and must be cloneable.
+# Only the engine binary, old model packs (the game uses none now), caches and built binaries below are excluded.
+tools/godot4/
+tools/chainner_models/
+tools/realesrgan/
+tools/cache/
+tools/__pycache__/
+# Built C++ helper binaries (source .cpp files ARE tracked)
+tools/export_cathedral_tiles
+tools/export_dungeon_tiles
+tools/export_sprites_to_png
+tools/make_soak_save
+tools/hack_save
+tools/save_inspector
+tools/png_to_clx
+tools/mpq_extract
+# Generated pipeline state
+tools/item_progress.json
+extension_api.json
+.godot/
+godot-cpp/
+godot_d1_extension/build/
+godot_d1_extension/build_release/
+godot-cpp/build_release/
+*.import
+# Stray Godot/Mesa shader cache (run_d1_godot3d.sh keeps its cache under tools/godot4/cache)
+godot_d1_3d/tools/
+# Old checksum file of the retired assets-v1 release packs
+/SHA256SUMS.txt
+
+# Proprietary Blizzard game data files
+*.mpq
+*.MPQ
+
+# Temporary and editor files
+.DS_Store
+*.tmp
+*~
+run.log
+crop_test.png
+extracted_assets/
+scratch/
+godot_d1_3d/logs/
+
+# Anything made from Blizzard's art stays local: it is built from the player's own MPQ and is never
+# committed or released. That covers the 1x tile exports (dungeon_pbr_<theme>_raw, dungeon_pbr/<map>/),
+# every upscaled tile set (dungeon_pbr_<theme>_4x[_<slot>]) and every HD sprite tree (hd_sprites*).
+# The game reads none of them any more (2026-12-22); the rules stay for folders that may still be on a disk.
+# Removed from all git history on 2026-12-02; see STATUS_UPDATE.md.
+assets/hd_sprites*
+assets/dungeon_pbr_*/
+assets/dungeon_pbr/*/
+# Models of the 3D sandbox (removed 2026-12-22, plan item 90): still on some disks. models/aaa/ is textured from the
+# upscaled tiles (Rule #12).
+assets/models/
+assets/kaykit_dungeon/
+
+# Superpowers brainstorming mockups (local only)
+.superpowers/
+# Per-engine .so snapshots written by build_gdextension.sh (40 MB binaries, never committed)
+godot_d1_3d/bin/*.godot4[0-9]
+
+# Old MPQ-derived item icons (tools/item_pipeline.py); the HUD uses assets/icons now (Rule #12)
+/assets/items_hd/
+
+# The engine files for the phone package, packed by scripts/build_android.sh from tracked files (plan item 88)
+/godot_d1_3d/core_assets.zip
+/godot_d1_3d/build_id.txt
+# The finished packages, one folder for each version (they go to GitHub as a release: git takes no file over 100 MB)
+/build/
+/DevilutionX/build_android/
+/DevilutionX/build_linux/
+/DevilutionX/build_windows/
+/DevilutionX/build_windows_debug/
+/godot_d1_extension/build_linux/
+/godot_d1_extension/build_windows/
+/godot_d1_extension/build_windows_debug/

@@ -1,0 +1,4 @@
+{
+  "_note": "Known-red entries for scripts/run_tests.sh. The runner fails only on a suite NOT listed here, and reports a baselined suite that now passes so its line gets deleted. Five suites were fixed on 2026-11-29 by correcting assertions that contradicted intentional design (see each file's comments). The last entry (test_task_ux_skills_loading_shadows.gd) was fixed 2026-12-09 by repairing its harness, NOT an environment difference: the bare Node3D receiver lacked the GameView SubViewport _ready needs, and the RefCounted-based mock was rejected by main_menu.set_bridge's typed Node parameter. The suite must stay free of engine-trigger keywords (run_tests.sh classifies suites by content) and must free the real engine-bridge object _ready creates, so the embedded core never boots from a test run.",
+  "known_red": {}
+}

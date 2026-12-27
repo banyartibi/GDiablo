@@ -1,0 +1,16 @@
+/**
+ * @file doom.h
+ *
+ * Interface of the map of the stars quest.
+ */
+#pragma once
+
+#include "engine.h"
+
+namespace devilution {
+
+extern bool DoomFlag;
+void doom_init();
+void doom_close();
+
+} // namespace devilution

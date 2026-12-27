@@ -1,0 +1,150 @@
+extends "res://warlock_play.gd"
+
+# Engine-driven (run_tests.sh --all). Plan item 105, task 4: his spells are paid with life, Blood Arrow is known from the start
+# and hurts what no magic hurts, and its level is kept in the save, with DIABDAT.MPQ alone too.
+# needs-local: godot_d1_3d/bin
+
+const BIND := 52
+const BLOOD_ARROW := 53
+const SPELL := 1
+const ZOMBIE := 0
+
+
+func _init() -> void:
+	match OS.get_environment("D1DE_TEST_PART"):
+		"":
+			var plain := new_folder(true)
+			var other := plain + "_warrior"
+			DirAccess.make_dir_absolute(other)
+			DirAccess.copy_absolute(plain.path_join("diablo.ini"), other.path_join("diablo.ini"))
+			var parts := [beside("plain Diablo", plain), beside("a Warrior", other)]
+			_check(start(1), "a new Warlock in the Cathedral")
+			_known()
+			_paid()
+			_learnt()
+			again("a new game", folder)
+			again("a save without his part", folder)
+			for t in parts:
+				finished(t)
+			for at in [folder, plain, other]:
+				remove_folder(at)
+		"a new game":
+			_check(open_menu(OS.get_environment("D1DE_TEST_FOLDER")) and launch(false), "the hero in a new game")
+			_check(_arrow()["level"] == 3, "level 3 comes from the hero's file %s" % [_arrow()])
+			dev(NO_PACT_FILE, 1)
+			_check(save(), "saved, but not his part")
+		"a save without his part":
+			_check(open_menu(OS.get_environment("D1DE_TEST_FOLDER")) and launch(false), "the hero in a new game")
+			_check(_arrow()["level"] == 1, "Blood Arrow is known, at level 1 %s" % [_arrow()])
+		"plain Diablo":
+			folder = OS.get_environment("D1DE_TEST_FOLDER")
+			_check(_start_in(folder, WARLOCK), "a new Warlock")
+			_check(not bridge.is_hellfire(), "without Hellfire")
+			_known()
+			_paid()
+			_learnt()
+		"a Warrior":
+			folder = OS.get_environment("D1DE_TEST_FOLDER")
+			_check(_start_in(folder, 0) and save(), "a Warrior, saved")
+			_check(_measured("warlock/save/pact") == [0], "his save has no such part")
+			_check(not bridge.get_available_spells().any(func(s): return s["id"] == BLOOD_ARROW), "nor does he know the spell")
+	finish()
+
+
+func _start_in(at: String, hero_class: int) -> bool:
+	if not open_menu(at) or not bridge.create_hero(HERO, hero_class):
+		return false
+	_until(func(): return not bridge.get_hero_list().is_empty(), 5000)
+	return launch(false) and warp(1)
+
+
+func _arrow() -> Dictionary:
+	return bridge.get_spell_info(BLOOD_ARROW, SPELL)
+
+
+func _measured(key: String) -> Array:
+	_until(func(): return bridge.dev_class_rules() != "", 60000)
+	return Array(JSON.parse_string(bridge.dev_class_rules()).get(key, [])).map(func(v): return int(v))
+
+
+func _raw() -> int:
+	return bridge.get_player_hp_raw()
+
+
+## Casts at a cell and waits until the life falls. How much it fell, in 1/64 points; 0 when nothing was cast.
+func _cast(cell: Vector2i) -> int:
+	var before := _raw()
+	bridge.cast_at_cell(0, cell)
+	_until(func(): return _raw() != before, 1500)
+	return before - _raw()
+
+
+func _known() -> void:
+	var a := _arrow()
+	_check(a["name"] != "" and a["level"] == 1 and a["can_cast"], "Blood Arrow at level 1 %s" % [a])
+	_check(a.get("life_cost") == 2 and a["mana"] == 0, "its price: 2 life, no mana")
+	_check(a["detail"] == "Damage: 6 - 11" or hungarian(), "what it does: %s" % a["detail"])
+	var listed: Array = bridge.get_available_spells().filter(func(s): return s["id"] == BLOOD_ARROW)
+	_check(listed.size() == 1 and listed[0].get("life_cost") == 2 and listed[0]["mana_cost"] == 0, "in the list of what he can cast %s" % [listed])
+	var pages := 6 if bridge.is_hellfire() else 5
+	_check(bridge.get_spell_book_pages() == pages, "one page more than the others: %d" % bridge.get_spell_book_pages())
+	_check(bridge.get_spell_book_entries().map(func(e): return e["spell_id"]) == [BIND, BLOOD_ARROW], "his own page is the first %s" % [bridge.get_spell_book_entries()])
+	bridge.bind_spell_hotkey(BLOOD_ARROW, SPELL, 0)
+	OS.delay_msec(200)
+
+
+func _paid() -> void:
+	dev(NO_DEMON, 0)          # the numbers here are those of his whole life
+	var mana: int = bridge.get_player_mana_raw()
+	dev(HERO_LIFE, 90)
+	var at := hero()
+	var fell := 0
+	for way: Vector2i in [Vector2i(4, 0), Vector2i(0, 4), Vector2i(-4, 0), Vector2i(0, -4)]:
+		fell = _cast(at + way)
+		if fell > 0:
+			break
+	_check(fell == 90 * 64 * 2 / 100 and int(info()["hp"]) == 88, "a cast takes 2%% of his life (%d, %d left)" % [fell, info()["hp"]])
+	_check(bridge.get_player_mana_raw() == mana, "and no mana")
+	OS.delay_msec(700)
+	dev(HERO_LIFE, 2)
+	_check(_cast(at + Vector2i(4, 0)) == 0 and int(info()["hp"]) == 2, "with 2 life nothing starts")
+	var said := str(bridge.get_messages(0))
+	_check(said.contains("Not enough life") or said.contains("Nincs elég életed"), "he is told why")
+	_check(not _arrow()["can_cast"], "and the book says so")
+	dev(HERO_LIFE, 90)
+	dev(27, 1000 + ZOMBIE) # on the next free cell, not behind a wall
+	var near := func() -> Array:
+		var found: Array = bridge.get_active_monsters_data().filter(func(m): return m["is_alive"] and Vector2(m["pos_x"], m["pos_y"]).distance_to(hero()) < 4.0)
+		return found
+	_until(func(): return not near.call().is_empty(), 2000)
+	var them: Array = near.call()
+	_check(not them.is_empty(), "a Zombie beside him")
+	if them.is_empty():
+		return
+	var id: int = them[0]["id"]
+	dev(MONSTER_LIFE, id * 10000 + 200)
+	var zombie := func() -> Dictionary: return bridge.get_target_monster_summary(id)
+	var looks := {}
+	var hurt := []
+	for i in 20:
+		dev(HERO_LIFE, 90)
+		dev(MONSTER_LIFE, id * 10000 + 200)
+		bridge.cast_at_nearest(0)
+		if _until(func():
+				for m in bridge.get_active_missiles():
+					looks[m.get("pact", -1)] = true
+				return looks.has(2) and int(zombie.call().get("hp", 200)) < 200, 900):
+			hurt.append(200 - int(zombie.call()["hp"]))
+		if hurt.size() == 4:
+			break
+	_check(looks.has(1) and looks.has(2) and looks.size() == 2, "the picture knows the arrow and where it struck: %s" % [looks.keys()])
+	_check(hurt.size() == 4 and hurt.all(func(h): return h >= 3 and h <= 6), "magic does nothing to it, Blood Arrow half of 6 - 11, a half point counted as one: %s" % [hurt])
+
+
+func _learnt() -> void:
+	dev(LEARN, BLOOD_ARROW * 100 + 3)
+	_check(_arrow()["level"] == 3, "level 3")
+	dev(HERO_LIFE, 90)
+	_check(save_and_load() and _arrow()["level"] == 3, "saved and loaded: still 3 %s" % [_arrow()])
+	_check(_measured("warlock/save/pact") == [1], "his part is in the save")
+	_check(_measured("warlock/book/pages") == [52, 53, 54, 55, 56, 17, 16, -1, 1], "the pages of his book %s" % [_measured("warlock/book/pages")])

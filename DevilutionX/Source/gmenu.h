@@ -1,0 +1,117 @@
+/**
+ * @file gmenu.h
+ *
+ * Interface of the in-game navigation and interaction.
+ */
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "engine.h"
+#include "host/keys.hpp"
+
+namespace devilution {
+
+#define GMENU_SLIDER 0x40000000
+#define GMENU_ENABLED 0x80000000
+
+struct TMenuItem {
+	uint32_t dwFlags;
+	const char *pszStr;
+	void (*fnMenu)(bool);
+
+	[[nodiscard]] bool enabled() const
+	{
+		return (dwFlags & GMENU_ENABLED) != 0;
+	}
+
+	[[nodiscard]] bool isSlider() const
+	{
+		return (dwFlags & GMENU_SLIDER) != 0;
+	}
+
+	[[nodiscard]] uint16_t sliderStep() const
+	{
+		return dwFlags & 0xFFF;
+	}
+
+	void setSliderStep(uint16_t step)
+	{
+		dwFlags &= 0xFFFFF000;
+		dwFlags |= step;
+	}
+
+	[[nodiscard]] uint16_t sliderSteps() const
+	{
+		return (dwFlags & 0xFFF000) >> 12;
+	}
+
+	void setSliderSteps(uint16_t steps)
+	{
+		dwFlags |= (steps << 12) & 0xFFF000;
+	}
+
+	void addFlags(uint32_t flags)
+	{
+		dwFlags |= flags;
+	}
+
+	void removeFlags(uint32_t flags)
+	{
+		dwFlags &= ~flags;
+	}
+
+	void setEnabled(bool enabled)
+	{
+		if (enabled) {
+			addFlags(GMENU_ENABLED);
+		} else {
+			removeFlags(GMENU_ENABLED);
+		}
+	}
+};
+
+extern TMenuItem *sgpCurrentMenu;
+
+void gmenu_init_menu();
+bool gmenu_is_active();
+void gmenu_set_items(TMenuItem *pItem, void (*gmFunc)());
+/**
+ * @brief Moves the selection with the gamepad and brings the options up to date
+ */
+void gmenu_update();
+bool gmenu_presskeys(host::KeyCode vkey);
+bool gmenu_on_mouse_move();
+bool gmenu_left_mouse(bool isDown);
+
+/**
+ * @brief Set the TMenuItem slider position based on the given value
+ */
+void gmenu_slider_set(TMenuItem *pItem, int min, int max, int value);
+
+/**
+ * @brief Get the current value for the slider
+ */
+int gmenu_slider_get(TMenuItem *pItem, int min, int max);
+
+/**
+ * @brief Set the number of steps for the slider
+ */
+void gmenu_slider_steps(TMenuItem *pItem, int steps);
+
+
+// Godot bridge export: snapshot the active gamemenu (pause / death-restart)
+// as a list of visible labeled items plus current selection so the overlay
+// can render D1's own menu instead of blitting its vanilla frame.
+struct D1GamemenuItem {
+	std::string text;
+	bool enabled = true;
+};
+std::vector<D1GamemenuItem> GetCurrentGamemenuItems();
+int GetCurrentGamemenuSelection();
+void ActivateGamemenuItem(int index);
+void SelectGamemenuItem(int index);
+} // namespace devilution
+

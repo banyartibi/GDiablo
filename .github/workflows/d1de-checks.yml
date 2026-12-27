@@ -1,0 +1,73 @@
+name: d1de-checks
+
+# Two cheap gates that need no game data and no Python packages:
+#   gdscript -- parses the scripts and runs the engine-free GDScript suites (catches the class of breakage
+#               that a bad .gd edit causes)
+#   pictures -- runs the engine-pictures-only gate (tools/verify_pbr_invariants.py): the view draws the
+#               engine's own pictures (Rules #1 and #2) and reads no picture from a file. It reads one
+#               source file with the standard library, so it needs no pip install.
+# The full local run is: ./scripts/check_all.sh
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gdscript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot 4.8 (headless)
+        run: |
+          VER=4.8-stable
+          curl -fL --retry 3 -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${VER}/Godot_v${VER}_linux.x86_64.zip"
+          unzip -o godot.zip
+          chmod +x "Godot_v${VER}_linux.x86_64"
+          echo "GODOT_BIN=$PWD/Godot_v${VER}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Cache the Godot import output
+        # Keyed by commit with a rolling prefix, so only changed assets re-import on the next run.
+        # (~400 tracked images since the tile folders left git on 2026-12-02; it was ~19k.)
+        uses: actions/cache@v4
+        with:
+          path: godot_d1_3d/.godot
+          key: godot-import-${{ github.sha }}
+          restore-keys: |
+            godot-import-
+
+      - name: Import project (generates .godot and *.uid)
+        run: |
+          "$GODOT_BIN" --headless --path godot_d1_3d --import
+
+      - name: GDScript parse gate
+        run: ./scripts/check_all.sh --quick
+
+      - name: Live GDScript suite (engine-free, known-red ratcheted)
+        run: ./scripts/run_tests.sh
+        env:
+          TEST_TIMEOUT: 90
+
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Engine-pictures gate self-test
+        run: python3 tools/verify_pbr_invariants.py --self-test
+
+      - name: Package checks, self-tests
+        run: |
+          python3 tools/version.py --self-test
+          python3 tools/check_apk.py --self-test
+          python3 tools/check_desktop.py --self-test
+          python3 tools/check_public.py --self-test
+
+      - name: No game data, no key, no font without a licence
+        if: ${{ !github.event.repository.private }}
+        run: rm -rf /tmp/files && mkdir /tmp/files && git archive HEAD | tar -x -C /tmp/files && python3 tools/check_public.py /tmp/files
+
+      - name: Engine-pictures gate
+        run: python3 tools/verify_pbr_invariants.py

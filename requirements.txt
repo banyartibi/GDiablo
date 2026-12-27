@@ -1,0 +1,8 @@
+# Python packages for the asset tools (tools/*.py) and the scripts that read the MPQ.
+# The game gate (tools/verify_pbr_invariants.py) needs none of them: it uses only the standard library.
+# The project scripts run these tools with the repo-local venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+numpy>=2.0
+Pillow>=10.0
+scipy>=1.14
+mpyq>=0.2.5
