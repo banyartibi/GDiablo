@@ -80,6 +80,7 @@ void control_update_life_mana();
 
 void InitControlPan();
 
+/** The map's key: nothing, the small map, the big one, nothing. A phone shows the small one always. */
 void DoAutoMap();
 
 

@@ -19,7 +19,7 @@ const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
 const Dialog = preload("res://scenes/menu/settings_dialog.tscn")
 
 ## MISMATCH stands only in the log.
-const SAME := ["Diablo: Definitive Edition", "MISMATCH", "Legacy", "Definitive Edition", "DIABLO", "HELLFIRE", "Gamma", "Tristram", "Diablo", "OK", "FPS", "AMD FSR 2", "Godot 4.8  ·  DevilutionX"]
+const SAME := ["Diablo: Definitive Edition", "MISMATCH", "Legacy", "Definitive Edition", "DIABLO", "HELLFIRE", "Gamma", "Tristram", "Diablo", "OK", "FPS", "AMD FSR 2"]
 ## Names of pictures, not words (touch_sheet.gd).
 const PICTURES := ["bag", "hero", "book", "scroll"]
 ## How a text gets on the screen in these sources.

@@ -114,28 +114,24 @@ func _changed_by_clicks(state: Callable, where: Rect2i, step := Vector2i(24, 13)
 
 
 ## Owner, 2026-12-27: "when I open the map the arrow should be right under the hero, or on him, but it is off". Godot keeps his
-## feet in the middle of the picture; the engine drew the map around the middle of what the panel of 1996 left free. The arrow
-## is what changes on the map when he turns.
+## feet in the middle of the picture, and the big map is drawn round its middle (test_map_drawing.gd): that must be his place.
 func _map_is_under_him() -> void:
-	bridge.run_key_action("Toggle Automap", true)
-	bridge.run_key_action("Toggle Automap", false)
+	for i in 2:                                  # the small one, the big one
+		act(func(): bridge.run_key_action("Toggle Automap", true))
+		bridge.run_key_action("Toggle Automap", false)
 	if not _until(func(): return bridge.is_automap_active(), 1000):
 		_check(false, "the map opens")
 		return
-	var seen := []
+	var dirs := []
 	for way in [Vector2i(-3, -3), Vector2i(3, 3)]:
 		_click(hero() + way, LEFT, SHIFT)
 		_until(func(): return _mode() == ATTACK, 600)
 		_until(func(): return _mode() == 0, 2000)
-		seen.append(bridge.get_automap_texture().get_image())
-	var arrow := Rect2i()
-	for y in seen[0].get_height():
-		for x in seen[0].get_width():
-			if seen[0].get_pixel(x, y) != seen[1].get_pixel(x, y):
-				arrow = arrow.merge(Rect2i(x, y, 1, 1)) if arrow.has_area() else Rect2i(x, y, 1, 1)
-	var off := Vector2(arrow.get_center()) - Vector2(seen[0].get_size()) / 2.0
-	_check(arrow.has_area() and arrow.size.x < 40 and arrow.size.y < 40, "his arrow turns with him %s" % arrow)
-	_check(absf(off.x) <= 4.0 and absf(off.y) <= 6.0, "and is in the middle of the picture, where he stands (off by %s)" % off)
+		var state: Dictionary = bridge.get_map_state()
+		var own: Dictionary = state["players"].filter(func(p): return p["own"])[0]
+		dirs.append(own["dir"])
+		_check(own["at"] == state["middle"], "his arrow is in the middle of the big map, where he stands: %s" % own["at"])
+	_check(dirs == [4, 0], "and turns with him: %s" % [dirs])
 	act(func(): bridge.run_key_action("Toggle Automap", true))
 	bridge.run_key_action("Toggle Automap", false)
 

@@ -29,7 +29,7 @@ func _init() -> void:
 	row = _language()
 	bridge.set_setting_list(row["category_id"], row["id"], row["list_options"].find("English"))
 	_until(func(): return bridge.get_language_code() == "en", 2000)
-	_check(bridge.get_automap_words().is_empty(), "in English the engine writes on the map itself")
+	_check(bridge.get_map_level()["words"] == ["Town", "Difficulty: Normal"], "and in English again: %s" % [bridge.get_map_level()["words"]])
 	finish()
 
 
@@ -52,5 +52,5 @@ func _speech(code: String) -> void:
 
 
 func _map(code: String) -> void:
-	var words: Array = bridge.get_automap_words()
-	_check(words.size() == 2 and not "".join(words).contains("?"), "%s: the map's words are ours to write: %s" % [code, words])
+	var words: Array = bridge.get_map_level()["words"]
+	_check(words.size() == 2 and not "".join(words).contains("?"), "%s: the map's words: %s" % [code, words])

@@ -1651,8 +1651,17 @@ msgstr "Ποιότητα 3D"
 msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
 msgstr "Πώς σχεδιάζεται η εικόνα 3D. Εγγενής: κάθε εικονοστοιχείο της οθόνης. AMD FSR 2: λιγότερα εικονοστοιχεία, μεγεθυμένα· ελαφρύτερο για την κάρτα γραφικών. Υπερδειγματοληψία: περισσότερα εικονοστοιχεία από όσα έχει η οθόνη· το πιο ευκρινές και το πιο βαρύ."
 
-msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
-msgstr "Από πόσα εικονοστοιχεία ξεκινά το AMD FSR 2. Λιγότερα σημαίνει πιο γρήγορα και πιο απαλά."
+msgid "How many pixels AMD FSR 2 starts from. Native AA: all of them, only the edges get smoother. Fewer are faster and softer."
+msgstr "Από πόσα πίξελ ξεκινά το AMD FSR 2. Εγγενές AA: από όλα, μόνο οι άκρες γίνονται πιο ομαλές. Λιγότερα σημαίνει πιο γρήγορα και πιο απαλά."
+
+msgid "Native AA (100%)"
+msgstr "Εγγενές AA (100%)"
+
+msgid "Map Transparency"
+msgstr "Διαφάνεια χάρτη"
+
+msgid "How much of the game is seen through the small and the big map."
+msgstr "Πόσο από το παιχνίδι φαίνεται μέσα από τον μικρό και τον μεγάλο χάρτη."
 
 # inside "Level 5 Warrior"
 msgctxt "class"

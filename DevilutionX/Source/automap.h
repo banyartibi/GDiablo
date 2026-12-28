@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "automap_place.hpp"
 #include "engine.h"
 #include "engine/displacement.hpp"
 #include "engine/point.hpp"
@@ -60,6 +61,9 @@ void InitAutomap();
  */
 void StartAutomap();
 
+/** @brief Scrolls the big map by so many places, as far as the level reaches. */
+void MoveAutomap(Displacement by);
+
 /**
  * @brief Scrolls the automap upwards.
  */
@@ -90,13 +94,14 @@ void AutomapZoomIn();
  */
 void AutomapZoomOut();
 
-/**
- * @brief Renders the automap to the given buffer.
- */
-void DrawAutomap(const Surface &out);
+/** The map as the hero knows it, row after row. The host draws it (map_drawing.gd). */
+std::vector<AutomapPlace> GetAutomapPlaces();
 
-/** @brief The level's name and the difficulty, when DrawAutomap() has no letters for them; empty when it writes them itself. */
-std::vector<std::string> GetUndrawnAutomapLines();
+/** The cell of the level in the middle of a wall that runs along the edge of place (0, 0). */
+int AutomapFirstCell();
+
+/** The name of the level and the difficulty; with others also the game's name and password. */
+std::vector<std::string> GetAutomapLines();
 
 /**
  * @brief Updates automap explorer at point if value is higher than existing.

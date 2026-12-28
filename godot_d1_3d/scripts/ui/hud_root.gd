@@ -56,6 +56,7 @@ var cursor: Control = null
 var logic_authority = null
 var touch := false               # set_touch()
 var touch_rect := Rect2()        # with touch: where messages have room
+var _map_shown := false
 var _live := false               # with touch: in the game (else the bar's own visibility says so)
 var _caps := {}
 var _pending_prediction: Dictionary = {}
@@ -451,7 +452,14 @@ func _light_buttons(left: int, right: int) -> void:
 	var open := [{PanelManager.LEFT_CHARACTER: &"character", PanelManager.LEFT_SPELLBOOK: &"spellbook", PanelManager.LEFT_QUESTS: &"quests"}.get(left, &"")]
 	if right == PanelManager.RIGHT_INVENTORY:
 		open.append(&"inventory")
+	if _map_shown:
+		open.append(&"automap")
 	bar.show_open(open)
+
+## From game_map.gd: the small or the big map is on the screen.
+func map_is_shown(on: bool) -> void:
+	_map_shown = on
+	_light_buttons(panels.left, panels.right)
 
 func open_character() -> void:
 	panels.set_left(PanelManager.LEFT_CHARACTER)

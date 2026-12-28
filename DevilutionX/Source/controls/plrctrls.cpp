@@ -1744,8 +1744,7 @@ void HandleRightStickMotion()
 		int dx = 0;
 		int dy = 0;
 		acc.Pool(&dx, &dy, 32);
-		AutomapOffset.deltaX += dy + dx;
-		AutomapOffset.deltaY += dy - dx;
+		MoveAutomap({ dy + dx, dy - dx });
 		return;
 	}
 

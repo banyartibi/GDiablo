@@ -137,6 +137,7 @@ func use_panes(panes: RefCounted) -> void:
 	for pane: Control in [panes.main, character_select, character_create, panes.options, panes.question]:
 		pane.visible = false
 		add_child(pane)
+	panes.main.version = footer_text()
 	panes.main.chosen.connect(_on_touch_entry)
 	panes.options.language_changed.connect(_read_bridge_flags)
 	panes.options.exit_requested.connect(_on_exit_pressed)
@@ -184,7 +185,7 @@ func apply_localization() -> void:
 	btn_settings.text = tr("SETTINGS")
 	btn_credits.text = tr("CREDITS")
 	btn_exit.text = tr("EXIT")
-	footer_label.text = "Godot 4.8  ·  DevilutionX"
+	footer_label.text = footer_text()
 	_update_logo()
 	if _touch != null:
 		_touch.main.apply_localization()
@@ -335,6 +336,12 @@ func _on_hero_created_done(_save_num: int) -> void:
 
 func _on_create_cancelled() -> void:
 	_apply_state(MenuState.CHARACTER_SELECT)
+
+
+## Which GDiablo this is, on which Godot (owner, 2026-12-28). tools/version.py writes the number into project.godot.
+static func footer_text() -> String:
+	var engine := Engine.get_version_info()
+	return "GDiablo %s | Godot %d.%d" % [ProjectSettings.get_setting("application/config/version", "?"), engine.major, engine.minor]
 
 
 func credits_text() -> String:

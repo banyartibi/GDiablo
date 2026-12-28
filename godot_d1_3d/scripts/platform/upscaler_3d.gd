@@ -10,9 +10,10 @@ const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 enum {NATIVE, FSR2, FINE}
 const NAMES := ["Native", "AMD FSR 2", "Supersampling (150%)"]
 const FINE_SCALE := 1.5
-enum {QUALITY, BALANCED, PERFORMANCE}
-const QUALITY_NAMES := ["Quality (67%)", "Balanced (59%)", "Performance (50%)"]
-const PARTS := [0.67, 0.59, 0.5]       # of the screen's width and height, what FSR 2 itself calls so
+enum {QUALITY, BALANCED, PERFORMANCE, NATIVE_AA}      # as kept in players' files; Native AA came later (owner, 2026-12-28)
+const QUALITY_NAMES := ["Quality (67%)", "Balanced (59%)", "Performance (50%)", "Native AA (100%)"]
+const PARTS := [0.67, 0.59, 0.5, 1.0]  # of the screen's width and height, what FSR 2 itself calls so; at 100% it only smooths
+const QUALITY_ORDER := [NATIVE_AA, QUALITY, BALANCED, PERFORMANCE]     # as the settings show them
 
 const SECTION := "view"
 const KEY := "upscaler_3d"

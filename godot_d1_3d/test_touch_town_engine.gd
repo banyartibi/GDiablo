@@ -59,7 +59,7 @@ func _init() -> void:
 	OS.set_environment("D1DE_CONFIG_DIR", tmp)
 	bridge = ClassDB.instantiate("DiabloBridge")
 	root.add_child(bridge)
-	for m in ["set_touch_controls", "touch_main", "get_touch_target", "cast_at_nearest", "cast_at_cell", "talk_to_towner", "get_minimap_texture"]:
+	for m in ["set_touch_controls", "touch_main", "get_touch_target", "cast_at_nearest", "cast_at_cell", "talk_to_towner", "get_map_level", "get_map_state"]:
 		_check(bridge.has_method(m), "the bridge has %s" % m)
 	if _fails == 0:
 		_run()
@@ -94,7 +94,7 @@ func _run() -> void:
 	if _kind() == "talk":
 		bridge.touch_main(true)
 		bridge.touch_main(false)
-	_check(bridge.get_minimap_texture(Vector2i(184, 136)) != null, "the minimap works in Town")
+	_check(bridge.get_map_level()["words"].size() == 2 and not bridge.get_map_state().is_empty(), "the small map works in Town")
 	bridge.quit_engine()
 
 

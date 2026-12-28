@@ -470,6 +470,8 @@ struct ResurrectedOptions : OptionCategoryBase {
 
 	/** @brief Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). */
 	OptionEntryBoolean resurrectedEffects;
+	/** @brief The small map in the corner is shown (DoAutoMap()); not a line of the menu. */
+	OptionEntryBoolean smallMap;
 };
 
 struct GameplayOptions : OptionCategoryBase {

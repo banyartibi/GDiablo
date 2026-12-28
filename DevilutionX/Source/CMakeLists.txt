@@ -122,7 +122,6 @@ set(libdevilutionx_SRCS
   engine/render_bridge.cpp
   engine/remaster_exporter.cpp
 
-  engine/render/automap_render.cpp
   engine/render/clx_render.cpp
   engine/render/dun_render.cpp
   engine/render/primitive_render.cpp

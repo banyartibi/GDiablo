@@ -258,6 +258,12 @@ func _run() -> void:
 	# --- credits
 	_check(menu.credits_text().contains("DevilutionX"), "credits text")
 
+	# --- the line at the bottom left: which GDiablo this is, on which Godot
+	var number := str(ProjectSettings.get_setting("application/config/version", ""))
+	var engine := Engine.get_version_info()
+	_check(RegEx.create_from_string("^\\d+\\.\\d+\\.\\d+$").search(number) != null, "the game knows its version; got '%s'" % number)
+	_check(menu.footer_label.text == "GDiablo %s | Godot %d.%d" % [number, engine.major, engine.minor], "the footer says it; got '%s'" % menu.footer_label.text)
+
 	# --- backdrop: hidden menu = no rendering
 	menu.visible = false
 	await process_frame

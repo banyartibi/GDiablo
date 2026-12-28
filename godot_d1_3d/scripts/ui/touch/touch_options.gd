@@ -10,6 +10,7 @@ signal exit_requested               # new game files: they are used from the nex
 
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 const VisualRows = preload("res://scripts/ui/visual_rows.gd")
+const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const FpsLine = preload("res://scripts/platform/fps_line.gd")
@@ -33,7 +34,7 @@ const SHADE := Color(0.02, 0.018, 0.024, 0.95)
 # [key of the engine or a name of ours ("look" ... "speed"), English]
 const PICTURE := [["look", "Visuals"], ["quality", "Quality"], ["brightness", "Brightness"], ["gamma", "Gamma"], ["mist", "Floor Mist"],
 	["Definitive Effects", "Definitive Effects"], ["Wet Floor", "Wet Floor"],
-	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"], ["fps", "Show FPS"],
+	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"], ["map", "Map Transparency"], ["fps", "Show FPS"],
 	["measure", "Speed Test"]]
 const SOUND := [["music", "Music"], ["sound", "Sound"]]
 const GAME := [["Test Bard", "Bard class"], ["Test Barbarian", "Barbarian class"], ["Warlock Class", "Warlock class"], ["Show Item Labels", "Item Labels"], ["speed", "Speed"],
@@ -52,7 +53,7 @@ const HIDDEN_KEYS := {
 }
 
 ## name: [least, most]
-const SLIDERS := {"brightness": [50, 150], "gamma": [30, 100], "music": [0, 100], "sound": [0, 100], "speed": [20, 50]}
+const SLIDERS := {"brightness": [50, 150], "gamma": [30, 100], "map": [0, 100], "music": [0, 100], "sound": [0, 100], "speed": [20, 50]}
 
 var is_open := false                   # modal_root.gd's
 var in_game := true
@@ -279,6 +280,7 @@ func _slider_value(id: String) -> int:
 	match id:
 		"brightness": value = int(host.get_brightness())
 		"gamma": value = int(host.get_gamma_pct())
+		"map": value = MapLook.clear
 		"music": value = roundi((int(bridge.get_music_volume()) + 1600) / 16.0)
 		"sound": value = roundi((int(bridge.get_sound_volume()) + 1600) / 16.0)
 		"speed": value = int(bridge.get_speed())
@@ -296,6 +298,7 @@ func _on_slid(i: int, value: int) -> void:
 		"gamma":                       # Rule #4: the picture's gamma and the engine's palette
 			host.set_gamma_pct(value)
 			bridge.set_gamma(value)
+		"map": MapLook.clear = value
 		"music": bridge.set_music_volume(value * 16 - 1600)
 		"sound": bridge.set_sound_volume(value * 16 - 1600)
 		"speed": bridge.set_speed(value)

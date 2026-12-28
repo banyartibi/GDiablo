@@ -77,14 +77,22 @@ class MockBridge extends RefCounted:
 		asked += 1
 		return {"kind": kind, "cell": Vector2i(-1, -1)}
 
-	var maps := []
+	var maps := 0
+	var states := 0
 	var step := 0
 	var map_there := true
 	var big_map := false
 
-	func get_minimap_texture(size: Vector2i) -> ImageTexture:
-		maps.append(size)
-		return ImageTexture.create_from_image(Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)) if map_there else null
+	func get_map_level() -> Dictionary:
+		maps += 1
+		var cells := PackedByteArray()
+		cells.resize(40 * 40 * 3)
+		return {"level": 1, "kind": 1, "cells": cells, "words": ["Level: 1", "Difficulty: Normal"], "ways": []} if map_there else {}
+
+	func get_map_state() -> Dictionary:
+		states += 1
+		var own := {"at": Vector2(HERO) / 2.0, "dir": 0, "id": 0, "own": true}
+		return {"big": big_map, "small": false, "scale": 50, "middle": own["at"], "players": [own], "items": PackedVector2Array()} if map_there else {}
 
 	func get_game_tick() -> int:
 		return step
@@ -225,37 +233,40 @@ func _seconds(s: float) -> void:
 
 
 func test_rate() -> void:
-	bridge.maps.clear()
+	bridge.maps = 0
 	_seconds(2.0)
-	_check(bridge.maps.size() >= 7 and bridge.maps.size() <= 9, "a new picture at most four times a second (%d in 2 s)" % bridge.maps.size())
+	_check(bridge.maps >= 7 and bridge.maps <= 9, "a new picture at most four times a second (%d in 2 s)" % bridge.maps)
 	var box: Rect2 = touch.minimap.box
-	var asked: Vector2i = bridge.maps[0]
-	_check(absf(float(asked.x) / asked.y - box.size.x / box.size.y) < 0.03, "in the shape of its place, so nothing is stretched")
-	_check(touch.minimap.picture != null, "and it is shown")
+	var drawing: Control = touch.minimap.drawing
+	_check(box.encloses(Rect2(drawing.position, drawing.size)) and drawing.size.x > box.size.x * 0.9, "it is drawn in its place")
+	_check(drawing.shapes_made == 1 and drawing.middle == Vector2(HERO) / 2.0, "the level once, the hero in the middle")
+	bridge.states = 0
+	_seconds(0.5)
+	_check(bridge.states >= 29, "he moves on it in every picture (%d in half a second)" % bridge.states)
 	# painting it takes as long as a small frame: not in the one that has the engine's step to work out as well
-	bridge.maps.clear()
+	bridge.maps = 0
 	var in_step := 0
 	for i in 363:                          # its quarter of a second falls on each of the three frames of a step in turn
 		var new_step := (i + i / 121) % 3 == 0
 		bridge.step += int(new_step)
-		var before: int = bridge.maps.size()
+		var before: int = bridge.maps
 		_after(17)
-		in_step += int(new_step and bridge.maps.size() > before)
-	_check(in_step == 0 and bridge.maps.size() >= 20, "never in a frame with a step of the engine (%d of %d)" % [in_step, bridge.maps.size()])
-	bridge.maps.clear()
+		in_step += int(new_step and bridge.maps > before)
+	_check(in_step == 0 and bridge.maps >= 20, "never in a frame with a step of the engine (%d of %d)" % [in_step, bridge.maps])
+	bridge.maps = 0
 	for i in 40:
 		bridge.step += 1
 		_after(50)
-	_check(bridge.maps.size() >= 5, "unless every frame has one (%d in 2 s)" % bridge.maps.size())
+	_check(bridge.maps >= 5, "unless every frame has one (%d in 2 s)" % bridge.maps)
 	bridge.map_there = false
 	_seconds(0.5)
-	_check(touch.minimap.picture != null, "between two levels the last one stays")
+	_check(touch.minimap.drawing.visible and touch.minimap.drawing.shapes_made > 0, "between two levels the last one stays")
 	bridge.map_there = true
 	hud.panels.set_right(PanelManager.RIGHT_INVENTORY)
 	touch.tick()
-	bridge.maps.clear()
+	bridge.maps = 0
 	_seconds(1.0)
-	_check(bridge.maps.is_empty(), "nothing is asked while it is hidden")
+	_check(bridge.maps == 0, "nothing is asked while it is hidden")
 	hud.panels.close_all()
 	touch.tick()
 
@@ -269,9 +280,9 @@ func test_tap_opens_big_map() -> void:
 	hud.keys.clear()
 	bridge.big_map = true
 	touch.tick()
-	bridge.maps.clear()
+	bridge.maps = 0
 	_seconds(1.0)
-	_check(bridge.maps.is_empty(), "with the big map open the small one rests")
+	_check(bridge.maps == 0 and not touch.minimap.drawing.visible, "with the big map open the small one rests")
 
 
 func test_big_map_closes() -> void:

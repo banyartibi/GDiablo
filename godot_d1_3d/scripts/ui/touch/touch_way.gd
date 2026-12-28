@@ -4,13 +4,11 @@ extends "res://scripts/ui/touch/touch_part.gd"
 ## under the enemy when one is shown there. They are the engine's own ("Up to level 12", "Town Portal"); while its line has
 ## a monster's name, they come from the stairs themselves.
 
-const GameLanguage = preload("res://scripts/ui/game_language.gd")
+const WayWords = preload("res://scripts/ui/way_words.gd")
 
 const SIZE_MM := 2.6
 const TOP_MM := 3.6          # the middle of the words; an enemy has the same place (touch_status.gd)
 const UNDER_ENEMY_MM := 12.0
-const NEST := 17             # Hellfire's levels in the engine's count
-const CRYPT := 21
 
 var text := ""
 
@@ -57,28 +55,7 @@ func _said(cell: Vector2i) -> String:
 		return text              # the same stairs: they lead where they did
 	for t: Dictionary in _bridge.get_level_triggers():
 		if Vector2i(t["x"], t["y"]) == cell:
-			return words(_bridge.get_current_level(), t)
-	return ""
-
-
-## The engine's words for a way out of a level (levels/trigs.cpp); "" for those that only it can name. `trigger`: one of
-## get_level_triggers(), its "msg" the engine's interface_mode.
-static func words(level: int, trigger: Dictionary) -> String:
-	match int(trigger["msg"]):
-		0:
-			if level == 15:
-				return GameLanguage.say("Down to Diablo")
-			if level >= CRYPT:
-				return GameLanguage.say("Down to Crypt level %d") % (level - CRYPT + 2)
-			return GameLanguage.say("Down to level %d") % (level - NEST + 2 if level >= NEST else level + 1)
-		1:
-			if level in [1, NEST, CRYPT]:
-				return GameLanguage.say("Up to town")
-			if level > CRYPT:
-				return GameLanguage.say("Up to Crypt level %d") % (level - CRYPT)
-			return GameLanguage.say("Up to Nest level %d") % (level - NEST) if level > NEST else GameLanguage.say("Up to level %d") % (level - 1)
-		6:
-			return GameLanguage.say("Up to town")
+			return WayWords.of(_bridge.get_current_level(), t)
 	return ""
 
 

@@ -127,8 +127,7 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
   `test_letters.gd` whether the letters come from one font. The engine's own texts are in `DevilutionX/Translations/<code>.po`
   (then `msgfmt -o assets/<code>.gmo DevilutionX/Translations/<code>.po`).
   Japanese, Korean and Chinese are written with a font of the system, which `scripts/ui_font_fallbacks.gd` puts before the signs' fonts (`write_in()`, called by
-  `GameLanguage`). The engine has no pictures of their letters and counts them one em wide; what it would write into a picture itself, the two lines on the big map, comes
-  from `get_automap_words()` (empty in all other languages) and is written by `scripts/ui/map_words.gd`.
+  `GameLanguage`). The engine has no pictures of their letters and counts them one em wide; it writes nothing on the screen itself any more, the map's words neither.
 * **A hero as a file:** `read_hero_file(save)`, `look_at_hero_file(bytes)` and `take_hero_file(over)` (`DevilutionX/Source/hero_file.cpp`; only in the choice of heroes), used by
   `scripts/platform/hero_files.gd` for *Export Hero* and *Import Hero* on the PC and the phone.
 * **What an item's powers add** is blue: item dictionaries have `powers` (those lines of `stats` that a prefix, a suffix or a unique item adds), rows of
@@ -136,7 +135,11 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
 * **Item Labels:** Esc → Options, the engine's "Show Item Labels" (`scripts/ui/engine_setting.gd` finds an engine option by its name). A phone switches it on once (`touch_hud.gd` `show_labels_once()`, `touch_labels_given` in `user://d1de_view.cfg`).
 * **Floor Mist:** Esc → Options and main menu → Settings → Definitive Edition; `floor_mist` beside `look` in `user://d1de_view.cfg`, on by default, applied to the level on screen (`remake_dungeon_layer.gd`).
 * **Rows of the picture's settings:** `scripts/ui/visual_rows.gd` says which are there in which look and in what order; Esc → Options, the main menu's Settings and the phone's options all ask it. Relief, wet floor and soft torchlight belong to the Definitive Effects (`picture_settings()` in `bridge_receiver.gd`).
-* **Upscaler of the 3D picture** (PC, Definitive Edition): `scripts/platform/upscaler_3d.gd`, `upscaler_3d` and `quality_3d` in `user://d1de_view.cfg`; Native, FSR 2 (67, 59, 50%) or 150%. `RenderQuality.fit()` puts it on the two layers' viewports; a measurement's own size (`hold()`) comes first. A phone follows `quality_level.gd` instead.
+* **The map** (plan item 147): the engine knows the level and draws nothing. `get_map_level()` and `get_map_state()` give what the hero has seen and where he is; `scripts/ui/map/map_shape.gd` makes floor, water, walls, doors, grates and
+  columns of it (engine-free), `map_drawing.gd` draws them once per change and only moves them while he walks. `game_map.gd` (CanvasLayer 9, over the world, under the HUD) shows the PC's small one or the big one; `touch_minimap.gd` is the
+  phone's small one. The key's circle nothing, small, big is `DoAutoMap()` in `control.cpp`; the small one is kept in `diablo.ini` ("Small Map"), on a phone the key only opens and closes the big one.
+* **Map Transparency** (`scripts/ui/map/map_look.gd`): 0 to 100%, `map_transparency` in `user://d1de_view.cfg`; Esc → Options, the main menu's Settings and the phone's options.
+* **Upscaler of the 3D picture** (PC, Definitive Edition): `scripts/platform/upscaler_3d.gd`, `upscaler_3d` and `quality_3d` in `user://d1de_view.cfg`; Native, FSR 2 (100% "Native AA", 67, 59, 50%; shown in the order of `QUALITY_ORDER`, stored by number) or 150%. `RenderQuality.fit()` puts it on the two layers' viewports; a measurement's own size (`hold()`) comes first. A phone follows `quality_level.gd` instead.
 * **Walls** (`cathedral_kit.gd`): Cathedral blind arches over two cells (`arcade_half()` in the builder pairs the cells), Hell's flesh in a frame of bone, faceted rock in the Caves whose shape comes from the world position, so it runs on over the cells. `RemakeMeshKit.flat_uv` marks dressed stone for `remake_crypt_stone.gdshader`; set it back after use.
 * **Rock mass:** solid cells show rock instead of black near the walls (all themes but Hell; `MASS_REACH` 0 switches it off).
 * **Stairs** (`dungeon/stairs_kit.gd`): every way up and down of the seven themes, the town warps included, on the original's side and in its shape. **Caves and Hive** stand in one sloping rock terrain whose height comes from the world position; timber (Caves) and tube coils (Hive) stand on it.
@@ -163,7 +166,7 @@ The former Legacy display mode showed DevilutionX's own 2560x1440 frame on a `Qu
     * **Items and loot (Ground Items):** items on the ground with gold/blue/white labels and icons by rarity.
     * **Corpses & missiles:** real-time positioning of fire arrows, lightning bolts and skeleton remains.
   * **144Hz smoothed camera follow:** follows the player with lerp interpolation, without jitter.
-  * **Modal windows and map:** an automatically transparent Automap (Tab) and NPC store/dialog overlay.
+  * **Modal windows:** NPC store/dialog overlay.
 
 ### 3.3 3D sandbox (removed)
 > Disabled on 2026-12-02 and removed on 2026-12-22 with plan item 90, together with its scene, its entity controllers, its shaders and its test suites. The game view is the native 2.5D view (§3.2).
@@ -447,8 +450,10 @@ This section lists the core methods only. About 225 methods are bound; the autho
   game has not told yet. `ShowProgress()` and `LoadGame()` set it, so it is right at the start of a load too, also before the engine calls it a running game.
 * `bool is_modal_active() const`: whether a modal menu is open (Esc menu, NPC dialog, store, etc.).
 * `int get_modal_type() const`: 0 = none, 1 = Esc menu/Pause/Death, 2 = NPC dialog/Store.
-* `bool is_automap_active() const`: whether the Automap is on (Tab key).
-* `Ref<ImageTexture> get_automap_texture()`: returns the real-time transparent automap RGBA texture.
+* `bool is_automap_active() const`: whether the big map is open (Tab key).
+* `Dictionary get_map_level() const`: `level`, `kind` (dungeon type), `cells` (40 x 40 places of three bytes each: `AutomapTile` type, flags, `MapExplorationType`; all 0 where the hero has not been), `words` (level, difficulty; with others the
+  game's name first), `ways` (`at`, `msg`, `target_level`; only the stairs he has seen). A place is 2 x 2 cells of the level and walls run along whole numbers. `{}` without a game and between two levels.
+* `Dictionary get_map_state() const`: `big`, `small`, `scale` (50 to 200), `middle` (the hero, or where the arrow keys have moved the big map), `players` (`at`, smooth while they walk, `dir`, `id`, `own`), `items` (while a Search spell shows them).
 * `void quit_engine()`: stops the engine and frees the memory.
 
 ### 5.2 Player stats & inventory
@@ -576,7 +581,7 @@ The keys are those at first. The player changes them in main menu → Settings �
 | **[Q] / [W] / [E] / [T]** | Smart healing / mana / rejuvenation potion, smart town portal |
 | **[B]** | Open / close the spellbook |
 | **[S]** | Open / close the Speedbook spell strip |
-| **[Tab]** | Toggle the Automap (transparent map) |
+| **[Tab]** | The map: small, big, none |
 | **[G]** | The look: switches between Legacy (1996 pixels, smoothed) and Indie (our own art, code-drawn; what is not redrawn yet is drawn the Legacy way); see §3 |
 | *(no key)* | Both looks show the R-5 HUD; the engine's factory 1996 panel never shows. The `[H]` switch was retired on 2026-12-06 |
 | **[F1] - [F8]** | Use belt slot 1–8 |
@@ -598,7 +603,7 @@ keeps the state; what the buttons do is decided by `controls/plrctrls.cpp` and t
 | B / Y / X / A | Attack or talk / open or pick up / cast the active spell / choose the active spell or cancel |
 | LB / RB | Healing / mana potion from the belt |
 | LT / RT | Character / inventory; with BACK held: quest log / spellbook |
-| Left stick click | Automap |
+| Left stick click | The map, as Tab |
 | BACK held + X, Y, A, B | Quick spells 1-4 |
 | START held + d-pad up | Game menu |
 
@@ -684,7 +689,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
     name hangs on its thing. `item_label(node)` finds it in both cases.
   * `touch_world.gd` is behind all of them: a tap within 5 mm of a thing does what a click does, on bare floor nothing. Zoom 1.0 to 2.5; the
     start zoom shows 640 px of the 2D world from top to bottom on every screen.
-  * `touch_minimap.gd` draws `get_minimap_texture(size)`, the engine's automap round the hero, four times a second.
+  * `touch_minimap.gd` is the map round the hero (`map_drawing.gd`); it asks what he has seen four times a second and where he is in every picture.
   * In the engine `set_touch_controls(true)` (`plrctrls.cpp`) keeps the pad mode when keys arrive and offers only items that fit into the bag.
   * **The full screens** (stage 3). `touch_sheet.gd` shows the page for what `PanelManager` has open: `touch_bag.gd` (hero, bag, belt, the chosen
     item's `touch_item_card.gd`), `touch_stash.gd`, `touch_character.gd`, `touch_spells.gd`, `touch_quests.gd`. Every page is a `touch_page.gd` in the places

@@ -2,7 +2,8 @@
 """The game's version: one number in the file VERSION, the same for the phone, Linux and Windows.
 
 Every change of the game is at least one patch version (owner, 2026-12-27), and a version that is out is never built again:
-whoever has 0.1.3 has the same game as everybody else with 0.1.3. Standard library only.
+whoever has 0.1.3 has the same game as everybody else with 0.1.3. The main menu shows it, from application/config/version in
+godot_d1_3d/project.godot: `bump` writes both, and `for-build` stops when they differ. Standard library only.
 
     python3 tools/version.py                      # 0.1.0
     python3 tools/version.py code                 # 100: Android's number, which must grow with every version
@@ -17,6 +18,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 FILE = REPO / "VERSION"
+PROJECT = REPO / "godot_d1_3d" / "project.godot"
 
 
 def parse(text: str) -> tuple[int, int, int]:
@@ -40,6 +42,14 @@ def code(version: str) -> int:
     return major * 10000 + minor * 100 + patch
 
 
+def in_project(settings: str, version: str) -> str:
+    """The text of project.godot with this version in it."""
+    after, found = re.subn(r'^config/version=".*"$', f'config/version="{version}"', settings, flags=re.M)
+    if found != 1:
+        raise ValueError(f"project.godot: {found} lines config/version, not one")
+    return after
+
+
 def refusal(version: str, tag_commit: str, head: str) -> str:
     """Why this version must not be built from `head`; "" when it may. `tag_commit`: the commit it is out from, or ""."""
     if tag_commit in ("", head):
@@ -50,6 +60,14 @@ def refusal(version: str, tag_commit: str, head: str) -> str:
 def _raises(text: str) -> bool:
     try:
         parse(text)
+    except ValueError:
+        return True
+    return False
+
+
+def _raises_in_project(settings: str) -> bool:
+    try:
+        in_project(settings, "0.1.0")
     except ValueError:
         return True
     return False
@@ -68,6 +86,9 @@ def self_test() -> int:
         "one that is out, from its own commit too": refusal("0.1.0", "abc", "abc") == "",
         "but not from another": "bump" in refusal("0.1.0", "abc", "def"),
         "the file VERSION is one": code(FILE.read_text()) > 0,
+        "the game's own number is written into its project": in_project('a="1"\nconfig/version="0.1.0"\nb="2"\n', "0.1.1") == 'a="1"\nconfig/version="0.1.1"\nb="2"\n',
+        "a project without a number is a fault": _raises_in_project('a="1"\n'),
+        "the project has the same version as VERSION": in_project(PROJECT.read_text(), FILE.read_text().strip()) == PROJECT.read_text(),
     }
     for name, good in checks.items():
         if not good:
@@ -88,12 +109,16 @@ def main() -> int:
     version = ".".join(map(str, parse(FILE.read_text())))
     if args[0] == "bump":
         version = bump(version, args[1] if len(args) > 1 else "patch")
+        settings = in_project(PROJECT.read_text(), version)
         FILE.write_text(version + "\n")
+        PROJECT.write_text(settings)
     elif args[0] == "code":
         print(code(version))
         return 0
     elif args[0] == "for-build":
         why = refusal(version, _git("rev-list", "-n", "1", f"v{version}", "--"), _git("rev-parse", "HEAD"))
+        if not why and in_project(PROJECT.read_text(), version) != PROJECT.read_text():
+            why = f"godot_d1_3d/project.godot does not say {version} as VERSION does: python3 tools/version.py bump writes both"
         if why:
             print(why, file=sys.stderr)
             return 1

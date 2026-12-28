@@ -39,6 +39,7 @@
 #include <condition_variable>
 #include <vector>
 #include <thread>
+#include <tuple>
 #include <utility>
 #include <chrono>
 #include <atomic>
@@ -969,6 +970,8 @@ void PollGodotBridgeInput()
 				ShowSight(*MyPlayer);
 			} else if (job.a == 35 && MyPlayer != nullptr) // the hero's mana, and the most he can have
 				MyPlayer->_pMana = MyPlayer->_pMaxMana = MyPlayer->_pManaBase = MyPlayer->_pMaxManaBase = job.b << 6;
+			else if (job.a == 36) // the whole level is on the map: 4 as if he had been everywhere, 2 as from a shrine
+				std::memset(AutomapView, job.b, sizeof(AutomapView));
 #endif
 			break;
 		}
@@ -1198,7 +1201,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 35)
+	if (command < 1 || command > 36)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;
@@ -3627,6 +3630,20 @@ D1TargetMonsterSummary GetTargetMonsterSummary(int targetId)
 	return s;
 }
 
+/** Where he is between two cells while he walks. */
+static std::pair<float, float> SmoothCell(const Player &player)
+{
+	const Point at = player.position.tile;
+	if (!player.isWalking())
+		return { static_cast<float>(at.x), static_cast<float>(at.y) };
+	const bool south = player._pmode == PM_WALK_SOUTHWARDS;
+	const Point origin = south ? Point(player.position.temp) : at;
+	const Point target = south ? at : Point(player.position.future);
+	const float progress = std::clamp(static_cast<float>(player.AnimInfo.getAnimationProgress()) / static_cast<float>(AnimationInfo::baseValueFraction), 0.0f, 1.0f);
+	return { static_cast<float>(origin.x) + static_cast<float>(target.x - origin.x) * progress,
+		static_cast<float>(origin.y) + static_cast<float>(target.y - origin.y) * progress };
+}
+
 D1PlayerEntityData GetPlayerEntityData()
 {
 	ScopedBridgeStateLock lock;
@@ -3694,21 +3711,7 @@ D1PlayerEntityData GetPlayerEntityData()
 	}
 	std::strncpy(data.action, pact, sizeof(data.action) - 1);
 
-	if (player.isWalking()) {
-		Point origin = player.position.tile;
-		Point target = player.position.future;
-		if (player._pmode == PM_WALK_SOUTHWARDS) {
-			origin = player.position.temp;
-			target = player.position.tile;
-		}
-		float progress = static_cast<float>(player.AnimInfo.getAnimationProgress()) / static_cast<float>(AnimationInfo::baseValueFraction);
-		progress = std::clamp(progress, 0.0f, 1.0f);
-		data.posX = static_cast<float>(origin.x) + static_cast<float>(target.x - origin.x) * progress;
-		data.posY = static_cast<float>(origin.y) + static_cast<float>(target.y - origin.y) * progress;
-	} else {
-		data.posX = static_cast<float>(player.position.tile.x);
-		data.posY = static_cast<float>(player.position.tile.y);
-	}
+	std::tie(data.posX, data.posY) = SmoothCell(player);
 	return data;
 }
 
@@ -4870,85 +4873,67 @@ void DismissQText()
 	devilution::DismissRawQText();
 }
 
-D1AutomapRgba GetAutomapRgba()
+D1MapLevel GetMapLevel()
 {
 	ScopedBridgeStateLock lock;
-	D1AutomapRgba result;
-	if (!IsBridgeSafeToRead() || !AutomapActive || gnScreenWidth <= 0 || gnViewportHeight <= 0)
-		return result;
+	D1MapLevel level;
+	if (!IsBridgeSafeToRead())
+		return level;
+	level.level = currlevel;
+	level.kind = static_cast<int>(leveltype);
+	level.places = GetAutomapPlaces();
+	level.words = GetAutomapLines();
+	const int first = AutomapFirstCell();
+	const auto known = [&](Point place) {
+		for (int y = std::max(place.y - 1, 0); y <= std::min(place.y + 1, DMAXY - 1); y++) {
+			for (int x = std::max(place.x - 1, 0); x <= std::min(place.x + 1, DMAXX - 1); x++) {
+				if (level.places[static_cast<size_t>(y) * DMAXX + x].known != 0)
+					return true;
+			}
+		}
+		return false;
+	};
+	for (int i = 0; i < numtrigs; ++i) {
+		const Point cell = trigs[i].position;
+		if (known({ (cell.x - first) / 2, (cell.y - first) / 2 }))
+			level.ways.push_back({ (cell.x - first) / 2.0F, (cell.y - first) / 2.0F, static_cast<int>(trigs[i]._tmsg), trigs[i]._tlvl });
+	}
+	return level;
+}
 
-	int w = gnScreenWidth;
-	int h = gnViewportHeight;
-	result.width = w;
-	result.height = h;
-
-	OwnedSurface surface(w, h);
-	std::memset(surface.begin(), 0, surface.pitch() * surface.h());
-	DrawAutomap(surface);
-
-	result.rgba.resize(static_cast<size_t>(w) * h * 4, 0);
-	uint8_t *dst = result.rgba.data();
-	for (int y = 0; y < h; ++y) {
-		const uint8_t *src = surface.at(0, y);
-		for (int x = 0; x < w; ++x) {
-			uint8_t idx = src[x];
-			if (idx != 0) {
-				host::Color c = system_palette[idx];
-				int px = (y * w + x) * 4;
-				dst[px + 0] = c.r;
-				dst[px + 1] = c.g;
-				dst[px + 2] = c.b;
-				dst[px + 3] = 220;
+D1MapState GetMapState()
+{
+	ScopedBridgeStateLock lock;
+	D1MapState state;
+	if (!IsBridgeSafeToRead())
+		return state;
+	state.there = true;
+	state.big = AutomapActive;
+	state.small = *sgOptions.Resurrected.smallMap;
+	state.scale = AutoMapScale;
+	const auto first = static_cast<float>(AutomapFirstCell());
+	for (size_t id = 0; id < Players.size(); ++id) {
+		const Player &player = Players[id];
+		const bool own = &player == MyPlayer;
+		if (!player.plractive || !player.isOnActiveLevel() || player._pLvlChanging || !(own || player.friendlyMode))
+			continue;
+		const auto [x, y] = SmoothCell(player);
+		state.players.push_back({ (x - first) / 2, (y - first) / 2, static_cast<int>(player._pdir), static_cast<int>(id), own });
+		if (own) {
+			state.middleX = state.players.back().x + static_cast<float>(AutomapOffset.deltaX);
+			state.middleY = state.players.back().y + static_cast<float>(AutomapOffset.deltaY);
+		}
+	}
+	if (AutoMapShowItems) {
+		const Point tile = MyPlayer->position.tile;
+		for (int y = std::max(tile.y - 8, 0); y < std::min(tile.y + 8, MAXDUNY); y++) {
+			for (int x = std::max(tile.x - 8, 0); x < std::min(tile.x + 8, MAXDUNX); x++) {
+				if (dItem[x][y] != 0)
+					state.items.emplace_back((static_cast<float>(x) - first) / 2, (static_cast<float>(y) - first) / 2);
 			}
 		}
 	}
-	return result;
-}
-
-std::vector<std::string> GetAutomapWords()
-{
-	ScopedBridgeStateLock lock;
-	if (!IsBridgeSafeToRead())
-		return {};
-	return GetUndrawnAutomapLines();
-}
-
-D1AutomapRgba GetMinimapRgba(int width, int height)
-{
-	ScopedBridgeStateLock lock;
-	D1AutomapRgba result;
-	if (!IsBridgeSafeToRead() || MyPlayer == nullptr || width <= 0 || height <= 0)
-		return result;
-	width = std::min(width, static_cast<int>(gnScreenWidth));
-	height = std::min(height, static_cast<int>(gnViewportHeight));
-
-	OwnedSurface surface(gnScreenWidth, gnViewportHeight);
-	std::memset(surface.begin(), 0, surface.pitch() * surface.h());
-	const Displacement moved = AutomapOffset; // where the big map was dragged to
-	AutomapOffset = {};
-	DrawAutomap(surface);
-	AutomapOffset = moved;
-
-	// The hero is in the middle of the engine's view, the name of the level in its top left corner.
-	const int left = (gnScreenWidth - width) / 2;
-	const int top = (gnViewportHeight - height) / 2;
-	result.width = width;
-	result.height = height;
-	result.rgba.resize(static_cast<size_t>(width) * height * 4, 0);
-	uint8_t *dst = result.rgba.data();
-	for (int y = 0; y < height; ++y) {
-		const uint8_t *src = surface.at(left, top + y);
-		for (int x = 0; x < width; ++x, dst += 4) {
-			if (src[x] == 0)
-				continue;
-			const host::Color c = system_palette[src[x]];
-			dst[0] = c.r;
-			dst[1] = c.g;
-			dst[2] = c.b;
-			dst[3] = 255;
-		}
-	}
-	return result;
+	return state;
 }
 
 D1TouchTarget GetTouchTargetInfo()

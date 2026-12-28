@@ -94,9 +94,8 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_qtext_title"), &DiabloBridge::get_qtext_title);
 	ClassDB::bind_method(D_METHOD("dismiss_qtext"), &DiabloBridge::dismiss_qtext);
 	ClassDB::bind_method(D_METHOD("is_automap_active"), &DiabloBridge::is_automap_active);
-	ClassDB::bind_method(D_METHOD("get_automap_texture"), &DiabloBridge::get_automap_texture);
-	ClassDB::bind_method(D_METHOD("get_automap_words"), &DiabloBridge::get_automap_words);
-	ClassDB::bind_method(D_METHOD("get_minimap_texture", "size"), &DiabloBridge::get_minimap_texture);
+	ClassDB::bind_method(D_METHOD("get_map_level"), &DiabloBridge::get_map_level);
+	ClassDB::bind_method(D_METHOD("get_map_state"), &DiabloBridge::get_map_state);
 	ClassDB::bind_method(D_METHOD("get_spell_icon_texture", "spell_id", "spell_type"), &DiabloBridge::get_spell_icon_texture);
 	ClassDB::bind_method(D_METHOD("get_belt_item_texture", "slot_index"), &DiabloBridge::get_belt_item_texture);
 	ClassDB::bind_method(D_METHOD("has_hover_item"), &DiabloBridge::has_hover_item);
@@ -816,13 +815,6 @@ Array DiabloBridge::get_qtext_lines() const {
 	return arr;
 }
 
-Array DiabloBridge::get_automap_words() const {
-	Array arr;
-	for (const auto &s : devilution::GetAutomapWords())
-		arr.push_back(String::utf8(s.c_str()));
-	return arr;
-}
-
 String DiabloBridge::get_qtext_title() const {
 	return String::utf8(devilution::GetQTextTitle().c_str());
 }
@@ -835,27 +827,62 @@ bool DiabloBridge::is_automap_active() const {
 	return devilution::IsAutomapActive();
 }
 
-static Ref<ImageTexture> automap_to_texture(const devilution::D1AutomapRgba &data) {
-	if (data.rgba.empty() || data.width <= 0 || data.height <= 0)
-		return Ref<ImageTexture>();
-
-	PackedByteArray pba;
-	pba.resize(data.rgba.size());
-	std::memcpy(pba.ptrw(), data.rgba.data(), data.rgba.size());
-
-	Ref<Image> img = Image::create_from_data(data.width, data.height, false, Image::FORMAT_RGBA8, pba);
-	if (img.is_null() || img->is_empty())
-		return Ref<ImageTexture>();
-
-	return ImageTexture::create_from_image(img);
+Dictionary DiabloBridge::get_map_level() const {
+	const devilution::D1MapLevel level = devilution::GetMapLevel();
+	Dictionary d;
+	if (level.places.empty())
+		return d;
+	PackedByteArray cells;
+	cells.resize(level.places.size() * 3);
+	uint8_t *to = cells.ptrw();
+	for (const devilution::AutomapPlace &place : level.places) {
+		*to++ = place.type;
+		*to++ = place.flags;
+		*to++ = place.known;
+	}
+	Array words;
+	for (const std::string &line : level.words)
+		words.push_back(String::utf8(line.c_str()));
+	Array ways;
+	for (const devilution::D1MapWay &way : level.ways) {
+		Dictionary w;
+		w["at"] = Vector2(way.x, way.y);
+		w["msg"] = way.msg;
+		w["target_level"] = way.targetLevel;
+		ways.push_back(w);
+	}
+	d["level"] = level.level;
+	d["kind"] = level.kind;
+	d["cells"] = cells;
+	d["words"] = words;
+	d["ways"] = ways;
+	return d;
 }
 
-Ref<ImageTexture> DiabloBridge::get_automap_texture() const {
-	return automap_to_texture(devilution::GetAutomapRgba());
-}
-
-Ref<ImageTexture> DiabloBridge::get_minimap_texture(const Vector2i &size) const {
-	return automap_to_texture(devilution::GetMinimapRgba(size.x, size.y));
+Dictionary DiabloBridge::get_map_state() const {
+	const devilution::D1MapState state = devilution::GetMapState();
+	Dictionary d;
+	if (!state.there)
+		return d;
+	d["big"] = state.big;
+	d["small"] = state.small;
+	d["scale"] = state.scale;
+	d["middle"] = Vector2(state.middleX, state.middleY);
+	Array players;
+	for (const devilution::D1MapPlayer &player : state.players) {
+		Dictionary p;
+		p["at"] = Vector2(player.x, player.y);
+		p["dir"] = player.dir;
+		p["id"] = player.id;
+		p["own"] = player.own;
+		players.push_back(p);
+	}
+	d["players"] = players;
+	PackedVector2Array items;
+	for (const auto &[x, y] : state.items)
+		items.push_back(Vector2(x, y));
+	d["items"] = items;
+	return d;
 }
 
 Ref<ImageTexture> DiabloBridge::get_spell_icon_texture(int spell_id, int spell_type) {

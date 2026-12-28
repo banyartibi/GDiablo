@@ -244,7 +244,7 @@ func _name_tag() -> void:
 func _map() -> void:
 	await _tap(touch.minimap.box.get_center())
 	_check(await _until(bridge.is_automap_active, 2.0), "a tap on the small map opens the big one")
-	_check(touch.minimap.picture != null, "the small one had its picture")
+	_check(touch.minimap.drawing.shapes_made > 0, "the small one had its picture")
 	await _wait(0.2)
 	await _tap(touch.minimap.box.get_center())
 	_check(await _until(func(): return not bridge.is_automap_active(), 2.0), "and closes it")

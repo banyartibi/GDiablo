@@ -155,6 +155,15 @@ func _initialize() -> void:
 	tab.keycode = KEY_TAB
 	hud._handle_key(tab)
 	check("Tab asks the engine for the map", mb.called("run_key_action").size() == 1 and mb.called("run_key_action")[0][1] == ["Toggle Automap", true])
+	var lit := func(): return [&"automap", &"inventory"].filter(func(b): return hud.bar.places[b].highlighted)
+	hud.panels.set_right(0)      # the bag is still open beside the stash
+	hud.map_is_shown(true)
+	check("the bar's map button is lit while a map is shown", lit.call() == [&"automap"])
+	hud.open_inventory()
+	check("and stays lit when a window opens", lit.call() == [&"automap", &"inventory"])
+	hud.panels.set_right(0)
+	hud.map_is_shown(false)
+	check("and is dark without one", lit.call() == [])
 	mb.cursor = 2
 	var rmb := InputEventMouseButton.new()
 	rmb.button_index = MOUSE_BUTTON_RIGHT

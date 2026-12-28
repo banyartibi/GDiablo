@@ -586,19 +586,6 @@ int GetLineWidth(string_view text, GameFontTables size, int spacing, int *charac
 	return lineWidth != 0 ? (lineWidth - spacing) : 0;
 }
 
-bool HasLettersFor(string_view text, GameFontTables size)
-{
-	CurrentFont font;
-	while (!text.empty()) {
-		const char32_t letter = ConsumeFirstUtf8CodePoint(&text);
-		if (letter == Utf8DecodeError)
-			break;
-		if (letter != ZWSP && letter != U'\n' && !font.load(size, text_color::ColorDialogWhite, letter))
-			return false;
-	}
-	return true;
-}
-
 bool IsConsumed(string_view s) { return s.empty() || s[0] == '\0'; };
 
 int GetLineWidth(string_view fmt, DrawStringFormatArg *args, std::size_t argsLen, size_t argsOffset, GameFontTables size, int spacing, int *charactersInLine,

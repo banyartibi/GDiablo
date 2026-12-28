@@ -83,7 +83,7 @@ func _init() -> void:
 	OS.set_environment("D1DE_DEV_WARP", "1")
 	bridge = ClassDB.instantiate("DiabloBridge")
 	root.add_child(bridge)
-	for m in ["set_touch_controls", "touch_main", "get_touch_target", "cast_at_nearest", "cast_at_cell", "talk_to_towner", "get_minimap_texture", "use_cursor_at"]:
+	for m in ["set_touch_controls", "touch_main", "get_touch_target", "cast_at_nearest", "cast_at_cell", "talk_to_towner", "get_map_level", "get_map_state", "use_cursor_at"]:
 		_check(bridge.has_method(m), "the bridge has %s" % m)
 	if _fails == 0:
 		_run()
@@ -118,15 +118,11 @@ func _run() -> void:
 
 
 func _test_minimap() -> void:
-	var map: ImageTexture = bridge.get_minimap_texture(Vector2i(184, 136))
-	_check(map != null and Vector2i(map.get_size()) == Vector2i(184, 136), "the minimap has the size asked for")
-	var img := map.get_image() if map != null else Image.create(1, 1, false, Image.FORMAT_RGBA8)
-	var lines := 0
-	for y in img.get_height():
-		for x in img.get_width():
-			lines += int(img.get_pixel(x, y).a > 0.5)
-	_check(lines > 100, "with the walls the hero has seen (%d points)" % lines)
-	_check(lines > 0 and img.get_region(Rect2i(76, 52, 32, 32)).get_used_rect().has_area(), "and his arrow in the middle")
+	var level: Dictionary = bridge.get_map_level()
+	var seen := range(2, level["cells"].size(), 3).filter(func(i): return level["cells"][i] > 0).size()
+	_check(seen > 3, "the small map has what the hero has seen (%d places)" % seen)
+	var state: Dictionary = bridge.get_map_state()
+	_check(state["players"][0]["own"] and state["players"][0]["at"] == state["middle"], "and he is in the middle: %s" % [state["players"]])
 	_check(not bridge.is_automap_active(), "the big map stays closed")
 
 

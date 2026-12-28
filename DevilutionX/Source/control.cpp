@@ -586,10 +586,15 @@ void InitControlPan()
 
 void DoAutoMap()
 {
-	if (!AutomapActive)
-		StartAutomap();
-	else
+	OptionEntryBoolean &small = sgOptions.Resurrected.smallMap;
+	if (AutomapActive) {
 		AutomapActive = false;
+		small.SetValue(false);
+	} else if (*small || IsTouchControlled()) {
+		StartAutomap();
+	} else {
+		small.SetValue(true);
+	}
 }
 
 void FreeControlPan()

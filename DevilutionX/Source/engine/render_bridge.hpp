@@ -5,9 +5,11 @@
 #include <filesystem>
 #include <vector>
 #include <string>
+#include <utility>
 #include "host/frame_beat.hpp"
 #include "host/image.hpp"
 #include "host/pcm_ring.hpp"
+#include "automap_place.hpp"
 #include "hero_file.h"
 #include "engine/point.hpp"
 #include "engine/direction.hpp"
@@ -958,16 +960,45 @@ std::vector<D1SpellBookEntry> GetSpellBookEntries();
 D1SpellBookEntry GetSpellInfo(int spellId, int spellType);
 void SelectSpellBookEntry(int spellId, int spellType);
 
-struct D1AutomapRgba {
-	int width = 0;
-	int height = 0;
-	std::vector<uint8_t> rgba;
+/** The map (plan item 147) in its own places, of 2 x 2 cells each; a wall runs along whole numbers. */
+struct D1MapWay {
+	float x = 0;
+	float y = 0;
+	int msg = 0; // interface_mode
+	int targetLevel = 0;
 };
-D1AutomapRgba GetAutomapRgba();
-/** What the picture lacks in Chinese, Japanese and Korean: the level's name and the difficulty (plan item 137). */
-std::vector<std::string> GetAutomapWords();
-/** The automap round the hero, `width` x `height` of the engine's pixels, also while the big map is closed. */
-D1AutomapRgba GetMinimapRgba(int width, int height);
+
+struct D1MapLevel {
+	int level = 0;
+	int kind = 0; // dungeon_type
+	std::vector<AutomapPlace> places;
+	std::vector<std::string> words; // the level's name, the difficulty
+	std::vector<D1MapWay> ways;     // the stairs and portals the hero has seen
+};
+
+struct D1MapPlayer {
+	float x = 0;
+	float y = 0;
+	int dir = 0;
+	int id = 0;
+	bool own = false;
+};
+
+struct D1MapState {
+	bool there = false;
+	bool big = false;
+	bool small = false;
+	int scale = 50; // 50 to 200
+	float middleX = 0; // the big map's middle: the hero, or where the player has moved it
+	float middleY = 0;
+	std::vector<D1MapPlayer> players;
+	std::vector<std::pair<float, float>> items; // near him, while a Search spell shows them
+};
+
+/** What changes when he sees more of the level; without places outside a game and between two levels. */
+D1MapLevel GetMapLevel();
+/** What changes with every frame. */
+D1MapState GetMapState();
 
 /** What the touch controls' main button would do now: "attack", "talk", "open", "pickup", "stairs" or "none". */
 struct D1TouchTarget {

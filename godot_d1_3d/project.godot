@@ -15,6 +15,7 @@ general/accessibility_driver.android="dummy"
 [application]
 
 config/name="Diablo: Definitive Edition - Godot 4 3D Next-Gen"
+config/version="0.3.2"
 run/main_scene="res://scenes/main_3d.tscn"
 run/main_scene.suites="res://scripts/tools/suite_runner.tscn"
 config/quit_on_go_back=false

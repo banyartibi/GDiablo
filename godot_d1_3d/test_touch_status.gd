@@ -8,7 +8,7 @@ const HudModel = preload("res://scripts/ui/hud_model.gd")
 const PanelManager = preload("res://scripts/ui/panel_manager.gd")
 
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
-const Way = preload("res://scripts/ui/touch/touch_way.gd")
+const WayWords = preload("res://scripts/ui/way_words.gd")
 
 const SCREENS := {
 	"owner's phone": [Vector2(2772, 1280), 17.6], "small": [Vector2(1280, 720), 11.6], "20:9": [Vector2(2400, 1080), 16.0],
@@ -120,8 +120,11 @@ class MockBridge extends RefCounted:
 	func is_automap_active() -> bool:
 		return false
 
-	func get_minimap_texture(_size: Vector2i) -> ImageTexture:
-		return null
+	func get_map_level() -> Dictionary:
+		return {}
+
+	func get_map_state() -> Dictionary:
+		return {}
 
 	func touch_main(pressed: bool) -> void:
 		calls.append(["main", pressed])
@@ -419,7 +422,7 @@ func test_way_words() -> void:
 	for t in [[13, 1, 12, "Up to level 12"], [3, 0, 4, "Down to level 4"], [1, 1, 0, "Up to town"], [15, 0, 16, "Down to Diablo"],
 			[5, 6, 0, "Up to town"], [17, 1, 0, "Up to town"], [18, 1, 17, "Up to Nest level 1"], [17, 0, 18, "Down to level 2"],
 			[21, 1, 0, "Up to town"], [22, 1, 21, "Up to Crypt level 1"], [21, 0, 22, "Down to Crypt level 2"], [3, 2, 0, ""]]:
-		var said: String = Way.words(t[0], {"msg": t[1], "target_level": t[2]})
+		var said: String = WayWords.of(t[0], {"msg": t[1], "target_level": t[2]})
 		_check(said == t[3], "level %d, way %d: %s (%s)" % [t[0], t[1], t[3], said])
 
 

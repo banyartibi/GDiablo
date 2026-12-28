@@ -14,6 +14,7 @@ const EngineSetting = preload("res://scripts/ui/engine_setting.gd")
 const FpsLine = preload("res://scripts/platform/fps_line.gd")
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
+const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const VisualRows = preload("res://scripts/ui/visual_rows.gd")
 
 signal close_requested
@@ -160,6 +161,8 @@ func _init() -> void:
 	_opt_fog_button = _picture_row(vbox, "Atmospheric Fog", "Atmospheric Fog", _on_opt_fog_cycled)
 	_opt_color_button = _picture_row(vbox, "Color Profile", "Color Profile", _on_opt_color_cycled)
 	_opt_hdr_button = _picture_row(vbox, "Engine HDR Glow", "HDR Glow Level", _on_opt_hdr_cycled)
+	rows["map"] = _add_option_row(vbox, "Map Transparency", 0, 100)
+	rows["map"].get_node("Slider").value_changed.connect(_on_opt_map_changed)
 
 	var labels_row := _add_option_button_row(vbox, "Item Labels", "Off")
 	_opt_labels_button = labels_row.get_node("Button")
@@ -224,6 +227,8 @@ func refresh_values() -> void:
 		b = clampi(int(brightness_host.get_brightness()), OPT_BRIGHTNESS_MIN, OPT_BRIGHTNESS_MAX)
 	_opt_brightness_slider.value = float(b)
 	_opt_brightness_value.text = "%d%%" % b
+	rows["map"].get_node("Slider").value = MapLook.clear
+	rows["map"].get_node("ValueLabel").text = "%d%%" % MapLook.clear
 	if _opt_hd_button:
 		if brightness_host and brightness_host.has_method("get_graphics_style_label"):
 			_opt_hd_button.text = brightness_host.get_graphics_style_label()
@@ -352,7 +357,8 @@ func _on_opt_upscaler_3d_cycled() -> void:
 func _on_opt_quality_3d_cycled() -> void:
 	var now := _upscaler_3d()
 	if not _options_refreshing and now.x >= 0:
-		brightness_host.set_upscaler_3d(now.x, (now.y + 1) % Upscaler3D.QUALITY_NAMES.size())
+		var order := Upscaler3D.QUALITY_ORDER
+		brightness_host.set_upscaler_3d(now.x, order[(order.find(now.y) + 1) % order.size()])
 		_show_rows()
 
 func _on_opt_mist_toggled() -> void:
@@ -410,6 +416,12 @@ func _show_fps_choice() -> void:
 		_opt_show_fps_button.text = FpsLine.NAMES[brightness_host.get_fps_line()]
 
 # --- slider handlers ---
+
+func _on_opt_map_changed(v: float) -> void:
+	if _options_refreshing:
+		return
+	MapLook.clear = roundi(v)
+	rows["map"].get_node("ValueLabel").text = "%d%%" % MapLook.clear
 
 func _on_opt_music_changed(v: float) -> void:
 	if _options_refreshing:

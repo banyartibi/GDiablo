@@ -160,10 +160,10 @@ public:
 	String get_qtext_title() const;
 	void dismiss_qtext();
 	bool is_automap_active() const;
-	Ref<ImageTexture> get_automap_texture() const;
-	Array get_automap_words() const;
-	/** The automap round the hero, `size` of the engine's pixels, also while the big map is closed; null between levels. */
-	Ref<ImageTexture> get_minimap_texture(const Vector2i &size) const;
+	/** The level as the hero knows it: level, cells (40 x 40 x what, how, how well known), words, ways; {} when there is none. */
+	Dictionary get_map_level() const;
+	/** big, small, scale, middle, players, items; {} when there is no map. In places of the map, not cells. */
+	Dictionary get_map_state() const;
 	Ref<ImageTexture> get_spell_icon_texture(int spell_id, int spell_type);
 	Ref<ImageTexture> get_belt_item_texture(int slot_index);
 	bool has_hover_item() const;

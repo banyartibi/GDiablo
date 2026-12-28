@@ -10,6 +10,7 @@ const SHARE := 0.39                # of the width, at most: the heroes at the fi
 const ENTRY := 11.0
 const NAME := 7.0
 const UNDER := 3.0
+const VERSION := 1.7               # the letters of the line at the bottom
 const ENTRIES := [[&"single", "Single Player"], [&"settings", "Settings"], [&"credits", "Credits"], [&"exit", "Exit"]]
 
 var hellfire := true:
@@ -17,6 +18,7 @@ var hellfire := true:
 		hellfire = v
 		queue_redraw()
 var entries: Array[Button_] = []
+var version := ""                  # the PC's line at the bottom left (main_menu.gd footer_text())
 
 
 func _init() -> void:
@@ -47,8 +49,18 @@ func shade() -> Vector2:
 	return Vector2(0.0, panel.end.x + 3.0 * mm)
 
 
+## The version at the bottom, in the middle of the entries: a phone's round corner would cut it at the edge. Where the entries fill the
+## height it stands right under them.
+func version_place() -> Rect2:
+	var px := text_px(version, VERSION, panel.size.x)
+	var wide := letters.get_string_size(version, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var top := maxf(free.end.y - px, panel.end.y + 0.2 * mm)
+	return Rect2(panel.get_center().x - wide / 2.0, top, wide, px)
+
+
 func _draw() -> void:
 	draw_rect(Rect2(0, 0, shade().y, size.y), SHADE)
 	var middle := panel.get_center().x
 	write("DIABLO", Vector2(middle, panel.position.y + NAME / 2.0 * mm), NAME, UiTheme.GOLD_ACTIVE, panel.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	write(("HELLFIRE  -  " if hellfire else "") + "DEFINITIVE EDITION", Vector2(middle, panel.position.y + (NAME + UNDER / 2.0) * mm), 2.2, UiTheme.TEXT, panel.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	write(version, version_place().get_center(), VERSION, DIM, panel.size.x, HORIZONTAL_ALIGNMENT_CENTER)

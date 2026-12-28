@@ -23,7 +23,7 @@ class to play, the **Warlock**.
   * **Definitive Edition:** new art made for this project. Town, all dungeons (Hellfire's Hive and Crypt too), heroes, monsters, items and
     spells are 3D models and effects, with light and shadows from torches, fires and spells.
   * **Legacy:** the original pixels of 1996 from your own game file, smoothed and lit by Godot.
-* **A HUD of stone, demon and angel:** life and mana in their orbs, six skills with the attack and the right mouse button among them, potions, town portal, and a button for every window; the potion belt lies in the bag. With Speedbook, stash, automap, message log and new menus. In both looks.
+* **A HUD of stone, demon and angel:** life and mana in their orbs, six skills with the attack and the right mouse button among them, potions, town portal, and a button for every window; the potion belt lies in the bag. With Speedbook, stash, a small and a big map, message log and new menus. In both looks.
 * **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
 * **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
@@ -76,7 +76,8 @@ This is a fan project in the making. The Windows package has so far been tested 
 | `S` | Speedbook, for the right mouse button |
 | left / right button | walk, strike, pick up (the thing or its name) / cast |
 | `Shift` + left / right button | strike / cast from where the hero stands |
-| `C` `I` `B` `J`/`L` `Tab` `M` | character, inventory, spellbook, quests, automap, message log |
+| `C` `I` `B` `J`/`L` `M` | character, inventory, spellbook, quests, message log |
+| `Tab` | the map: small in the corner, then big, then none; the arrow keys move the big one, `+` and `-` change its size |
 | `Q` `W` `E` `T` | healing, mana, rejuvenation potion, town portal |
 | mouse wheel | zoom |
 | `Esc` | menu and options (light, effects, quality, sound) |
@@ -88,7 +89,7 @@ There are no debug-only keys. A new one goes behind `D1DE_DEBUG_KEYS=1` and is l
 ### Gamepad (Xbox names)
 
 Left stick or d-pad walks, right stick moves the pointer. **B** attack / talk, **Y** open / pick up, **X** cast, **A** choose the spell,
-**LB / RB** healing / mana potion, **LT / RT** character / inventory, left stick click: automap. Hold **BACK** with A/B/X/Y for the four quick
+**LB / RB** healing / mana potion, **LT / RT** character / inventory, left stick click: the map, as `Tab`. Hold **BACK** with A/B/X/Y for the four quick
 spells, or with LT / RT for quests / spellbook. Hold **START** and press d-pad up for the game menu. Shops and options still need the mouse or
 the keyboard.
 
@@ -103,7 +104,7 @@ the keyboard.
 | The tag beside the portal | the names of the things on the floor on and off |
 | Top left | menu, bag, character |
 | Bag, stash, shops | tap an item, its buttons do the rest |
-| Small map | tap: the big map |
+| Small map | tap: the big map; how much is seen through both: Options, *Map Transparency* |
 | Anywhere else | tap a monster, an item, a chest, a townsman, stairs; two fingers zoom |
 
 ## Building from the source

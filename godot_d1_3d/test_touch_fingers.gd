@@ -59,8 +59,11 @@ class MockBridge extends RefCounted:
 	func is_automap_active() -> bool:
 		return false
 
-	func get_minimap_texture(_size: Vector2i) -> ImageTexture:
-		return null
+	func get_map_level() -> Dictionary:
+		return {}
+
+	func get_map_state() -> Dictionary:
+		return {}
 
 	func touch_main(_pressed: bool) -> void:
 		pass

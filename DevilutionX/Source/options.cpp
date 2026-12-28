@@ -631,6 +631,7 @@ ResurrectedOptions::ResurrectedOptions()
           })
     , wetFloor("Wet Floor", OptionEntryFlags::None, N_("Wet Floor"), N_("Wet & reflective cobblestone (glossy puddles)."), true)
     , resurrectedEffects("Definitive Effects", OptionEntryFlags::None, N_("Definitive Effects"), N_("Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."), true)
+    , smallMap("Small Map", OptionEntryFlags::Invisible, "Small Map", "The small map in the corner is shown.", false)
 {
 }
 std::vector<OptionEntryBase *> ResurrectedOptions::GetEntries()
@@ -645,6 +646,7 @@ std::vector<OptionEntryBase *> ResurrectedOptions::GetEntries()
 		&reliefMode,
 		&wetFloor,
 		&resurrectedEffects,
+		&smallMap,
 	};
 	// clang-format on
 }

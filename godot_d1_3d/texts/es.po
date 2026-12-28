@@ -1651,8 +1651,17 @@ msgstr "Calidad 3D"
 msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
 msgstr "Cómo se dibuja la imagen 3D. Nativo: cada píxel de la pantalla. AMD FSR 2: menos píxeles, ampliados; más ligero para la tarjeta gráfica. Supermuestreo: más píxeles de los que tiene la pantalla; lo más nítido y lo más pesado."
 
-msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
-msgstr "De cuántos píxeles parte AMD FSR 2. Menos es más rápido y más suave."
+msgid "How many pixels AMD FSR 2 starts from. Native AA: all of them, only the edges get smoother. Fewer are faster and softer."
+msgstr "De cuántos píxeles parte AMD FSR 2. AA nativo: de todos, solo se suavizan los bordes. Menos es más rápido y más suave."
+
+msgid "Native AA (100%)"
+msgstr "AA nativo (100%)"
+
+msgid "Map Transparency"
+msgstr "Transparencia del mapa"
+
+msgid "How much of the game is seen through the small and the big map."
+msgstr "Cuánto del juego se ve a través del mapa pequeño y del grande."
 
 # inside "Level 5 Warrior"
 msgctxt "class"

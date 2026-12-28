@@ -6,6 +6,7 @@ const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const FontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 const KeyMap = preload("res://scripts/platform/key_map.gd")
 const UiScale = preload("res://scripts/ui/ui_scale.gd")
+const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
 const VisualRows = preload("res://scripts/ui/visual_rows.gd")
 
@@ -252,7 +253,7 @@ func _populate_entries(cat_id: int) -> void:
 
 # The engine's settings of the picture and our own, in one order, and only what does something in the chosen look.
 func _picture_entries(entries: Array) -> Array:
-	var ours := {"look": _add_visuals_row, "upscaler": _add_upscaler_row, "quality_3d": _add_quality_row, "mist": _add_mist_row}
+	var ours := {"look": _add_visuals_row, "upscaler": _add_upscaler_row, "quality_3d": _add_quality_row, "mist": _add_mist_row, "map": _add_map_row}
 	var by_key := {}
 	for entry in entries:
 		by_key[str(entry.get("key", entry.get("name", "")))] = entry
@@ -404,15 +405,28 @@ func _add_upscaler_row() -> void:
 		tr("How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."))
 
 func _add_quality_row() -> void:
-	_add_godot_row("quality_3d", "Quality3D", tr("3D Quality"), Upscaler3D.QUALITY_NAMES.map(func(n): return tr(n)), Upscaler3D.quality, _on_quality_selected,
-		tr("How many pixels AMD FSR 2 starts from. Fewer are faster and softer."))
+	_add_godot_row("quality_3d", "Quality3D", tr("3D Quality"), Upscaler3D.QUALITY_ORDER.map(func(q): return tr(Upscaler3D.QUALITY_NAMES[q])),
+		Upscaler3D.QUALITY_ORDER.find(Upscaler3D.quality), _on_quality_selected,
+		tr("How many pixels AMD FSR 2 starts from. Native AA: all of them, only the edges get smoother. Fewer are faster and softer."))
+
+## The small and the big map (map_look.gd), in tens; with a slider in the game's own Options.
+func _add_map_row() -> void:
+	_add_godot_row("map", "Map", tr("Map Transparency"), range(0, 101, 10).map(func(n): return "%d%%" % n), roundi(MapLook.clear / 10.0), _on_map_selected,
+		tr("How much of the game is seen through the small and the big map."))
+
+func _on_map_selected(idx: int) -> void:
+	MapLook.clear = idx * 10
+	MapLook.save()
+	if status_label:
+		status_label.text = tr("Changed: %s -> %s") % [tr("Map Transparency"), "%d%%" % MapLook.clear]
 
 func _on_upscaler_selected(idx: int) -> void:
 	_draw_3d_as(idx, Upscaler3D.quality, "Upscaler", Upscaler3D.NAMES[idx])
 	_show_other_rows("upscaler")
 
 func _on_quality_selected(idx: int) -> void:
-	_draw_3d_as(Upscaler3D.chosen, idx, "3D Quality", Upscaler3D.QUALITY_NAMES[idx])
+	var level: int = Upscaler3D.QUALITY_ORDER[idx]
+	_draw_3d_as(Upscaler3D.chosen, level, "3D Quality", Upscaler3D.QUALITY_NAMES[level])
 
 func _draw_3d_as(kind: int, level: int, title: String, choice: String) -> void:
 	Upscaler3D.choose(kind, level)

@@ -3,7 +3,8 @@ const Native25DView = preload("res://scripts/native_25d_view.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiFontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 
-const MapWords = preload("res://scripts/ui/map_words.gd")
+const GameMap = preload("res://scripts/ui/map/game_map.gd")
+const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
 const ScreenNames = preload("res://scripts/ui/touch/screen_names.gd")
@@ -91,10 +92,7 @@ var modal_layer: CanvasLayer = null
 var modal_container: Control = null
 var modal_root: Control = null
 
-# Automap Overlay (for Tab map in Native 2.5D / 3D)
-var automap_layer: CanvasLayer = null
-var automap_rect: TextureRect = null
-var automap_words: MapWords = null     # in the languages whose letters the engine lacks
+var game_map: CanvasLayer = null       # the small and the big map (scripts/ui/map/game_map.gd)
 
 # Authentic Diablo 1 / Hellfire Red Death Screen Post-Process
 var death_screen_layer: CanvasLayer = null
@@ -270,6 +268,10 @@ func _ready():
 			add_child(touch_hud)
 			video_screen.use_fingers(touch_hud.video)
 			modal_root.use_panels(touch_hud.rows, touch_hud.speech, touch_hud.gold, touch_hud.shop, touch_hud.options)
+		game_map = GameMap.new()
+		game_map.setup(diablo_bridge, hud, touch_hud != null)
+		game_map.shown.connect(hud.map_is_shown)
+		add_child(game_map)
 
 	setup_loading_screen()
 
@@ -318,6 +320,7 @@ func _ready():
 		QualityLevel.load_choice(LastRun.build_id())
 		FpsLine.load_choice()
 		Upscaler3D.load_choice()
+		MapLook.load_choice()
 	if native_25d_instance.has_method("apply_all_d1de_settings"):
 		native_25d_instance.apply_all_d1de_settings(
 			hero_light_enabled,
@@ -406,22 +409,6 @@ func setup_modal_overlay():
 	modal_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modal_root.visible = false
 	modal_container.add_child(modal_root)
-
-	# Transparent Automap Layer (Layer 115: Above 2.5D/3D world, below modals)
-	automap_layer = CanvasLayer.new()
-	automap_layer.layer = 115
-	automap_layer.visible = false
-	add_child(automap_layer)
-
-	automap_rect = TextureRect.new()
-	automap_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	automap_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	automap_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	automap_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	automap_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	automap_layer.add_child(automap_rect)
-	automap_words = MapWords.new()
-	automap_layer.add_child(automap_words)
 
 	# Authentic Red Death Screen Layer (Layer 118: Above world & automap, below modal layer)
 	death_screen_layer = CanvasLayer.new()
@@ -639,7 +626,7 @@ func apply_upscaler_mode():
 # --- GameView SubViewport + global Brightness composite ----------------------
 # All game 3D/2D content renders inside the GameView SubViewport; its render target is
 # composited onto a full-screen TextureRect in the main viewport with a brightness shader.
-# UI CanvasLayers (HUD=100, automap=115, modal=120, OSD=150) stay above and are unaffected.
+# UI CanvasLayers (map=9, HUD=10, modal=120, OSD=150) stay above and are unaffected.
 func _setup_game_view():
 	if not game_view:
 		return
@@ -730,6 +717,7 @@ func _brighten_small(small: bool, px: Vector2i) -> void:
 ## The options were closed: both are there again at the next start.
 func save_picture() -> void:
 	ArtStylePref.save_picture(current_brightness_pct, current_gamma_pct)
+	MapLook.save()
 
 func get_brightness() -> int:
 	return current_brightness_pct
@@ -1087,21 +1075,6 @@ func _process_body(delta: float):
 				if modal_layer.visible != modal_active:
 					modal_layer.visible = modal_active
 
-			# Transparent Automap Overlay for Native 2.5D / 3D views
-			if automap_layer and diablo_bridge.has_method("is_automap_active"):
-				var map_active = diablo_bridge.is_automap_active()
-				# The engine paints the whole map anew on every request: ten times a second is enough on a phone.
-				var map_due: bool = touch_hud == null or not automap_layer.visible or Engine.get_process_frames() % 6 == 0
-				if map_active:
-					automap_layer.visible = true
-					if map_due and diablo_bridge.has_method("get_automap_texture"):
-						var map_tex = diablo_bridge.get_automap_texture()
-						if map_tex:
-							automap_rect.texture = map_tex
-							automap_words.put(diablo_bridge.get_automap_words() if GameLanguage.of_wide_letters() else [], map_tex.get_size(), automap_rect.size)
-				else:
-					automap_layer.visible = false
-
 		return
 
 func get_game_mouse_pos(screen_pos: Vector2, vp_size: Vector2) -> Vector2i:
@@ -1132,8 +1105,6 @@ func apply_game_view():
 	if not _in_game():
 		if modal_layer:
 			modal_layer.visible = false
-		if automap_layer:
-			automap_layer.visible = false
 		if world_env and world_env.environment:
 			world_env.environment.glow_enabled = false
 		if camera:

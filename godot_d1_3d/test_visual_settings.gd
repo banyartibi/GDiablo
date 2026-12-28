@@ -7,13 +7,14 @@ extends SceneTree
 const Rows = preload("res://scripts/ui/visual_rows.gd")
 const Upscaler = preload("res://scripts/platform/upscaler_3d.gd")
 const RenderQuality = preload("res://scripts/platform/render_quality.gd")
+const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const Pref = preload("res://scripts/art_style_pref.gd")
 const OptionsPanel = preload("res://scripts/ui/panels/options_panel.gd")
 const Dialog = preload("res://scenes/menu/settings_dialog.tscn")
 const FILE := "user://test_visual_settings.cfg"
 
 const EFFECT_ROWS := ["Soft Torchlight", "Surface Relief Mode", "Wet Floor"]
-const ALWAYS := ["look", "Definitive Effects", "Atmospheric Fog", "Color Profile", "HDR Glow Level"]
+const ALWAYS := ["look", "Definitive Effects", "Atmospheric Fog", "Color Profile", "HDR Glow Level", "map"]
 
 var _failed := false
 
@@ -76,7 +77,7 @@ func _initialize() -> void:
 func _rules() -> void:
 	var shown := func(indie: bool, effects: bool, upscaler: int) -> Array:
 		return Rows.ORDER.filter(func(id): return Rows.shows(id, indie, effects, upscaler) and not id in ALWAYS)
-	_check(ALWAYS.all(func(id): return id in Rows.ORDER and Rows.shows(id, true, false, -1) and Rows.shows(id, false, false, -1)), "five rows are always there")
+	_check(ALWAYS.all(func(id): return id in Rows.ORDER and Rows.shows(id, true, false, -1) and Rows.shows(id, false, false, -1)), "six rows are always there")
 	_check(shown.call(false, true, Upscaler.FSR2) == ["Upscaler Mode"] + EFFECT_ROWS, "Legacy, effects on: %s" % [shown.call(false, true, Upscaler.FSR2)])
 	_check(shown.call(false, false, Upscaler.FSR2) == ["Upscaler Mode"], "Legacy, effects off: %s" % [shown.call(false, false, Upscaler.FSR2)])
 	_check(shown.call(true, true, Upscaler.NATIVE) == ["upscaler", "mist"], "Definitive Edition: %s" % [shown.call(true, true, Upscaler.NATIVE)])
@@ -102,6 +103,20 @@ func _kept() -> void:
 	cfg.save(FILE)
 	Upscaler.load_choice(FILE)
 	_check(Upscaler.chosen == Upscaler.NATIVE and Upscaler.quality == Upscaler.QUALITY, "nonsense in the file is the default")
+	_check(Upscaler.QUALITY_NAMES[Upscaler.PERFORMANCE] == "Performance (50%)" and Upscaler.PERFORMANCE == 2, "the numbers in players' files mean what they did before Native AA came")
+	MapLook.load_choice(FILE)
+	_check(MapLook.clear == 50, "the map is half see-through at first")
+	MapLook.clear = 80
+	MapLook.save(FILE)
+	MapLook.clear = 0
+	MapLook.load_choice(FILE)
+	_check(MapLook.clear == 80, "how much is seen through it comes back")
+	var before := [MapLook.big_ground(), MapLook.shade(), MapLook.backing(), MapLook.lines()]
+	MapLook.clear = 100
+	_check([MapLook.big_ground(), MapLook.shade(), MapLook.backing()] == [0.0, 0.0, 0.0] and MapLook.lines() >= 0.5, "at 100% only the lines are left")
+	MapLook.clear = 20
+	_check(range(4).all(func(i): return [MapLook.big_ground(), MapLook.shade(), MapLook.backing(), MapLook.lines()][i] > before[i]), "less see-through: more of everything")
+	MapLook.clear = 50
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE))
 
 
@@ -117,10 +132,10 @@ func _drawn() -> void:
 	RenderQuality.fit(v)
 	_check(state.call() == today, "Native: every pixel, as until now %s" % [state.call()])
 	Upscaler.chosen = Upscaler.FSR2
-	for i in 3:
+	for i in 4:
 		Upscaler.quality = i
 		RenderQuality.fit(v)
-		_check(state.call() == [Viewport.SCALING_3D_MODE_FSR2, [0.67, 0.59, 0.5][i], Viewport.MSAA_DISABLED, Viewport.SCREEN_SPACE_AA_DISABLED], "FSR 2, level %d: %s" % [i, state.call()])
+		_check(state.call() == [Viewport.SCALING_3D_MODE_FSR2, [0.67, 0.59, 0.5, 1.0][i], Viewport.MSAA_DISABLED, Viewport.SCREEN_SPACE_AA_DISABLED], "FSR 2, level %d: %s" % [i, state.call()])
 	Upscaler.chosen = Upscaler.FINE
 	RenderQuality.fit(v)
 	_check(state.call() == [Viewport.SCALING_3D_MODE_BILINEAR, 1.5, Viewport.MSAA_2X, Viewport.SCREEN_SPACE_AA_FXAA], "150%%: %s" % [state.call()])
@@ -189,6 +204,14 @@ func _panel() -> void:
 	_check(host.picture == Vector2i(Upscaler.FINE, 1) and shown.call() == ["upscaler", "mist"], "150%% has none: %s" % [shown.call()])
 	press.call("upscaler")
 	_check(host.picture == Vector2i(Upscaler.NATIVE, 1), "round again")
+	host.picture = Vector2i(Upscaler.FSR2, Upscaler.PERFORMANCE)
+	press.call("quality_3d")
+	_check(host.picture.y == Upscaler.NATIVE_AA, "after the last level comes the first: %s" % text.call("quality_3d"))
+	var slider: HSlider = panel.rows["map"].get_node("Slider")
+	_check(slider.value == MapLook.clear, "the map's slider stands where it is")
+	slider.value = 90
+	_check(MapLook.clear == 90 and panel.rows["map"].get_node("ValueLabel").text == "90%", "and moves it at once")
+	MapLook.clear = 50
 	host.picture = Vector2i(-2, -2)
 	panel.refresh_values()
 	_check(shown.call() == ["mist"], "without FSR 2 on this computer no such row: %s" % [shown.call()])
@@ -215,9 +238,14 @@ func _menu() -> void:
 	_check(shown.call() == ["upscaler", "mist"], "Settings, Definitive Edition: %s" % [shown.call()])
 	pick.call("upscaler", Upscaler.FSR2)
 	_check(Upscaler.chosen == Upscaler.FSR2 and shown.call() == ["upscaler", "quality_3d", "mist"], "FSR 2 brings its levels: %s" % [shown.call()])
-	_check(option.call("quality_3d").item_count == 3, "three of them")
-	pick.call("quality_3d", 2)
-	_check(Upscaler.quality == Upscaler.PERFORMANCE and option.call("quality_3d").selected == 2, "the last is taken")
+	_check(option.call("quality_3d").item_count == 4 and option.call("quality_3d").selected == 1, "four of them, the second at first")
+	pick.call("quality_3d", 0)
+	_check(Upscaler.quality == Upscaler.NATIVE_AA and Upscaler.part() == 1.0, "the first: every pixel, only smoother (owner, 2026-12-28)")
+	pick.call("quality_3d", 3)
+	_check(Upscaler.quality == Upscaler.PERFORMANCE and option.call("quality_3d").selected == 3, "the last is taken")
+	pick.call("map", 2)
+	_check(MapLook.clear == 20 and option.call("map").item_count == 11, "the map, in tens")
+	MapLook.clear = 50
 	pick.call("look", 0)
 	_check(shown.call() == ["Upscaler Mode"] + EFFECT_ROWS, "Legacy: %s" % [shown.call()])
 	var check: CheckBox = dlg.rows["Definitive Effects"].find_children("*", "CheckBox", true, false)[0]

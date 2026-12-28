@@ -2,6 +2,7 @@ extends "res://touch_test_kit.gd"
 
 # Plan item 88, stage 4, task 3: the phone's options, the same screen in the main menu and in the game.
 
+const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const ESC_MENU := ["Save Game", "Options", "New Game", "Load Game", "Quit Game"]
 
 var host := Host.new()
@@ -207,7 +208,7 @@ func _drag(title: String, to: float) -> void:
 
 
 func _test_sliders() -> void:
-	for t in [["Picture", "Brightness", 1.0, func(): return host.brightness, 150], ["Picture", "Gamma", 0.0, func(): return host.gamma, 30], ["Sound", "Music", 1.0, func(): return bridge.music, 0], ["Sound", "Sound", 0.5, func(): return bridge.sound, -800], ["Game", "Speed", 1.0, func(): return bridge.speed, 50]]:
+	for t in [["Picture", "Brightness", 1.0, func(): return host.brightness, 150], ["Picture", "Gamma", 0.0, func(): return host.gamma, 30], ["Picture", "Map Transparency", 1.0, func(): return MapLook.clear, 100], ["Sound", "Music", 1.0, func(): return bridge.music, 0], ["Sound", "Sound", 0.5, func(): return bridge.sound, -800], ["Game", "Speed", 1.0, func(): return bridge.speed, 50]]:
 		await _press(options, t[0])
 		bridge.saves = 0
 		await _drag(t[1], t[2])
@@ -216,6 +217,7 @@ func _test_sliders() -> void:
 		_finger(options.list.knob(_row(t[1])), false)
 		await _frames()
 	bridge.take()
+	MapLook.clear = 50
 	await _press(options, "Picture")
 	await _seen("Gamma")
 	var track: Rect2 = options.list.track(_row("Gamma"))

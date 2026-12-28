@@ -493,6 +493,15 @@ func _in_sight(shape: String, page: String, screen: Vector2) -> void:
 	_check(hidden.is_empty(), "%s, %s: all seven heroes stand beside it (dark from %d to %d) %s" % [shape, page, shade.x, shade.y, hidden])
 
 
+# Owner, 2026-12-28: the phone says too which GDiablo it is, with the PC's words.
+func _version_line(shape: String, screen: Vector2) -> void:
+	var line: Rect2 = menus.main.version_place()
+	_check(menus.main.version == menu.footer_text() and menus.main.version.begins_with("GDiablo "), "%s: '%s'" % [shape, menus.main.version])
+	_check(line.size.y >= 1.5 * px_mm and line.position.x >= menus.main.panel.position.x and line.end.x <= menus.main.panel.end.x and line.end.y <= screen.y,
+		"%s: large enough to read and on the glass %s" % [shape, line])
+	_check(_buttons().filter(func(b): return b.get_global_rect().intersects(line)).is_empty(), "%s: under the buttons, on none of them" % shape)
+
+
 func test_sizes() -> void:
 	print("-- sizes")
 	for shape: String in SHAPES:
@@ -516,6 +525,8 @@ func test_sizes() -> void:
 					var under: bool = page == "question" and (a.get_parent() == menus.question) != (b.get_parent() == menus.question)
 					if a != b and not under and a.get_global_rect().intersects(b.get_global_rect()):
 						_check(false, "%s, %s: %s lies on %s" % [shape, page, a.text, b.text])
+			if page == "main":
+				_version_line(shape, screen)
 			if page != "question":
 				_in_sight(shape, page, screen)
 			if page == "heroes":

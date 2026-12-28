@@ -7,7 +7,7 @@ extends RefCounted
 const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
 
 const ORDER := ["look", "Upscaler Mode", "upscaler", "quality_3d", "mist", "Definitive Effects", "Soft Torchlight", "Surface Relief Mode",
-	"Wet Floor", "Atmospheric Fog", "Color Profile", "HDR Glow Level"]
+	"Wet Floor", "Atmospheric Fog", "Color Profile", "HDR Glow Level", "map"]
 
 
 ## `upscaler`: the 3D picture's (upscaler_3d.gd), below 0 where there is none to choose.
