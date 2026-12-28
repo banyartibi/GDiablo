@@ -46,23 +46,20 @@ msgstr "Varázskapu"
 msgid "Empty"
 msgstr "Üres"
 
-msgid "Empty: press %s to bind"
-msgstr "Üres: %s billentyűvel rendelsz hozzá"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Gyorsbillentyű"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[Bal gomb] Tekercs olvasása\n[Jobb gomb] Tekercs olvasása"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[Bal gomb] Áthelyezés\n[Jobb gomb] Tekercs olvasása"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[Bal gomb] Olaj használata\n[Jobb gomb] Olaj használata"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[Bal gomb] Áthelyezés\n[Jobb gomb] Olaj használata"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[Bal gomb] Rúna használata\n[Jobb gomb] Rúna használata"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[Bal gomb] Áthelyezés\n[Jobb gomb] Rúna használata"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[Bal gomb] Ital / áthelyezés\n[Jobb gomb] Megivás"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[Bal gomb] Áthelyezés\n[Jobb gomb] Megivás"
 
 msgid "Pause"
 msgstr "Szünet"
@@ -1003,8 +1000,8 @@ msgstr "Koppints egy varázsigére,"
 msgid "He knows no spells yet"
 msgstr "Még nem ismer varázsigét"
 
-msgid "then one of the four places"
-msgstr "majd a négy hely egyikére"
+msgid "then one of the five places"
+msgstr "majd az öt hely egyikére"
 
 msgid "%s - %d life"
 msgstr "%s - %d életerő"
@@ -1699,3 +1696,18 @@ msgstr "kalandozó"
 
 msgid "Required Vitality"
 msgstr "Szükséges egészség"
+
+msgid "Left mouse button"
+msgstr "Bal egérgomb"
+
+msgid "Right mouse button"
+msgstr "Jobb egérgomb"
+
+msgid "Attack"
+msgstr "Támadás"
+
+msgid "Click: choose another"
+msgstr "Kattintás: másik választása"
+
+msgid "Game menu"
+msgstr "Játékmenü"

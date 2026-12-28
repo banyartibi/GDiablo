@@ -88,7 +88,9 @@ func _one_goat() -> void:
 	_check(let_go(goat) and holds(20), "Bind on it once more: his life is free %d" % max_life())
 	_check(not monster(goat)["is_own"], "it is nobody's")
 	life = bridge.get_player_hp_raw()
-	_check(_until(func(): return bridge.get_player_hp_raw() < life, 30000), "and his enemy again")
+	set_life(goat, 500)                  # the hero's own demon goes for it at once: it shall not fall before it strikes
+	var mine: int = pact()["demon_hp"]
+	_check(_until(func(): return bridge.get_player_hp_raw() < life or pact()["demon_hp"] < mine, 30000), "and his enemy again: it strikes at him or at his demon")
 	set_life(goat, 0)                    # its blows would break off his casts
 	var fallen: Array = spawn(FALLEN_ONE)
 	_check(_until(func(): return pact()["bindable"].has(fallen[0]), 300), "a fresh Fallen One needs no weakening %s" % [monster(fallen[0])])

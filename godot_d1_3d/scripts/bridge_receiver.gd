@@ -143,6 +143,8 @@ var relief_names = [
 	"3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
 ]
 
+const OSD_AT := Vector2(40, 40)       # on the PC, where no window lies
+const FPS_AT := Vector2(40, 75)
 var osd_label: Label
 var osd_timer: float = 0.0
 var fps_label: Label
@@ -371,7 +373,7 @@ func setup_osd():
 	osd_layer = canvas
 	
 	osd_label = Label.new()
-	osd_label.position = Vector2(40, 40)
+	osd_label.position = OSD_AT
 	osd_label.add_theme_font_size_override("font_size", 22)
 	osd_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4, 1.0))
 	osd_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -380,7 +382,7 @@ func setup_osd():
 	canvas.add_child(osd_label)
 	
 	fps_label = Label.new()
-	fps_label.position = Vector2(40, 75)
+	fps_label.position = FPS_AT
 	fps_label.add_theme_font_size_override("font_size", 18)
 	fps_label.add_theme_color_override("font_color", Color(0.6, 0.9, 1.0, 0.85))
 	fps_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -989,6 +991,9 @@ func _process_body(delta: float):
 		osd_timer -= delta
 		if osd_timer <= 0.0 and osd_label:
 			osd_label.text = ""
+	if touch_hud == null and hud != null:
+		for line: Array in [[osd_label, OSD_AT], [fps_label, FPS_AT]]:
+			line[0].position = hud.beside_windows(Rect2(line[1], line[0].size)) if line[0].visible and line[0].text != "" else line[1]
 
 	if _screen_names != null and brightness_material != null:
 		_screen_names.follow(brightness_material)

@@ -12,7 +12,50 @@ static func _load_png(path: String) -> Texture2D:
 	var img := RawImage.load_image(path)
 	if img == null or img.is_empty():
 		return null
-	return ImageTexture.create_from_image(img)
+	return _texture(img)
+
+## With its picture beside it, so that fitted() need not ask the graphics card for it.
+static func _texture(img: Image) -> Texture2D:
+	var tex := ImageTexture.create_from_image(img)
+	tex.set_meta(&"picture", img)
+	return tex
+
+static func _image_of(tex: Texture2D) -> Image:
+	var img: Image = tex.get_meta(&"picture") if tex.has_meta(&"picture") else tex.get_image()
+	if img == null:
+		return Image.new()
+	if img.is_compressed():
+		img = img.duplicate()
+		img.decompress()
+	return img
+
+## The same picture as large as it fits into `box`, made once for a size. `trim`: without the empty room round the thing.
+static func fitted(tex: Texture2D, box: Vector2, trim := false) -> Texture2D:
+	if tex == null or box.x < 4.0 or box.y < 4.0:
+		return tex
+	var full := tex.get_size()
+	if trim:
+		if not tex.has_meta(&"used"):
+			tex.set_meta(&"used", _image_of(tex).get_used_rect())
+		full = Vector2(tex.get_meta(&"used").size)
+		if full.x < 1.0 or full.y < 1.0:
+			return tex
+	var now := Vector2i((full * minf(box.x / full.x, box.y / full.y)).round()).max(Vector2i.ONE)
+	if Vector2(now) == tex.get_size():
+		return tex
+	var made: Dictionary = tex.get_meta(&"sizes", {})
+	if not made.has(now):
+		var img := _image_of(tex)
+		if img.is_empty():
+			return tex
+		img = img.get_region(tex.get_meta(&"used")) if trim else img.duplicate()
+		img.fix_alpha_edges()
+		img.resize(now.x, now.y, Image.INTERPOLATE_LANCZOS)
+		if made.size() >= 6:             # somebody drags the edge of the window
+			made.clear()
+		made[now] = ImageTexture.create_from_image(img)
+		tex.set_meta(&"sizes", made)
+	return made[now]
 
 const HUD_DIR := "res://assets/icons/hud/"
 const SKILL_DIR := "res://assets/icons/spells/"
@@ -97,7 +140,7 @@ static func item_icon(bridge, item: Dictionary) -> Texture2D:
 	if RawImage.has_image(path):
 		var img := RawImage.load_image(path)
 		if img != null and not img.is_empty():
-			var tex := ImageTexture.create_from_image(img)
+			var tex := _texture(img)
 			_cache[key] = tex
 			return tex
 	if bridge != null and bridge.has_method("get_item_texture"):
@@ -113,11 +156,11 @@ static func grey(tex: Texture2D) -> Texture2D:
 		return null
 	var key := "grey_%d" % tex.get_instance_id()
 	if not _cache.has(key):
-		var img: Image = tex.get_image().duplicate()      # without a screen it is the picture's own
+		var img: Image = (tex.get_meta(&"picture") if tex.has_meta(&"picture") else tex.get_image()).duplicate()
 		if img.is_compressed():
 			img.decompress()
 		img.adjust_bcs(0.5, 1.0, 0.0)
-		_cache[key] = ImageTexture.create_from_image(img)
+		_cache[key] = _texture(img)
 	return _cache[key]
 
 ## Spell icon by id: project PNG, then bridge.get_spell_icon_texture() for an unknown id.
@@ -129,7 +172,7 @@ static func spell_icon(bridge, spell_id: int, spell_type: int) -> Texture2D:
 	if RawImage.has_image(path):
 		var img := RawImage.load_image(path)
 		if img != null and not img.is_empty():
-			var tex := ImageTexture.create_from_image(img)
+			var tex := _texture(img)
 			_cache[key] = tex
 			return tex
 	if bridge != null and bridge.has_method("get_spell_icon_texture"):

@@ -46,23 +46,20 @@ msgstr "Portal oraș"
 msgid "Empty"
 msgstr "Gol"
 
-msgid "Empty: press %s to bind"
-msgstr "Gol: apasă %s pentru legare"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Tastă rapidă"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[CS] Citește pergament\n[CD] Citește pergament"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[CS] Mută\n[CD] Citește pergament"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[CS] Aplică ulei\n[CD] Aplică ulei"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[CS] Mută\n[CD] Aplică ulei"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[CS] Gravează runa\n[CD] Gravează runa"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[CS] Mută\n[CD] Gravează runa"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[CS] Bea / Mută\n[CD] Bea"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[CS] Mută\n[CD] Bea"
 
 msgid "Pause"
 msgstr "Pauză"
@@ -955,8 +952,8 @@ msgstr "Atinge o vrajă,"
 msgid "He knows no spells yet"
 msgstr "Încă nu știe nicio vrajă"
 
-msgid "then one of the four places"
-msgstr "apoi unul din cele patru locuri"
+msgid "then one of the five places"
+msgstr "apoi unul din cele cinci locuri"
 
 msgid "%s - %d life"
 msgstr "%s - %d viață"
@@ -1699,3 +1696,18 @@ msgstr "Aventurier"
 
 msgid "Required Vitality"
 msgstr "Vitalitate necesară"
+
+msgid "Left mouse button"
+msgstr "Butonul stâng al mouse-ului"
+
+msgid "Right mouse button"
+msgstr "Butonul drept al mouse-ului"
+
+msgid "Attack"
+msgstr "Atac"
+
+msgid "Click: choose another"
+msgstr "Clic: alege alta"
+
+msgid "Game menu"
+msgstr "Meniul jocului"

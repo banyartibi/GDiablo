@@ -8,7 +8,7 @@ const SCREENS := {
 	"owner's phone": [Vector2(2772, 1280), 17.6], "5 inch, 16:9": [Vector2(1920, 1080), 17.4], "20:9": [Vector2(2400, 1080), 16.0],
 	"tablet, 4:3": [Vector2(2048, 1536), 10.4],
 }
-const DIAMETERS := {"stick": 21.0, "main": 15.0, "skill0": 9.0, "skill1": 9.0, "skill2": 9.0, "skill3": 9.0, "life": 7.5, "rejuv": 7.5,
+const DIAMETERS := {"stick": 21.0, "main": 48.0, "skill0": 9.0, "skill1": 9.0, "skill2": 9.0, "skill3": 9.0, "skill4": 9.0, "life": 7.5, "rejuv": 7.5,
 	"mana": 7.5, "portal": 7.0, "names": 7.0, "menu": 6.5, "bag": 6.5, "hero": 6.5, "demons": 6.5}
 
 var _fails := 0
@@ -46,11 +46,12 @@ func _init() -> void:
 	quit(1 if _fails > 0 else 0)
 
 
+# Within a hundredth: a 5 inch screen is half a millimetre too low for the whole.
 func _test_sizes(name: String, l: Dictionary, mm: float) -> void:
-	var wrong := DIAMETERS.keys().filter(func(p): return absf(l[p]["r"] * 2.0 - DIAMETERS[p] * mm) > 1.0)
+	var wrong := DIAMETERS.keys().filter(func(p): return absf(l[p]["r"] * 2.0 - DIAMETERS[p] * mm) > 0.01 * DIAMETERS[p] * mm)
 	_ok(wrong.is_empty(), "%s: sizes on the glass (wrong: %s)" % [name, wrong])
-	_ok((l["map"].size - Vector2(23, 17) * mm).length() < 2.0, "%s: map 23 x 17 mm" % name)
-	_ok(absf(l["ring"] - (10.5 + 2.0) * mm) < 1.0, "%s: ring 2 mm wide" % name)
+	_ok((l["map"].size - Vector2(23, 17) * mm).length() < 0.3 * mm, "%s: map 23 x 17 mm" % name)
+	_ok(absf(l["ring"] - (10.5 + 2.0) * mm) < 0.125 * mm, "%s: ring 2 mm wide" % name)
 
 
 func _test_overlap(name: String, l: Dictionary, mm: float) -> void:
@@ -70,7 +71,11 @@ func _test_overlap(name: String, l: Dictionary, mm: float) -> void:
 
 
 func _test_inside(name: String, l: Dictionary, safe: Rect2) -> void:
-	var out := DIAMETERS.keys().filter(func(p): return not safe.grow(-_reach(l, p)).has_point(l[p]["at"]))
+	var out := DIAMETERS.keys().filter(func(p): return p != "main" and not safe.grow(-_reach(l, p)).has_point(l[p]["at"]))
+	var quarter := Rect2(l["main"]["at"] - Vector2.ONE * l["main"]["r"], Vector2.ONE * l["main"]["r"])
+	var gaps := range(5).map(func(i): return (l["skill%d" % i]["at"].distance_to(l["main"]["at"]) - l["skill%d" % i]["r"] - l["main"]["r"]) / l["mm"])
+	_ok(gaps.all(func(g): return absf(g - 3.0) < 0.05), "%s: 3 mm between the main button and the skills %s" % [name, gaps])
+	_ok(safe.encloses(quarter) and safe.end.distance_to(quarter.end) < 3.6 * l["mm"], "%s: the main button is the quarter of a circle in the corner" % name)
 	_ok(out.is_empty() and safe.encloses(l["map"]), "%s: clear of the camera hole and the edges (out: %s)" % [name, out])
 
 
@@ -85,8 +90,8 @@ func _test_top(name: String, l: Dictionary, screen: Vector2, mm: float) -> void:
 func _test_reach(name: String, l: Dictionary, mm: float, safe: Rect2) -> void:
 	var left := Vector2(safe.position.x, safe.end.y)
 	_ok(l["stick"]["at"].distance_to(left) <= 25.0 * mm, "%s: the stick under the left thumb" % name)
-	var far := ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana"].filter(
-		func(p): return l[p]["at"].distance_to(safe.end) > 60.0 * mm)
+	var far := ["main", "skill0", "skill1", "skill2", "skill3", "skill4", "life", "rejuv", "mana"].filter(
+		func(p): return l[p]["at"].distance_to(safe.end) > 60.5 * mm)
 	_ok(far.is_empty(), "%s: the rest under the right one (too far: %s)" % [name, far])
 
 
@@ -94,7 +99,10 @@ func _test_reach(name: String, l: Dictionary, mm: float, safe: Rect2) -> void:
 func _test_order() -> void:
 	var l := Layout.make(Vector2(2772, 1280), 17.6, Rect2(0, 0, 2772, 1280))
 	_ok(l["life"]["at"].x < l["rejuv"]["at"].x and l["rejuv"]["at"].x < l["mana"]["at"].x and l["mana"]["at"].x < l["skill0"]["at"].x, "life, rejuvenation, mana, skills")
-	_ok(l["skill0"]["at"].y > l["skill1"]["at"].y and l["skill1"]["at"].y > l["skill2"]["at"].y and l["skill2"]["at"].y > l["skill3"]["at"].y, "skill 1 lowest, 4 on top")
+	var high := range(Layout.SKILLS).map(func(i): return l["skill%d" % i]["at"].y)
+	_ok(high.size() == 5 and range(4).all(func(i): return high[i] > high[i + 1]), "five skills (owner, 2026-12-28), 1 lowest, 5 on top")
+	var away := range(5).map(func(i): return l["skill%d" % i]["at"].distance_to(l["main"]["at"]))
+	_ok(away.max() - away.min() < 1.0, "all as far from the main button")
 	_ok(l["map"].end.x > 2772 - 60 and l["map"].position.y < 60 and l["portal"]["at"].x < l["map"].position.x, "map in the top right corner, the portal left of it")
 	_ok(l["menu"]["at"].x < l["bag"]["at"].x and l["bag"]["at"].x < l["hero"]["at"].x, "menu, bag, hero top left")
 	_ok(l["demons"]["at"].x > l["hero"]["at"].x and l["demons"]["at"].y == l["hero"]["at"].y, "a Warlock's demons right beside them")
@@ -103,10 +111,10 @@ func _test_order() -> void:
 # A screen too low for the sizes shrinks everything alike, but never below three quarters.
 func _test_small() -> void:
 	var l := Layout.make(Vector2(1600, 720), 16.0, Rect2(0, 0, 1600, 720))   # 45 mm high
-	var k: float = l["main"]["r"] / (7.5 * 16.0)
+	var k: float = l["main"]["r"] / (24.0 * 16.0)
 	_ok(k < 1.0 and k >= 0.75 and absf(l["life"]["r"] / (3.75 * 16.0) - k) < 0.01, "a low screen: all smaller by one factor (%.2f)" % k)
 	_test_overlap("45 mm high", l, 16.0 * k)
-	_ok(absf(Layout.make(Vector2(800, 360), 16.0, Rect2(0, 0, 800, 360))["main"]["r"] - 7.5 * 16.0 * 0.75) < 0.5, "never below three quarters")
+	_ok(absf(Layout.make(Vector2(800, 360), 16.0, Rect2(0, 0, 800, 360))["main"]["r"] - 24.0 * 16.0 * 0.75) < 0.5, "never below three quarters")
 
 
 # The phone's own dots per inch; a value that makes no sense is taken as a 6.8 inch phone.

@@ -46,23 +46,20 @@ msgstr "Kasaba Portalı"
 msgid "Empty"
 msgstr "Boş"
 
-msgid "Empty: press %s to bind"
-msgstr "Boş: bağlamak için %s tuşuna bas"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Kısayol"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[SolT] Parşömeni oku\n[SağT] Parşömeni oku"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[SolT] Taşı\n[SağT] Parşömeni oku"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[SolT] Yağı uygula\n[SağT] Yağı uygula"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[SolT] Taşı\n[SağT] Yağı uygula"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[SolT] Rünü işle\n[SağT] Rünü işle"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[SolT] Taşı\n[SağT] Rünü işle"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[SolT] İç / Hareket et\n[SağT] İç"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[SolT] Taşı\n[SağT] İç"
 
 msgid "Pause"
 msgstr "Duraklat"
@@ -955,8 +952,8 @@ msgstr "Bir büyüye dokun,"
 msgid "He knows no spells yet"
 msgstr "Henüz hiç büyü bilmiyor"
 
-msgid "then one of the four places"
-msgstr "sonra dört yerden birine"
+msgid "then one of the five places"
+msgstr "sonra beş yerden birine"
 
 msgid "%s - %d life"
 msgstr "%s - %d can"
@@ -1699,3 +1696,18 @@ msgstr "Maceracı"
 
 msgid "Required Vitality"
 msgstr "Gerekli yaşam"
+
+msgid "Left mouse button"
+msgstr "Sol fare düğmesi"
+
+msgid "Right mouse button"
+msgstr "Sağ fare düğmesi"
+
+msgid "Attack"
+msgstr "Saldırı"
+
+msgid "Click: choose another"
+msgstr "Tıkla: başkasını seç"
+
+msgid "Game menu"
+msgstr "Oyun menüsü"

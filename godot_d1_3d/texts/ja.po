@@ -46,23 +46,20 @@ msgstr "タウンポータル"
 msgid "Empty"
 msgstr "空き"
 
-msgid "Empty: press %s to bind"
-msgstr "空き: %s で割り当て"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] ホットキー"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[左クリック] 巻物を読む\n[右クリック] 巻物を読む"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[左クリック] 移動\n[右クリック] 巻物を読む"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[左クリック] オイルを使う\n[右クリック] オイルを使う"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[左クリック] 移動\n[右クリック] オイルを使う"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[左クリック] ルーンを刻む\n[右クリック] ルーンを刻む"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[左クリック] 移動\n[右クリック] ルーンを刻む"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[左クリック] 飲む / 移動\n[右クリック] 飲む"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[左クリック] 移動\n[右クリック] 飲む"
 
 msgid "Pause"
 msgstr "ポーズ"
@@ -955,8 +952,8 @@ msgstr "呪文をタップし、"
 msgid "He knows no spells yet"
 msgstr "まだ呪文を覚えていません"
 
-msgid "then one of the four places"
-msgstr "四つの場所のどれかへ"
+msgid "then one of the five places"
+msgstr "五つの場所のどれかへ"
 
 msgid "%s - %d life"
 msgstr "%s - ライフ %d"
@@ -1699,3 +1696,18 @@ msgstr "冒険者"
 
 msgid "Required Vitality"
 msgstr "必要バイタリティ"
+
+msgid "Left mouse button"
+msgstr "マウスの左ボタン"
+
+msgid "Right mouse button"
+msgstr "マウスの右ボタン"
+
+msgid "Attack"
+msgstr "攻撃"
+
+msgid "Click: choose another"
+msgstr "クリック: 別のものを選ぶ"
+
+msgid "Game menu"
+msgstr "ゲームメニュー"

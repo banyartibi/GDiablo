@@ -4,6 +4,7 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 # from HudModel.quests_changed (keyed by the bridge's quest hash); a click asks the engine to replay the quest's
 # narration (select_quest). Lore texts ported from the old d1de_quest_log.gd.
 
+const WIDTH := 360.0 + 2.0 * (EDGE + FIELD_ROOM)
 const ROWS := 24
 
 const QUEST_LORE: Dictionary = {
@@ -39,7 +40,7 @@ var apply_count := 0
 func _init() -> void:
 	super()
 	title = "Quest Log"
-	custom_minimum_size = Vector2(380, 0)
+	custom_minimum_size = Vector2(WIDTH, 0)
 	empty_label = _label("No active quests yet.", 13, UiTheme.KEY_TEXT)
 	content.add_child(empty_label)
 	var scroll := ScrollContainer.new()

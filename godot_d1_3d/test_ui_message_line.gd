@@ -191,7 +191,7 @@ func _in_the_hud() -> void:
 	var free_rect: Rect2 = hud.free_rect()
 	check("the HUD has the line", hud.message_line != null and hud.message_line.get_parent() == hud)
 	check("the free space ends above orbs, slots, level button and warnings", free_rect.end.y <= bar_top
-		and bar_top <= hud.bar.life_orb.position.y and bar_top <= hud.bar.left_block_rect().position.y
+		and bar_top <= hud.bar.life_orb.position.y and bar_top <= hud.bar.places[&"quick_1"].position.y
 		and bar_top <= hud.bar.level_up_button.position.y and bar_top <= hud.bar.durability.position.y)
 	check("and starts below the enemy bar", free_rect.position.y >= hud.bar.enemy_bar.get_rect().end.y)
 	hud.character_panel.visible = true

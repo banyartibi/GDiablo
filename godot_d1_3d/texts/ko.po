@@ -46,23 +46,20 @@ msgstr "마을 차원문"
 msgid "Empty"
 msgstr "비어 있음"
 
-msgid "Empty: press %s to bind"
-msgstr "비어 있음: %s 키를 눌러 속박"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] 단축키"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[좌클릭] 두루마리 읽기\n[우클릭] 두루마리 읽기"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[좌클릭] 이동\n[우클릭] 두루마리 읽기"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[좌클릭] 기름 바르기\n[우클릭] 기름 바르기"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[좌클릭] 이동\n[우클릭] 기름 바르기"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[좌클릭] 룬 새기기\n[우클릭] 룬 새기기"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[좌클릭] 이동\n[우클릭] 룬 새기기"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[좌클릭] 마시기 / 이동\n[우클릭] 마시기"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[좌클릭] 이동\n[우클릭] 마시기"
 
 msgid "Pause"
 msgstr "일시 정지"
@@ -955,8 +952,8 @@ msgstr "주문을 누르고,"
 msgid "He knows no spells yet"
 msgstr "아직 주문을 모릅니다"
 
-msgid "then one of the four places"
-msgstr "네 개의 자리 중 하나로"
+msgid "then one of the five places"
+msgstr "다섯 개의 자리 중 하나로"
 
 msgid "%s - %d life"
 msgstr "%s - 생명력 %d"
@@ -1699,3 +1696,18 @@ msgstr "모험가"
 
 msgid "Required Vitality"
 msgstr "요구 활력"
+
+msgid "Left mouse button"
+msgstr "마우스 왼쪽 버튼"
+
+msgid "Right mouse button"
+msgstr "마우스 오른쪽 버튼"
+
+msgid "Attack"
+msgstr "공격"
+
+msgid "Click: choose another"
+msgstr "클릭: 다른 것 선택"
+
+msgid "Game menu"
+msgstr "게임 메뉴"

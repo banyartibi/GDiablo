@@ -49,6 +49,8 @@ func _initialize() -> void:
 				wide[name] = panel.size.x
 			_check(panel.size.x <= wide[name] + 2.0, "%s: %s is no wider: %d, %d%s" % [code, name, panel.size.x, wide[name], "" if panel.size.x <= wide[name] + 2.0 else " " + str(_widest(panel))])
 			var small := panel.find_children("*", "Label", true, false).filter(func(l): return l.is_visible_in_tree() and l.text != "" and l.get_theme_font_size("font_size") < 11)
+			var tight := panel.find_children("*", "Button", true, false).filter(func(b): return b.is_visible_in_tree() and b.text != "" and b.size.x - b.get_theme_font("font").get_string_size(b.tr(b.text), HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x < 12.0)
+			_check(tight.is_empty(), "%s: %s: no word touches its button's edge %s" % [code, name, tight.map(func(b): return b.tr(b.text))])
 			_check(small.is_empty(), "%s: %s can be read %s" % [code, name, small.map(func(l): return [l.text, l.get_theme_font_size("font_size")])])
 	hud.queue_free()
 	modal.queue_free()

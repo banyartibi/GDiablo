@@ -353,7 +353,7 @@ func test_level() -> void:
 		touch.place(screen, SCREENS[name][1], Rect2(Vector2.ZERO, screen))
 		var box: Rect2 = touch.status.level_rect()
 		var under := []
-		for part in ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana", "stick"]:
+		for part in ["main", "skill0", "skill1", "skill2", "skill3", "skill4", "life", "rejuv", "mana", "stick"]:
 			var r: float = l["ring"] if part == "stick" else l[part]["r"]
 			if l[part]["at"].distance_to(l[part]["at"].clamp(box.position, box.end)) < r:
 				under.append(part)

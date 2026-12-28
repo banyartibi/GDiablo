@@ -5,11 +5,11 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 # All nodes are built once in _init(); apply() only swaps properties.
 
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
-const UiScale = preload("res://scripts/ui/ui_scale.gd")
 
 const CLASS_NAMES := {0: "Warrior", 1: "Rogue", 2: "Sorcerer", 3: "Monk", 4: "Bard", 5: "Barbarian", 6: "Warlock"}
 const STAT_NAMES := ["Strength", "Magic", "Dexterity", "Vitality"]
 const STAT_KEYS := ["str", "mag", "dex", "vit"]
+const WIDTH := 340.0 + 2.0 * (EDGE + FIELD_ROOM)
 const LETTERS := 13
 const SMALLEST := 9
 
@@ -46,7 +46,7 @@ var apply_count := 0
 func _init() -> void:
 	super()   # builds the side panel frame (title row, content box) first
 	title = "Character"
-	custom_minimum_size = Vector2(360, 0)
+	custom_minimum_size = Vector2(WIDTH, 0)
 
 	name_label = _make_label(20)
 	name_label.add_theme_color_override("font_color", UiTheme.GOLD_ACTIVE)
@@ -233,10 +233,10 @@ func _add_pair(parent: Container, caption: String) -> Label:
 
 ## The panel keeps its width: a row that asks for more gets smaller letters, as the phone's do.
 func _fit_words() -> void:
-	var room := custom_minimum_size.x - get_theme_stylebox("panel").get_minimum_size().x
+	var wide := room()
 	for row in tight_rows:
 		var labels := row.get_children().filter(func(c): return c is Label)
-		var now := [GameLanguage.code(), room] + labels.map(func(l): return l.text.length())
+		var now := [GameLanguage.code(), wide] + labels.map(func(l): return l.text.length())
 		if row.get_meta(&"fitted", []) == now:
 			continue
 		row.set_meta(&"fitted", now)
@@ -244,7 +244,7 @@ func _fit_words() -> void:
 			for l: Label in labels:
 				UiScale.put(l, &"font_size", letters)
 				l.update_minimum_size()
-			if row.get_combined_minimum_size().x <= room:
+			if row.get_combined_minimum_size().x <= wide:
 				break
 
 ## Takes the room that is left, so that the second column stands at the right edge.

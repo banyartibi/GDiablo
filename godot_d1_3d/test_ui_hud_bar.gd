@@ -6,6 +6,13 @@ extends SceneTree
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
+const Places = preload("res://scripts/ui/stone_places.gd")
+const StoneArt = preload("res://scripts/ui/stone_art.gd")
+const KeyMap = preload("res://scripts/platform/key_map.gd")
+
+const SCREENS := [Vector2(1280, 720), Vector2(1920, 1080), Vector2(2560, 1440), Vector2(3440, 1440), Vector2(3840, 2160)]
+const LANGUAGES := ["bg", "cs", "da", "de", "el", "en", "es", "fr", "hr", "hu", "it", "ja", "ko", "pl", "pt_BR", "ro", "ru", "sv", "tr", "uk", "zh_CN", "zh_TW"]
+const BUTTONS := [&"character", &"inventory", &"spellbook", &"quests", &"automap", &"menu"]
 
 var failures := 0
 
@@ -32,6 +39,8 @@ class MockBridge extends RefCounted:
 	var target := {}
 	var pact := {}
 	var pact_reads := 0
+	var equipment: Array = []
+	var info := {}
 
 	func _c(name: String, args: Array = []) -> void:
 		calls.append([name, args])
@@ -73,8 +82,9 @@ class MockBridge extends RefCounted:
 	func get_player_level() -> int: return 4
 	func get_player_xp() -> int: return 500
 	func get_player_next_xp() -> int: return 1000
-	func get_character_info() -> Dictionary: return {"stat_pts": stat_pts}
-	func get_inventory_version() -> int: return 1
+	func get_character_info() -> Dictionary: return {"stat_pts": stat_pts}.merged(info)
+	var inventory := 1
+	func get_inventory_version() -> int: return inventory
 	func get_last_action_seq() -> int: return seq
 	func get_last_action_rng_seed() -> int: return 12345
 	func get_rng_seed() -> int: return 12345
@@ -87,6 +97,11 @@ class MockBridge extends RefCounted:
 		return [{"id": 1, "type": 1, "name": "Firebolt", "mana_cost": 6, "hotkey": "F1"}]
 	func get_target_monster_summary(id: int = -1) -> Dictionary: return target.duplicate()
 	func get_player_durability_warnings() -> Array: return []
+	func get_player_equipment() -> Array:
+		_c("get_player_equipment")
+		return equipment
+	func run_key_action(name_: String, down: bool) -> void: _c("run_key_action", [name_, down])
+	func send_key_event(key: int, down: bool) -> void: _c("send_key_event", [key, down])
 	func get_pact_state() -> Dictionary:
 		pact_reads += 1
 		return pact.duplicate(true)
@@ -119,6 +134,27 @@ func _count_children(n: Node) -> int:
 	for ch in n.get_children(true):
 		c += 1 + _count_children(ch)
 	return c
+
+## How far the medallion's edge is from the horn's, in px: what can be seen of both pictures, row by row.
+func _to_the_horn(bar) -> float:
+	var stone: Image = bar._art.texture.get_image()
+	var medal: Image = bar.demons.ring.texture.get_image()
+	var at := Vector2i((bar.demons.position + bar.demons.ring.position - bar._art.position).round())
+	var least := 9999.0
+	for y in medal.get_height():
+		if at.y + y >= stone.get_height() - roundi(Places.TOP * bar._s):       # down there it is the bar
+			break
+		var x := 0
+		while x < medal.get_width() and medal.get_pixel(x, y).a < 0.5:
+			x += 1
+		if x == medal.get_width():
+			continue
+		var horn := at.x + medal.get_width() / 2
+		while horn >= 0 and stone.get_pixel(horn, at.y + y).a < 0.5:
+			horn -= 1
+		least = minf(least, at.x + x - horn)
+	return least
+
 
 ## Plan item 122 on the PC (owner, 2026-12-27): a Warlock's bound demons counted beside the life orb.
 func _demons(hud, bridge) -> void:
@@ -169,6 +205,167 @@ func _demons(hud, bridge) -> void:
 	hud.set_touch(false)
 
 
+## Every place lies in its hollow of the picture, nothing over anything else, all of it on the screen.
+func _layout(hud) -> void:
+	var bar = hud.bar
+	bar.apply_durability([{"durability": 1, "status": 2}, {"durability": 2, "status": 2}, {"durability": 3, "status": 1}, {"durability": 4, "status": 1}])
+	bar.apply_pact({"bound": [], "limit": 1})
+	bar.apply_xp(16, 5, 10, 5)
+	for res: Vector2 in SCREENS:
+		bar.layout_for(res)
+		var s := StoneArt.scale_of(res)
+		var foot := Vector2(res.x / 2.0, res.y)
+		var off := []
+		for name_: StringName in bar.places:
+			var want := Rect2(foot + Places.PLACES[name_].position * s, Places.PLACES[name_].size * s)
+			var is_: Rect2 = bar.places[name_].get_global_rect()
+			if absf(is_.position.x - want.position.x) > 1.0 or absf(is_.position.y - want.position.y) > 1.0 or absf(is_.size.x - want.size.x) > 1.0 or absf(is_.size.y - want.size.y) > 1.0:
+				off.append([name_, is_, want])
+		check("%s: every place in its hollow %s" % [res, off], off.is_empty())
+		check("%s: the light of an open window's button lies on the stone, not under it" % res, bar.BUTTONS.all(func(n): return bar.places[n].get_index() > bar._art.get_index()) and not bar.places[&"quick_1"].get_index() > bar._art.get_index())
+		for name_: StringName in bar.mice:
+			var sign_: Rect2 = bar.mice[name_].get_global_rect()
+			var plate := Vector2(foot.x + Places.PLACES[name_].get_center().x * s, foot.y - Places.KEY_Y * s)
+			check("%s: the mouse of %s on its plate %s" % [res, name_, sign_], (sign_.get_center() - plate).abs() <= Vector2(1, 1) and sign_.size.y <= 15.5 * s and sign_.size.y >= 8.0)
+		for side in [[bar.life_orb, -1.0], [bar.mana_orb, 1.0]]:
+			var middle: Vector2 = side[0].get_global_rect().get_center()
+			check("%s: the orb in its ring %s" % [res, middle], middle.distance_to(foot + Vector2(Places.ORB.x * side[1], -Places.ORB.y) * s) <= 1.5)
+		var over: Array[Rect2] = [bar.demons.get_global_rect(), bar.level_up_button.get_global_rect()]
+		for tile in bar.durability.get_children():
+			over.append(Rect2(bar.durability.position + tile.position, tile.size))
+		var ok := true
+		for a in over.size():
+			ok = ok and Rect2(Vector2.ZERO, res).encloses(over[a]) and over[a].end.y <= res.y - (Places.TOP - 11.0) * s and over[a].position.y >= res.y - 300.0 * s
+			ok = ok and over[a].position.x > foot.x - (Places.ORB.x - 100.0) * s and over[a].end.x < foot.x + (Places.ORB.x - 100.0) * s
+			for b in range(a + 1, over.size()):
+				ok = ok and not over[a].intersects(over[b])
+		check("%s: demons, level-up and four worn things stand over the stone, clear of each other %s" % [res, over], ok)
+		var gap := _to_the_horn(bar) / s
+		check("%s: the demons' medallion stands close to the horn and does not touch it: %.1f" % [res, gap], gap >= 8.0 and gap <= 20.0)
+		check("%s: the level-up button over the third skill" % res, absf(bar.level_up_button.get_global_rect().get_center().x - bar.places[&"quick_3"].get_global_rect().get_center().x) <= 1.0)
+		check("%s: the stone is no floor, nor is the glass" % res, bar.covers(foot - Vector2(0, 5)) and bar.covers(foot + Vector2(-Places.ORB.x, -Places.ORB.y) * s) and bar.covers(foot + Vector2(500, -80) * s))
+		check("%s: beside it and through the horns lies the world" % res, not bar.covers(foot + Vector2(-Places.ORB.x - 135.0, -150) * s) and not bar.covers(foot - Vector2(0, 170) * s) and not bar.covers(foot + Vector2(-Places.ORB.x, -260) * s))
+		check("%s: over an orb a window ends higher than over the stone" % res, bar.top_over(foot.x - Places.ORB.x * s - 20.0, foot.x - Places.ORB.x * s) < bar.top_over(foot.x - 10.0, foot.x + 10.0) - 100.0 * s)
+	bar.apply_durability([])
+	bar.apply_pact({})
+
+
+func _box(label: Label) -> Rect2:
+	var px := label.get_theme_font_size("font_size")
+	var wide := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var r := label.get_global_rect()
+	var x := r.get_center().x - wide / 2.0 if label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER else r.end.x - wide
+	return Rect2(x, r.position.y, wide, r.size.y)
+
+
+## The middle of its capital letters.
+func _caps(label: Label) -> float:
+	var px := label.get_theme_font_size("font_size")
+	return label.get_global_rect().position.y + label.get_theme_font("font").get_ascent(px) - 0.35 * px
+
+
+## No word leaves its plate, none is too small to read, whatever the language and the key.
+func _words(hud) -> void:
+	var bar = hud.bar
+	var before := TranslationServer.get_locale()
+	for language: String in LANGUAGES:
+		TranslationServer.set_locale(language)
+		var bad := []
+		for res: Vector2 in SCREENS:
+			var s := StoneArt.scale_of(res)
+			bar.apply_xp(50, 5, 10, 25)
+			bar.layout_for(res)
+			var plate := Rect2(Vector2(res.x / 2.0, res.y) + Places.PLACES[&"level"].position * s, Places.PLACES[&"level"].size * s)
+			var word := _box(bar.level_label)
+			if word.position.x < plate.position.x + 8.0 * s or word.end.x > plate.end.x - 8.0 * s or absf(_caps(bar.level_label) - plate.get_center().y) > 0.6 or bar.level_label.get_theme_font_size("font_size") < 9:
+				bad.append([res, "level", bar.level_label.text, word, plate])
+			var button: Button = bar.level_up_button
+			var wide := button.get_theme_font("font").get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, button.get_theme_font_size("font_size")).x
+			if wide > button.size.x - 20.0 * s or button.get_theme_font_size("font_size") < 9 or button.position.x < res.x / 2.0 - 412.0 * s:
+				bad.append([res, "button", button.text, wide, button.size])
+		check("%s: level and level-up stand in their plates %s" % [language, bad], bad.is_empty())
+	TranslationServer.set_locale(before)
+	bar.apply_xp(16, 5, 10, 0)
+	KeyMap.path = "user://test_ui_hud_bar_keys.cfg"
+	for key in [KEY_BACKSPACE, KEY_PAGEDOWN, KEY_F12, KEY_X, KEY_KP_MULTIPLY]:
+		KeyMap.set_key("quick_2", key)
+		bar.follow_keys()
+		for res: Vector2 in [SCREENS[0], SCREENS[1], SCREENS[2]]:
+			bar.layout_for(res)
+			var s := StoneArt.scale_of(res)
+			var label: Label = bar.places[&"quick_2"].key_label
+			var word := _box(label)
+			var at := Vector2(bar.places[&"quick_2"].get_global_rect().get_center().x, res.y - Places.KEY_Y * s)
+			check("%s: \"%s\" on its plate %s" % [res, label.text, word], label.text == KeyMap.on_plate("quick_2") and word.size.x <= 34.0 * s + 0.5 and absf(word.get_center().x - at.x) <= 1.0 and absf(_caps(label) - at.y) <= 0.6 and label.get_theme_font_size("font_size") >= 9)
+	KeyMap.clear("quick_2")
+	bar.follow_keys()
+	check("a skill without a key: an empty plate", bar.places[&"quick_2"].key_label.text == "")
+	KeyMap.reset()
+	DirAccess.remove_absolute(KeyMap.path)
+	KeyMap.path = KeyMap.PATH
+	bar.follow_keys()
+
+
+## A button does what its key does.
+func _buttons(hud, bridge) -> void:
+	var press := func(name_: StringName, button := MOUSE_BUTTON_LEFT) -> void: hud.bar.place_pressed.emit(name_, button)
+	var P = hud.PanelManager
+	for pair in [[&"character", P.LEFT_CHARACTER], [&"spellbook", P.LEFT_SPELLBOOK], [&"quests", P.LEFT_QUESTS]]:
+		hud.panels.close_all()
+		press.call(pair[0])
+		check("%s opens, and its button is lit" % pair[0], hud.panels.left == pair[1] and hud.bar.places[pair[0]].highlighted)
+		press.call(pair[0])
+		check("and closes", hud.panels.left == P.LEFT_NONE and not hud.bar.places[pair[0]].highlighted)
+	press.call(&"inventory")
+	check("the bag opens", hud.panels.right == P.RIGHT_INVENTORY)
+	press.call(&"inventory")
+	check("and closes ", hud.panels.right == P.RIGHT_NONE)
+	bridge.calls.clear()
+	press.call(&"automap")
+	check("the map as with its key", bridge.called("run_key_action") == [["Toggle Automap", true], ["Toggle Automap", false]])
+	bridge.calls.clear()
+	press.call(&"menu")
+	check("the menu as with Escape", bridge.called("send_key_event") == [[27, true]])
+	bridge.calls.clear()
+	press.call(&"attack")
+	press.call(&"attack", MOUSE_BUTTON_RIGHT)
+	check("the attack is only shown", bridge.calls.is_empty() and not hud.speedbook.visible)
+	press.call(&"right")
+	check("the right button's place opens the Speedbook over it", hud.speedbook.visible and hud.speedbook.get_global_rect().end.y <= hud.bar.screen.y - Places.TOP * hud.bar.scale_now())
+	press.call(&"right")
+	check("and closes it", not hud.speedbook.visible)
+	press.call(&"quick_3")
+	check("an empty skill place opens it too", hud.speedbook.visible)
+	hud.speedbook.close()
+	for name_: StringName in BUTTONS:
+		var key := KeyMap.short(String(name_))
+		check("%s says what it is and its key: %s" % [name_, hud.bar.places[name_].tooltip_text], hud.bar.places[name_].tooltip_text != "" and (key == "" or "[%s]" % key in hud.bar.places[name_].tooltip_text))
+	check("the readied spell stands on the right button", hud.bar.places[&"right"].icon == IconProvider.spell_icon(null, 1, 1) and "Firebolt" in hud.bar.places[&"right"].tooltip_text)
+
+
+## The left button shows what he strikes with.
+func _hands(hud, bridge) -> void:
+	var attack = hud.bar.places[&"attack"]
+	var look := func(things: Array) -> void:
+		bridge.equipment = things
+		bridge.inventory += 1
+		hud.model.poll()
+	var sword := {"slot_id": 4, "type": 1, "curs_id": 64, "name": "Short Sword", "durability": 9}
+	var shield := {"slot_id": 5, "type": 5, "curs_id": 83, "name": "Buckler", "durability": 9}
+	bridge.info = {"damage_min": 3, "damage_max": 9, "to_hit": 71}
+	look.call([sword, shield])
+	check("the sword in his hand", attack.icon == IconProvider.item_icon(null, sword))
+	check("with its name in the tip: %s" % attack.tooltip_text, "Short Sword" in attack.tooltip_text)
+	look.call([shield.merged({"slot_id": 4}, true), sword.merged({"slot_id": 5}, true)])
+	check("not the shield, whichever hand holds it", attack.icon == IconProvider.item_icon(null, sword))
+	look.call([shield, {"slot_id": 0, "type": 7, "curs_id": 90, "name": "Cap"}])
+	check("without a weapon a fist", attack.icon == StoneArt.picture("fist", 1.0) or attack.icon != null and attack.icon != IconProvider.item_icon(null, shield))
+	bridge.calls.clear()
+	for n in 10:
+		hud.model.poll()
+	check("asked only when something changed", bridge.called("get_player_equipment").is_empty())
+
+
 func _initialize() -> void:
 	var hud = HudRootScene.instantiate()
 	root.add_child(hud)
@@ -177,7 +374,7 @@ func _initialize() -> void:
 	hud.model.poll()
 
 	check("root is a CanvasLayer on layer 10", hud is CanvasLayer and hud.layer == 10)
-	check("8 left and 8 right slots", hud.bar.left_slots.size() == 8 and hud.bar.right_slots.size() == 8)
+	check("ten places for skills and potions and six buttons", hud.bar.places.size() == 16)
 	check("hud root in the d1de_hud group", hud.is_in_group("d1de_hud"))
 
 	# keys
@@ -192,11 +389,14 @@ func _initialize() -> void:
 	bridge.calls.clear()
 	_key(hud, KEY_T)
 	check("T calls use_smart_town_portal", bridge.called("use_smart_town_portal").size() == 1)
+	var bound: Array = hud.bar.quick_spell_data.duplicate()
 	for i in range(4):
+		hud.bar.quick_spell_data[i] = {"id": 1, "type": 1, "name": "Firebolt"}
 		bridge.calls.clear()
 		_key(hud, KEY_1 + i)
 		check("%d calls quick_cast_hotkey(%d)" % [i + 1, i], bridge.called("quick_cast_hotkey") == [[i]])
 	bridge.calls.clear()
+	hud.bar.quick_spell_data.assign(bound)
 	_key(hud, KEY_F9)
 	check("F9 calls quick_cast_hotkey(8)", bridge.called("quick_cast_hotkey") == [[8]])
 
@@ -226,14 +426,14 @@ func _initialize() -> void:
 
 	# smart slots by mouse
 	bridge.calls.clear()
-	hud._on_left_slot_pressed(4, MOUSE_BUTTON_LEFT)
-	hud._on_left_slot_pressed(7, MOUSE_BUTTON_LEFT)
+	hud.bar.place_pressed.emit(&"potion_life", MOUSE_BUTTON_LEFT)
+	hud.bar.place_pressed.emit(&"town_portal", MOUSE_BUTTON_LEFT)
 	check("clicking Q slot and T slot", bridge.called("use_smart_potion") == [[0]] and bridge.called("use_smart_town_portal").size() == 1)
 	bridge.calls.clear()
-	hud._on_left_slot_pressed(0, MOUSE_BUTTON_LEFT)
+	hud.bar.place_pressed.emit(&"quick_1", MOUSE_BUTTON_LEFT)
 	check("clicking a bound quick slot casts", bridge.called("quick_cast_hotkey") == [[0]])
 	bridge.calls.clear()
-	hud._on_left_slot_pressed(0, MOUSE_BUTTON_RIGHT)
+	hud.bar.place_pressed.emit(&"quick_1", MOUSE_BUTTON_RIGHT)
 	check("right-clicking a bound quick slot selects the spell", bridge.called("select_spell") == [[1, 1]])
 
 	# native handover and demotion (ported)
@@ -272,46 +472,17 @@ func _initialize() -> void:
 	hud.model.poll()
 	check("orb drops the offset once the engine caught up", hud.bar.life_orb.value_label.text == "50 / 100")
 
-	# Review Focus 3: layout at four resolutions
-	for res in [Vector2(1280, 720), Vector2(1920, 1080), Vector2(2560, 1440), Vector2(3440, 1440)]:
-		hud.bar.layout_for(res)
-		var screen := Rect2(Vector2.ZERO, res)
-		var rects := [hud.bar.life_orb.get_rect(), hud.bar.left_block_rect(), hud.bar.right_block_rect(), hud.bar.mana_orb.get_rect(), hud.bar.demons.get_rect()]
-		var ok := true
-		for a in range(rects.size()):
-			if not screen.encloses(rects[a]):
-				ok = false
-			for b in range(a + 1, rects.size()):
-				if rects[a].intersects(rects[b]):
-					ok = false
-		check("layout has no overlap at %dx%d" % [res.x, res.y], ok)
-		check("the demons' sign stays under the bar's upper edge at %dx%d" % [res.x, res.y], hud.bar.demons.position.y >= hud.bar.hud_top() and hud.bar.demons.size.x >= 40.0)
-		check("left block starts ~21%% in at %dx%d" % [res.x, res.y], absf(rects[1].position.x / res.x - 0.21) <= 0.02)
-
-	# belt icons follow the model, in place
-	var before := _count_children(hud.bar)
-	var three := [{"slot_id": 0, "name": "Potion of Healing", "type": 1, "count": 1, "can_use": true},
-		{"slot_id": 1, "name": "Potion of Mana", "type": 3, "count": 1, "can_use": true},
-		{"slot_id": 2, "name": "Potion of Healing", "type": 1, "count": 2, "can_use": false}]
-	for i in range(5):
-		three.append({"slot_id": 3 + i, "type": 0, "name": ""})
-	hud.model.belt_changed.emit(three)
-	var icons_ok := true
-	for i in range(8):
-		var has_icon: bool = hud.bar.right_slots[i].icon_rect.texture != null
-		if has_icon != (i < 3):
-			icons_ok = false
-	check("belt icons follow model", icons_ok)
-	check("belt count label shows 2", hud.bar.right_slots[2].count_label.visible and hud.bar.right_slots[2].count_label.text == "2")
-	check("unusable belt item tinted", hud.bar.right_slots[2].icon_rect.modulate == Color(1, 0.35, 0.35))
-	check("belt update keeps child count", _count_children(hud.bar) == before)
+	_layout(hud)
+	_words(hud)
+	_buttons(hud, bridge)
+	_hands(hud, bridge)
 
 	# quick block: potions Q W E and portal T counts, spell in slot 1
-	check("Q slot shows heal count 3", hud.bar.left_slots[4].count_label.text == "3" and hud.bar.left_slots[4].count_label.visible)
-	check("W slot without mana potions shows no count", not hud.bar.left_slots[5].count_label.visible)
-	check("T slot shows 2 scrolls", hud.bar.left_slots[7].count_label.text == "2")
-	check("quick slot 1 highlighted for the active spell", hud.bar.left_slots[0].highlighted)
-	check("quick slot 1 shows mana cost badge", hud.bar.left_slots[0].badge_label.text == "6")
+	check("Q slot shows heal count 3", hud.bar.places[&"potion_life"].count_label.text == "3" and hud.bar.places[&"potion_life"].count_label.visible)
+	check("W slot without mana potions shows no count", not hud.bar.places[&"potion_mana"].count_label.visible)
+	check("T slot shows 2 scrolls", hud.bar.places[&"town_portal"].count_label.text == "2")
+	check("quick slot 1 highlighted for the active spell", hud.bar.places[&"quick_1"].highlighted)
+	check("quick slot 1 shows mana cost badge", hud.bar.places[&"quick_1"].badge_label.text == "6")
 
 	# level-up button
 	check("level-up button hidden without stat points", not hud.bar.level_up_button.visible)
@@ -341,17 +512,17 @@ func _initialize() -> void:
 	hud.model.durability_changed.emit([{"icon_idx": 2, "curs_id": 13, "durability": 4, "max_durability": 30, "status": 1}, {"icon_idx": 7, "curs_id": 0, "durability": 1, "max_durability": 30, "status": 2}])
 	var signs: Array = hud.bar.durability.get_children()
 	check("armour is called armour, a staff a weapon", "Armor" in signs[0].tooltip_text and "Weapon" in signs[1].tooltip_text)
-	check("with its picture and how much is left", signs[0].picture.texture == IconProvider.item_icon(null, {"curs_id": 13}) and signs[0].left.text == "4")
-	check("as large as a belt slot", signs[0].custom_minimum_size.x >= hud.bar.right_slots[0].size.x - 1.0)
+	check("with its picture and how much is left", signs[0].picture.icon == IconProvider.item_icon(null, {"curs_id": 13}) and signs[0].left.text == "4")
+	check("and large enough to be seen %s" % signs[0].size, signs[0].size.x >= roundf(52.0 * hud.bar.scale_now()))
 	hud.model.durability_changed.emit([])
 	check("durability hidden when no warnings", not hud.bar.durability.visible)
 
 	# the Warlock (item 105): a price in life
 	hud.bar.apply_skills(53, 1, [{"id": 53, "type": 1, "name": "Blood Arrow", "mana_cost": 0, "life_cost": 2, "hotkey": "F1"}])
 	hud.bar.apply_vitals(3, 90, 0, 5)
-	check("a price in life on the button", hud.bar.left_slots[0].badge_label.text == "2" and hud.bar.left_slots[0].usable)
+	check("a price in life on the button", hud.bar.places[&"quick_1"].badge_label.text == "2" and hud.bar.places[&"quick_1"].usable)
 	hud.bar.apply_vitals(2, 90, 0, 5)
-	check("one point is always left", not hud.bar.left_slots[0].usable)
+	check("one point is always left", not hud.bar.places[&"quick_1"].usable)
 
 	await _demons(hud, bridge)
 

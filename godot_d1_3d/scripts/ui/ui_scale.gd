@@ -21,6 +21,11 @@ static func fit(root: Control, k: float) -> void:
 	_fit(root, k, true)
 
 
+## How large it is now.
+static func now(c: Control) -> float:
+	return float(c.get_meta(FACTOR, 1.0))
+
+
 ## A size that code changes later, in the pixels it was built in: "minimum", or a font size by its name.
 static func put(c: Control, what: StringName, value: Variant) -> void:
 	if c.has_meta(BASE):
@@ -53,9 +58,9 @@ static func _sizes(c: Control, root: bool) -> Dictionary:
 			out[n] = c.get_theme_constant(n)
 	if not root and not c.get_parent() is Container:
 		out[&"offsets"] = SIDES.map(func(side: Side) -> float: return c.get_offset(side))
-	var box := c.get_theme_stylebox(&"panel") as StyleBoxFlat if c.has_theme_stylebox_override(&"panel") else null
+	var box := c.get_theme_stylebox(&"panel") if c.has_theme_stylebox_override(&"panel") else null
 	if box != null and box.content_margin_left > 0.0:
-		out[&"box"] = [box, box.content_margin_left]
+		out[&"box"] = [box, SIDES.map(func(side: Side) -> float: return box.get_content_margin(side))]
 	return out
 
 
@@ -67,11 +72,14 @@ static func _apply(c: Control, k: float) -> void:
 			c.custom_minimum_size = base[what] * k
 		elif what == &"offsets":
 			for side: Side in SIDES:
-				c.set_offset(side, base[what][side] * k)
+				c.set_offset(side, roundf(base[what][side] * k))
 		elif what == &"box":
-			(base[what][0] as StyleBoxFlat).set_content_margin_all(base[what][1] * k)
+			for side: Side in SIDES:
+				(base[what][0] as StyleBox).set_content_margin(side, base[what][1][side] * k)
 		elif what in FONT_SIZES:
 			c.add_theme_font_size_override(what, roundi(base[what] * k))
 			c.update_minimum_size()   # a label that also got a new text in this frame would keep the room of its old letters
 		else:
 			c.add_theme_constant_override(what, roundi(base[what] * k))
+	if c.has_method(&"scaled_to"):
+		c.scaled_to(k)               # it draws its own frame

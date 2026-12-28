@@ -1686,7 +1686,7 @@ std::vector<AvailableSpellItem> GetAvailableSpells()
 			}
 
 			for (size_t t = 0; t < NumHotkeys; t++) {
-				if (myPlayer._pSplHotKey[t] == splId && myPlayer._pSplTHotKey[t] == static_cast<SpellType>(i)) {
+				if (t != RightButtonPlace && myPlayer._pSplHotKey[t] == splId && myPlayer._pSplTHotKey[t] == static_cast<SpellType>(i)) {
 					std::snprintf(item.hotkey, sizeof(item.hotkey), "F%zu", t + 1);
 					break;
 				}
@@ -1756,6 +1756,11 @@ void BindSpellHotkey(int spellId, int spellType, int slotIdx)
 	if (slotIdx < 0 || slotIdx >= static_cast<int>(NumHotkeys))
 		return;
 
+	if (slotIdx == RightButtonPlace) {
+		SelectSpell(spellId, spellType);
+		return;
+	}
+
 	Player &myPlayer = *MyPlayer;
 	SpellID splId = static_cast<SpellID>(spellId);
 	SpellType splType = static_cast<SpellType>(spellType);
@@ -1788,8 +1793,8 @@ static bool HotkeySpell(int slotIdx, SpellID &spell, SpellType &spellType)
 		return false;
 
 	Player &myPlayer = *MyPlayer;
-	spell = myPlayer._pSplHotKey[slotIdx];
-	spellType = myPlayer._pSplTHotKey[slotIdx];
+	spell = slotIdx == RightButtonPlace ? myPlayer._pRSpell : myPlayer._pSplHotKey[slotIdx];
+	spellType = slotIdx == RightButtonPlace ? myPlayer._pRSplType : myPlayer._pSplTHotKey[slotIdx];
 
 	if (!IsValidSpell(spell) || spellType == SpellType::Invalid)
 		return false;

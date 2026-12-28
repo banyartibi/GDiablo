@@ -6,6 +6,7 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 
 const UiSlot = preload("res://scripts/ui/components/ui_slot.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
+const WIDTH := 360.0 + 2.0 * (EDGE + FIELD_ROOM)
 const PAGES := 6             # five in Hellfire, one more for a Warlock
 const ROWS := 8
 
@@ -25,7 +26,7 @@ var apply_count := 0
 func _init() -> void:
 	super()   # builds the side panel frame (title row, content box) first
 	title = "Spellbook"
-	custom_minimum_size = Vector2(380, 0)
+	custom_minimum_size = Vector2(WIDTH, 0)
 	mouse_force_pass_scroll_events = false   # the wheel at the end of the page is not for the map behind it
 
 	var tabs := HBoxContainer.new()
@@ -59,7 +60,9 @@ func _init() -> void:
 		list.add_child(row)
 
 		var slot: UiSlot = UiSlot.new()
-		slot.custom_minimum_size = Vector2(40, 40)
+		slot.into_cell()
+		slot.custom_minimum_size = Vector2(46, 46)
+		slot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		slot.focus_mode = Control.FOCUS_NONE
 		slot.visible = false
 		slot.pressed.connect(_on_entry.bind(i))

@@ -331,7 +331,7 @@ GDiablo/
 │   │   └── effects/                # 3D particle effects (blood, bones, torches)
 │   ├── scripts/
 │   │   ├── ui/                     # R-5 HUD: hud_root, hud_model (the only bridge reader), hud_bar, panel_manager,
-│   │   │                           #   message_line, message_log, speedbook_popup, ui_theme, icon_provider, components/, panels/
+│   │   │                           #   message_line, message_log, speedbook_popup, ui_theme, stone_art, ui_letters, icon_provider, components/, panels/
 │   │   ├── bridge_receiver.gd      # Main controller (game view switch, input routing, post-process)
 │   │   ├── native_25d_view.gd      # the game view (tiles, `get_piece_texture()` / `get_special_texture()`, lighting, entities)
 │   │   ├── audio_manager.gd        # Native Godot audio system (spatial 3D SFX, music crossfade)
@@ -504,21 +504,29 @@ This section lists the core methods only. About 225 methods are bound; the autho
 
 R-5 (2026-12-06) replaced the gothic modern
 HUD. Since 2026-12-22 both looks (Legacy and Indie) show this one minimal HUD, and the engine's factory 1996
-panel never shows. It is drawn entirely by code (Theme/StyleBoxFlat, `shaders/ui/ui_orb.gdshader`,
-Cinzel), root `scenes/ui/hud_root.tscn` (`scripts/ui/hud_root.gd`):
+panel never shows. Since 0.3.0 the PC's bar and windows are of stone and metal (plan item 145, spec
+`docs/superpowers/specs/2026-12-28-pc-stone-hud-design.md`); root `scenes/ui/hud_root.tscn` (`scripts/ui/hud_root.gd`):
 
+0. **The art:** `tools/hud/` (C++, shapes made for this project, lit by path tracing) and `./scripts/render_hud_art.sh [part …]` make
+   `assets/hud/stone/*.png` and the table of places `scripts/ui/stone_places.gd`: change them there, never by hand. `stone_art.gd` brings each
+   picture once to the exact size this screen needs (`picture(name, k)`) and makes nine-part frames of it (`nine(name, k)`); 1.0 is 2560x1440,
+   the smallest is 0.62. A nine-part frame needs `texture_filter = LINEAR` on its node: the project's default is nearest. The phone loads none of it.
 1. **Data:** `scripts/ui/hud_model.gd` is the only bridge reader. Life/mana/XP every frame; belt, smart
    potions/portal, quick skills, durability, inventory, character, spellbook, quests and stash only when the
    bridge's change keys move (`get_hud_state_hashes()`, action seq), and only while a visible panel wants them.
    Signals fire only on change; components update in place (no tear-down / rebuild).
-2. **Bar** (`hud_bar.gd`): life and mana orbs in the corners, a 2x4 block each side at 21 % from the edge
-   (quick-cast `1`–`4` over smart `Q` `W` `E` `T`; belt `F1`–`F4` over `F5`–`F8`), thin gold XP line with the
-   level, level-up button, enemy health bar, durability tiles (picture and points left; `curs_id` in `get_player_durability_warnings()`). Belt use keeps the native item-use handover.
+2. **Bar** (`hud_bar.gd`): `places` by name (`stone_places.gd`): `quick_1`–`quick_4`, `attack` (the left button, fixed: the weapon in hand
+   with its damage), `right` (the right button's spell, a click opens the Speedbook), `Q` `W` `E` `T`, six buttons for the windows and the menu,
+   lit while theirs is open. A click does what the key does (`hud_root.gd::_on_place_pressed`). Between the orbs the experience and the level;
+   over the stone a Warlock's demons, the level-up button (over the third skill) and what is about to break. `covers(p)` tells clicks on the HUD from
+   those on the world, `top_over(x0, x1)` how far down a window may reach. All words go through `ui_letters.gd` (on whole pixels, 9 px at least).
 3. **Side panels** (`panel_manager.gd`, `panels/`): left = character (`C`), quest log (`J`/`L`), spellbook
    (`B`) or stash (opened by the engine's stash object); right = inventory (`I`). Left and right can be open
    together (`set_ui_panels(left, right)`); `Esc` closes them. While Godot draws the panels the engine's own
-   panel rectangles neither swallow world clicks nor shift the camera.
-4. **Speedbook** (`S`, `speedbook_popup.gd`): spell picker above the left block; `1`–`4` while hovering binds.
+   panel rectangles neither swallow world clicks nor shift the camera. All are `ui_side_panel.gd` on `ui_stone_box.gd` (the stone, a dark
+   field for words, plates for single ones); `ui_scale.gd` sizes them, and `hud_root.gd::_settle()` makes one smaller that would reach into
+   the bar. The bag (`panels/inventory_panel.gd`) also holds the belt with `F1`–`F8` (`belt_slots`, native item-use handover as before).
+4. **Speedbook** (`S`, `speedbook_popup.gd`): spell picker for one place of the bar, named in its heading and lit, always at the same spot over the skills: with `S` the right button's (a click readies the spell), with the key of an empty `1`–`4` or a click on it that one (a click binds the spell there; `_choose_for()` in `hud_root.gd`). A right click in the world with nothing readied opens it too. `1`–`4` while hovering binds.
    **Messages** (`message_line.gd`, `message_log.gd` on `M`): shrine texts, "Game saved" and the like in the upper
    middle, player lines at the lower left for 10 s, and a log of the session. Queue and timing are the engine's
    (`DevilutionX/Source/engine/message_queue.hpp`); Godot reads them with `get_messages(after_id)` ten times a second.
@@ -572,7 +580,7 @@ The keys are those at first. The player changes them in main menu → Settings �
 | **[G]** | The look: switches between Legacy (1996 pixels, smoothed) and Indie (our own art, code-drawn; what is not redrawn yet is drawn the Legacy way); see §3 |
 | *(no key)* | Both looks show the R-5 HUD; the engine's factory 1996 panel never shows. The `[H]` switch was retired on 2026-12-06 |
 | **[F1] - [F8]** | Use belt slot 1–8 |
-| **[1] - [4]** | Quick-cast the bound skills (with the Speedbook open and a spell hovered: bind it to that slot) |
+| **[1] - [4]** | Quick-cast the bound skills; without one the Speedbook opens for that place (with the Speedbook open and a spell hovered: bind it to that slot) |
 | **[F9] - [F12]** | Secondary quick-cast slots |
 | **Gamepad** | The engine's own pad play; default bindings below |
 
@@ -669,7 +677,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   * `touch_way.gd`: while that button shows the stairs, where they lead, at the top in the middle: the engine's own words, or the same made from the level's triggers while a monster's name has the engine's line. (On the PC `hud_root.gd` shows them over the stairs, `_place_hover()`.)
   * `touch_demons.gd` (item 122): a Warlock's demons beside the hero's button, "bound/limit" at a demon's head, faded at 0; the ring is his own demon's life. Nobody else has it. The PC's bar shows the same picture beside the life orb (`components/ui_demons.gd`, fed by `hud_model.gd` `pact_changed`, five times a second).
   * The tag beside the portal (item 110) turns the engine's "Show Item Labels", the option of the menu; struck out while the names are off.
-  * `touch_skill.gd`: `cast_at_nearest(slot)`, `cast_at_cell(slot, cell)` with `touch_aim_mark.gd` in the world. Slots are the spell hotkeys 1 to 4.
+  * `touch_skill.gd`: `cast_at_nearest(slot)`, `cast_at_cell(slot, cell)` with `touch_aim_mark.gd` in the world. Slots 0 to 3 are the spell hotkeys 1 to 4; slot 4 is the readied spell, the one on the PC's right mouse button (`RightButtonPlace` in `render_bridge.hpp`).
   * `touch_label_room.gd` keeps the names of the things on the floor and of the townsmen out from under the controls and on the glass; the game view asks it in
     `_snap_item_labels()`.
   * `screen_names.gd` (CanvasLayer 1): on a phone the names of the things on the floor and of the townsmen lie on the screen itself, not in the game view, which has half of the screen's lines at Low. The view's `names_on`; null on the PC, where a

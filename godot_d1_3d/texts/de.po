@@ -46,23 +46,20 @@ msgstr "Stadtportal"
 msgid "Empty"
 msgstr "Leer"
 
-msgid "Empty: press %s to bind"
-msgstr "Leer: %s drücken zum Belegen"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Schnelltaste"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[LMT] Schriftrolle lesen\n[RMT] Schriftrolle lesen"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[LMT] Verschieben\n[RMT] Schriftrolle lesen"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[LMT] Öl anwenden\n[RMT] Öl anwenden"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[LMT] Verschieben\n[RMT] Öl anwenden"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[LMT] Rune einritzen\n[RMT] Rune einritzen"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[LMT] Verschieben\n[RMT] Rune einritzen"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[LMT] Trinken / Gehen\n[RMT] Trinken"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[LMT] Verschieben\n[RMT] Trinken"
 
 msgid "Pause"
 msgstr "Pause"
@@ -955,8 +952,8 @@ msgstr "Tippe einen Zauber an,"
 msgid "He knows no spells yet"
 msgstr "Er kennt noch keine Zauber"
 
-msgid "then one of the four places"
-msgstr "dann einen der vier Plätze"
+msgid "then one of the five places"
+msgstr "dann einen der fünf Plätze"
 
 msgid "%s - %d life"
 msgstr "%s - %d Leben"
@@ -1699,3 +1696,18 @@ msgstr "Abenteurer"
 
 msgid "Required Vitality"
 msgstr "Benötigte Vitalität"
+
+msgid "Left mouse button"
+msgstr "Linke Maustaste"
+
+msgid "Right mouse button"
+msgstr "Rechte Maustaste"
+
+msgid "Attack"
+msgstr "Angriff"
+
+msgid "Click: choose another"
+msgstr "Klicken: anderen wählen"
+
+msgid "Game menu"
+msgstr "Spielmenü"

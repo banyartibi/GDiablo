@@ -6,6 +6,7 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 # _init(); apply() only swaps properties.
 
 const UiSlot = preload("res://scripts/ui/components/ui_slot.gd")
+const UiThing = preload("res://scripts/ui/components/ui_thing.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 
 const CELL := 30.0
@@ -20,7 +21,7 @@ var bridge = null
 var cells: Array = []            # 100 UiSlots, index y*10+x
 var cell_owner: Array = []       # 100 ints: -1, else the top-left cell index of the covering item
 var cell_items: Dictionary = {}  # top-left cell index -> item Dictionary
-var overlays: Array = []         # 100 TextureRects, one per possible top-left cell, children of grid
+var overlays: Array = []         # 100 UiThings, one per possible top-left cell, children of grid
 
 var page_label: Label
 var gold_label: Label
@@ -36,7 +37,7 @@ var apply_count := 0
 func _init() -> void:
 	super()   # builds the side panel frame (title row, content box) first
 	title = "Stash"
-	custom_minimum_size = Vector2(GRID * CELL + (GRID - 1) * 2.0 + 28.0, 0.0)
+	custom_minimum_size = Vector2(around(GRID * CELL + (GRID - 1) * 2.0), 0.0)
 
 	for i in 100:
 		cell_owner.append(-1)
@@ -92,6 +93,12 @@ func _init() -> void:
 	withdraw_button = Button.new()
 	withdraw_button.text = "Withdraw gold"
 	withdraw_button.add_theme_color_override("font_color", UiTheme.TEXT)
+	var look := UiTheme.make_theme()
+	for state: String in ["normal", "hover", "pressed", "disabled"]:        # the shared buttons leave a word no room at the sides
+		var ground: StyleBox = look.get_stylebox(state, "Button")
+		ground.content_margin_left = 8.0
+		ground.content_margin_right = 8.0
+		withdraw_button.add_theme_stylebox_override(state, ground)
 	withdraw_button.focus_mode = Control.FOCUS_NONE
 	withdraw_button.pressed.connect(_withdraw)
 	bottom.add_child(withdraw_button)
@@ -126,7 +133,7 @@ func _build_grid() -> void:
 		for cx in GRID:
 			var i: int = cy * GRID + cx
 			var slot := UiSlot.new()
-			slot.custom_minimum_size = Vector2(CELL, CELL)
+			slot.into_cell()
 			slot.position = Vector2(cx * (CELL + 2.0), cy * (CELL + 2.0))
 			slot.size = Vector2(CELL, CELL)
 			slot.pressed.connect(_on_cell_pressed.bind(i))
@@ -136,12 +143,7 @@ func _build_grid() -> void:
 
 	# Overlays come after the cells so they draw on top of them.
 	for i in 100:
-		var ov := TextureRect.new()
-		ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ov.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ov.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ov.visible = false
-		ov.focus_mode = Control.FOCUS_NONE
+		var ov := UiThing.new()
 		grid.add_child(ov)
 		overlays.append(ov)
 
@@ -168,8 +170,9 @@ func place_items(k: float) -> void:
 func _place(top: int) -> void:
 	var it: Dictionary = cell_items[top]
 	var room := Vector2(int(it.get("cell_w", 1)), int(it.get("cell_h", 1)))
-	overlays[top].position = Vector2(top % GRID, top / GRID) * (CELL + 2.0) * _k
-	overlays[top].size = (room * (CELL + 2.0) - Vector2(2.0, 2.0)) * _k
+	var from := Vector2(top % GRID, top / GRID) * (CELL + 2.0)
+	overlays[top].position = (from * _k).round()
+	overlays[top].size = ((from + room * (CELL + 2.0) - Vector2(2.0, 2.0)) * _k).round() - overlays[top].position
 
 func apply(info: Dictionary, items: Array) -> void:
 	apply_count += 1
@@ -208,26 +211,8 @@ func apply(info: Dictionary, items: Array) -> void:
 				var c: int = (cy + yy) * GRID + col
 				if c >= 0 and c < 100:
 					cell_owner[c] = top
-		var overlay: TextureRect = overlays[top]
-		var tex: Texture2D = IconProvider.item_icon(bridge, it)
-		overlay.texture = tex
+		overlays[top].show_item(it, IconProvider.item_icon(bridge, it))
 		_place(top)
-		overlay.modulate = Color(1, 1, 1) if bool(it.get("can_use", true)) else Color(1, 0.35, 0.35)
-		overlay.visible = tex != null
-
-	# Cell tint follows the covering item's quality; nothing is highlighted here.
-	for i in 100:
-		cells[i].set_highlight(false)
-		var tint := Color(1, 1, 1)
-		var owner_idx: int = int(cell_owner[i])
-		if owner_idx >= 0 and cell_items.has(owner_idx):
-			var owner_item: Dictionary = cell_items[owner_idx]
-			var q: int = int(owner_item.get("quality", 0))
-			if q == 1:
-				tint = Color(0.75, 0.85, 1.0)
-			elif q == 2:
-				tint = Color(1.0, 0.92, 0.7)
-		cells[i].modulate = tint
 
 func _page(d: int) -> void:
 	# Queued bridge action only; the model re-delivers via stash_changed. No refresh here.

@@ -218,10 +218,10 @@ func _drink() -> void:
 
 
 func _cast() -> void:
-	bridge.bind_spell_hotkey(1, 1, 0)
-	await _until(func(): return int(touch.skills[0].spell.get("id", 0)) == 1, 2.0)
+	bridge.bind_spell_hotkey(1, 1, 4)
+	_check(await _until(func(): return int(touch.skills[4].spell.get("id", 0)) == 1, 2.0), "a spell on the fifth place is on the fifth button")
 	var mana: int = bridge.get_player_mana()
-	var skill = touch.skills[0]
+	var skill = touch.skills[4]
 	var at: Vector2 = skill.at
 	_finger(1, at, true)
 	await process_frame

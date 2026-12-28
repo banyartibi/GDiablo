@@ -125,7 +125,7 @@ func setup(p_bridge: Object, p_hud: Node, engine_turn: Callable, view := Callabl
 	add_part(main)
 	choice = SpellChoice.new()
 	choice.setup(bridge)
-	for i in 4:
+	for i in Layout.SKILLS:
 		var skill := Skill.new()
 		skill.setup(bridge, i)
 		skill.clock = clock
@@ -398,11 +398,10 @@ func back() -> bool:
 	return true
 
 
-func _on_skills(_active: int, _type: int, spells: Array) -> void:
-	choice.set_spells(spells)
+func _on_skills(active: int, type: int, spells: Array) -> void:
+	choice.set_spells(spells, [active, type])
 	for skill in skills:
-		var own := spells.filter(func(s): return str(s.get("hotkey", "")) == "F%d" % (skill.slot + 1))
-		skill.set_spell(own[0] if not own.is_empty() else {})
+		skill.set_spell(Skill.on_place(skill.slot, spells, [active, type]))
 
 
 func _notification(what: int) -> void:

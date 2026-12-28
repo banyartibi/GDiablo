@@ -46,23 +46,20 @@ msgstr "城鎮傳送門"
 msgid "Empty"
 msgstr "空"
 
-msgid "Empty: press %s to bind"
-msgstr "空：按 %s 來束縛"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] 快捷鍵"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[左鍵] 閱讀卷軸\n[右鍵] 閱讀卷軸"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[左鍵] 移動\n[右鍵] 閱讀卷軸"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[左鍵] 塗抹油\n[右鍵] 塗抹油"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[左鍵] 移動\n[右鍵] 塗抹油"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[左鍵] 刻印符文\n[右鍵] 刻印符文"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[左鍵] 移動\n[右鍵] 刻印符文"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[左鍵] 飲用 / 移動\n[右鍵] 飲用"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[左鍵] 移動\n[右鍵] 飲用"
 
 msgid "Pause"
 msgstr "暫停"
@@ -955,8 +952,8 @@ msgstr "點選一個法術，"
 msgid "He knows no spells yet"
 msgstr "他還不會任何法術"
 
-msgid "then one of the four places"
-msgstr "然後點選四個位置之一"
+msgid "then one of the five places"
+msgstr "然後點選五個位置之一"
 
 msgid "%s - %d life"
 msgstr "%s - %d 生命"
@@ -1699,3 +1696,18 @@ msgstr "冒險者"
 
 msgid "Required Vitality"
 msgstr "需要活力"
+
+msgid "Left mouse button"
+msgstr "滑鼠左鍵"
+
+msgid "Right mouse button"
+msgstr "滑鼠右鍵"
+
+msgid "Attack"
+msgstr "攻擊"
+
+msgid "Click: choose another"
+msgstr "點擊：選擇其他"
+
+msgid "Game menu"
+msgstr "遊戲選單"

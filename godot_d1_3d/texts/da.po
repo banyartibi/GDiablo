@@ -46,23 +46,20 @@ msgstr "Byportal"
 msgid "Empty"
 msgstr "Tom"
 
-msgid "Empty: press %s to bind"
-msgstr "Tom: tryk %s for at binde"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Genvej"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[LMT] Læs rulle\n[RMT] Læs rulle"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[LMT] Flyt\n[RMT] Læs rulle"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[LMT] Brug olie\n[RMT] Brug olie"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[LMT] Flyt\n[RMT] Brug olie"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[LMT] Indrids rune\n[RMT] Indrids rune"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[LMT] Flyt\n[RMT] Indrids rune"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[LMT] Drik / Flyt\n[RMT] Drik"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[LMT] Flyt\n[RMT] Drik"
 
 msgid "Pause"
 msgstr "Pause"
@@ -955,8 +952,8 @@ msgstr "Tryk på en trylleformular,"
 msgid "He knows no spells yet"
 msgstr "Han kender endnu ingen trylleformularer"
 
-msgid "then one of the four places"
-msgstr "så en af de fire pladser"
+msgid "then one of the five places"
+msgstr "så en af de fem pladser"
 
 msgid "%s - %d life"
 msgstr "%s - %d liv"
@@ -1699,3 +1696,18 @@ msgstr "Eventyrer"
 
 msgid "Required Vitality"
 msgstr "Kræver vitalitet"
+
+msgid "Left mouse button"
+msgstr "Venstre museknap"
+
+msgid "Right mouse button"
+msgstr "Højre museknap"
+
+msgid "Attack"
+msgstr "Angreb"
+
+msgid "Click: choose another"
+msgstr "Klik: vælg en anden"
+
+msgid "Game menu"
+msgstr "Spilmenu"

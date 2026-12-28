@@ -13,6 +13,7 @@ signal xp_changed(level: int, xp: int, next_xp: int, stat_points: int)
 signal belt_changed(items: Array)
 signal quick_changed(potions: Dictionary, portal: Dictionary)
 signal skills_changed(active_spell: int, active_type: int, spells: Array)
+signal hands_changed(weapon: Dictionary, info: Dictionary)   # what he strikes with, {} for the bare fist; get_character_info()
 signal target_changed(summary: Dictionary)
 signal durability_changed(warnings: Array)
 signal inventory_changed(equipment: Array, backpack: Array, gold: int)
@@ -31,6 +32,8 @@ signal modal_changed(kind: int, payload: Dictionary)
 const OPTIMISTIC_TTL_MS := 1500
 const TARGET_LINGER_S := 2.5
 const PACT_MS := 200
+const HANDS := [4, 5]            # INVLOC_HAND_LEFT, INVLOC_HAND_RIGHT
+const ITEM_SHIELD := 5           # ItemType::Shield
 
 # R-5b modal route values. These MUST equal modal_root.gd's ROUTE_* constants: the model is the
 # data layer's leaf and never preloads modal_root (the coupling is these integers only, and both
@@ -43,7 +46,7 @@ const MODAL_ROUTE_GOLD := 3
 var bridge = null
 var _caps := {}
 var _wanted := {&"vitals": true, &"xp": true, &"belt": true, &"quick": true, &"skills": true,
-	&"target": true, &"durability": true, &"hover": true, &"pact": true}
+	&"target": true, &"durability": true, &"hover": true, &"pact": true, &"hands": true}
 var _last := {}          # topic -> last emitted value
 var _keys := {}          # topic -> last cheap key the topic was fetched for
 var _optimistic := {}    # {hp, mana, seq, until}
@@ -167,6 +170,19 @@ func poll(delta: float = 0.0) -> void:
 			var spells: Array = _read("get_available_spells", [])
 			_emit_if_changed(&"skills", [spell, stype, spells], func(): skills_changed.emit(spell, stype, spells))
 
+	# With the character's hash: strength and skill change the numbers, not what is in the hand.
+	if wants(&"hands"):
+		var hkey := [hashes[0], hashes[2]] if hashes.size() == 6 else key
+		if _keys.get(&"hands") != hkey:
+			_keys[&"hands"] = hkey
+			var weapon := {}
+			for item: Dictionary in _read("get_player_equipment", []):
+				if int(item.get("slot_id", -1)) in HANDS and int(item.get("type", ITEM_SHIELD)) != ITEM_SHIELD:
+					weapon = item
+					break
+			var sheet: Dictionary = _read("get_character_info", {})
+			_emit_if_changed(&"hands", [weapon, sheet], func(): hands_changed.emit(weapon, sheet))
+
 	if wants(&"target"):
 		_poll_target(delta)
 
@@ -191,8 +207,8 @@ func poll(delta: float = 0.0) -> void:
 			_keys[&"character"] = ckey
 			var info: Dictionary = _read("get_character_info", {})
 			_emit_if_changed(&"character", info, func(): character_changed.emit(info))
-		var sheet := _read_pact()
-		_emit_if_changed(&"demons", sheet, func(): demons_changed.emit(sheet))
+		var own := _read_pact()
+		_emit_if_changed(&"demons", own, func(): demons_changed.emit(own))
 
 	if wants(&"pact") and Time.get_ticks_msec() >= int(_keys.get(&"pact", 0)):
 		_keys[&"pact"] = Time.get_ticks_msec() + PACT_MS

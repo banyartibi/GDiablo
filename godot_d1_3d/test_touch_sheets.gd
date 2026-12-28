@@ -74,7 +74,7 @@ func _test_spells() -> void:
 
 func _test_spell_to_slot() -> void:
 	var page = touch.sheet.pages[&"book"]
-	_check(page.places.size() == 4 and page.places[0].picture == Icons.spell_icon(bridge, 1, 1) and page.places[1].picture == null, "the four skills as the fight screen has them")
+	_check(page.places.size() == 5 and page.places[0].picture == Icons.spell_icon(bridge, 1, 1) and page.places[1].picture == null, "the five skills as the fight screen has them")
 	await _tap(page.cells[2].get_global_rect().get_center())
 	_check(page.places.all(func(p): return p.lit), "with a spell chosen they light up")
 	await _tap(page.places[3].get_global_rect().get_center())
@@ -95,6 +95,10 @@ func _test_spell_to_slot() -> void:
 	bridge.seq += 1
 	await _frames()
 	_check(page.places[3].picture != null and touch.skills[3].spell.get("name", "") == "Healing", "the place and the fight screen show it")
+	bridge.ready = [7, 2]
+	bridge.seq += 1
+	await _frames()
+	_check(page.places[4].picture == Icons.spell_icon(bridge, 7, 2) and touch.skills[4].spell.get("name", "") == "Town Portal", "the fifth is the right mouse button's")
 	bridge.spells = bridge.spells.slice(0, 2)
 	bridge.seq += 1
 	await _frames()
@@ -103,7 +107,7 @@ func _test_spell_to_slot() -> void:
 	_check(bridge.take().is_empty(), "a place without a spell: nothing")
 
 
-# Owner, 2026-12-27 (0.2.5 on his phone): Bind's words ran on over "Skills" and the four places, and no finger moved them.
+# Owner, 2026-12-27 (0.2.5 on his phone): Bind's words ran on over "Skills" and the places, and no finger moved them.
 func _test_long_card() -> void:
 	bridge.spells = [_spell(26, 0, "Bind"), _spell(1, 1, "Firebolt", 6, "F1")]
 	bridge.seq += 1
@@ -116,7 +120,9 @@ func _test_long_card() -> void:
 		var words = page.words
 		var box: Rect2 = words.get_global_rect()
 		_check(words.visible and words.rows.map(func(r): return r["text"]) == page.lines, "%s: the words are a list" % shape[0])
-		_check(box.end.y <= page.places[0].get_global_rect().position.y - 4.0 * shape[1] and touch.sheet.layout["left"].encloses(box), "%s: it ends above the four places and their heading" % shape[0])
+		_check(box.end.y <= page.places[0].get_global_rect().position.y - 4.0 * shape[1] and touch.sheet.layout["left"].encloses(box), "%s: it ends above the places and their heading" % shape[0])
+		var own: Array = page.places.map(func(p): return p.get_global_rect())
+		_check(own.all(func(r): return r.size.x >= 6.5 * shape[1] and touch.sheet.layout["left"].encloses(r)) and range(1, 5).all(func(i): return not own[i].intersects(own[i - 1])), "%s: five places of %.1f mm" % [shape[0], own[0].size.x / shape[1]])
 		_check(page.lines.all(func(l): return page.letters.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, page.text_px(l, page.TEXT)).x <= box.size.x - 2.5 * shape[1]), "%s: no line is made smaller to fit" % shape[0])
 		var last: int = words.rows.size() - 1
 		_check(words.row_rect(last).end.y > box.end.y, "%s: four times the card is more than fits" % shape[0])
@@ -198,5 +204,5 @@ func _test_shapes() -> void:
 					if all[i].grow(-1).intersects(all[j]):
 						bad.append([panel[1], i, j])
 			if panel[1] == &"book":
-				_check(all.size() == 48, "44 spells and 4 places")
+				_check(all.size() == 49, "44 spells and 5 places")
 		_check(bad.is_empty(), "%s: every button whole and alone (%s)" % [shape[0], bad.slice(0, 5)])

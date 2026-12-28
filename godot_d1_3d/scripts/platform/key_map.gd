@@ -182,6 +182,20 @@ static func short(action: String) -> String:
 	return key_name(has[0]) if not has.is_empty() else ""
 
 
+const PLATE := {KEY_SPACE: "Spc", KEY_BACKSPACE: "Bsp", KEY_TAB: "Tab", KEY_INSERT: "Ins", KEY_DELETE: "Del", KEY_HOME: "Hom", KEY_END: "End",
+	KEY_PAGEUP: "PUp", KEY_PAGEDOWN: "PDn", KEY_CAPSLOCK: "Cap", KEY_ALT: "Alt", KEY_PAUSE: "Brk", KEY_PRINT: "Prt", KEY_SCROLLLOCK: "ScL",
+	KEY_NUMLOCK: "NmL", KEY_KP_MULTIPLY: "N*", KEY_KP_ADD: "N+", KEY_KP_SUBTRACT: "N-", KEY_KP_DIVIDE: "N/", KEY_KP_PERIOD: "N."}
+
+## The first key in at most three letters, for the small plates of the PC's HUD (plan item 145).
+static func on_plate(action: String) -> String:
+	var has := keys(action)
+	if has.is_empty():
+		return ""
+	if has[0] >= KEY_KP_0 and has[0] <= KEY_KP_9:
+		return "N%d" % (has[0] - KEY_KP_0)
+	return PLATE.get(has[0], key_name(has[0]).left(3))
+
+
 ## All of them, for the list.
 static func text(action: String) -> String:
 	return " / ".join(keys(action).map(key_name))

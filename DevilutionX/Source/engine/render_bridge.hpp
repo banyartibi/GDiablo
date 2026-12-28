@@ -211,6 +211,11 @@ void UseSmartPotion(int category);
 D1TownPortalSummary GetTownPortalSummary();
 void UseSmartTownPortal();
 D1TargetMonsterSummary GetTargetMonsterSummary(int targetId = -1);
+/**
+ * The fifth quick place is the spell of the right mouse button, on a PC and on the phone's fifth button (owner, 2026-12-28): the
+ * readied spell of 1996, which the save keeps. The other places are the spell hotkeys.
+ */
+constexpr int RightButtonPlace = 4;
 void BindSpellHotkey(int spellId, int spellType, int slotIdx);
 void QuickCastHotkey(int slotIdx);
 void UseCursorOnItem(int container, int index);

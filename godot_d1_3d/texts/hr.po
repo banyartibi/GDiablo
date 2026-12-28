@@ -46,23 +46,20 @@ msgstr "Gradski portal"
 msgid "Empty"
 msgstr "Prazno"
 
-msgid "Empty: press %s to bind"
-msgstr "Prazno: pritisni %s za vezanje"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Prečac"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[LK] Čitaj svitak\n[DK] Čitaj svitak"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[LK] Premjesti\n[DK] Čitaj svitak"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[LK] Primijeni ulje\n[DK] Primijeni ulje"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[LK] Premjesti\n[DK] Primijeni ulje"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[LK] Ureži runu\n[DK] Ureži runu"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[LK] Premjesti\n[DK] Ureži runu"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[LK] Pij / Kreni\n[DK] Pij"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[LK] Premjesti\n[DK] Pij"
 
 msgid "Pause"
 msgstr "Pauza"
@@ -955,8 +952,8 @@ msgstr "Dodirni čaroliju,"
 msgid "He knows no spells yet"
 msgstr "Još ne zna nijednu čaroliju."
 
-msgid "then one of the four places"
-msgstr "zatim jedno od četiri mjesta"
+msgid "then one of the five places"
+msgstr "zatim jedno od pet mjesta"
 
 msgid "%s - %d life"
 msgstr "%s - %d života"
@@ -1699,3 +1696,18 @@ msgstr "Avanturist"
 
 msgid "Required Vitality"
 msgstr "Potrebna vitalnost"
+
+msgid "Left mouse button"
+msgstr "Lijeva tipka miša"
+
+msgid "Right mouse button"
+msgstr "Desna tipka miša"
+
+msgid "Attack"
+msgstr "Napad"
+
+msgid "Click: choose another"
+msgstr "Klik: odaberi drugu"
+
+msgid "Game menu"
+msgstr "Izbornik igre"

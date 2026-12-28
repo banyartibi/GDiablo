@@ -1,8 +1,10 @@
 extends "res://scripts/ui/touch/touch_page.gd"
 
-## The spellbook: all that the hero can cast on the right, by kind; on the left the chosen one and the four places of the
+## The spellbook: all that the hero can cast on the right, by kind; on the left the chosen one and the five places of the
 ## fight screen. A spell, then a place: bound.
 
+const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
+const Skill = preload("res://scripts/ui/touch/touch_skill.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Card = preload("res://scripts/ui/touch/touch_item_card.gd")
 const List = preload("res://scripts/ui/touch/touch_list.gd")
@@ -26,7 +28,7 @@ var _spells: Array = []
 
 func setup(p_bridge: Object, p_hud: Node) -> void:
 	super(p_bridge, p_hud)
-	for i in 4:
+	for i in Layout.SKILLS:
 		var b := Button_.new()
 		b.pressed.connect(_on_place.bind(i))
 		places.append(b)
@@ -39,7 +41,7 @@ func setup(p_bridge: Object, p_hud: Node) -> void:
 	hud.model.skills_changed.connect(_on_skills)
 
 
-func _on_skills(_active: int, _type: int, spells: Array) -> void:
+func _on_skills(active: int, type: int, spells: Array) -> void:
 	_spells = spells
 	if not chosen.is_empty() and _chosen_spell().is_empty():
 		chosen = []
@@ -52,9 +54,9 @@ func _on_skills(_active: int, _type: int, spells: Array) -> void:
 		cells[i].visible = i < spells.size()
 		if i < spells.size():
 			cells[i].picture = IconProvider.spell_icon(bridge, int(spells[i]["id"]), int(spells[i]["type"]))
-	for i in 4:
-		var own := spells.filter(func(s): return str(s.get("hotkey", "")) == "F%d" % (i + 1))
-		places[i].picture = IconProvider.spell_icon(bridge, int(own[0]["id"]), int(own[0]["type"])) if not own.is_empty() else null
+	for i in places.size():
+		var own := Skill.on_place(i, spells, [active, type])
+		places[i].picture = IconProvider.spell_icon(bridge, int(own["id"]), int(own["type"])) if not own.is_empty() else null
 		places[i].queue_redraw()
 	if not layout.is_empty():
 		_arrange()
@@ -110,9 +112,10 @@ func _show() -> void:
 
 func _arrange() -> void:
 	var left: Rect2 = layout["left"].grow(-1.5 * mm)
-	var place := minf(PLACE * mm, (left.size.x - 3.0 * GAP * mm) / 4.0)
-	var from := left.get_center().x - (place * 4.0 + GAP * mm * 3.0) / 2.0
-	for i in 4:
+	var gaps := GAP * mm * (places.size() - 1)
+	var place := minf(PLACE * mm, (left.size.x - gaps) / places.size())
+	var from := left.get_center().x - (place * places.size() + gaps) / 2.0
+	for i in places.size():
 		places[i].put(Rect2(from + i * (place + GAP * mm), left.end.y - place, place, place), mm)
 	var top := left.position.y + (PICTURE + HEAD + 2.1) * mm
 	words.put(Rect2(left.position.x + SIDE * mm, top, left.size.x, places[0].position.y - 4.6 * mm - top), mm)
@@ -135,14 +138,14 @@ func _draw() -> void:
 	var middle := left.get_center().x
 	var above := places[0].position.y - 3.0 * mm
 	write("Skills", Vector2(middle, above), TEXT, Card.DIM, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
-	for i in 4:
+	for i in places.size():
 		if places[i].picture == null:
 			write(str(i + 1), places[i].position + places[i].size / 2.0, 3.0, Card.DIM, 0.0, HORIZONTAL_ALIGNMENT_CENTER)
 	var spell := _chosen_spell()
 	if spell.is_empty():
 		write("Tap a spell," if not _spells.is_empty() else "He knows no spells yet", Vector2(middle, left.position.y + 14.0 * mm), TEXT, Card.DIM, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 		if not _spells.is_empty():
-			write("then one of the four places", Vector2(middle, left.position.y + 17.0 * mm), TEXT, Card.DIM, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+			write("then one of the five places", Vector2(middle, left.position.y + 17.0 * mm), TEXT, Card.DIM, left.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	draw_fitted(IconProvider.spell_icon(bridge, chosen[0], chosen[1]), Rect2(middle - PICTURE * mm / 2.0, left.position.y + 0.5 * mm, PICTURE * mm, PICTURE * mm))
 	var y := left.position.y + (PICTURE + 3.0) * mm

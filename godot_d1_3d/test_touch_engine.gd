@@ -10,6 +10,8 @@ const SAVE := 51 # BitiAutoTest_2: Cathedral, level 2, a level 50 sorcerer
 const MENU_MAIN := 1
 const MENU_HERO_SELECT := 2
 const GOD := 4
+const MONSTER_LIFE := 20          # id * 10000 + life; 0 kills it
+const STONE := 29                 # it stands still from now on, but can be hit
 const FULL_BAG := 9
 const GIVE := 10
 const TAKE_GOLD := 12
@@ -22,7 +24,8 @@ const CURSOR_HAND := 1
 const CURSOR_TELEPORT := 9
 const FIREBOLT_GRAPHIC := 1
 const FIREBOLT := 1
-const TELEPORT := 14
+const CHAIN_LIGHTNING := 14
+const LIGHTNING_GRAPHIC := 3
 const SPELL := 1            # SpellType::Spell
 
 var _fails := 0
@@ -185,18 +188,20 @@ func _test_attack() -> void:
 
 
 # Missiles by the hero's hand: where the first one is heading, in cells.
+var _bolts := 0                  # seen by the last _shot(), also one that hit before it had flown a cell
+
 func _shot(cast: Callable) -> Vector2:
+	_bolts = 0
 	_wait_until(func(): return not bridge.get_active_missiles().any(func(m): return m["type"] == FIREBOLT_GRAPHIC), 4000)
 	cast.call()
-	var from := Vector2.ZERO
-	var id := -1
+	var from := Vector2.INF
 	var end := Time.get_ticks_msec() + 2500
 	while Time.get_ticks_msec() < end:
 		for m: Dictionary in bridge.get_active_missiles().filter(func(m): return m["type"] == FIREBOLT_GRAPHIC):   # not a skeleton's arrow
-			if id < 0:
-				id = m["id"]
+			if from == Vector2.INF:
+				_bolts += 1
 				from = Vector2(m["pos_x"], m["pos_y"])
-			elif m["id"] == id and Vector2(m["pos_x"], m["pos_y"]).distance_to(from) > 40.0:
+			elif Vector2(m["pos_x"], m["pos_y"]).distance_to(from) > 40.0:     # by its kind, not its id: that is a place in the list, and an arrow that ends moves it
 				return _cells(Vector2(m["pos_x"], m["pos_y"]) - from).normalized()
 		OS.delay_msec(3)
 	return Vector2.ZERO
@@ -209,8 +214,13 @@ func _cells(p: Vector2) -> Vector2:
 
 func _test_casts() -> void:
 	bridge.bind_spell_hotkey(FIREBOLT, SPELL, 0)
-	bridge.bind_spell_hotkey(TELEPORT, SPELL, 1)
-	bridge.select_spell(TELEPORT, SPELL)
+	bridge.bind_spell_hotkey(CHAIN_LIGHTNING, SPELL, 1)
+	bridge.select_spell(CHAIN_LIGHTNING, SPELL)
+	for m in _alive():       # a bolt at one that stands beside the hero ends before it can be seen
+		if _far(_hero(), Vector2i(m["pos_x"], m["pos_y"])) <= 2:
+			bridge.dev_debug_command(MONSTER_LIFE, m["id"] * 10000)
+		else:
+			bridge.dev_debug_command(STONE, m["id"])
 	OS.delay_msec(200)
 	var hero := _hero()
 	for dir in [Vector2i(5, 0), Vector2i(0, 5), Vector2i(-5, 0), Vector2i(0, -5)]:
@@ -230,9 +240,30 @@ func _test_casts() -> void:
 	hero = _hero()
 	var enemies := _alive().filter(func(m): return m["is_visible"]).map(func(m): return Vector2(m["pos_x"], m["pos_y"]) - Vector2(hero))
 	var way := _shot(bridge.cast_at_nearest.bind(0))
-	_check(way != Vector2.ZERO and _hero() == hero, "at the nearest: a firebolt, though Teleport is the readied spell")
+	_check(way != Vector2.ZERO and _hero() == hero, "at the nearest: a firebolt, though Chain Lightning is the readied spell (%d seen, enemies at %s, he does %s, hero moved %s, mana %d)" % [_bolts, enemies, bridge.get_player_continuous_pos()["action"], _hero() - hero, bridge.get_player_mana()])
 	if not enemies.is_empty():
 		_check(enemies.any(func(e): return way.dot(e.normalized()) > 0.85), "towards an enemy (%s, %d in sight)" % [way, enemies.size()])
+	_test_fifth_place()
+
+
+# Owner, 2026-12-28: the phone's fifth skill is the spell of the PC's right mouse button, one and the same.
+func _test_fifth_place() -> void:
+	var ready := func() -> Array: return [int(bridge.get_player_spell()), int(bridge.get_player_spell_type())]
+	_check(ready.call() == [CHAIN_LIGHTNING, SPELL], "Chain Lightning is on the right button")
+	bridge.bind_spell_hotkey(FIREBOLT, SPELL, 4)
+	_check(_wait_until(func(): return ready.call() == [FIREBOLT, SPELL], 1000), "put on the fifth place, Firebolt is (%s)" % [ready.call()])
+	var bolt: Array = bridge.get_available_spells().filter(func(s): return s["id"] == FIREBOLT and s["type"] == SPELL)
+	_check(bolt.size() == 1 and bolt[0]["hotkey"] == "F1", "and still on key 1")
+	var flies := func(graphic: int) -> bool: return bridge.get_active_missiles().any(func(m): return m["type"] == graphic)
+	_wait_until(func(): return not flies.call(FIREBOLT_GRAPHIC), 4000)
+	bridge.cast_at_nearest(4)
+	_check(_wait_until(flies.bind(FIREBOLT_GRAPHIC), 3000), "the fifth button casts it")
+	bridge.select_spell(CHAIN_LIGHTNING, SPELL)
+	_wait_until(func(): return ready.call() == [CHAIN_LIGHTNING, SPELL], 1000)
+	OS.delay_msec(600)
+	bridge.cast_at_cell(4, _hero() + Vector2i(3, 0))
+	_check(_wait_until(flies.bind(LIGHTNING_GRAPHIC), 3000), "chosen for the right button, Chain Lightning is on the fifth too")
+	OS.delay_msec(1500)
 
 
 func _use(item: int, name: String) -> void:

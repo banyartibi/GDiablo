@@ -1,11 +1,11 @@
 extends Control
 
 ## What the fight tells the player without being touched: the enemy at the top, the experience along the lower edge and the
-## hero's level over it, worn items under the minimap (ui_durability.gd's tiles, as on the PC), and the red edge of low life.
+## hero's level over it, worn items under the minimap (touch_durability.gd), and the red edge of low life.
 
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
-const UiDurability = preload("res://scripts/ui/components/ui_durability.gd")
+const TouchDurability = preload("res://scripts/ui/touch/touch_durability.gd")
 const TouchPart = preload("res://scripts/ui/touch/touch_part.gd")
 
 const LOW := 0.30            # of the life
@@ -22,7 +22,7 @@ var enemy_line := ""
 var enemy_part := 0.0
 var xp_part := 0.0
 var level_text := ""
-var worn := UiDurability.new()
+var worn := TouchDurability.new()
 var aside := false:          # something else needs the enemy's place
 	set(v):
 		if v != aside:
@@ -65,7 +65,7 @@ func put(screen: Vector2, px_mm: float, map: Rect2, potions: float) -> void:
 	var side := roundf(WORN * px_mm)
 	worn.fit(side)
 	worn.add_theme_constant_override("separation", roundi(0.7 * px_mm))
-	worn.size = Vector2(UiDurability.PLACES * (side + px_mm), side)
+	worn.size = Vector2(TouchDurability.PLACES * (side + px_mm), side)
 	worn.position = Vector2(map.end.x - worn.size.x, map.end.y + 0.8 * px_mm).round()
 	_edge.queue_redraw()
 	_text.queue_redraw()

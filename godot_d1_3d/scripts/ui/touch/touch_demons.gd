@@ -12,6 +12,7 @@ var bridge: Object = null
 var words := ""              # empty: this hero has no pact
 var faint := false
 var own := 0.0               # of its whole life
+var badge := true            # it writes its words itself
 
 var _looked := -LOOK_MS
 
@@ -51,4 +52,5 @@ func _draw() -> void:
 		draw_arc(at, r, 0.0, TAU, 48, RING_BACK, 0.6 * mm, true)
 		draw_arc(at, r, -PI / 2.0, -PI / 2.0 + TAU * own, 48, RING, 0.45 * mm, true)
 	Glyphs.draw(self, "demon", at - Vector2(0, 0.12) * radius, radius * 0.56, 0.35 if faint else 1.0)
-	draw_badge(words, at + Vector2(0.42, 0.90) * radius, UiTheme.COUNT_TEXT if not faint else Color(UiTheme.COUNT_TEXT, 0.55))
+	if badge:
+		draw_badge(words, at + Vector2(0.42, 0.90) * radius, UiTheme.COUNT_TEXT if not faint else Color(UiTheme.COUNT_TEXT, 0.55))

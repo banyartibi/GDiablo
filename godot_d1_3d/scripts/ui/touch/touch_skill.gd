@@ -1,6 +1,6 @@
 extends "res://scripts/ui/touch/touch_part.gd"
 
-## One of the four skills round the main button, the same as keys 1-4. A tap: at the nearest enemy. Dragged off: aims, a
+## One of the five skills round the main button: on a PC keys 1-4 and the right mouse button. A tap: at the nearest enemy. Dragged off: aims, a
 ## mark on the floor shows where; back on the button cancels. Held still, or tapped while empty: choose another spell.
 
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
@@ -8,6 +8,8 @@ const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 const STILL_MM := 3.0        # less than this is not dragging, and the button's middle cancels
 const LONG_PRESS_MS := 450
 const FARTHEST := 11.0       # cells: about what the screen shows
+
+const RIGHT_BUTTON := 4      # the slot of the spell on the PC's right mouse button, the engine's RightButtonPlace
 
 signal choose(slot: int)
 
@@ -31,6 +33,14 @@ var _since := 0
 func setup(bridge: Object, p_slot: int) -> void:
 	_bridge = bridge
 	slot = p_slot
+
+
+## The spell on one of the five places, or {}. `ready` [id, type] is the right button's; a spell may stand there and on a key.
+static func on_place(p_slot: int, spells: Array, ready: Array) -> Dictionary:
+	for s: Dictionary in spells:
+		if ([int(s["id"]), int(s["type"])] == ready) if p_slot == RIGHT_BUTTON else str(s.get("hotkey", "")) == "F%d" % (p_slot + 1):
+			return s
+	return {}
 
 
 func set_spell(p_spell: Dictionary) -> void:

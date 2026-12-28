@@ -46,23 +46,20 @@ msgstr "Градски портал"
 msgid "Empty"
 msgstr "Празно"
 
-msgid "Empty: press %s to bind"
-msgstr "Празно: натиснете %s за подчиняване"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Бърз клавиш"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[ЛКМ] Прочетете свитъка\n[ДКМ] Прочетете свитъка"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[ЛКМ] Преместете\n[ДКМ] Прочетете свитъка"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[ЛКМ] Приложете маслото\n[ДКМ] Приложете маслото"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[ЛКМ] Преместете\n[ДКМ] Приложете маслото"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[ЛКМ] Начертайте руната\n[ДКМ] Начертайте руната"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[ЛКМ] Преместете\n[ДКМ] Начертайте руната"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[ЛКМ] Пийте / преместете\n[ДКМ] Пийте"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[ЛКМ] Преместете\n[ДКМ] Пийте"
 
 msgid "Pause"
 msgstr "Пауза"
@@ -955,8 +952,8 @@ msgstr "Докоснете заклинание,"
 msgid "He knows no spells yet"
 msgstr "Още няма заклинания"
 
-msgid "then one of the four places"
-msgstr "след това едно от четирите места"
+msgid "then one of the five places"
+msgstr "след това едно от петте места"
 
 msgid "%s - %d life"
 msgstr "%s - живот %d"
@@ -1699,3 +1696,18 @@ msgstr "Авантюрист"
 
 msgid "Required Vitality"
 msgstr "Необходима жизненост"
+
+msgid "Left mouse button"
+msgstr "Ляв бутон на мишката"
+
+msgid "Right mouse button"
+msgstr "Десен бутон на мишката"
+
+msgid "Attack"
+msgstr "Атака"
+
+msgid "Click: choose another"
+msgstr "Щракнете: изберете друго"
+
+msgid "Game menu"
+msgstr "Меню на играта"

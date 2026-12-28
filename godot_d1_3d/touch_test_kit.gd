@@ -46,6 +46,7 @@ class MockBridge extends RefCounted:
 		"dmg_min": 4, "dmg_max": 12, "to_hit": 70, "armor": 25, "res_magic": 0, "res_fire": 10, "res_lightning": 0,
 		"hp": 80, "max_hp": 90, "mana": 5, "max_mana": 10}
 	var spells := []
+	var ready := [-1, -1]          # the right mouse button's spell and its kind
 	var book := []
 	var quests := []
 	var modal := false
@@ -192,6 +193,12 @@ class MockBridge extends RefCounted:
 
 	func add_attribute_point(i: int) -> void:
 		_did(["point", i])
+
+	func get_player_spell() -> int:
+		return ready[0]
+
+	func get_player_spell_type() -> int:
+		return ready[1]
 
 	func get_available_spells() -> Array:
 		return spells.duplicate(true)

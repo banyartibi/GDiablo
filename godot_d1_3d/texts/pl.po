@@ -46,23 +46,20 @@ msgstr "Miejski portal"
 msgid "Empty"
 msgstr "Pusto"
 
-msgid "Empty: press %s to bind"
-msgstr "Pusto: naciśnij %s, aby przypisać"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Skrót klawiszowy"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[LPM] Przeczytaj zwój\n[PPM] Przeczytaj zwój"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[LPM] Przesuń\n[PPM] Przeczytaj zwój"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[LPM] Użyj oleju\n[PPM] Użyj oleju"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[LPM] Przesuń\n[PPM] Użyj oleju"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[LPM] Wyryj runę\n[PPM] Wyryj runę"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[LPM] Przesuń\n[PPM] Wyryj runę"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[LPM] Pij / przesuń\n[PPM] Pij"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[LPM] Przesuń\n[PPM] Pij"
 
 msgid "Pause"
 msgstr "Pauza"
@@ -955,8 +952,8 @@ msgstr "Dotknij zaklęcia,"
 msgid "He knows no spells yet"
 msgstr "Nie zna jeszcze żadnych zaklęć"
 
-msgid "then one of the four places"
-msgstr "potem jednego z czterech miejsc"
+msgid "then one of the five places"
+msgstr "potem jednego z pięciu miejsc"
 
 msgid "%s - %d life"
 msgstr "%s - %d życia"
@@ -1699,3 +1696,18 @@ msgstr "Poszukiwacz przygód"
 
 msgid "Required Vitality"
 msgstr "Wymagana żywotność"
+
+msgid "Left mouse button"
+msgstr "Lewy przycisk myszy"
+
+msgid "Right mouse button"
+msgstr "Prawy przycisk myszy"
+
+msgid "Attack"
+msgstr "Atak"
+
+msgid "Click: choose another"
+msgstr "Kliknij: wybierz inne"
+
+msgid "Game menu"
+msgstr "Menu gry"

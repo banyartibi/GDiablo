@@ -1,8 +1,10 @@
 extends "res://scripts/ui/touch/touch_part.gd"
 
-## Which spell one of the four skills is: a sheet over the fight with every spell the hero has, in cells a thumb hits. While
+## Which spell one of the skills round the main button is: a sheet over the fight with every spell the hero has, in cells a thumb hits. While
 ## it is open every finger is its own. A finger on a cell shows the name; lifting takes it; anywhere else closes.
 
+const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
+const Skill = preload("res://scripts/ui/touch/touch_skill.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
 
 const CELL := 9.0            # mm
@@ -18,6 +20,7 @@ var cells: Array[Rect2] = []
 
 var _bridge: Object = null
 var _spells: Array = []
+var _ready_spell := [-1, -1]       # the right button's
 var _under := -1
 var _screen := Vector2.ZERO
 
@@ -33,8 +36,9 @@ func fit(screen: Vector2, px_mm: float) -> void:
 	_arrange()
 
 
-func set_spells(spells: Array) -> void:
+func set_spells(spells: Array, ready: Array) -> void:
 	_spells = spells
+	_ready_spell = ready
 	_arrange()
 
 
@@ -89,6 +93,11 @@ func title() -> String:
 	return str(s["name"])
 
 
+## The numbers of the places where this spell is.
+func marks(spell: Dictionary) -> String:
+	return " ".join(range(Layout.SKILLS).filter(func(i): return Skill.on_place(i, [spell], _ready_spell) == spell).map(func(i): return str(i + 1)))
+
+
 func _arrange() -> void:
 	if _screen == Vector2.ZERO:
 		return
@@ -114,11 +123,11 @@ func _draw() -> void:
 	draw_text(title(), Vector2(sheet.get_center().x, sheet.position.y + (PAD + TITLE / 2.0 - 0.6) * mm), 2.8, UiTheme.TEXT)
 	for i in cells.size():
 		var s: Dictionary = _spells[i]
-		var here := str(s.get("hotkey", ""))
-		var box := UiTheme.slot_style(i == _under or here == "F%d" % (slot + 1))
+		var here := marks(s)
+		var box := UiTheme.slot_style(i == _under or str(slot + 1) in here)
 		draw_style_box(box, cells[i])
 		var tex: Texture2D = IconProvider.spell_icon(_bridge, int(s["id"]), int(s["type"]))
 		if tex != null:
 			draw_texture_rect(tex, cells[i].grow(-0.4 * mm), false)
-		if here in ["F1", "F2", "F3", "F4"]:
-			draw_text(here.substr(1), cells[i].position + Vector2(1.4, 1.5) * mm, 2.2, UiTheme.GOLD_ACTIVE)
+		if here != "":
+			draw_text(here, cells[i].position + Vector2(0.5 + 0.9 * here.length(), 1.5) * mm, 2.2, UiTheme.GOLD_ACTIVE)

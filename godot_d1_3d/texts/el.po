@@ -46,23 +46,20 @@ msgstr "Πύλη Πόλης"
 msgid "Empty"
 msgstr "Κενό"
 
-msgid "Empty: press %s to bind"
-msgstr "Κενό: πάτα %s για δέσμευση"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Συντόμευση"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[ΑΚ] Διάβασε πάπυρο\n[ΔΚ] Διάβασε πάπυρο"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[ΑΚ] Μετακίνηση\n[ΔΚ] Διάβασε πάπυρο"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[ΑΚ] Χρήση λαδιού\n[ΔΚ] Χρήση λαδιού"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[ΑΚ] Μετακίνηση\n[ΔΚ] Χρήση λαδιού"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[ΑΚ] Χάραξε ρούνο\n[ΔΚ] Χάραξε ρούνο"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[ΑΚ] Μετακίνηση\n[ΔΚ] Χάραξε ρούνο"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[ΑΚ] Πιες / Κινήσου\n[ΔΚ] Πιες"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[ΑΚ] Μετακίνηση\n[ΔΚ] Πιες"
 
 msgid "Pause"
 msgstr "Παύση"
@@ -955,8 +952,8 @@ msgstr "Πάτα ένα ξόρκι,"
 msgid "He knows no spells yet"
 msgstr "Δεν ξέρει ακόμα κανένα ξόρκι"
 
-msgid "then one of the four places"
-msgstr "μετά μία από τις τέσσερις θέσεις"
+msgid "then one of the five places"
+msgstr "μετά μία από τις πέντε θέσεις"
 
 msgid "%s - %d life"
 msgstr "%s - %d ζωή"
@@ -1699,3 +1696,18 @@ msgstr "Περιπετειώδης"
 
 msgid "Required Vitality"
 msgstr "Απαιτούμενη ζωτικότητα"
+
+msgid "Left mouse button"
+msgstr "Αριστερό κουμπί ποντικιού"
+
+msgid "Right mouse button"
+msgstr "Δεξί κουμπί ποντικιού"
+
+msgid "Attack"
+msgstr "Επίθεση"
+
+msgid "Click: choose another"
+msgstr "Κλικ: επίλεξε άλλο"
+
+msgid "Game menu"
+msgstr "Μενού παιχνιδιού"

@@ -85,10 +85,15 @@ func _play() -> void:
 			_check(await _bind_two(), "level %d: two are bound %s; he said \"%s\", life %d, %s; near: %s" % [level, pact()["bound"], message(), int(info()["hp"]), bridge.get_player_continuous_pos().get("action"),
 				monsters().filter(func(m): return away(m) < 6).map(func(m): return [m["id"], m["type"], m["hp"], at(m) - hero(), m["is_own"]])])
 		if level in [5, 21]:
+			for m in monsters().filter(func(m): return m["id"] in pact()["bound"]):
+				bridge.dev_debug_command(MONSTER_LIFE, m["id"] * 10000 + 500)     # binding heals nobody: with three points one blow of the level's own ends it
+			await _frames(0.2)
+			_check(pact()["bound"].size() == 2 and pact()["bound"].all(func(id): return hp(id) > 100), "level %d: both are well before he saves %s" % [level, pact()["bound"].map(func(id): return hp(id))])
 			_check(save(), "level %d: saved" % level)
 			bridge.dev_load_save_slot(slot)
 			await _frames(0.5)
-			_check(await _there(level) and pact()["bound"].size() == 2, "level %d: loaded, with both" % level)
+			var back := await _there(level)
+			_check(back and pact()["bound"].size() == 2, "level %d: loaded, with both: there %s, menu %d, level %d, pact %s, he said \"%s\"" % [level, back, int(bridge.get_menu_mode()), int(bridge.get_current_level()) if bridge.has_method("get_current_level") else -1, pact(), message()])
 	game.queue_free()
 	await process_frame
 	remove_folder(folder)

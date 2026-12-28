@@ -46,23 +46,20 @@ msgstr "Byportal"
 msgid "Empty"
 msgstr "Tom"
 
-msgid "Empty: press %s to bind"
-msgstr "Tom: tryck %s för att binda"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Snabbtangent"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[VMK] Läs rulle\n[HMK] Läs rulle"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[VMK] Flytta\n[HMK] Läs rulle"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[VMK] Använd olja\n[HMK] Använd olja"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[VMK] Flytta\n[HMK] Använd olja"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[VMK] Rista runa\n[HMK] Rista runa"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[VMK] Flytta\n[HMK] Rista runa"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[VMK] Drick / Flytta\n[HMK] Drick"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[VMK] Flytta\n[HMK] Drick"
 
 msgid "Pause"
 msgstr "Paus"
@@ -955,8 +952,8 @@ msgstr "Tryck på en trollformel,"
 msgid "He knows no spells yet"
 msgstr "Han kan inga trollformler än"
 
-msgid "then one of the four places"
-msgstr "sedan en av de fyra platserna"
+msgid "then one of the five places"
+msgstr "sedan en av de fem platserna"
 
 msgid "%s - %d life"
 msgstr "%s - %d liv"
@@ -1699,3 +1696,18 @@ msgstr "Äventyrare"
 
 msgid "Required Vitality"
 msgstr "Krävd kropp"
+
+msgid "Left mouse button"
+msgstr "Vänster musknapp"
+
+msgid "Right mouse button"
+msgstr "Höger musknapp"
+
+msgid "Attack"
+msgstr "Attack"
+
+msgid "Click: choose another"
+msgstr "Klicka: välj en annan"
+
+msgid "Game menu"
+msgstr "Spelmeny"

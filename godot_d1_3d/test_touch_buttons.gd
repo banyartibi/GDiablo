@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Plan item 88, stage 2, task 4: the main button, the four skills with aiming, choosing a skill. Engine-free: a mock bridge.
+# Plan item 88, stage 2, task 4: the main button, the five skills with aiming, choosing a skill. Engine-free: a mock bridge.
 
 const TouchHud = preload("res://scripts/ui/touch/touch_hud.gd")
 const TouchMain = preload("res://scripts/ui/touch/touch_main.gd")
@@ -27,6 +27,7 @@ class MockBridge extends RefCounted:
 	var asked := 0
 	var mana := 50
 	var seq := 0
+	var ready := [-1, -1]     # the right mouse button's spell and its kind
 	var spells := [
 		{"id": 1, "type": 1, "name": "Firebolt", "mana_cost": 6, "hotkey": "F1"},
 		{"id": 14, "type": 1, "name": "Teleport", "mana_cost": 35, "hotkey": "F2"},
@@ -91,6 +92,12 @@ class MockBridge extends RefCounted:
 
 	func touch_main(pressed: bool) -> void:
 		calls.append(["main", pressed])
+
+	func get_player_spell() -> int:
+		return ready[0]
+
+	func get_player_spell_type() -> int:
+		return ready[1]
 
 	func cast_at_nearest(slot: int) -> void:
 		calls.append(["nearest", slot])
@@ -191,6 +198,8 @@ func _initialize() -> void:
 	test_skill_tap()
 	test_skill_drag()
 	test_skill_drag_back()
+	test_fifth_skill()
+	test_main_quarter()
 	test_aim_reach()
 	test_long_press()
 	test_choice()
@@ -296,6 +305,50 @@ func test_skill_drag() -> void:
 	_check(bridge.take() == [["cell", 1, second]] and not touch.aim_mark.visible, "let go: at that cell, and the mark is gone")
 
 
+# Owner, 2026-12-28: the attack fills the corner within the skills, a quarter of a circle.
+func test_main_quarter() -> void:
+	var main = touch.main
+	for way: Vector2 in [Vector2(-0.95, -0.1), Vector2(-0.68, -0.68), Vector2(-0.1, -0.95), Vector2(-0.05, -0.05), Vector2(0.05, 0.05)]:
+		_finger(1, main.at + way * main.radius, true)
+		_finger(1, main.at + way * main.radius, false)
+		_check(bridge.take() == [["main", true], ["main", false]], "a finger at %s of it strikes" % way)
+	for skill: TouchSkill in touch.skills.slice(0, 2):
+		var inner := skill.at.move_toward(main.at, skill.radius * 0.95)
+		_check(skill.hit(inner) and not main.hit(inner), "skill %d keeps its whole circle" % (skill.slot + 1))
+	var box := Rect2(main.at - Vector2.ONE * main.radius, Vector2.ONE * main.radius)
+	_check(main.shape.size() > 20 and Array(main.shape).all(func(p): return box.grow(0.5).has_point(p) and p.distance_to(main.at) <= main.radius + 0.5), "it is drawn as that quarter")
+	var middle: Vector2 = main.middle()
+	_check(Geometry2D.is_point_in_polygon(middle, main.shape) and absf((main.at - middle).x - (main.at - middle).y) < 0.5, "its picture in the middle")
+
+
+# Owner, 2026-12-28: five skills beside the attack. The fifth is the spell of the PC's right mouse button, which may stand on another place too.
+func test_fifth_skill() -> void:
+	_check(touch.skills.size() == 5, "five skills")
+	var fifth: TouchSkill = touch.skills[4]
+	_finger(1, fifth.at, true)
+	_finger(1, fifth.at, false)
+	_check(bridge.take().is_empty() and touch.choice.visible and touch.choice.slot == 4 and touch.choice.title() == "Choose skill 5", "nothing is ready: a tap asks for a skill")
+	_finger(1, touch.choice.cells[3].get_center(), true)
+	_finger(1, touch.choice.cells[3].get_center(), false)
+	_check(bridge.take() == [["bind", 6, 1, 4]], "chosen: on the fifth place")
+	bridge.ready = [6, 1]
+	_model()
+	_check(fifth.spell.get("name", "") == "Fire Wall", "the button has the right button's spell")
+	_finger(1, fifth.at, true)
+	_finger(1, fifth.at, false)
+	_check(bridge.take() == [["nearest", 4]], "a tap casts it")
+	_check(touch.choice.marks(bridge.spells[3]) == "5" and touch.choice.marks(bridge.spells[0]) == "1", "the choice marks where each spell is")
+	bridge.ready = [1, 1]
+	_model()
+	_check(fifth.spell.get("name", "") == "Firebolt" and touch.skills[0].spell.get("name", "") == "Firebolt", "one spell on key 1 and on the right button: on both here")
+	_check(touch.choice.marks(bridge.spells[0]) == "1 5", "and marked with both")
+	bridge.ready = [1, 3]
+	_model()
+	_check(fifth.spell.is_empty(), "a staff's charges are not the learned spell")
+	bridge.ready = [-1, -1]
+	_model()
+
+
 func test_skill_drag_back() -> void:
 	var skill: TouchSkill = touch.skills[1]
 	_finger(1, skill.at, true)
@@ -370,7 +423,7 @@ func test_choice() -> void:
 		many.append({"id": 1 + i, "type": 1, "name": "S%d" % i, "mana_cost": 1, "hotkey": ""})
 	for shape in [Vector2(2772, 1280), Vector2(1280, 720), Vector2(2560, 1600)]:
 		choice.fit(shape, shape.length() / 5.0 / 25.4)
-		choice.set_spells(many)
+		choice.set_spells(many, [-1, -1])
 		_check(Rect2(Vector2.ZERO, shape).encloses(choice.sheet), "44 spells fit a 5 inch screen of %s" % shape)
 	choice.fit(SCREEN, PX_MM)
 

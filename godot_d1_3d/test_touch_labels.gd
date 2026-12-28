@@ -21,7 +21,7 @@ const SCREENS := {
 	"owner's phone": [Vector2(2772, 1280), 17.6], "small": [Vector2(1280, 720), 11.6], "20:9": [Vector2(2400, 1080), 16.0],
 	"tablet, 4:3": [Vector2(2048, 1536), 10.4],
 }
-const CIRCLES := ["main", "skill0", "skill1", "skill2", "skill3", "life", "rejuv", "mana", "portal", "names", "menu", "bag", "hero", "demons"]
+const CIRCLES := ["main", "skill0", "skill1", "skill2", "skill3", "skill4", "life", "rejuv", "mana", "portal", "names", "menu", "bag", "hero", "demons"]
 const NAMES_MM := [Vector2(9, 3.4), Vector2(17, 3.4), Vector2(38, 3.4)]      # "Cap", "Broad Axe", a magic item's long name
 
 var _fails := 0
@@ -103,7 +103,8 @@ func _test_everywhere(name: String, screen: Vector2, px_mm: float) -> void:
 	_ok(under.is_empty(), "%s: no name under a control (%d, e.g. %s)" % [name, under.size(), under.slice(0, 2)])
 	_ok(out.is_empty(), "%s: whole on the glass, beside the camera (%d, e.g. %s)" % [name, out.size(), out.slice(0, 2)])
 	_ok(moved_for_nothing.is_empty(), "%s: a name in nobody's way stays (%d, e.g. %s)" % [name, moved_for_nothing.size(), moved_for_nothing.slice(0, 2)])
-	_ok(far < 36.0, "%s: farthest way %.1f mm %s" % [name, far, far_at])
+	# the longest name, of a thing in the corner under the main button: past all five skills
+	_ok(far < 42.0, "%s: farthest way %.1f mm %s" % [name, far, far_at])
 
 
 # Over a potion's rim: up is nearest. At the stick's right rim: to the right.

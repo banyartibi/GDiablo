@@ -17,6 +17,7 @@ var _free: float = 1.0                    # of what is not locked
 var top_color: Color = UiTheme.LIFE_TOP   # mirrors of the shader params (headless runs keep no shader params)
 var liquid: ColorRect
 var value_label: Label
+var reach := 0.0                          # in the stone: the radius of all that takes a click, with the ring round the glass
 
 func _init() -> void:
 	custom_minimum_size = Vector2(64, 64)   # HUD_SCALE 0.7 (2026-12-09): 80 px orbs at 720p must not be clamped up
@@ -44,6 +45,17 @@ func _init() -> void:
 	value_label.add_theme_font_size_override("font_size", 14)
 	value_label.add_theme_color_override("font_color", UiTheme.TEXT)
 	add_child(value_label)
+
+## In the stone bar (plan item 145): the glass alone, the ring round it is in the bar's picture.
+func into_stone() -> void:
+	custom_minimum_size = Vector2.ZERO
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	(liquid.material as ShaderMaterial).set_shader_parameter("glass", 1.0)
+
+
+func _has_point(p: Vector2) -> bool:
+	return p.distance_to(size / 2.0) <= reach if reach > 0.0 else Rect2(Vector2.ZERO, size).has_point(p)
+
 
 func _ready() -> void:
 	_apply_colors()

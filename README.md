@@ -23,7 +23,7 @@ class to play, the **Warlock**.
   * **Definitive Edition:** new art made for this project. Town, all dungeons (Hellfire's Hive and Crypt too), heroes, monsters, items and
     spells are 3D models and effects, with light and shadows from torches, fires and spells.
   * **Legacy:** the original pixels of 1996 from your own game file, smoothed and lit by Godot.
-* **A modern HUD:** life and mana, potion belt, quick-cast bar, Speedbook, stash, automap, message log, new menus. In both looks.
+* **A HUD of stone, demon and angel:** life and mana in their orbs, six skills with the attack and the right mouse button among them, potions, town portal, and a button for every window; the potion belt lies in the bag. With Speedbook, stash, automap, message log and new menus. In both looks.
 * **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
 * **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
@@ -71,9 +71,9 @@ This is a fan project in the making. The Windows package has so far been tested 
 | Key | What it does |
 |---|---|
 | `G` | Legacy / Definitive Edition look |
-| `F1`–`F8` | potion belt |
-| `1`–`4`, `F9`–`F12` | quick-cast; with the Speedbook open, `1`–`4` binds the spell under the mouse |
-| `S` | Speedbook |
+| `F1`–`F8` | potion belt (its eight places are in the bag; the keys work with the bag closed too) |
+| `1`–`4`, `F9`–`F12` | quick-cast; an empty `1`–`4` opens the Speedbook, a click there puts the spell in its place; with the Speedbook open, `1`–`4` binds the spell under the mouse |
+| `S` | Speedbook, for the right mouse button |
 | left / right button | walk, strike, pick up (the thing or its name) / cast |
 | `Shift` + left / right button | strike / cast from where the hero stands |
 | `C` `I` `B` `J`/`L` `Tab` `M` | character, inventory, spellbook, quests, automap, message log |
@@ -98,7 +98,7 @@ the keyboard.
 |---|---|
 | Joystick, bottom left | walk; the ring round it is life (left) and mana (right) |
 | Big button, bottom right | what its picture shows: attack, talk, open, pick up, take the stairs (where they lead stands at the top); hold it to go on attacking |
-| Four skills round it | tap: cast at the nearest enemy; drag: aim; hold: choose another spell |
+| Five skills round it | tap: cast at the nearest enemy; drag: aim; hold: choose another spell. The fifth, on top, is the spell of the PC's right mouse button |
 | Potions, portal | drink; Town Portal |
 | The tag beside the portal | the names of the things on the floor on and off |
 | Top left | menu, bag, character |

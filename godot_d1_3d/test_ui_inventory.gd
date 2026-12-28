@@ -6,6 +6,7 @@ extends SceneTree
 const HudModel = preload("res://scripts/ui/hud_model.gd")
 const InventoryPanel = preload("res://scripts/ui/panels/inventory_panel.gd")
 const UiItemTooltip = preload("res://scripts/ui/components/ui_item_tooltip.gd")
+const KeyMap = preload("res://scripts/platform/key_map.gd")
 const UiSidePanel = preload("res://scripts/ui/components/ui_side_panel.gd")
 
 var failures := 0
@@ -50,6 +51,40 @@ class MockHud extends Node:
 	var used: Array = []
 	func use_inventory_item(slot_type: int, idx: int, item: Dictionary) -> void:
 		used.append([slot_type, idx, item.get("name", "")])
+
+## The belt lies in the bag (plan item 145): its eight places with their keys, and nothing worn covers another thing.
+func _belt(inv) -> void:
+	var worn: Array = inv.equip_slots.map(func(s): return s.get_rect())
+	var belt: Array = inv.belt_slots.map(func(s): return s.get_rect())
+	check("eight places %s" % [belt], belt.size() == 8)
+	var all: Array = worn + belt + [Rect2(inv.grid.position, inv.grid.size), inv.gold_plate.get_rect()]
+	var hit := []
+	for a in all.size():
+		if not Rect2(Vector2.ZERO, inv.board.custom_minimum_size).encloses(all[a]):
+			hit.append(all[a])
+		for b in range(a + 1, all.size()):
+			if all[a].grow(3.0).intersects(all[b].grow(3.0)):
+				hit.append([a, b, all[a], all[b]])
+	check("no two places meet, and all are in the bag %s" % [hit], hit.is_empty())
+	inv.apply_belt([{"name": "Potion of Healing", "type": 1, "count": 2, "can_use": true}, {}, {"name": "Scroll of Identify", "type": 8, "count": 1, "can_use": true}])
+	check("a potion with its number", inv.belt_slots[0].icon != null and inv.belt_slots[0].count_label.text == "2" and inv.belt_slots[0].count_label.visible)
+	check("an empty place", inv.belt_slots[1].icon == null and inv.belt_slots[7].icon == null)
+	check("what a click does: %s" % inv.belt_slots[2].tooltip_text, "Read Scroll" in inv.belt_slots[2].tooltip_text and "Move" in inv.belt_slots[2].tooltip_text and "[F3]" in inv.belt_slots[2].tooltip_text)
+	check("each has its key under it", inv.belt_keys.map(func(l): return l.text) == ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"])
+	var clicks := []
+	inv.belt_slot_pressed.connect(func(i, button, shift): clicks.append([i, button, shift]))
+	inv.belt_slots[2].pressed.emit(MOUSE_BUTTON_RIGHT)
+	inv.belt_slots[7].pressed.emit(MOUSE_BUTTON_LEFT)
+	check("a click is told with its place %s" % [clicks], clicks == [[2, MOUSE_BUTTON_RIGHT, false], [7, MOUSE_BUTTON_LEFT, false]])
+	KeyMap.path = "user://test_ui_inventory_keys.cfg"
+	KeyMap.set_key("belt_1", KEY_BACKSPACE)
+	inv.place_items(1.0)
+	check("another key: %s" % inv.belt_keys[0].text, inv.belt_keys[0].text == "Bsp" and "[%s]" % KeyMap.short("belt_1") in inv.belt_slots[0].tooltip_text)
+	KeyMap.reset()
+	DirAccess.remove_absolute(KeyMap.path)
+	KeyMap.path = KeyMap.PATH
+	inv.place_items(1.0)
+
 
 func _count_children(n: Node) -> int:
 	var c := 0
@@ -157,6 +192,8 @@ func _initialize() -> void:
 	model.poll()
 	check("a one-handed one leaves the other place empty", not inv.equip_slots[5].icon_rect.visible and inv.equip_slots[4].icon_rect.visible)
 	mb.equipment = worn
+
+	_belt(inv)
 
 	# tooltip
 	var tip = UiItemTooltip.new()

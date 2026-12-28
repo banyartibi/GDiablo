@@ -29,6 +29,7 @@ const MessageLog = preload("res://scripts/ui/message_log.gd")
 
 const PAD_CHOSE_PX := 160.0       # of the world: what the engine names this far from the mouse was not chosen by it
 const NAME_OVER_PX := 30.0        # of the world: a name stands this much over its cell
+const KEY_OF_MENU := 27           # Escape; the engine's key codes are SDL's
 
 var diablo_bridge = null
 var model: Node = null
@@ -75,15 +76,15 @@ func _init() -> void:
 	model.vitals_changed.connect(bar.apply_vitals)
 	model.held_changed.connect(bar.life_orb.set_held)
 	model.xp_changed.connect(bar.apply_xp)
-	model.belt_changed.connect(_on_belt_changed)
+	model.belt_changed.connect(func(items: Array): _belt_items = items)
+	model.hands_changed.connect(bar.apply_hands)
 	model.quick_changed.connect(bar.apply_quick)
 	model.skills_changed.connect(bar.apply_skills)
 	model.skills_changed.connect(_on_skills_changed)
 	model.target_changed.connect(bar.apply_target)
 	model.durability_changed.connect(bar.apply_durability)
 	model.pact_changed.connect(bar.apply_pact)
-	bar.left_slot_pressed.connect(_on_left_slot_pressed)
-	bar.belt_slot_pressed.connect(_on_belt_slot_pressed)
+	bar.place_pressed.connect(_on_place_pressed)
 	bar.level_up_pressed.connect(open_character)
 	bar.demons_pressed.connect(func(): panels.toggle_left(PanelManager.LEFT_CHARACTER))
 	UiTheme.no_focus(bar)
@@ -141,6 +142,7 @@ func _init() -> void:
 	model.hover_changed.connect(_on_hover_changed)
 	speedbook = SpeedbookPopup.new()
 	speedbook.name = "Speedbook"
+	speedbook.visibility_changed.connect(func(): if not speedbook.visible: bar.choosing_for(bar.NOBODY))
 	add_child(speedbook)
 	UiTheme.no_focus(spellbook_panel)
 	UiTheme.no_focus(speedbook)
@@ -152,11 +154,16 @@ func _init() -> void:
 	tooltip = UiItemTooltip.new()
 	add_child(tooltip)
 	inventory_panel.item_hovered.connect(tooltip.show_item)
+	inventory_panel.belt_slot_pressed.connect(_on_belt_slot_pressed)
+	panels.changed.connect(_light_buttons)
 	inventory_panel.item_unhovered.connect(tooltip.hide_item)
 	cursor = UiCursor.new()
 	add_child(cursor)
 	UiTheme.no_focus(inventory_panel)
 	UiTheme.no_focus(character_panel)
+	for p: Control in [character_panel, stash_panel, inventory_panel]:
+		p.minimum_size_changed.connect(_settle_soon.bind(p))
+		p.visibility_changed.connect(_settle_soon.bind(p))
 
 func _ready() -> void:
 	var vp := get_viewport()
@@ -176,7 +183,7 @@ func _on_size_changed() -> void:
 func free_rect() -> Rect2:
 	var top: float = touch_rect.position.y if touch else bar.enemy_bar.get_rect().end.y
 	var left := touch_rect.position.x
-	var right: float = touch_rect.end.x if touch else bar.xp_line.size.x
+	var right: float = touch_rect.end.x if touch else bar.screen.x
 	var bottom: float = touch_rect.end.y if touch else bar.hud_top()
 	for p in [character_panel, spellbook_panel, quest_panel, stash_panel]:
 		if p.visible:
@@ -190,9 +197,6 @@ func free_rect() -> Rect2:
 # Side panels: left and right edges, from the top down to just above the slot blocks.
 func _layout_panels(s: Vector2) -> void:
 	var m := 16.0
-	var top := 112.0   # below the FPS / OSD line (y ~ 90) in the top-left corner
-	var bottom: float = bar.left_block_rect().position.y - 44.0
-	var h: float = maxf(320.0, bottom - top)
 	var k := 1.0 if touch else UiScale.of(s)
 	for p: Control in [character_panel, stash_panel, spellbook_panel, quest_panel, inventory_panel, message_log, speedbook, tooltip]:
 		if p:
@@ -200,27 +204,61 @@ func _layout_panels(s: Vector2) -> void:
 	inventory_panel.place_items(k)
 	stash_panel.place_items(k)
 	# Panels size to their content (height 0 = minimum); the quest log and the spellbook scroll, the book has all the space above the bar.
-	for p in [character_panel, stash_panel]:
+	for p: Control in [character_panel, stash_panel, inventory_panel]:
 		if p:
-			p.position = Vector2(m, top)
-			p.size = Vector2(p.custom_minimum_size.x, 0)
-	for p in [spellbook_panel, quest_panel]:
+			_settle(p)
+	for p: Control in [spellbook_panel, quest_panel]:
 		if p:
-			p.position = Vector2(m, top)
-			p.size = Vector2(p.custom_minimum_size.x, maxf(320.0, bar.hud_top() - 8.0 - top) if p == spellbook_panel else minf(h, 620.0 * k))
-	if inventory_panel:
-		var w: float = inventory_panel.custom_minimum_size.x
-		inventory_panel.position = Vector2(s.x - m - w, top)
-		inventory_panel.size = Vector2(w, 0)
+			var w: float = p.custom_minimum_size.x
+			var room: float = maxf(bar.top_over(m, m + w) - 8.0 - WINDOWS_TOP, 320.0)
+			p.position = Vector2(m, WINDOWS_TOP)
+			p.size = Vector2(w, room if p == spellbook_panel else minf(room, 620.0 * k))
 	place_message_log()
+
+const WINDOWS_TOP := 112.0          # below the FPS / OSD line (y ~ 90) in the top-left corner
+var _to_settle := {}                # windows whose content asked for another size in this frame
+
+func _settle_soon(p: Control) -> void:
+	if _to_settle.is_empty():
+		_settle_all.call_deferred()
+	_to_settle[p] = true
+
+func _settle_all() -> void:
+	var all := _to_settle.keys()
+	_to_settle.clear()
+	for p: Control in all:
+		if p.visible:
+			_settle(p)
+
+# A window as high as what is in it: it ends over the bar. Where it would not, it begins higher, and at last it gets smaller.
+func _settle(p: Control) -> void:
+	if touch or bar.screen == Vector2.ZERO:
+		return
+	var full := UiScale.of(bar.screen)
+	for turn in 2:                    # smaller letters may change the lines
+		var now := UiScale.now(p)
+		var w: float = p.custom_minimum_size.x
+		var left: float = bar.screen.x - 16.0 - w if p == inventory_panel else 16.0
+		var limit: float = bar.top_over(left, left + w) - 8.0
+		var high := p.get_combined_minimum_size().y
+		var k := clampf((limit - 12.0) / maxf(high / now, 1.0), full * 0.7, full)
+		if turn == 0 and absf(k - now) > 0.015 * full:
+			UiScale.fit(p, k)
+			if p.has_method("place_items"):
+				p.place_items(k)
+			continue
+		p.position = Vector2(left, clampf(limit - high, 8.0, WINDOWS_TOP)).round()
+		p.size = Vector2(w, 0)
+		return
 
 # The message log: right edge, left of an open inventory, as high as the quest log.
 func place_message_log() -> void:
 	var width: float = message_log.custom_minimum_size.x
-	var right: float = inventory_panel.position.x if inventory_panel.visible else bar.xp_line.size.x
-	var top := 112.0
-	var height: float = clampf(bar.left_block_rect().position.y - 44.0 - top, 320.0, 620.0 * width / MessageLog.WIDTH)
-	message_log.position = Vector2(maxf(right - 16.0 - width, 16.0), top)
+	var right: float = inventory_panel.position.x if inventory_panel.visible else bar.screen.x
+	var left: float = maxf(right - 16.0 - width, 16.0)
+	var room: float = bar.top_over(left, left + width) - 8.0 - WINDOWS_TOP
+	var height: float = clampf(room, 320.0, 620.0 * width / MessageLog.WIDTH)
+	message_log.position = Vector2(left, WINDOWS_TOP)
 	message_log.size = Vector2(width, height)
 
 func _make_pause_label() -> Label:
@@ -297,6 +335,7 @@ func _in_game() -> bool:
 
 func _process(delta: float) -> void:
 	bar.follow_keys()
+	inventory_panel.follow_keys()
 	var live := visible and _in_game()
 	if bar_wanted() != live:
 		_live = live
@@ -386,13 +425,18 @@ func _place_hover() -> void:
 		_hover_shown = _hover_info
 		tooltip.show_item(_hover_info, at)
 
+## Where a line of the upper left corner stands so that no window covers it: on a low screen they reach up there.
+func beside_windows(line: Rect2) -> Vector2:
+	for c in [character_panel, spellbook_panel, quest_panel, stash_panel]:
+		if c.visible and c.get_rect().intersects(line):
+			return Vector2(c.get_rect().end.x + 12.0, line.position.y)
+	return line.position
+
 func _over_hud(p: Vector2) -> bool:
 	for c in [inventory_panel, character_panel, spellbook_panel, quest_panel, stash_panel, speedbook, message_log]:
 		if c.visible and c.get_global_rect().has_point(p):
 			return true
-	if bar.demons.visible and bar.demons.get_global_rect().has_point(p):
-		return true
-	return bar.left_block_rect().has_point(p) or bar.right_block_rect().has_point(p)
+	return bar.covers(p)
 
 # Optimistic potion delta from a native item-use prediction (_shadow_use); other nodes find the HUD by the d1de_hud group.
 func apply_optimistic_item_delta(hp_delta: int, mana_delta: int, seq_at_push: int) -> void:
@@ -401,6 +445,13 @@ func apply_optimistic_item_delta(hp_delta: int, mana_delta: int, seq_at_push: in
 	model.note_optimistic(hp_delta, mana_delta, seq_at_push)
 
 # --- panels still owned by the old HUD (replaced in Tasks 8-11) ----------------------------------------------
+
+# The bar's buttons of the open windows are lit.
+func _light_buttons(left: int, right: int) -> void:
+	var open := [{PanelManager.LEFT_CHARACTER: &"character", PanelManager.LEFT_SPELLBOOK: &"spellbook", PanelManager.LEFT_QUESTS: &"quests"}.get(left, &"")]
+	if right == PanelManager.RIGHT_INVENTORY:
+		open.append(&"inventory")
+	bar.show_open(open)
 
 func open_character() -> void:
 	panels.set_left(PanelManager.LEFT_CHARACTER)
@@ -415,8 +466,17 @@ func _toggle_speedbook() -> void:
 	if speedbook.visible:
 		speedbook.close()
 	else:
-		speedbook.set_spells(_spells, _active_spell.x, _active_spell.y)
-		speedbook.open_at(bar.left_block_rect().position)
+		_choose_for(speedbook.READY)
+
+## The Speedbook for one place of the bar: speedbook.READY (the right mouse button) or 0 to 3. The same place again closes it.
+## A place without a spell asks for one this way, by its key and by a click (owner, 2026-12-28).
+func _choose_for(which: int) -> void:
+	if speedbook.visible and speedbook.place == which:
+		speedbook.close()
+		return
+	speedbook.set_spells(_spells, _active_spell.x, _active_spell.y)
+	speedbook.open_for(which, bar.speedbook_place())
+	bar.choosing_for(which)
 
 func _on_skills_changed(active_spell: int, active_type: int, spells: Array) -> void:
 	_spells = spells
@@ -434,10 +494,10 @@ func _input(event: InputEvent) -> void:
 		if vpm:
 			vpm.set_input_as_handled()
 		return
-	# a click outside the speedbook and the left slot block closes the speedbook (as the old ribbon did)
+	# a click outside the speedbook and the bar closes the speedbook (as the old ribbon did)
 	if event is InputEventMouseButton and event.pressed and speedbook.visible:
 		var p: Vector2 = event.position
-		if not speedbook.get_global_rect().has_point(p) and not bar.left_block_rect().has_point(p):
+		if not speedbook.get_global_rect().has_point(p) and not bar.covers(p):
 			speedbook.close()
 	if event is InputEventKey and _handle_key(event):
 		var vp := get_viewport()
@@ -497,7 +557,11 @@ func _do(action: String, keycode: int) -> bool:
 				message_log.toggle()
 		_ when action.begins_with("quick_") and action.get_slice("_", 1).is_valid_int():
 			var slot := int(action.get_slice("_", 1)) - 1
-			if not (slot < 4 and _speedbook_bind(slot)) and _bm("quick_cast_hotkey"):
+			if slot < 4 and _speedbook_bind(slot):
+				pass
+			elif slot < 4 and bar.visible and bar.quick_spell_data[slot].is_empty() and not _modal_active():
+				_choose_for(slot)
+			elif _bm("quick_cast_hotkey"):
 				diablo_bridge.quick_cast_hotkey(slot)
 		_ when action.begins_with("belt_"):
 			_use_hud_belt_slot(int(action.get_slice("_", 1)) - 1)
@@ -568,6 +632,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			var vp := get_viewport()
 			if vp:
 				vp.set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if bar.visible and bar.right_is_empty() and not _modal_active() and not (_bm("has_held_item") and diablo_bridge.has_held_item()):
+			if not speedbook.visible:
+				_choose_for(speedbook.READY)
+			var vp := get_viewport()
+			if vp:
+				vp.set_input_as_handled()
 
 # 1-4 while hovering a spell in the speedbook binds it to that quick slot (and selects it), as before.
 func _speedbook_bind(slot_idx: int) -> bool:
@@ -593,30 +664,29 @@ func _cancel_targeting() -> bool:
 			return true
 	return false
 
-# Left block: 0-3 quick-cast slots, 4-6 smart potions, 7 smart town portal.
-func _on_left_slot_pressed(idx: int, button: int) -> void:
-	if diablo_bridge == null:
+# A place of the bar: what its key does. A right click on a skill readies it, on the others it does nothing.
+func _on_place_pressed(name_: StringName, button: int) -> void:
+	if diablo_bridge == null or name_ == &"attack" or button not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 		return
 	if _cancel_targeting():
 		return
-	if idx >= 4:
-		if button != MOUSE_BUTTON_LEFT:
-			return
-		if idx == 7:
-			if _bm("use_smart_town_portal"):
-				diablo_bridge.use_smart_town_portal()
-		elif _bm("use_smart_potion"):
-			diablo_bridge.use_smart_potion(idx - 4)
-		return
-	var data: Dictionary = bar.quick_spell_data[idx] if idx < bar.quick_spell_data.size() else {}
-	if data.is_empty():
-		_toggle_speedbook()
-	elif button == MOUSE_BUTTON_LEFT:
-		if _bm("quick_cast_hotkey"):
-			diablo_bridge.quick_cast_hotkey(idx)
-	elif button == MOUSE_BUTTON_RIGHT:
-		if _bm("select_spell"):
+	if name_ == &"right":
+		_choose_for(speedbook.READY)
+	elif name_ in bar.QUICK:
+		var data: Dictionary = bar.quick_spell_data[bar.QUICK.find(name_)]
+		if data.is_empty():
+			_choose_for(bar.QUICK.find(name_))
+		elif button == MOUSE_BUTTON_LEFT:
+			_do(name_, KEY_NONE)
+		elif _bm("select_spell"):
 			diablo_bridge.select_spell(int(data.get("id", 0)), int(data.get("type", 0)))
+	elif button != MOUSE_BUTTON_LEFT:
+		return
+	elif name_ == &"menu":
+		send_key(KEY_OF_MENU)
+	else:
+		_do(name_, KEY_NONE)
+		_let_go(KEY_NONE)         # a click is a key pressed and let go
 
 # Belt: LMB drinks, or moves the item while the inventory is open / an item is held / Shift; RMB drinks.
 func _on_belt_slot_pressed(idx: int, button: int, shift: bool) -> void:
@@ -635,10 +705,6 @@ func _on_belt_slot_pressed(idx: int, button: int, shift: bool) -> void:
 			_use_hud_belt_slot(idx)
 	elif button == MOUSE_BUTTON_RIGHT:
 		_use_hud_belt_slot(idx)
-
-func _on_belt_changed(items: Array) -> void:
-	_belt_items = items
-	bar.apply_belt(items)
 
 # --- belt use with the native handover / shadow authority path (moved from d1de_hud.gd, Rule #8) -------------
 

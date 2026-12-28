@@ -82,6 +82,12 @@ func _list() -> void:
 	check("and all are back after a reset", KeyMap.text("character") == "C" and KeyMap.text("inventory") == "I")
 
 
+	for pair in [[KEY_KP_7, "N7"], [KEY_PAGEDOWN, "PDn"], [KEY_F12, "F12"], [KEY_Q, "Q"]]:
+		KeyMap.set_key("potion_life", pair[0])
+		check("on a small plate: %s" % KeyMap.on_plate("potion_life"), KeyMap.on_plate("potion_life") == pair[1])
+	KeyMap.reset()
+
+
 func _hud() -> void:
 	var hud = HudRootScene.instantiate()
 	root.add_child(hud)
@@ -99,7 +105,7 @@ func _hud() -> void:
 	hud._handle_key(_event(KEY_I))
 	check("a key without a job does nothing", b.take().is_empty())
 	hud._process(0.0)
-	check("the slot shows the new key", hud.bar.left_slots[4].key_label.text == "X" and "[X]" in _tip(hud, 4))
+	check("the slot shows the new key", hud.bar.places[&"potion_life"].key_label.text == "X" and "[X]" in _tip(hud, &"potion_life"))
 	hud._handle_key(_event(KEY_TAB))
 	hud._handle_key(_event(KEY_TAB, false))
 	check("the map is asked of the engine by name", b.take() == [["Toggle Automap", true], ["Toggle Automap", false]])
@@ -123,9 +129,9 @@ func _hud() -> void:
 	await process_frame
 
 
-func _tip(hud, slot: int) -> String:
+func _tip(hud, slot: StringName) -> String:
 	hud.bar.apply_quick({}, {})
-	return hud.bar.left_slots[slot].tooltip_text
+	return hud.bar.places[slot].tooltip_text
 
 
 func _page() -> void:

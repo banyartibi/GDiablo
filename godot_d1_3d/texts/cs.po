@@ -46,23 +46,20 @@ msgstr "Městský portál"
 msgid "Empty"
 msgstr "Prázdné"
 
-msgid "Empty: press %s to bind"
-msgstr "Prázdné: stiskni %s pro spoutání"
-
 msgid "[%s] Hotkey"
 msgstr "[%s] Zkratka"
 
-msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
-msgstr "[LTM] Přečti svitek\n[PTM] Přečti svitek"
+msgid "[LMB] Move\n[RMB] Read Scroll"
+msgstr "[LTM] Přesunout\n[PTM] Přečti svitek"
 
-msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
-msgstr "[LTM] Použij olej\n[PTM] Použij olej"
+msgid "[LMB] Move\n[RMB] Apply Oil"
+msgstr "[LTM] Přesunout\n[PTM] Použij olej"
 
-msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
-msgstr "[LTM] Vyryj runu\n[PTM] Vyryj runu"
+msgid "[LMB] Move\n[RMB] Inscribe Rune"
+msgstr "[LTM] Přesunout\n[PTM] Vyryj runu"
 
-msgid "[LMB] Drink / Move\n[RMB] Drink"
-msgstr "[LTM] Pij / Pohyb\n[PTM] Pij"
+msgid "[LMB] Move\n[RMB] Drink"
+msgstr "[LTM] Přesunout\n[PTM] Pij"
 
 msgid "Pause"
 msgstr "Pauza"
@@ -955,8 +952,8 @@ msgstr "Klepni na kouzlo,"
 msgid "He knows no spells yet"
 msgstr "Zatím nezná žádná kouzla"
 
-msgid "then one of the four places"
-msgstr "pak na jedno ze čtyř míst"
+msgid "then one of the five places"
+msgstr "pak na jedno z pěti míst"
 
 msgid "%s - %d life"
 msgstr "%s - život %d"
@@ -1699,3 +1696,18 @@ msgstr "Dobrodruh"
 
 msgid "Required Vitality"
 msgstr "Vyžadovaná vitalita"
+
+msgid "Left mouse button"
+msgstr "Levé tlačítko myši"
+
+msgid "Right mouse button"
+msgstr "Pravé tlačítko myši"
+
+msgid "Attack"
+msgstr "Útok"
+
+msgid "Click: choose another"
+msgstr "Kliknutí: vybrat jiné"
+
+msgid "Game menu"
+msgstr "Herní menu"

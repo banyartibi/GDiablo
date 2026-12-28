@@ -19,6 +19,16 @@ func check(label: String, condition: bool) -> void:
 		failures += 1
 
 
+## Where the bar begins under a window, with its orbs and their horns and wings.
+func _bar_top(hud, window: Control) -> float:
+	return hud.bar.top_over(window.get_rect().position.x, window.get_rect().end.x)
+
+
+## With room to spare: Windows writes the same letters up to 3 px higher in all (0.2.8, seen under Wine).
+func _over_the_bar(hud, window: Control) -> bool:
+	return window.get_rect().end.y < _bar_top(hud, window) - 6.0 and window.get_rect().position.y >= 0.0
+
+
 func _lay(hud, screen: Vector2) -> void:
 	hud.bar.layout_for(screen)
 	hud._layout_panels(screen)
@@ -31,6 +41,7 @@ func _initialize() -> void:
 	check("a narrow window does not get wider panels than it has room for", UiScale.of(Vector2(1000, 2000)) == 1.0)
 	var hud = HudRootScene.instantiate()
 	root.add_child(hud)
+	await process_frame                  # it lays itself out for the window of this test, 64 x 64
 	var bag = hud.inventory_panel
 	var sheet = hud.character_panel
 	bag.visible = true
@@ -38,31 +49,69 @@ func _initialize() -> void:
 	var staff := {"cell_x": 3, "cell_y": 1, "cell_w": 2, "cell_h": 3, "name": "Staff", "curs_id": 1}
 	bag.apply([], [staff], 1234)
 	await _lay(hud, SMALL)
-	var small: Vector2 = bag.size
+	var small: Vector2 = bag.size / UiScale.now(bag)      # at 720p there is hardly room for the bag
 	var small_font: int = sheet.stat_labels[0].get_theme_font_size("font_size")
 	var small_sheet: Vector2 = sheet.size
 	check("the staff lies over its cells", _covers(bag, 13))
 	for screen: Vector2 in [FULL_HD, QHD, SMALL, QHD]:
 		await _lay(hud, screen)
-		var k: float = UiScale.of(screen)
+		var k: float = UiScale.now(bag)
+		check("%s: it is nearly as large as it should be: %.2f" % [screen, k], k > 0.95 * UiScale.of(screen))
 		check("%s: the bag is %.1f times as large %s" % [screen, k, bag.size], absf(bag.size.x - small.x * k) < 4.0 and absf(bag.size.y - small.y * k) < 24.0)
-		check("its cells are square and %d wide" % roundi(34 * k), bag.cells[0].size.is_equal_approx(Vector2.ONE * 34.0 * k))
+		check("its cells are square and %d wide" % roundi(bag.CELL * k), (bag.cells[0].size - Vector2.ONE * bag.CELL * k).abs() < Vector2.ONE)
 		check("what lies there still covers its cells", _covers(bag, 13))
 		bag.apply([], [staff], 1234)
 		check("also when it is drawn anew", _covers(bag, 13))
-		check("the sheet grows, its letters too %s" % sheet.size, absf(sheet.size.x - small_sheet.x * k) < 4.0
-				and sheet.stat_labels[0].get_theme_font_size("font_size") == roundi(small_font * k))
+		check("the sheet grows, its letters too %s" % sheet.size, absf(sheet.size.x - small_sheet.x * UiScale.of(screen)) < 4.0
+				and sheet.stat_labels[0].get_theme_font_size("font_size") == roundi(small_font * UiScale.of(screen)))
 		check("both are on the screen, over the bar and beside each other", Rect2(Vector2.ZERO, screen).encloses(bag.get_rect())
-				and bag.get_rect().end.y < hud.bar.left_block_rect().position.y and not bag.get_rect().intersects(sheet.get_rect()))
+				and _over_the_bar(hud, bag) and _over_the_bar(hud, sheet) and not bag.get_rect().intersects(sheet.get_rect()))
+	await _frames(hud)
 	await _demons(hud, sheet)
 	sheet.visible = false
 	await _book(hud)
 	hud.stash_panel.visible = true
 	await _lay(hud, FULL_HD)
-	check("the stash, the highest, ends over the bar %s" % hud.stash_panel.get_rect(), hud.stash_panel.get_rect().end.y < hud.bar.left_block_rect().position.y)
+	check("the stash, the highest, ends over the bar %s" % hud.stash_panel.get_rect(), _over_the_bar(hud, hud.stash_panel))
 	await _shops()
 	print("ALL PASS" if failures == 0 else "FAILED: %d" % failures)
 	quit(1 if failures > 0 else 0)
+
+
+## The stone frame (plan item 145): the title in its middle on its plate, all else inside, in every language.
+func _frames(hud) -> void:
+	hud.set_process(false)
+	var all := [hud.character_panel, hud.spellbook_panel, hud.quest_panel, hud.stash_panel, hud.inventory_panel, hud.message_log]
+	for language: String in ["en"] + GameLanguage.CODES:
+		GameLanguage.use(language)
+		var bad := []
+		for screen: Vector2 in [SMALL, FULL_HD, QHD, Vector2(3440, 1440), Vector2(3840, 2160)] if language in ["en", "de", "ru", "hu"] else [QHD]:
+			for p: Control in all:
+				p.visible = true
+			await _lay(hud, screen)
+			for p: Control in all:
+				var frame := p.get_global_rect()
+				var plate: Rect2 = p.title_plate.get_global_rect()
+				var word: float = p.title_label.get_theme_font("font").get_string_size(p.title_label.tr(p.title_label.text), HORIZONTAL_ALIGNMENT_LEFT, -1, p.title_label.get_theme_font_size("font_size")).x
+				if absf(plate.get_center().x - frame.get_center().x) > 1.5 or word > plate.size.x - 8.0 or plate.intersects(p.close_button.get_global_rect()):
+					bad.append([p.name, screen, "title", plate, word, p.close_button.get_global_rect()])
+				var inside := frame.grow(-14.0 * UiScale.now(p))
+				if not inside.encloses(p.close_button.get_global_rect()) or not inside.encloses(p.content.get_global_rect()):
+					bad.append([p.name, screen, "content", frame, p.content.get_global_rect(), p.close_button.get_global_rect()])
+				if not _over_the_bar(hud, p) or not Rect2(Vector2.ZERO, screen).encloses(frame):
+					bad.append([p.name, screen, "bar", frame, _bar_top(hud, p)])
+			if screen == SMALL:
+				for p: Control in all.slice(0, 4):
+					for other: Control in all:
+						other.visible = other == p
+					var line := Rect2(hud.beside_windows(Rect2(40, 75, 70, 24)), Vector2(70, 24))
+					if line.intersects(p.get_global_rect()) or not is_equal_approx(line.position.y, 75.0):
+						bad.append([p.name, screen, "the line of the frame counter", line])
+		check("%s: every window's title and content are in its frame, and it ends over the bar %s" % [language, bad], bad.is_empty())
+	GameLanguage.use("en")
+	for p: Control in all:
+		p.visible = p == hud.character_panel or p == hud.inventory_panel
+	hud.set_process(true)
 
 
 # A Warlock's sheet: the lines of his bound ones come after the panel got its size (until 0.2.7 they stayed small for that).
@@ -87,9 +136,8 @@ func _demons(hud, sheet) -> void:
 		sheet.apply_demons(pact)
 		for screen: Vector2 in [FULL_HD, QHD, Vector2(3840, 2160)]:
 			await _lay(hud, screen)
-			# with room to spare: Windows writes the same letters up to 3 px higher in all (0.2.8, seen under Wine)
-			check("%s, %s: a Warlock's full sheet ends well over the bar: %d, %d" % [language, screen, sheet.get_rect().end.y, hud.bar.hud_top()], sheet.get_rect().end.y < hud.bar.hud_top() - 6.0)
-			check("%s: it is on the screen, and no wider than the others' %s" % [language, sheet.size.x], sheet.is_visible_in_tree() and absf(sheet.size.x - 360.0 * UiScale.of(screen)) < 2.0)
+			check("%s, %s: a Warlock's full sheet ends well over the bar: %d, %d" % [language, screen, sheet.get_rect().end.y, _bar_top(hud, sheet)], _over_the_bar(hud, sheet))
+			check("%s: it is on the screen, and no wider than the others' %s" % [language, sheet.size.x], sheet.is_visible_in_tree() and absf(sheet.size.x - sheet.WIDTH * UiScale.now(sheet)) < 2.0 and UiScale.now(sheet) > 0.85 * UiScale.of(screen))
 	GameLanguage.use("en")
 	hud.set_process(true)
 
@@ -105,8 +153,8 @@ func _book(hud) -> void:
 		book.apply(0, entries)
 		for n in 3:                      # words wrap anew when the width is known, and move the rows under them
 			await _lay(hud, screen)
-		check("%s: a Warlock's book ends over the bar: %d, %d" % [screen, book.get_rect().end.y, hud.bar.hud_top()], book.get_rect().end.y < hud.bar.hud_top())
-		check("and is as wide as ever %s" % book.size.x, absf(book.size.x - 380.0 * UiScale.of(screen)) < 2.0)
+		check("%s: a Warlock's book ends over the bar: %d, %d" % [screen, book.get_rect().end.y, _bar_top(hud, book)], _over_the_bar(hud, book))
+		check("and is as wide as ever %s" % book.size.x, absf(book.size.x - book.WIDTH * UiScale.of(screen)) < 2.0)
 		var last: Control = book.entry_rows[6]
 		check("the last one is below", not book.scroll.get_global_rect().encloses(last.get_global_rect()))
 		book.scroll.scroll_vertical = 100000

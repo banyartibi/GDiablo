@@ -151,8 +151,8 @@ func _init() -> void:
 
 	# 5. Test Belt Slot tooltips reflect action dynamically
 	new_hud.model.poll()
-	var slot0 = new_hud.bar.right_slots[0]
-	var slot1 = new_hud.bar.right_slots[1]
+	var slot0 = new_hud.inventory_panel.belt_slots[0]
+	var slot1 = new_hud.inventory_panel.belt_slots[1]
 	check("Slot 0 tooltip says Read Scroll", slot0 != null and "Read Scroll" in slot0.tooltip_text)
 	check("Slot 1 tooltip says Drink", slot1 != null and "Drink" in slot1.tooltip_text)
 

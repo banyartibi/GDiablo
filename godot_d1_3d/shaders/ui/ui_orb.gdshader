@@ -8,7 +8,7 @@ uniform float held : hint_range(0.0, 1.0) = 0.0;   // the top part of the glass,
 uniform vec4 top_color : source_color = vec4(0.77, 0.16, 0.16, 1.0);
 uniform vec4 bottom_color : source_color = vec4(0.43, 0.04, 0.05, 1.0);
 
-const float GLASS = 0.885;     // radius of the ball; the metal ring lies outside it
+uniform float glass = 0.885;     // radius of the ball; the metal ring lies outside it. 1: no ring (the PC's stone bar has its own)
 
 float hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -32,7 +32,7 @@ float cloud(vec2 p) {
 
 vec3 ring(vec2 p, float r) {
 	// a rounded band of old iron, lit from the upper left
-	float across = (r - GLASS) / (1.0 - GLASS);          // 0 inner edge .. 1 outer edge
+	float across = (r - glass) / max(1.0 - glass, 1e-3);          // 0 inner edge .. 1 outer edge
 	float bulge = cos((across - 0.5) * 3.14159);
 	vec2 dir = p / max(r, 1e-4);
 	float lean = (across - 0.5) * 2.0;
@@ -40,7 +40,7 @@ vec3 ring(vec2 p, float r) {
 	float worn = noise(dir * 9.0 + across * 3.0) * 0.25;
 	vec3 iron = mix(vec3(0.045, 0.040, 0.038), vec3(0.62, 0.53, 0.40), pow(light, 1.6) * (0.75 + worn));
 	float a = atan(p.y, p.x) / 6.28318 * 8.0;            // eight rivets
-	vec2 q = vec2((fract(a) - 0.5) / 8.0 * 6.28318 * r, r - (GLASS + 1.0) * 0.5);
+	vec2 q = vec2((fract(a) - 0.5) / 8.0 * 6.28318 * r, r - (glass + 1.0) * 0.5);
 	float rivet = 1.0 - smoothstep(0.030, 0.040, length(q));
 	float knob = clamp(0.55 - dot(normalize(q + 1e-4), normalize(vec2(0.0, 1.0))) * 0.2, 0.0, 1.0);
 	iron = mix(iron, vec3(0.50, 0.42, 0.30) * knob, rivet);
@@ -53,8 +53,8 @@ void fragment() {
 	float r = length(p);
 	float px = fwidth(r);
 	float edge = 1.0 - smoothstep(1.0 - px * 1.5, 1.0, r);
-	float inside = 1.0 - smoothstep(GLASS - px, GLASS + px, r);
-	vec2 g = p / GLASS;                                  // the ball's own space
+	float inside = 1.0 - smoothstep(glass - px, glass + px, r);
+	vec2 g = p / glass;                                  // the ball's own space
 	float gr = min(length(g), 1.0);
 	float z = sqrt(max(1.0 - gr * gr, 0.0));
 
@@ -107,7 +107,7 @@ void fragment() {
 	col *= 1.0 - smoothstep(0.90, 1.0, gr) * 0.65;
 
 	vec4 ball = vec4(col, max(alpha, window * 0.6));
-	vec4 metal = vec4(ring(p, max(r, GLASS)), 1.0);
+	vec4 metal = vec4(ring(p, max(r, glass)), 1.0);
 	vec4 o = mix(metal, ball, inside);
 	COLOR = vec4(o.rgb, o.a * edge);
 }

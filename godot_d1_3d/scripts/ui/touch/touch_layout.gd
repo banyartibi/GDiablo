@@ -5,7 +5,7 @@ extends RefCounted
 
 const STICK_R := 10.5
 const RING := 2.0          # life and mana round the stick
-const MAIN_R := 7.5
+const MAIN_R := 24.0       # the attack: a quarter of a circle in the corner, 3 mm from the skills (owner, 2026-12-28)
 const SKILL_R := 4.5
 const POTION_R := 3.75
 const PORTAL_R := 3.5      # and the switch of the things' names beside it
@@ -14,12 +14,13 @@ const CORNER_R := 3.25
 const MAP := Vector2(23.0, 17.0)
 const EDGE := 2.5          # to the edge of the usable screen
 const GAP := 1.0
-const ARC_R := 17.0        # the skills round the main button
-const ARC_FROM := 182.0    # degrees, counted from the right, up is 90
-const ARC_STEP := 35.0
+const SKILLS := 5          # round the main button (owner, 2026-12-28; four before)
+const ARC_R := 31.5        # from the corner, as near as five have room between the screen's two edges
+const ARC_FROM := 171.6    # degrees, counted from the right, up is 90
+const ARC_STEP := 18.3
 
 ## The room the sizes above need; a smaller screen shrinks all of them alike, down to MIN_FACTOR.
-const NEEDS := Vector2(90.0, 52.0)
+const NEEDS := Vector2(93.0, 62.5)     # high: the skills, the map, and the name of a thing between them
 const MIN_FACTOR := 0.75
 
 ## The full screens (stage 3): two panels, tabs at the left edge, the button that closes in the top right corner.
@@ -95,9 +96,9 @@ static func make(screen: Vector2, px_mm: float, safe: Rect2) -> Dictionary:
 	circle.call("stick", bottom_left + Vector2(ring + EDGE, -ring - EDGE) * mm, STICK_R)
 	l["ring"] = ring * mm
 
-	var main := room.end - Vector2.ONE * (MAIN_R + EDGE) * mm
+	var main := room.end - Vector2.ONE * EDGE * mm          # the whole circle's middle; the other three quarters are off the glass
 	circle.call("main", main, MAIN_R)
-	for i in 4:
+	for i in SKILLS:
 		var turn := deg_to_rad(ARC_FROM - ARC_STEP * i)
 		circle.call("skill%d" % i, main + Vector2(cos(turn), -sin(turn)) * ARC_R * mm, SKILL_R)
 	var x: float = l["skill0"]["at"].x - (SKILL_R + GAP + POTION_R) * mm
