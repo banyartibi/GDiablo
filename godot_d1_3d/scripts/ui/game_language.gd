@@ -1,43 +1,60 @@
 extends RefCounted
 
-## The game's language for what this project writes itself. The engine translates its own texts (assets/hu.gmo); these are
-## written in English where they are shown and looked up in hungarian_texts.gd while the game is Hungarian. Labels and
-## buttons do that by themselves, touch_pane.gd does it for what the phone's parts draw, and a text with a number or a
-## name in it goes through tr() first.
+## The game's language for what this project writes itself. The engine translates its own texts (assets/<code>.gmo); these are
+## written in English where they are shown and looked up in res://texts/<code>.po while the game speaks another language.
+## Labels and buttons do that by themselves, touch_pane.gd does it for what the phone's parts draw, and a text with a number
+## or a name in it goes through tr() first. test_game_language.gd finds what is missing in a file.
 ##
 ## The language is the one chosen in the game, never the system's (owner, 2026-12-27: Hungarian and English mixed);
 ## before the engine runs it is read from diablo.ini, and without that file it is the system's, as the engine does.
 
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
-const Texts = preload("res://scripts/ui/hungarian_texts.gd")
-
 const KeyMap = preload("res://scripts/platform/key_map.gd")
+
+## The engine's own (its list in options.cpp), without English.
+const CODES := ["bg", "cs", "da", "de", "el", "es", "fr", "hr", "hu", "it", "ja", "ko", "pl", "pt_BR", "ro", "ru", "sv", "tr", "uk", "zh_CN", "zh_TW"]
+const ENGLISH := "en"
 const CLASS := &"class"
 
-static var _hungarian: Translation
+static var _code := ENGLISH
+static var _texts: Translation
 
 
-static func hungarian() -> bool:
-	return _hungarian != null
+static func code() -> String:
+	return _code
 
 
-static func use(code: String) -> void:
-	var wanted := code.to_lower().begins_with("hu")
-	if wanted == hungarian():
+static func file_of(language: String) -> String:
+	return "res://texts/%s.po" % language
+
+
+## Which of ours is meant by "de", "de_AT" or "pt"; English for one we do not have.
+static func known(wanted: String) -> String:
+	var asked := wanted.replace("-", "_").to_lower()
+	for c: String in CODES:
+		if asked == c.to_lower():
+			return c
+	if asked.begins_with("zh"):
+		return "zh_TW" if "hant" in asked or "_hk" in asked or "_tw" in asked or "_mo" in asked else "zh_CN"
+	for c: String in CODES:
+		if asked.get_slice("_", 0) == c.get_slice("_", 0):
+			return c
+	return ENGLISH
+
+
+static func use(wanted: String) -> void:
+	var next := known(wanted)
+	if next == _code:
 		return
-	if wanted:
-		_hungarian = Translation.new()
-		_hungarian.locale = "hu"
-		for text in Texts.TEXTS:
-			_hungarian.add_message(text, Texts.TEXTS[text])
-		for name in Texts.CLASSES:
-			_hungarian.add_message(name, Texts.CLASSES[name], CLASS)
-		TranslationServer.add_translation(_hungarian)
-		TranslationServer.set_locale("hu")
-	else:
-		TranslationServer.remove_translation(_hungarian)
-		_hungarian = null
-		TranslationServer.set_locale("en")
+	if _texts != null:
+		TranslationServer.remove_translation(_texts)
+		_texts = null
+	_code = next
+	if next != ENGLISH:
+		_texts = load(file_of(next))
+		_texts.locale = next
+		TranslationServer.add_translation(_texts)
+	TranslationServer.set_locale(next)
 	KeyMap.revision += 1       # the bar writes its keys and their words again
 
 
@@ -83,4 +100,4 @@ static func stored(ini_text: String) -> String:
 			section = line
 		elif section == "[Language]" and line.get_slice("=", 0).strip_edges() == "Code":
 			return line.get_slice("=", 1).strip_edges()
-	return OS.get_locale_language()
+	return OS.get_locale()

@@ -26,7 +26,8 @@ class to play, the **Warlock**.
 * **A modern HUD:** life and mana, potion belt, quick-cast bar, Speedbook, stash, automap, message log, new menus. In both looks.
 * **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
-* The new menus and texts are in English and Hungarian.
+* **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
+  (`godot_d1_3d/texts/<language>.po`). Japanese, Korean and Chinese need DevilutionX's `fonts.mpq` beside your game files.
 
 ### The Warlock
 

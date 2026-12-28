@@ -241,6 +241,9 @@ SOFTWARE.
 The font Cinzel.ttf, https://github.com/google/fonts
 ====================================================================================================
 
+Changed for this game (2026-12-28): the letter table no longer lists the Greek letters Delta, Omega, mu and pi, which the font
+holds as signs only, so that Greek words come whole from another font.
+
 Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

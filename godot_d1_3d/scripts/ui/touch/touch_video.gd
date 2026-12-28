@@ -61,8 +61,7 @@ func _touch(finger: int, at: Vector2, down: bool) -> void:
 		_since = Time.get_ticks_msec()
 		_done = false
 		_hint_until = _since + HINT_MS
-		var hu := bridge != null and str(bridge.get_language_code()).to_lower().begins_with("hu")
-		hint = "Az átugráshoz tartsd nyomva" if hu else "Hold to skip"
+		hint = tr("Hold to skip")
 	elif not down and finger == _finger:
 		_finger = -1
 	queue_redraw()

@@ -10,20 +10,17 @@ signal closed()
 signal settings_saved()
 
 ## The engine's switches of the two Hellfire classes that were never finished, and the Warlock's (its text comes from the
-## engine: his heroes stay in the list), by their key in diablo.ini: first in their list, with a name that says what they do (the engine calls them "Test Bard" and "Test Barbarian"; in Hungarian it is clear).
+## engine: his heroes stay in the list), by their key in diablo.ini: first in their list, with a name that says what they do (the engine calls them "Test Bard" and "Test Barbarian").
 const EXTRA_CLASSES := {"Test Bard": ["Bard class", "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."],
 	"Test Barbarian": ["Barbarian class", "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."],
 	"Warlock Class": ["Warlock class", "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."]}
-const EXTRA_CLASS_HU := "Új hősnél választható ez a kaszt. Kikapcsolva az ilyen hőseid nem látszanak a listában, de megmaradnak."
 ## The language and the game itself: after a change of these all the names here are others.
 const REBUILDS := ["Code", "Game", "Shareware"]
-const WARLOCK_HU := "Új hősnél választható ez a kaszt. Kikapcsolva a meglévő ilyen hőseid a listában maradnak."
 
 var diablo_bridge: Node = null
 var current_category_id: int = 0
 var categories: Array = []
 var active_cat_btn: Button = null
-var is_hungarian: bool = false
 var _k := 1.0                      # how large it is on this screen
 var _waiting := ""                 # the action whose new key is awaited
 var _key_buttons := {}             # action -> Button, while the keys are shown
@@ -45,20 +42,19 @@ func set_bridge(bridge: Node) -> void:
 func _follow_language() -> void:
 	if diablo_bridge and diablo_bridge.has_method("get_language_code"):
 		GameLanguage.follow(diablo_bridge)
-		apply_localization(GameLanguage.hungarian())
+		apply_localization()
 
-func apply_localization(is_hu: bool) -> void:
-	is_hungarian = is_hu
+func apply_localization() -> void:
 	if not is_node_ready():
 		return
 	if title_label:
-		title_label.text = "JÁTÉK BEÁLLÍTÁSOK" if is_hungarian else "GAME SETTINGS"
+		title_label.text = tr("GAME SETTINGS")
 	if close_btn:
-		close_btn.text = "MENTÉS & BEZÁRÁS" if is_hungarian else "SAVE & CLOSE"
+		close_btn.text = tr("SAVE & CLOSE")
 	if desc_label:
-		desc_label.text = "Válassz ki egy kategóriát az opciók testreszabásához." if is_hungarian else "Select a category on the left to customize options."
+		desc_label.text = tr("Select a category on the left to customize options.")
 	if status_label:
-		status_label.text = "A beállítások automatikusan mentésre kerülnek a diablo.ini fájlba." if is_hungarian else "Settings are automatically saved to diablo.ini."
+		status_label.text = tr("Settings are automatically saved to diablo.ini.")
 
 const FONT_UI = preload("res://assets/fonts/Cinzel.ttf")
 
@@ -76,7 +72,7 @@ func _ready() -> void:
 		close_btn.pressed.connect(_on_close_pressed)
 	if close_x_btn:
 		close_x_btn.pressed.connect(_on_close_pressed)
-	apply_localization(is_hungarian)
+	apply_localization()
 	visibility_changed.connect(func():
 		if not visible:
 			_stop_waiting()
@@ -174,12 +170,11 @@ func _populate_entries(cat_id: int) -> void:
 	var is_extra := func(entry): return EXTRA_CLASSES.has(str(entry.get("key", "")))
 	for entry in entries.filter(is_extra) + entries.filter(func(entry): return not is_extra.call(entry)):
 		var entry_id = int(entry.get("id", 0))
-		var name_str = str(entry.get("name", ""))
-		var desc_str = str(entry.get("description", ""))
+		var name_str = tr(str(entry.get("name", "")))
+		var desc_str = tr(str(entry.get("description", "")))
 		if is_extra.call(entry):
-			desc_str = (WARLOCK_HU if entry["key"] == "Warlock Class" else EXTRA_CLASS_HU) if is_hungarian else EXTRA_CLASSES[entry["key"]][1]
-			if not is_hungarian:
-				name_str = EXTRA_CLASSES[entry["key"]][0]
+			name_str = tr(EXTRA_CLASSES[entry["key"]][0])
+			desc_str = tr(EXTRA_CLASSES[entry["key"]][1])
 		var entry_type = int(entry.get("type", 0)) # 0: Bool, 1: List, 2: Key, 3: Pad
 		var val_str = str(entry.get("value_str", ""))
 		var bool_val = bool(entry.get("bool_val", false))
@@ -189,17 +184,15 @@ func _populate_entries(cat_id: int) -> void:
 		var row := _new_row(name_str, desc_str)
 		if entry_type == 0: # Boolean
 			var chk = CheckBox.new()
-			var on_text = " BE" if is_hungarian else " ON"
-			var off_text = " KI" if is_hungarian else " OFF"
-			chk.text = on_text if bool_val else off_text
+			chk.text = " " + tr("ON" if bool_val else "OFF")
 			chk.button_pressed = bool_val
 			chk.toggled.connect(func(pressed):
-				chk.text = ( " BE" if is_hungarian else " ON" ) if pressed else ( " KI" if is_hungarian else " OFF" )
+				chk.text = " " + tr("ON" if pressed else "OFF")
 				if diablo_bridge and diablo_bridge.has_method("set_setting_bool"):
 					diablo_bridge.set_setting_bool(cat_id, entry_id, pressed)
 				if status_label:
-					var state_label = ("BE" if is_hungarian else "ON") if pressed else ("KI" if is_hungarian else "OFF")
-					var fmt = "Módosítva: %s -> %s" if is_hungarian else "Changed: %s -> %s"
+					var state_label = tr("ON" if pressed else "OFF")
+					var fmt = tr("Changed: %s -> %s")
 					status_label.text = fmt % [name_str, state_label]
 			)
 			chk.mouse_entered.connect(func():
@@ -217,8 +210,8 @@ func _populate_entries(cat_id: int) -> void:
 				if diablo_bridge and diablo_bridge.has_method("set_setting_list"):
 					diablo_bridge.set_setting_list(cat_id, entry_id, sel_idx)
 				if status_label:
-					var opt_name = list_opts[sel_idx] if sel_idx < list_opts.size() else str(sel_idx)
-					var fmt = "Módosítva: %s -> %s" if is_hungarian else "Changed: %s -> %s"
+					var opt_name = tr(str(list_opts[sel_idx])) if sel_idx < list_opts.size() else str(sel_idx)
+					var fmt = tr("Changed: %s -> %s")
 					status_label.text = fmt % [name_str, opt_name]
 				if str(entry.get("key", "")) in REBUILDS:
 					_follow_language()
@@ -354,15 +347,15 @@ func _input(event: InputEvent) -> void:
 ## Visuals: the look G switches (Legacy or Indie; owner, 2026-12-15: the main menu's Definitive Edition settings
 ## lacked it). Godot-side like G itself: stored by ArtStylePref, applied live by the GROUP's nodes.
 func _add_visuals_row() -> void:
-	_add_godot_row("Visuals", ("Látvány" if is_hungarian else "Visuals") + KeyMap.behind("look"), ArtStylePref.CHOICE_NAMES,
+	_add_godot_row("Visuals", tr("Visuals") + KeyMap.behind("look"), ArtStylePref.CHOICE_NAMES,
 		ArtStylePref.CHOICES.find(ArtStylePref.load_style()), _on_visuals_selected,
-		"A játék kinézete: Legacy (az eredeti 1996-os pixelek) vagy Definitive Edition (a saját grafikánk); játék közben a billentyűje is átváltja." if is_hungarian else "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too.")
+		tr("The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."))
 
 ## Floor Mist (plan item 92): the damp mist over the Indie look's Cathedral and Catacombs floors.
 func _add_mist_row() -> void:
-	_add_godot_row("FloorMist", "Padlóköd" if is_hungarian else "Floor Mist", ["Ki", "Be"] if is_hungarian else ["Off", "On"],
+	_add_godot_row("FloorMist", tr("Floor Mist"), [tr("Off"), tr("On")],
 		1 if ArtStylePref.load_mist() else 0, _on_mist_selected,
-		"Köd a katedrális és a katakombák padlója fölött, a Definitive Edition kinézetben." if is_hungarian else "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look.")
+		tr("The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."))
 
 # One row of a setting the engine does not know: `<id>Row` with the choices in `<id>Option`.
 func _add_godot_row(id: String, title: String, choices: Array, current: int, on_selected: Callable, desc: String) -> void:
@@ -384,8 +377,8 @@ func _on_mist_selected(idx: int) -> void:
 	if is_inside_tree():
 		get_tree().call_group(ArtStylePref.GROUP, "apply_art_style_pref")
 	if status_label:
-		var on := ("Be" if idx == 1 else "Ki") if is_hungarian else ("On" if idx == 1 else "Off")
-		status_label.text = ("Módosítva: %s -> %s" if is_hungarian else "Changed: %s -> %s") % ["Padlóköd" if is_hungarian else "Floor Mist", on]
+		var on := tr("On" if idx == 1 else "Off")
+		status_label.text = tr("Changed: %s -> %s") % [tr("Floor Mist"), on]
 
 func _on_visuals_selected(idx: int) -> void:
 	if idx < 0 or idx >= ArtStylePref.CHOICES.size():
@@ -395,6 +388,6 @@ func _on_visuals_selected(idx: int) -> void:
 	if is_inside_tree():
 		get_tree().call_group(ArtStylePref.GROUP, "apply_art_style_pref")
 	if status_label:
-		var fmt = "Módosítva: %s -> %s" if is_hungarian else "Changed: %s -> %s"
-		status_label.text = fmt % ["Látvány" if is_hungarian else "Visuals", ArtStylePref.CHOICE_NAMES[idx]]
+		var fmt = tr("Changed: %s -> %s")
+		status_label.text = fmt % [tr("Visuals"), ArtStylePref.CHOICE_NAMES[idx]]
 

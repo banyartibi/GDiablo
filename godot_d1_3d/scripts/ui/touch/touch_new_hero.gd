@@ -36,7 +36,7 @@ func _init() -> void:
 	another = add_button(func(): _give_name(); name_input.release_focus())
 	make = add_button(_on_make, MENU_HEAD)
 	make.lit = true
-	apply_localization(false)
+	apply_localization()
 
 
 func set_bridge(p_bridge: Object) -> void:
@@ -44,11 +44,10 @@ func set_bridge(p_bridge: Object) -> void:
 	update_available_classes()
 
 
-func apply_localization(is_hu: bool) -> void:
-	hungarian = is_hu
-	title = word("New Hero", "Új hős")
-	another.text = word("Another", "Másik")
-	make.text = word("Create", "Létrehozás")
+func apply_localization() -> void:
+	title = tr("New Hero")
+	another.text = tr("Another")
+	make.text = tr("Create")
 	for i in classes.size():
 		classes[i].text = class_name_of(available_classes[i])
 	queue_redraw()
@@ -84,16 +83,16 @@ func select_class(id: int) -> void:
 
 
 func _give_name() -> void:
-	_given = str(bridge.get_random_hero_name(selected_class)) if bridge != null and bridge.has_method("get_random_hero_name") else word("Hero", "Hős")
+	_given = str(bridge.get_random_hero_name(selected_class)) if bridge != null and bridge.has_method("get_random_hero_name") else tr("Hero")
 	name_input.text = _given
 
 
 func _on_make() -> void:
 	name_input.release_focus()
 	var wanted := name_input.text.strip_edges()
-	error = Create.validate_name(wanted, hungarian)
+	error = Create.validate_name(wanted)
 	if error == "" and bridge != null and not bridge.create_hero(wanted, selected_class):
-		error = word("Failed to create the hero.", "Nem sikerült menteni a hőst.")
+		error = tr("Failed to create the hero.")
 	queue_redraw()
 	if error == "":
 		name_input.text = ""
@@ -153,7 +152,7 @@ func _draw() -> void:
 		write(error, Vector2(panel.position.x + mm, name_input.position.y - 1.8 * mm), 2.2, Color("e0705a"), panel.size.x - 2.0 * mm)
 	if _up > 0:
 		return
-	var data: Array = ClassTexts.CLASS_DATA_HU if hungarian else ClassTexts.CLASS_DATA_EN
+	var data: Array = ClassTexts.shown()
 	var stats: Dictionary = bridge.get_class_base_stats(selected_class) if bridge != null and bridge.has_method("get_class_base_stats") else {}
 	_draw_caption([[data[selected_class]["name"], 5.0, UiTheme.GOLD_ACTIVE, true], [data[selected_class]["role"], MENU_TEXT, UiTheme.TEXT],
 		[data[selected_class]["perk"], 2.2, UiTheme.COUNT_TEXT], [stats_text(stats) if not stats.is_empty() else "", 2.2, UiTheme.TEXT, true]])

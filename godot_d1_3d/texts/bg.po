@@ -1,0 +1,1632 @@
+# Bulgarian: what this project writes itself. The engine's own texts are in DevilutionX/Translations/bg.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Живот"
+
+msgid "Mana"
+msgstr "Мана"
+
+msgid "Experience"
+msgstr "Опит"
+
+msgid "Level"
+msgstr "Ниво"
+
+msgid "Life %d / %d"
+msgstr "Живот %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Мана %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Опит %d / %d"
+
+msgid "Level %d"
+msgstr "Ниво %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Повишаване на ниво (%d)"
+
+msgid "Healing"
+msgstr "Лечение"
+
+msgid "Rejuvenation"
+msgstr "Подмладяване"
+
+msgid "Town Portal"
+msgstr "Градски портал"
+
+msgid "Empty"
+msgstr "Празно"
+
+msgid "Empty: press %s to bind"
+msgstr "Празно: натиснете %s за подчиняване"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Бърз клавиш"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[ЛКМ] Прочетете свитъка\n[ДКМ] Прочетете свитъка"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[ЛКМ] Приложете маслото\n[ДКМ] Приложете маслото"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[ЛКМ] Начертайте руната\n[ДКМ] Начертайте руната"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[ЛКМ] Пийте / преместете\n[ДКМ] Пийте"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Messages"
+msgstr "Съобщения"
+
+msgid "No messages yet"
+msgstr "Още няма съобщения"
+
+msgid "Loading..."
+msgstr "Зареждане..."
+
+msgid "Healing potion"
+msgstr "Отвара за лечение"
+
+msgid "Mana potion"
+msgstr "Отвара за мана"
+
+msgid "Rejuvenation potion"
+msgstr "Отвара за подмладяване"
+
+msgid "Quick skill %d"
+msgstr "Бързо заклинание %d"
+
+msgid "Belt %d"
+msgstr "Колан %d"
+
+msgid "Speedbook"
+msgstr "Бързи заклинания"
+
+msgid "Character"
+msgstr "Герой"
+
+msgid "Inventory"
+msgstr "Инвентар"
+
+msgid "Spellbook"
+msgstr "Книга за заклинания"
+
+msgid "Quest Log"
+msgstr "Задачи"
+
+msgid "Automap"
+msgstr "Автоматична карта"
+
+msgid "Item labels while held"
+msgstr "Надписи на предметите, докато ги държите"
+
+msgid "Item labels on and off"
+msgstr "Надписи на предметите: вкл. / изкл."
+
+msgid "Close everything"
+msgstr "Затвори всичко"
+
+msgid "Quick save"
+msgstr "Бърз запис"
+
+msgid "Quick load"
+msgstr "Бързо зареждане"
+
+msgid "Stop the hero"
+msgstr "Спри героя"
+
+msgid "Game version"
+msgstr "Версия на играта"
+
+msgid "Space"
+msgstr "Интервал"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Натиснете клавиш, после новия. Esc го оставя както е, Delete го премахва."
+
+msgid "All keys"
+msgstr "Всички клавиши"
+
+msgid "Gives every action the key it had at first."
+msgstr "Връща на всяко действие клавиша, който е имало в началото."
+
+msgid "As they were at first"
+msgstr "Както в началото"
+
+msgid "All keys are as they were at first."
+msgstr "Всички клавиши са както в началото."
+
+msgid "Press a key..."
+msgstr "Натиснете клавиш..."
+
+msgid "%s has no key now."
+msgstr "%s вече няма клавиш."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s има собствена функция; изберете друг клавиш."
+
+msgid "taken from: %s"
+msgstr "взето от: %s"
+
+msgid "Strength"
+msgstr "Сила"
+
+msgid "Magic"
+msgstr "Магия"
+
+msgid "Dexterity"
+msgstr "Сръчност"
+
+msgid "Vitality"
+msgstr "Жизненост"
+
+msgid "Level %d %s"
+msgstr "Ниво %d %s"
+
+msgid "Gold"
+msgstr "Злато"
+
+msgid "XP"
+msgstr "ОП"
+
+msgid "Points to spend: %d"
+msgstr "Точки за харчене: %d"
+
+msgid "Damage"
+msgstr "Щети"
+
+msgid "To hit"
+msgstr "Шанс за удар"
+
+msgid "Armor"
+msgstr "Броня"
+
+msgid "Resist magic"
+msgstr "Устойчивост на магия"
+
+msgid "Resist fire"
+msgstr "Устойчивост на огън"
+
+msgid "Resist lightning"
+msgstr "Устойчивост на мълния"
+
+msgid "Bound demons"
+msgstr "Вързани демони"
+
+msgid "Life they hold"
+msgstr "Живот, който държат"
+
+msgid "Resist"
+msgstr "Устойчивост"
+
+msgid "magic"
+msgstr "магия"
+
+msgid "fire"
+msgstr "огън"
+
+msgid "lightning"
+msgstr "мълния"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Той е мъртъв. Подчиняване на празно място го връща."
+
+msgid "It waits for you outside of Town."
+msgstr "Чака ви извън града."
+
+msgid "%d points to give"
+msgstr "Точки за раздаване: %d"
+
+msgid "One point to give"
+msgstr "Една точка за раздаване"
+
+msgid "Head"
+msgstr "Глава"
+
+msgid "Left ring"
+msgstr "Ляв пръстен"
+
+msgid "Right ring"
+msgstr "Десен пръстен"
+
+msgid "Amulet"
+msgstr "Амулет"
+
+msgid "Left hand"
+msgstr "Лява ръка"
+
+msgid "Right hand"
+msgstr "Дясна ръка"
+
+msgid "Chest"
+msgstr "Гръдник"
+
+msgid "Helm"
+msgstr "Шлем"
+
+msgid "Weapon"
+msgstr "Оръжие"
+
+msgid "Shield"
+msgstr "Щит"
+
+msgid "Ring"
+msgstr "Пръстен"
+
+msgid "Item"
+msgstr "Предмет"
+
+msgid "Sword"
+msgstr "Меч"
+
+msgid "Axe"
+msgstr "Брадва"
+
+msgid "Bow"
+msgstr "Лък"
+
+msgid "Mace"
+msgstr "Боздуган"
+
+msgid "Staff"
+msgstr "Жезъл"
+
+msgid "Heavy Armor"
+msgstr "Тежка броня"
+
+msgid "Light Armor"
+msgstr "Лека броня"
+
+msgid "Consumable"
+msgstr "Консумативи"
+
+msgid "Equipment"
+msgstr "Екипировка"
+
+msgid "%s durability %d / %d"
+msgstr "%s: издръжливост %d / %d"
+
+msgid "Durability"
+msgstr "Издръжливост"
+
+msgid "Dur"
+msgstr "Изд."
+
+msgid "Charges"
+msgstr "Заряди"
+
+msgid "Indestructible"
+msgstr "Неразрушим"
+
+msgid "Unique Item"
+msgstr "Уникален предмет"
+
+msgid "Not Identified"
+msgstr "Неразпознат"
+
+msgid "Requires: "
+msgstr "Изисква: "
+
+msgid "Required"
+msgstr "Необходими"
+
+msgid "Required Strength"
+msgstr "Необходима сила"
+
+msgid "Required Magic"
+msgstr "Необходима магия"
+
+msgid "Required Dexterity"
+msgstr "Необходима сръчност"
+
+msgid "Str"
+msgstr "Сил"
+
+msgid "Dex"
+msgstr "Срч"
+
+msgid "Mag"
+msgstr "Маг"
+
+msgid "Sell Value: %d Gold"
+msgstr "Продажна цена: %d злато"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Левият клик вдига ]"
+
+msgid "[Right Click] Drink"
+msgstr "[ДКМ] Пийте"
+
+msgid "[Right Click] Cast"
+msgstr "[ДКМ] Използвайте"
+
+msgid "[Right Click] Apply"
+msgstr "[ДКМ] Приложете"
+
+msgid "[Right Click] Read"
+msgstr "[ДКМ] Прочетете"
+
+msgid "Restores partial Life"
+msgstr "Възстановява част от живота"
+
+msgid "Restores all Life"
+msgstr "Възстановява целия живот"
+
+msgid "Restores partial Mana"
+msgstr "Възстановява част от маната"
+
+msgid "Restores all Mana"
+msgstr "Възстановява цялата мана"
+
+msgid "Restores partial Life & Mana"
+msgstr "Възстановява част от живота и маната"
+
+msgid "Restores all Life & Mana"
+msgstr "Възстановява целия живот и мана"
+
+msgid "Single use spell scroll"
+msgstr "Свитък с едно заклинание"
+
+msgid "Oil"
+msgstr "Масло"
+
+msgid "Rune"
+msgstr "Руна"
+
+msgid "Restores Life"
+msgstr "Възстановява живот"
+
+msgid "Restores Mana"
+msgstr "Възстановява мана"
+
+msgid "Restores Life & Mana"
+msgstr "Възстановява живот и мана"
+
+msgid "Spell scroll"
+msgstr "Свитък с заклинание"
+
+msgid "Raises strength for good"
+msgstr "Завинаги увеличава силата"
+
+msgid "Raises magic for good"
+msgstr "Завинаги увеличава магията"
+
+msgid "Raises dexterity for good"
+msgstr "Завинаги увеличава сръчността"
+
+msgid "Raises vitality for good"
+msgstr "Завинаги увеличава жизнеността"
+
+msgid "Casts its spell once"
+msgstr "Използва заклинанието веднъж"
+
+msgid "Teaches its spell"
+msgstr "Учи заклинанието си"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Повишава шанса на оръжието за удар"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Силно повишава шанса на оръжието за удар"
+
+msgid "Raises a weapon's damage"
+msgstr "Повишава щетите на оръжието"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Силно повишава щетите на оръжието, без лъка"
+
+msgid "Lowers what an item asks for"
+msgstr "Намалява изискванията на предмета"
+
+msgid "Restores part of an item's durability"
+msgstr "Възстановява част от издръжливостта на предмета"
+
+msgid "Raises an item's durability"
+msgstr "Повишава издръжливостта на предмета"
+
+msgid "Makes an item indestructible"
+msgstr "Прави предмета неразрушим"
+
+msgid "Raises armor"
+msgstr "Повишава бронята"
+
+msgid "Greatly raises armor"
+msgstr "Силно повишава бронята"
+
+msgid "Raises all attributes for good"
+msgstr "Завинаги повишава всички характеристики"
+
+msgid "A trap of fire"
+msgstr "Капан с огън"
+
+msgid "A trap of lightning"
+msgstr "Капан с мълния"
+
+msgid "A trap of much lightning"
+msgstr "Капан с много мълнии"
+
+msgid "A trap of much fire"
+msgstr "Капан с много огън"
+
+msgid "A trap that turns to stone"
+msgstr "Капан, който превръща в камък"
+
+msgid "worn %d-%d"
+msgstr "екипирано %d-%d"
+
+msgid "worn %d"
+msgstr "екипирано %d"
+
+msgid "Worn: %s"
+msgstr "Екипирано: %s"
+
+msgid "%s (worn)"
+msgstr "%s (екипирано)"
+
+msgid "%s gold"
+msgstr "%s злато"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter потвърждава - Esc отказва"
+
+msgid "Confirm [Enter]"
+msgstr "Потвърди [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Откажи [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Колко златни монети искате да изтеглите?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Имате 1 златна монета. Колко да премахнете?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Имате %s златни монети. Колко да премахнете?"
+
+msgid "Stash"
+msgstr "Тайник"
+
+msgid "Withdraw gold"
+msgstr "Вземи злато"
+
+msgid "Page %d / %d"
+msgstr "Страница %d / %d"
+
+msgid "No active quests yet."
+msgstr "Все още няма активни задачи."
+
+msgid "Unknown Quest"
+msgstr "Неизвестна задача"
+
+msgid "Completed"
+msgstr "Завършена"
+
+msgid "Active"
+msgstr "Активна"
+
+msgid "Cathedral"
+msgstr "Катедрала"
+
+msgid "Catacombs"
+msgstr "Катакомби"
+
+msgid "Caves"
+msgstr "Пещери"
+
+msgid "Hell"
+msgstr "Ад"
+
+msgid "Hell / Sanctum"
+msgstr "Ад / Светилище"
+
+msgid "King's Tomb"
+msgstr "Царската гробница"
+
+msgid "Water Cavern"
+msgstr "Водна пещера"
+
+msgid "Unholy Altar"
+msgstr "Неосветеният олтар"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Намерете Магическия камък, паднал от небето на пето ниво на подземието."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Донесете Черната гъба от девето ниво на вещицата Адрия."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Изправете се срещу коварния козлочовек Хилавия Гарбад на четвърто ниво на подземието."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Изправете се срещу побъркания магьосник Лудият Жар на осмо ниво на подземието."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Намерете Златния еликсир, за да върнете благородния капитан Лахданан."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Проникнете в сърцето на Ада на шестнадесетото ниво и унищожете Господаря на ужаса."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Убийте демоничната Касапина, която се крие в кланицата си на второ ниво."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Върнете откраднатата кръчмарска табела на Огдън на четвърто ниво на подземието."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Преминете през лабиринтните Залата на Слепите на седмо ниво."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Вземете легендарната Броня на доблестта на Аркейн на пето ниво."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Възвърнете изгубената Наковалня на Яростта за Грисволд на десето ниво."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Победете жадния за кръв Кървавия Пълководец на тринадесетото ниво на подземието."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Слезте в Царската гробница на трето ниво и прогонете Кралят Скелет."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Пречистете заразената подземна водна пещера, за да спасите Тристрам."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Открийте митичната Залата на Костите на шестото ниво на подземието."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Изправете се срещу коварния Архиепископ Лазар в Неосветения олтар."
+
+msgid "Continue [Space / Esc]"
+msgstr "Продължи [Интервал / Esc]"
+
+msgid "Dialogue"
+msgstr "Диалог"
+
+msgid "Previous"
+msgstr "Предишна"
+
+msgid "Next"
+msgstr "Следваща"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d от %d"
+
+msgid "Your Gold: %s"
+msgstr "Вашето злато: %s"
+
+msgid "Game Menu"
+msgstr "Меню на играта"
+
+msgid "%s  (level %d)"
+msgstr "%s  (ниво %d)"
+
+msgid "%d life"
+msgstr "Живот: %d"
+
+msgid "%d mana"
+msgstr "Мана: %d"
+
+msgid "Monster"
+msgstr "Чудовище"
+
+msgid "Animal"
+msgstr "Животно"
+
+msgid "Animal, Demon"
+msgstr "Животно, демон"
+
+msgid "Demon"
+msgstr "Демон"
+
+msgid "Undead"
+msgstr "Немъртъв"
+
+msgid "Immune: "
+msgstr "Имунитет: "
+
+msgid "Fire"
+msgstr "Огън"
+
+msgid "Lightning"
+msgstr "Мълния"
+
+msgid "Options"
+msgstr "Настройки"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Промените важат веднага - затворете с Esc"
+
+msgid "Close [Esc]"
+msgstr "Затвори [Esc]"
+
+msgid "Music"
+msgstr "Музика"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Brightness"
+msgstr "Яркост"
+
+msgid "Speed"
+msgstr "Скорост"
+
+msgid "Visuals"
+msgstr "Визуални"
+
+msgid "Floor Mist"
+msgstr "Мъгла по пода"
+
+msgid "Item Labels"
+msgstr "Надписи на предмети"
+
+msgid "Soft Torchlight"
+msgstr "Мека светлина от факли"
+
+msgid "Atmospheric Fog"
+msgstr "Атмосферна мъгла"
+
+msgid "Color Profile"
+msgstr "Цветови профил"
+
+msgid "Engine HDR Glow"
+msgstr "HDR сияние на двигателя"
+
+msgid "Upscaler"
+msgstr "Мащабиране"
+
+msgid "3D Surface Relief"
+msgstr "3D релеф на повърхността"
+
+msgid "Wet Floor"
+msgstr "Мокър под"
+
+msgid "Definitive Effects"
+msgstr "Ефекти на Definitive Edition"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "Показвай FPS"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Изкл."
+
+msgid "Short"
+msgstr "Кратки"
+
+msgid "Long"
+msgstr "Дълги"
+
+msgid "Cycle"
+msgstr "Смени"
+
+msgid "%d - Fastest"
+msgstr "%d - Най-бърза"
+
+msgid "%d - Faster"
+msgstr "%d - По-бърза"
+
+msgid "%d - Fast"
+msgstr "%d - Бърза"
+
+msgid "%d - Normal"
+msgstr "%d - Нормална"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - в играта %s превключва между новия вид и Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: ВКЛЮЧЕН (144 Hz, плавно)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: ИЗКЛЮЧЕН (без ограничение на FPS)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Мека светлина в подземията: ВКЛ. (топла свещена светлина)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Мека светлина в подземията: ИЗКЛ."
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Атмосферна мъгла: ИЗКЛ. (по подразбиране)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Атмосферна мъгла: мъгла на криптата (фина дим в подземието)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Атмосферна мъгла: гъст дрейф (дим от Hellfire)"
+
+msgid "Color Profile: %s"
+msgstr "Цветови профил: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Оригинален (класика от 1996, 32 бита, интерфейсът непипнат, по подразбиране)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Тъмна готика (дълбок шисто-сив контраст)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Адско червено (топла кръв и кехлибар)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Студен крипт (готически хлад)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Обезцветен ноар (мрачен филм)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "HDR сияние на двигателя: ИЗКЛ. (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "HDR сияние на двигателя: 1,0x (фино естествено сияние, по подразбиране)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "HDR сияние на двигателя: 2,0x (топъл блясък)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "HDR сияние на двигателя: 3,0x (силен пламтящ блясък)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Мащабиране: xBRZ (векторно изглаждане 4x/5x)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Мащабиране: изглаждане на силуети SDF"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Мащабиране: филтър Kuwahara / двустранен дитер"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Мащабиране: AMD FSR 1.0 (EASU + RCAS на цял екран)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Мащабиране: нативно 1:1, директен ретро пиксел арт"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D релеф на повърхността: ИЗКЛ. (плоско 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D релеф на повърхността: режим 1 (фин 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D релеф на повърхността: режим 2 (балансиран 3D релеф)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D релеф на повърхността: режим 3 (дълбок 3D релеф, по подразбиране)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D релеф на повърхността: режим 4 (екстремен изваян 3D релеф)"
+
+msgid "No room in the bag"
+msgstr "Няма място в торбата"
+
+msgid "No room on the floor"
+msgstr "Няма място на земята"
+
+msgid "You cannot use this yet"
+msgstr "Още не можете да го използвате"
+
+msgid "Not in the middle of a fight move"
+msgstr "Не по средата на бой"
+
+msgid "That does not go there"
+msgstr "Там това не отива"
+
+msgid "Choose an item to identify"
+msgstr "Изберете предмет за разпознаване"
+
+msgid "Choose an item to repair"
+msgstr "Изберете предмет за поправка"
+
+msgid "Choose a staff to recharge"
+msgstr "Изберете жезъл за зареждане"
+
+msgid "Choose an item for the oil"
+msgstr "Изберете предмет за маслото"
+
+msgid "There is nothing to identify on it"
+msgstr "Няма какво да се разпознае на него"
+
+msgid "It needs no repair"
+msgstr "Не се нуждае от поправка"
+
+msgid "That is no staff"
+msgstr "Това не е жезъл"
+
+msgid "It does nothing for that item"
+msgstr "За този предмет не прави нищо"
+
+msgid "Cancel"
+msgstr "Отказ"
+
+msgid "Take off"
+msgstr "Свали"
+
+msgid "Split"
+msgstr "Раздели"
+
+msgid "Equip"
+msgstr "Облечи"
+
+msgid "Read"
+msgstr "Прочети"
+
+msgid "Use"
+msgstr "Използвай"
+
+msgid "Drop"
+msgstr "Хвърли"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Докоснете пръстена, който ще замени"
+
+msgid "Belt"
+msgstr "Колан"
+
+msgid "Armor %d"
+msgstr "Броня %d"
+
+msgid "Damage %d-%d"
+msgstr "Щети %d-%d"
+
+msgid "Tap an item"
+msgstr "Докоснете предмет"
+
+msgid "Tap an item, or pull it over"
+msgstr "Докоснете предмет или го придърпайте"
+
+msgid "To the bag"
+msgstr "В торбата"
+
+msgid "To the stash"
+msgstr "В тайника"
+
+msgid "Take gold"
+msgstr "Вземи злато"
+
+msgid "Store gold"
+msgstr "Остави злато"
+
+msgid "Take out"
+msgstr "Извади"
+
+msgid "How much of %s gold?"
+msgstr "Колко от %s злато?"
+
+msgid "Buy"
+msgstr "Купи"
+
+msgid "Sell for"
+msgstr "Продай за"
+
+msgid "Repair"
+msgstr "Поправи"
+
+msgid "Recharge"
+msgstr "Зареди"
+
+msgid "Identify"
+msgstr "Разпознай"
+
+msgid "Not enough gold"
+msgstr "Недостатъчно злато"
+
+msgid "Hear it again"
+msgstr "Чуй пак"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "No quests yet"
+msgstr "Още няма задачи"
+
+msgid "Tap a quest"
+msgstr "Докоснете задача"
+
+msgid "Choose skill %d"
+msgstr "Изберете умение %d"
+
+msgid "Not here and now"
+msgstr "Не тук и сега"
+
+msgid "Skills"
+msgstr "Умения"
+
+msgid "Tap a spell,"
+msgstr "Докоснете заклинание,"
+
+msgid "He knows no spells yet"
+msgstr "Още няма заклинания"
+
+msgid "then one of the four places"
+msgstr "след това едно от четирите места"
+
+msgid "%s - %d life"
+msgstr "%s - живот %d"
+
+msgid "%s - %d mana"
+msgstr "%s - мана %d"
+
+msgid "Tap what to disarm"
+msgstr "Докоснете какво да обезвредите"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Докоснете предмет, врата или чудовище"
+
+msgid "Tap another hero"
+msgstr "Докоснете друг герой"
+
+msgid "%s: tap where"
+msgstr "%s: докоснете къде"
+
+msgid "Tap to go on"
+msgstr "Докоснете за продължение"
+
+msgid "Down to Diablo"
+msgstr "Надолу към Диабло"
+
+msgid "Down to Crypt level %d"
+msgstr "Надолу към ниво %d от криптата"
+
+msgid "Down to level %d"
+msgstr "Надолу към ниво %d"
+
+msgid "Up to town"
+msgstr "Нагоре към града"
+
+msgid "Up to Crypt level %d"
+msgstr "Нагоре към ниво %d от криптата"
+
+msgid "Up to Nest level %d"
+msgstr "Нагоре към ниво %d от гнездото"
+
+msgid "Up to level %d"
+msgstr "Нагоре към ниво %d"
+
+msgid "Exit"
+msgstr "Изход"
+
+msgid "Leave the game?"
+msgstr "Да напусна ли играта?"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "MULTIPLAYER"
+msgstr "МНОГОЧАСТНА"
+
+msgid "Credits"
+msgstr "Благодарности"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "НАЧАЛНИ ХАРАКТЕРИСТИКИ"
+
+msgid "NAME"
+msgstr "ИМЕ"
+
+msgid "Hero name"
+msgstr "Име на героя"
+
+msgid "RANDOM"
+msgstr "СЛУЧАЕН"
+
+msgid "Hero"
+msgstr "Герой"
+
+msgid "Please enter a name for your hero."
+msgstr "Моля, въведете име за вашия герой."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Името не може да е по-дълго от 15 знака."
+
+msgid "Failed to create the hero."
+msgstr "Героят не можа да бъде създаден."
+
+msgid "ATTRIBUTES"
+msgstr "ХАРАКТЕРИСТИКИ"
+
+msgid "DIFFICULTY"
+msgstr "ТРУДНОСТ"
+
+msgid "BACK"
+msgstr "НАЗАД"
+
+msgid "Delete Hero"
+msgstr "Изтрий герой"
+
+msgid "Yes, delete"
+msgstr "Да, изтрий"
+
+msgid "No hero yet"
+msgstr "Още няма герой"
+
+msgid "Create a new hero to begin"
+msgstr "Създайте нов герой, за да започнете"
+
+msgid "GAME SETTINGS"
+msgstr "НАСТРОЙКИ НА ИГРАТА"
+
+msgid "SAVE & CLOSE"
+msgstr "ЗАПИШИ И ЗАТВОРИ"
+
+msgid "Select a category on the left to customize options."
+msgstr "Изберете категория отляво, за да настроите опциите."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Настройките се записват автоматично в diablo.ini."
+
+msgid "ON"
+msgstr "ВКЛ."
+
+msgid "Changed: %s -> %s"
+msgstr "Променено: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Изгледът на играта: Legacy (оригиналните пиксели от 1996) или Definitive Edition (нашето изкуство); клавишът му превключва и в играта."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Мъглата над подовете на Катедралата и Катакомбите в изгледа Definitive Edition."
+
+msgid "Copy"
+msgstr "Копирай"
+
+msgid "Copied"
+msgstr "Копирано"
+
+msgid "Continue"
+msgstr "Продължи"
+
+msgid "Picture Test"
+msgstr "Тест на картината"
+
+msgid "The Game Stopped Last Time"
+msgstr "Играта спря миналия път"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Изпратете това на човека, който ви е дал играта: снимка на екрана или копирайте и поставете в съобщение."
+
+msgid "Your Diablo files"
+msgstr "Вашите файлове на Diablo"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Прозорецът за избор на файлове не се отваря. Копирайте файловете в папката сами."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Прозорецът за избор на файлове не се отваря. Копирайте файловете с кабел."
+
+msgid "The chosen file"
+msgstr "Избраният файл"
+
+msgid "%s is none of the game's files."
+msgstr "%s не е файл на играта."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s е безплатната пробна версия. Играта изисква DIABDAT.MPQ от пълната версия."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s е недовършен. Копирайте го на телефона пак."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s е недовършен. Копирайте го пак."
+
+msgid "%s cannot be read."
+msgstr "%s не може да се прочете."
+
+msgid "No room for %s:"
+msgstr "Няма място за %s:"
+
+msgid "%d MB more are needed."
+msgstr "Нужни са още %d MB."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s не можа да се запише. Телефонът пълен ли е?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s не можа да се запише. Дискът пълен ли е?"
+
+msgid "Choose Files"
+msgstr "Избери файлове"
+
+msgid "Exit the Game"
+msgstr "Излез от играта"
+
+msgid "Play"
+msgstr "Играй"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Новите файлове се използват от следващото стартиране на играта."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Играта изисква файловете от вашето собствено копие на Diablo."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ е на диска и в папката на инсталираната игра. Четирите файла на Hellfire не са задължителни."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo е готов. Четирите файла на Hellfire добавят два подземия и три класа."
+
+msgid "Everything is in its place."
+msgstr "Всичко е на мястото си."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Героите, създадени без Hellfire, не са в списъка на Hellfire."
+
+msgid "Found in %s"
+msgstr "Намерено в %s"
+
+msgid "They go into %s"
+msgstr "Ще отидат в %s"
+
+msgid "By cable they go into %s"
+msgstr "С кабел ще отидат в %s"
+
+msgid "Game Files"
+msgstr "Файлове на играта"
+
+msgid "missing"
+msgstr "липсва"
+
+msgid "in place"
+msgstr "на място"
+
+msgid "Select Hero"
+msgstr "Изберете герой"
+
+msgid "New Hero"
+msgstr "Нов герой"
+
+msgid "Delete"
+msgstr "Изтрий"
+
+msgid "Back to My Save"
+msgstr "Назад към моя запис"
+
+msgid "Looking for your heroes..."
+msgstr "Търсим вашите герои..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Играта запази %s сама, когато излязохте от приложението.\nДа се върнем ли към последния ви запис? Всичко след него ще се загуби."
+
+msgid "Yes, go back"
+msgstr "Да, върни се"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Да изтрия ли %s?\nТова не може да се отмени."
+
+msgid "Another"
+msgstr "Друг"
+
+msgid "Create"
+msgstr "Създай"
+
+msgid "Only in the main menu"
+msgstr "Само в главното меню"
+
+msgid "Start"
+msgstr "Старт"
+
+msgid "Only in Definitive Edition"
+msgstr "Само в Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Не при ниско качество"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Ако играта спре тук, стартирайте я пак: тестът продължава сам."
+
+msgid "Stop"
+msgstr "Спри"
+
+msgid "Speed Test"
+msgstr "Тест на скоростта"
+
+msgid "Hold to skip"
+msgstr "Задръжте, за да пропуснете"
+
+msgid "Nightmare"
+msgstr "Кошмарна"
+
+msgid "Normal"
+msgstr "Нормална"
+
+msgid "Vit"
+msgstr "Жив"
+
+msgid "Developer: %s"
+msgstr "Разработчик: %s"
+
+msgid "Engine: %s"
+msgstr "Двигател: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Специални благодарности на екипа на DevilutionX\nза преработката с отворен код\nна оригиналния двигател на Diablo."
+
+msgid "Android ended the game"
+msgstr "Android приключи играта"
+
+msgid "The phone ran out of memory"
+msgstr "На телефона свърши паметта"
+
+msgid "The game crashed (Java)"
+msgstr "Играта се срина (Java)"
+
+msgid "The game crashed"
+msgstr "Играта се срина"
+
+msgid "The game did not answer for too long"
+msgstr "Играта не отговори твърде дълго"
+
+msgid "Android found that the game took too much"
+msgstr "Android реши, че играта взима твърде много"
+
+msgid "The game ended without a reason given"
+msgstr "Играта приключи без причина"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "High"
+msgstr "Високо"
+
+msgid "Medium"
+msgstr "Средно"
+
+msgid "Low"
+msgstr "Ниско"
+
+msgid "Single Player"
+msgstr "Единична игра"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Picture"
+msgstr "Картина"
+
+msgid "Game"
+msgstr "Игра"
+
+msgid "Language"
+msgstr "Език"
+
+msgid "Quality"
+msgstr "Качество"
+
+msgid "Gamma"
+msgstr "Гама"
+
+msgid "Bard class"
+msgstr "Клас Бард"
+
+msgid "Barbarian class"
+msgstr "Клас Варварин"
+
+msgid "Warlock class"
+msgstr "Клас Чернокнижник"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Бардът може да бъде избран за нов герой. Изключен, героите от този клас не се показват, но се запазват."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Варваринът може да бъде избран за нов герой. Изключен, героите от този клас не се показват, но се запазват."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Чернокнижникът може да бъде избран за нов герой. Изключен, вашите герои остават в списъка."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Тежко брониран ближен шампион"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Айдън, принц на Кхандурас, се връща от източните войни, за да се изправи срещу мрака, който се надига под Тристрам. Притежава несравнима физическа сила и издръжливост."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Уникално умение: поправка на предмети на терен без ковачницата на Грисволд."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Скритен стрелец и разузнавач"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Майсторка на лъка от Сестринството на Невиждащото око. Нейната заслепяваща скорост и точност унищожават демонични пълчища отдалеч."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Уникално умение: обезвреждане на капаните по сандъци, бъчви и саркофази."
+
+msgid "Master of Destructive Elements"
+msgstr "Майстор на разрушителните стихии"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Учен от древния магьоснически клан Визжерей. Крехък в ръкопашен бой, но владее огнени, светкавични и тайни опустошителни сили."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Уникално умение: зарежда жезли директно от вътрешната мана."
+
+msgid "Disciplined Martial Artist"
+msgstr "Дисциплиниран майстор на бойните изкуства"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Аскетичен пътник, дисциплиниран в отбрана с жезъл и бой с голи ръце. Сражава се с лека броня с смъртоносна точност."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Уникално умение: удар с жезъл, който разсича няколко демона наоколо с един замах."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Сръчен мечоносец с две оръжия"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Пъргав скитник, умел с два меча и магически знания. Може да се бие с два меча и да прави полезни заклинания."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Уникално умение: двойно владеене на мечове и разпознаване на магически реликви без Декард Кейн."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Яростен джагърнаут от планината Арреат"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Могъщ воин от северните пустоши. Дивата ярост и колосалната сила му позволяват да държи двуръчно оръжие с една ръка."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Уникално умение: берсеркерска ярост и владеене на едноръчно тежко оръжие."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Владетел на демоните, който плаща с живота си"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Човек на забранени договори, дошъл в дълбините не да се бие, а да намери слуги. Всичко, което прави, му струва живот, но той го взима обратно от враговете си."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Оръжия: жезли и двуръчни уникални оръжия, без щит и без лък. Половината от жизнеността му се брои за изискванията на оръжията, не на бронята."
+
+msgid "Town portal"
+msgstr "Градски портал"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "ЩЕТИ"
+
+msgid "ARMOR"
+msgstr "БРОНЯ"
+
+msgid "str"
+msgstr "сил"
+
+msgid "dex"
+msgstr "срч"
+
+msgid "mag"
+msgstr "маг"
+
+msgid "[Right Click] Use"
+msgstr "[ДКМ] Използвай"
+
+msgid "Restores all life"
+msgstr "Възстановява целия живот"
+
+msgid "Restores part of your life"
+msgstr "Възстановява част от живота"
+
+msgid "Restores part of your mana"
+msgstr "Възстановява част от маната"
+
+msgid "Restores all mana"
+msgstr "Възстановява цялата мана"
+
+msgid "Restores part of life and mana"
+msgstr "Възстановява част от живота и маната"
+
+msgid "Restores all life and mana"
+msgstr "Възстановява целия живот и мана"
+
+msgid "%s Gold"
+msgstr "%s злато"
+
+msgid "Your gold: %s"
+msgstr "Вашето злато: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "ЕДИНИЧНА ИГРА"
+
+msgid "SETTINGS"
+msgstr "НАСТРОЙКИ"
+
+msgid "CREDITS"
+msgstr "БЛАГОДАРНОСТИ"
+
+msgid "EXIT"
+msgstr "ИЗХОД"
+
+msgid "NEW HERO"
+msgstr "НОВ ГЕРОЙ"
+
+msgid "CREATE"
+msgstr "СЪЗДАЙ"
+
+msgid "CANCEL"
+msgstr "ОТКАЗ"
+
+msgid "SELECT HERO"
+msgstr "ИЗБЕРЕТЕ ГЕРОЙ"
+
+msgid "PLAY"
+msgstr "ИГРАЙ"
+
+msgid "DELETE"
+msgstr "ИЗТРИЙ"
+
+msgid "OFF"
+msgstr "ИЗКЛ."
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Да изтрия ли %s? Това не може да се отмени."
+
+msgid "Game Mode Settings"
+msgstr "Настройки на игровия режим"
+
+msgid "Frame Rate Control"
+msgstr "Управление на кадрите в секунда"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Управлява честотата на кадрите: баланс между производителност, по-малко разкъсвания на картината или пестене на енергия."
+
+msgid "Limit FPS"
+msgstr "Ограничи FPS"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Включи вертикалната синхронизация (синхронизация с екрана) за плавна смяна на кадрите. Заменя управлението на кадрите в секунда."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: светлина, мъгла, цветове и ефекти"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Топла свещена светлина около героя в подземията."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Обемна мъгла за атмосферата в подземията."
+
+msgid "Color grading preset for the playfield."
+msgstr "Цветова корекция за игралното поле."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "ИЗКЛ. (класика от 1996 - интерфейсът непипнат)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Сила на блясъка и сиянието за игралното поле."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Алгоритъм за мащабиране на игралното поле."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Релеф на повърхността с bump mapping за игралното поле."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Мокър и блестящ калдъръм (лъскави локви)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Кръв в боя и ефекти на заклинания (пръски кръв, костни отломки, огнени взривове)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Когато е включено, котелът, очарователните светилища, козьото светилище, инкрустираните светилища, неприкосновените светилища и Мърфовото светилище не могат да бъдат щраквани и са означени като изключени."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "мъгла на криптата (фина дим в подземието)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "гъст дрейф (дим от Hellfire)"
+
+msgid "OFF (0.0x)"
+msgstr "ИЗКЛ. (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (фино естествено сияние)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (топъл блясък)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (силен пламтящ блясък)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (векторно изглаждане 4x/5x)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "изглаждане на силуети SDF"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "филтър Kuwahara / двустранен дитер"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS на цял екран)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "нативно 1:1, директен ретро пиксел арт"
+
+msgid "OFF (Flat 2D)"
+msgstr "ИЗКЛ. (плоско 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "режим 1 (фин 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "режим 2 (балансиран 3D релеф)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "режим 3 (дълбок 3D релеф)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "режим 4 (екстремен изваян 3D релеф)"
+
+msgid "Save Game"
+msgstr "Запази игра"
+
+msgid "New Game"
+msgstr "Нова игра"
+
+msgid "Load Game"
+msgstr "Зареди игра"
+
+msgid "Quit Game"
+msgstr "Изход от играта"
+
+msgid "Restart In Town"
+msgstr "Презареждане в града"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Воин"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Разбойник"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Магьосник"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Монах"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Бард"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Варварин"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Чернокнижник"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Авантюрист"

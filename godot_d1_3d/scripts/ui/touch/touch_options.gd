@@ -9,6 +9,7 @@ signal language_changed
 signal exit_requested               # new game files: they are used from the next start
 
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const FpsLine = preload("res://scripts/platform/fps_line.gd")
 const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const List = preload("res://scripts/ui/touch/touch_option_list.gd")
@@ -17,7 +18,7 @@ const Files = preload("res://scripts/ui/touch/touch_first_start.gd")
 const GamePaths = preload("res://scripts/platform/game_paths.gd")
 const PhoneSetup = preload("res://scripts/platform/phone_setup.gd")
 
-const TABS := [["Picture", "Kép"], ["Sound", "Hang"], ["Game", "Játék"], ["Language", "Nyelv"]]
+const TABS := ["Picture", "Sound", "Game", "Language"]
 const TAB_WIDE := 25.0             # mm
 const TAB_HIGH := 11.0
 const HEADER := 8.0
@@ -27,14 +28,14 @@ const HIGHEST := 92.0
 const TITLE_MM := 3.4
 const SHADE := Color(0.02, 0.018, 0.024, 0.95)
 
-# [key of the engine or a name of ours ("look" ... "speed"), English, Hungarian]
-const PICTURE := [["look", "Visuals", "Látvány"], ["quality", "Quality", "Minőség"], ["brightness", "Brightness", "Fényerő"], ["gamma", "Gamma", "Gamma"], ["mist", "Floor Mist", "Padlóköd"],
-	["Atmospheric Fog", "Atmospheric Fog", "Légköri köd"], ["Color Profile", "Color Profile", "Színvilág"], ["HDR Glow Level", "Engine HDR Glow", "Fények ragyogása"],
-	["Wet Floor", "Wet Floor", "Nedves padló"], ["Definitive Effects", "Definitive Effects", "Látványeffektek"], ["fps", "Show FPS", "FPS kijelzése"],
-	["measure", "Speed Test", "Sebességpróba"]]
-const SOUND := [["music", "Music", "Zene"], ["sound", "Sound", "Hangok"]]
-const GAME := [["Test Bard", "Bard class", "Bárd osztály"], ["Test Barbarian", "Barbarian class", "Barbár osztály"], ["Warlock Class", "Warlock class", "Boszorkánymester osztály"], ["Show Item Labels", "Item Labels", "Tárgyak nevei"], ["speed", "Speed", "Sebesség"],
-	["files", "Game Files", "Játékfájlok"]]
+# [key of the engine or a name of ours ("look" ... "speed"), English]
+const PICTURE := [["look", "Visuals"], ["quality", "Quality"], ["brightness", "Brightness"], ["gamma", "Gamma"], ["mist", "Floor Mist"],
+	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"],
+	["Wet Floor", "Wet Floor"], ["Definitive Effects", "Definitive Effects"], ["fps", "Show FPS"],
+	["measure", "Speed Test"]]
+const SOUND := [["music", "Music"], ["sound", "Sound"]]
+const GAME := [["Test Bard", "Bard class"], ["Test Barbarian", "Barbarian class"], ["Warlock Class", "Warlock class"], ["Show Item Labels", "Item Labels"], ["speed", "Speed"],
+	["files", "Game Files"]]
 const LANGUAGE := "Code"
 # After ours come all others of the category that has this key.
 const REST := {1: "Walking Sound", 2: "Run in Town"}
@@ -55,7 +56,6 @@ var is_open := false                   # modal_root.gd's
 var in_game := true
 var bridge: Object = null
 var host: Object = null                # bridge_receiver.gd: the picture's own settings
-var hungarian := false
 var title := ""
 var tab := 0
 var list := List.new()
@@ -98,15 +98,11 @@ func set_brightness_host(p_host: Object) -> void:
 	host = p_host
 
 
-func word(english: String, in_hungarian: String) -> String:
-	return in_hungarian if hungarian else english
-
-
 func _show_words() -> void:
 	for i in TABS.size():
-		tabs[i].text = word(TABS[i][0], TABS[i][1])
+		tabs[i].text = tr(TABS[i])
 		tabs[i].lit = i == tab
-	title = word("Options", "Beállítások")
+	title = tr("Options")
 	queue_redraw()
 
 
@@ -121,7 +117,7 @@ func _read() -> void:
 	_entries = {}
 	if bridge == null or not bridge.has_method("get_settings_categories"):
 		return
-	hungarian = bridge.has_method("get_language_code") and str(bridge.get_language_code()).to_lower().begins_with("hu")
+	GameLanguage.follow(bridge)
 	for cat in bridge.get_settings_categories():
 		for entry in bridge.get_settings_entries(int(cat["id"])):
 			if int(entry["type"]) < 2 and not _entries.has(entry["key"]):
@@ -166,7 +162,7 @@ func _show_rows(top: bool) -> void:
 		list.chosen = host.get_quality().x + 1
 		return
 	if _choosing == "fps":
-		list.set_rows(FpsLine.NAMES.map(func(n): return {"text": word(n[0], n[1])}), true)
+		list.set_rows(FpsLine.NAMES.map(func(n): return {"text": tr(n)}), true)
 		list.chosen = host.get_fps_line()
 		return
 	if _choosing != "" or tab == 3:
@@ -184,7 +180,7 @@ func _show_rows(top: bool) -> void:
 	var wanted: Array = [PICTURE, SOUND, GAME][tab]
 	var rows := []
 	for w in wanted:
-		var row := _row(w[0], word(w[1], w[2]))
+		var row := _row(w[0], tr(w[1]))
 		if not row.is_empty():
 			rows.append(row)
 	if REST.has(tab) and _entries.has(REST[tab]):
@@ -196,7 +192,7 @@ func _show_rows(top: bool) -> void:
 
 
 func _elsewhere() -> String:
-	return word("Only in the main menu", "Csak a főmenüben")
+	return tr("Only in the main menu")
 
 
 func _row(id: String, text: String) -> Dictionary:
@@ -216,8 +212,7 @@ func _row(id: String, text: String) -> Dictionary:
 		"fps":
 			if host == null or not host.has_method("get_fps_line"):
 				return {}
-			var line: Array = FpsLine.NAMES[host.get_fps_line()]
-			return {"id": id, "text": text, "kind": "choice", "value": word(line[0], line[1])}
+			return {"id": id, "text": text, "kind": "choice", "value": tr(FpsLine.NAMES[host.get_fps_line()])}
 		"files":
 			if not PhoneSetup.active:
 				return {}
@@ -228,9 +223,9 @@ func _row(id: String, text: String) -> Dictionary:
 		"measure":                     # what it measures is the new look's picture of a level
 			if not in_game or host == null or not host.has_method("can_test_speed"):
 				return {}
-			var start := {"id": id, "text": text, "kind": "choice", "value": word("Start", "Indítás")}
+			var start := {"id": id, "text": text, "kind": "choice", "value": tr("Start")}
 			if not host.can_test_speed():
-				start.merge({"off": true, "note": word("Only in Definitive Edition", "Csak a Definitive Edition látványban")})
+				start.merge({"off": true, "note": tr("Only in Definitive Edition")})
 			return start
 		"mist":
 			return _not_at_low({"id": id, "text": text, "kind": "switch", "value": bool(host.get_floor_mist())}) if host != null else {}
@@ -253,20 +248,20 @@ func _is_phone() -> bool:
 
 
 func _quality_name(level: int) -> String:
-	return word(QualityLevel.NAMES[level + 1][0], QualityLevel.NAMES[level + 1][1])
+	return tr(QualityLevel.NAMES[level + 1])
 
 
 # What Low leaves out cannot be switched on there.
 func _not_at_low(row: Dictionary) -> Dictionary:
 	if _is_phone() and host.get_quality().y == QualityLevel.LOW:
-		row.merge({"off": true, "note": word("Not at Low quality", "Alacsony minőségnél nincs")}, true)
+		row.merge({"off": true, "note": tr("Not at Low quality")}, true)
 	return row
 
 
 func _slider_row(id: String, text: String, value: int) -> Dictionary:
 	var label := "%d%%" % value
 	if id in ["music", "sound"] and value == 0:
-		label = word("Off", "Ki")
+		label = tr("Off")
 	elif id == "speed":
 		label = str(value)
 	return {"id": id, "text": text, "kind": "slider", "min": SLIDERS[id][0], "max": SLIDERS[id][1], "value": value, "label": label}
@@ -331,7 +326,6 @@ func _on_tapped(i: int) -> void:
 func _open_files() -> void:
 	files = Files.new()
 	files.in_options = true
-	files.hungarian = hungarian
 	files.data_dir = GamePaths.data_dir()
 	files.exit_requested.connect(exit_requested.emit)
 	files.close_requested.connect(func():

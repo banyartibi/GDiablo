@@ -118,7 +118,7 @@ func _test_layer(room: String) -> void:
 	for level: int in [Level.HIGH, Level.MEDIUM, Level.LOW, Level.HIGH]:
 		Level.choose(level)
 		layer.take_quality()
-		var what := "%s, %s" % [room, Level.NAMES[level + 1][0]]
+		var what := "%s, %s" % [room, Level.NAMES[level + 1]]
 		_check(bodies.all(func(n): return _casts(key, n)), "%s: the hero throws a shadow" % what)
 		_check(still.any(func(n): return _casts(key, n)) == (level != Level.LOW), "%s: the world %s" % [what, "does not" if level == Level.LOW else "too"])
 		var lamps: Array = layer.world.find_children("*", "OmniLight3D", true, false).filter(func(l): return l.shadow_enabled)
@@ -146,7 +146,7 @@ func _test_layer(room: String) -> void:
 				layer.update(0.016, Vector2(40, 900), 2.0, px, {}, PackedByteArray(), PackedByteArray())
 		var drawn: float = layer.viewport.size.y * layer.viewport.scaling_3d_scale
 		seen[level] = [layer.camera.size, layer.camera.position, layer.names[7].position if town else layer.depth_viewport.size, drawn]
-		_check(layer.viewport.size == (px if level == Level.HIGH else px / 2), "%s, %s: the picture has %s" % [room, Level.NAMES[level + 1][0], layer.viewport.size])
+		_check(layer.viewport.size == (px if level == Level.HIGH else px / 2), "%s, %s: the picture has %s" % [room, Level.NAMES[level + 1], layer.viewport.size])
 	_check(is_equal_approx(seen[Level.LOW][3], 270.0), "%s, Low: 270 lines are drawn, as before (%.0f)" % [room, seen[Level.LOW][3]])
 	_check(seen[Level.LOW].slice(0, 2) == seen[Level.HIGH].slice(0, 2), "%s: the camera is the same" % room)
 	if town:

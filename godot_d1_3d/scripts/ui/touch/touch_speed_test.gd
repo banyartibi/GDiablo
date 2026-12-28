@@ -18,7 +18,6 @@ const GROUND := Color(0.02, 0.018, 0.024)
 
 var test: SpeedTest = null
 var may_run := func() -> bool: return true   # false while the pause menu is still closing
-var hungarian := GameLanguage.hungarian()
 var stop := Button_.new()
 var copy := Button_.new()
 var go_on := Button_.new()
@@ -35,16 +34,16 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_plain.font_names = PackedStringArray(["sans-serif"])
-	stop.text = word("Stop", "Leállítás")
+	stop.text = tr("Stop")
 	stop.pressed.connect(func():
 		test.put_back()
 		done.emit())
-	copy.text = word("Copy", "Másolás")
+	copy.text = tr("Copy")
 	copy.lit = true
 	copy.pressed.connect(func():
 		put_on_clipboard.call(LastRun.phone_text() + "\n" + test.text())
-		copy.text = word("Copied", "Kimásolva"))
-	go_on.text = word("Continue", "Tovább")
+		copy.text = tr("Copied"))
+	go_on.text = tr("Continue")
 	go_on.pressed.connect(func(): done.emit())
 	for b in [stop, copy, go_on]:
 		b.text_mm = 2.8
@@ -55,10 +54,6 @@ func _init() -> void:
 func _exit_tree() -> void:
 	if test != null:
 		test.put_back()
-
-
-func word(english: String, in_hungarian: String) -> String:
-	return in_hungarian if hungarian else english
 
 
 func _process(delta: float) -> void:
@@ -100,12 +95,12 @@ func _draw() -> void:
 		return
 	if not copy.visible:
 		letters = _plain
-		var line := "%s %d / %d: %s" % [word("Speed Test", "Sebességpróba"), SpeedTest.PARTS.find(test.part()) + 1, SpeedTest.PARTS.size(), test.part()]
+		var line := "%s %d / %d: %s" % [tr("Speed Test"), SpeedTest.PARTS.find(test.part()) + 1, SpeedTest.PARTS.size(), test.part()]
 		draw_rect(Rect2(_box.get_center().x - 45.0 * mm, _box.position.y, 90.0 * mm, 5.0 * mm), Color(GROUND, 0.8))
 		write(line, Vector2(_box.get_center().x - 44.0 * mm, _box.position.y + 2.5 * mm), 2.2, UiTheme.GOLD_ACTIVE, 88.0 * mm)
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), GROUND)
-	write(word("Speed Test", "Sebességpróba"), Vector2(_box.position.x, _box.position.y + HEADER / 2.0 * mm), 3.4, UiTheme.GOLD_ACTIVE)
+	write(tr("Speed Test"), Vector2(_box.position.x, _box.position.y + HEADER / 2.0 * mm), 3.4, UiTheme.GOLD_ACTIVE)
 	letters = _plain
 	var lines := test.text().split("\n")
 	var y := _box.position.y + (HEADER + 0.8 + LINE_MM / 2.0) * mm

@@ -43,7 +43,7 @@ func _init() -> void:
 	delete = add_button(_on_delete)
 	own_save = add_button(func(): own_save_asked.emit(hero_list[selected_index]))
 	_set_difficulty(0)
-	apply_localization(false)
+	apply_localization()
 	set_heroes([])
 
 
@@ -51,16 +51,14 @@ func set_bridge(p_bridge: Object) -> void:
 	bridge = p_bridge
 
 
-func apply_localization(is_hu: bool) -> void:
-	hungarian = is_hu
-	title = word("Select Hero", "Hős választás")
-	var names := ["Normál", "Rémálom", "Pokol"] if is_hu else ["Normal", "Nightmare", "Hell"]
+func apply_localization() -> void:
+	title = tr("Select Hero")
 	for d in 3:
-		levels[d].text = names[d]
-	play.text = word("Play", "Játék")
-	create.text = word("New Hero", "Új hős")
-	delete.text = word("Delete", "Törlés")
-	own_save.text = word("Back to My Save", "Vissza a mentésemhez")
+		levels[d].text = tr(["Normal", "Nightmare", "Hell"][d])
+	play.text = tr("Play")
+	create.text = tr("New Hero")
+	delete.text = tr("Delete")
+	own_save.text = tr("Back to My Save")
 	_show_rows()
 
 
@@ -96,7 +94,7 @@ func set_heroes(heroes: Array) -> void:
 func level_text(hero: Dictionary) -> String:
 	var level := int(hero.get("level", 1))
 	var kind := class_name_of(int(hero.get("class_id", 0)))
-	return "%d. szintű %s" % [level, kind] if hungarian else "Level %d %s" % [level, kind]
+	return tr("Level %d %s") % [level, kind]
 
 
 func _show_rows() -> void:
@@ -164,7 +162,7 @@ func _arrange() -> void:
 func _draw() -> void:
 	super()
 	if hero_list.is_empty():
-		var text := word("Looking for your heroes...", "Hősök keresése...") if _looking else word("No hero yet", "Még nincs hősöd")
+		var text := tr("Looking for your heroes...") if _looking else tr("No hero yet")
 		write(text, list.get_rect().get_center(), MENU_TEXT, DIM, panel.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	elif selected_index >= 0:
 		var h: Dictionary = hero_list[selected_index]

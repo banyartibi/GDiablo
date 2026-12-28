@@ -1,0 +1,1632 @@
+# Danish: what this project writes itself. The engine's own texts are in DevilutionX/Translations/da.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Liv"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Experience"
+msgstr "Erfaring"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "Life %d / %d"
+msgstr "Liv %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Mana %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Erfaring %d / %d"
+
+msgid "Level %d"
+msgstr "Niveau %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Niveau op (%d)"
+
+msgid "Healing"
+msgstr "Heling"
+
+msgid "Rejuvenation"
+msgstr "Foryngelse"
+
+msgid "Town Portal"
+msgstr "Byportal"
+
+msgid "Empty"
+msgstr "Tom"
+
+msgid "Empty: press %s to bind"
+msgstr "Tom: tryk %s for at binde"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Genvej"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[LMT] Læs rulle\n[RMT] Læs rulle"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[LMT] Brug olie\n[RMT] Brug olie"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[LMT] Indrids rune\n[RMT] Indrids rune"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[LMT] Drik / Flyt\n[RMT] Drik"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Messages"
+msgstr "Beskeder"
+
+msgid "No messages yet"
+msgstr "Ingen beskeder endnu"
+
+msgid "Loading..."
+msgstr "Indlæser ..."
+
+msgid "Healing potion"
+msgstr "Healingdrik"
+
+msgid "Mana potion"
+msgstr "Manadrik"
+
+msgid "Rejuvenation potion"
+msgstr "Foryngelsesdrik"
+
+msgid "Quick skill %d"
+msgstr "Hurtig færdighed %d"
+
+msgid "Belt %d"
+msgstr "Bælte %d"
+
+msgid "Speedbook"
+msgstr "Hurtigbog"
+
+msgid "Character"
+msgstr "Karakter"
+
+msgid "Inventory"
+msgstr "Beholdning"
+
+msgid "Spellbook"
+msgstr "Tryllebog"
+
+msgid "Quest Log"
+msgstr "Questlog"
+
+msgid "Automap"
+msgstr "Automatisk kort"
+
+msgid "Item labels while held"
+msgstr "Genstandsnavne mens holdt"
+
+msgid "Item labels on and off"
+msgstr "Genstandsnavne til/fra"
+
+msgid "Close everything"
+msgstr "Luk alt"
+
+msgid "Quick save"
+msgstr "Hurtiggem"
+
+msgid "Quick load"
+msgstr "Hurtigindlæs"
+
+msgid "Stop the hero"
+msgstr "Stop helten"
+
+msgid "Game version"
+msgstr "Spilversion"
+
+msgid "Space"
+msgstr "Mellemrum"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Klik på en tast, og tryk derefter på den nye. Esc lader den være, som den var, Slet fjerner tasten."
+
+msgid "All keys"
+msgstr "Alle taster"
+
+msgid "Gives every action the key it had at first."
+msgstr "Giver hver handling den tast, den havde i starten."
+
+msgid "As they were at first"
+msgstr "Som i starten"
+
+msgid "All keys are as they were at first."
+msgstr "Alle taster er som i starten."
+
+msgid "Press a key..."
+msgstr "Tryk på en tast ..."
+
+msgid "%s has no key now."
+msgstr "%s har nu ingen tast."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s har sin egen opgave; vælg en anden tast."
+
+msgid "taken from: %s"
+msgstr "taget fra: %s"
+
+msgid "Strength"
+msgstr "Styrke"
+
+msgid "Magic"
+msgstr "Magi"
+
+msgid "Dexterity"
+msgstr "Smidighed"
+
+msgid "Vitality"
+msgstr "Vitalitet"
+
+msgid "Level %d %s"
+msgstr "Niveau %d %s"
+
+msgid "Gold"
+msgstr "Guld"
+
+msgid "XP"
+msgstr "EP"
+
+msgid "Points to spend: %d"
+msgstr "Point at fordele: %d"
+
+msgid "Damage"
+msgstr "Skade"
+
+msgid "To hit"
+msgstr "Træf"
+
+msgid "Armor"
+msgstr "Rustning"
+
+msgid "Resist magic"
+msgstr "Magi-modst."
+
+msgid "Resist fire"
+msgstr "Ild-modst."
+
+msgid "Resist lightning"
+msgstr "Lyn-modst."
+
+msgid "Bound demons"
+msgstr "Bundne"
+
+msgid "Life they hold"
+msgstr "Holdt liv"
+
+msgid "Resist"
+msgstr "Modstand"
+
+msgid "magic"
+msgstr "mod magi"
+
+msgid "fire"
+msgstr "mod ild"
+
+msgid "lightning"
+msgstr "mod lyn"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Den er død. Bind på tomt gulv kalder den tilbage."
+
+msgid "It waits for you outside of Town."
+msgstr "Den venter på dig uden for byen."
+
+msgid "%d points to give"
+msgstr "%d point at give"
+
+msgid "One point to give"
+msgstr "Ét point at give"
+
+msgid "Head"
+msgstr "Hoved"
+
+msgid "Left ring"
+msgstr "Venstre ring"
+
+msgid "Right ring"
+msgstr "Højre ring"
+
+msgid "Amulet"
+msgstr "Amulet"
+
+msgid "Left hand"
+msgstr "Venstre hånd"
+
+msgid "Right hand"
+msgstr "Højre hånd"
+
+msgid "Chest"
+msgstr "Bryst"
+
+msgid "Helm"
+msgstr "Hjelm"
+
+msgid "Weapon"
+msgstr "Våben"
+
+msgid "Shield"
+msgstr "Skjold"
+
+msgid "Ring"
+msgstr "Ring"
+
+msgid "Item"
+msgstr "Genstand"
+
+msgid "Sword"
+msgstr "Sværd"
+
+msgid "Axe"
+msgstr "Økse"
+
+msgid "Bow"
+msgstr "Bue"
+
+msgid "Mace"
+msgstr "Stridskølle"
+
+msgid "Staff"
+msgstr "Stav"
+
+msgid "Heavy Armor"
+msgstr "Tung rustning"
+
+msgid "Light Armor"
+msgstr "Let rustning"
+
+msgid "Consumable"
+msgstr "Forbrugsvare"
+
+msgid "Equipment"
+msgstr "Udstyr"
+
+msgid "%s durability %d / %d"
+msgstr "%s holdbarhed %d / %d"
+
+msgid "Durability"
+msgstr "Holdbarhed"
+
+msgid "Dur"
+msgstr "Hold."
+
+msgid "Charges"
+msgstr "Ladninger"
+
+msgid "Indestructible"
+msgstr "Uforgængelig"
+
+msgid "Unique Item"
+msgstr "Unik genstand"
+
+msgid "Not Identified"
+msgstr "Ikke identificeret"
+
+msgid "Requires: "
+msgstr "Kræver: "
+
+msgid "Required"
+msgstr "Kræves"
+
+msgid "Required Strength"
+msgstr "Kræver styrke"
+
+msgid "Required Magic"
+msgstr "Kræver magi"
+
+msgid "Required Dexterity"
+msgstr "Kræver smidighed"
+
+msgid "Str"
+msgstr "Sty"
+
+msgid "Dex"
+msgstr "Smi"
+
+msgid "Mag"
+msgstr "Mag"
+
+msgid "Sell Value: %d Gold"
+msgstr "Salgsværdi: %d guld"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Venstreklik for at samle op ]"
+
+msgid "[Right Click] Drink"
+msgstr "[RMT] Drik"
+
+msgid "[Right Click] Cast"
+msgstr "[RMT] Kast"
+
+msgid "[Right Click] Apply"
+msgstr "[RMT] Brug"
+
+msgid "[Right Click] Read"
+msgstr "[RMT] Læs"
+
+msgid "Restores partial Life"
+msgstr "Genopretter noget liv"
+
+msgid "Restores all Life"
+msgstr "Genopretter alt liv"
+
+msgid "Restores partial Mana"
+msgstr "Genopretter noget mana"
+
+msgid "Restores all Mana"
+msgstr "Genopretter alt mana"
+
+msgid "Restores partial Life & Mana"
+msgstr "Genopretter noget liv og mana"
+
+msgid "Restores all Life & Mana"
+msgstr "Genopretter alt liv og mana"
+
+msgid "Single use spell scroll"
+msgstr "Tryllerulle til engangsbrug"
+
+msgid "Oil"
+msgstr "Olie"
+
+msgid "Rune"
+msgstr "Rune"
+
+msgid "Restores Life"
+msgstr "Genopretter liv"
+
+msgid "Restores Mana"
+msgstr "Genopretter mana"
+
+msgid "Restores Life & Mana"
+msgstr "Genopretter liv og mana"
+
+msgid "Spell scroll"
+msgstr "Tryllerulle"
+
+msgid "Raises strength for good"
+msgstr "Øger styrken permanent"
+
+msgid "Raises magic for good"
+msgstr "Øger magien permanent"
+
+msgid "Raises dexterity for good"
+msgstr "Øger smidigheden permanent"
+
+msgid "Raises vitality for good"
+msgstr "Øger vitaliteten permanent"
+
+msgid "Casts its spell once"
+msgstr "Virker sin trylleformular én gang"
+
+msgid "Teaches its spell"
+msgstr "Lærer sin trylleformular"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Øger et våbens træfsandsynlighed"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Øger et våbens træfsandsynlighed kraftigt"
+
+msgid "Raises a weapon's damage"
+msgstr "Øger et våbens skade"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Øger et våbens skade kraftigt, ikke en bues"
+
+msgid "Lowers what an item asks for"
+msgstr "Sænker det, en genstand kræver"
+
+msgid "Restores part of an item's durability"
+msgstr "Genopretter en del af en genstands holdbarhed"
+
+msgid "Raises an item's durability"
+msgstr "Øger en genstands holdbarhed"
+
+msgid "Makes an item indestructible"
+msgstr "Gør en genstand uforgængelig"
+
+msgid "Raises armor"
+msgstr "Øger rustningen"
+
+msgid "Greatly raises armor"
+msgstr "Øger rustningen kraftigt"
+
+msgid "Raises all attributes for good"
+msgstr "Øger alle egenskaber permanent"
+
+msgid "A trap of fire"
+msgstr "En ildfælde"
+
+msgid "A trap of lightning"
+msgstr "En lynfælde"
+
+msgid "A trap of much lightning"
+msgstr "En kraftig lynfælde"
+
+msgid "A trap of much fire"
+msgstr "En kraftig ildfælde"
+
+msgid "A trap that turns to stone"
+msgstr "En fælde, der bliver til sten"
+
+msgid "worn %d-%d"
+msgstr "i brug %d-%d"
+
+msgid "worn %d"
+msgstr "i brug %d"
+
+msgid "Worn: %s"
+msgstr "I brug: %s"
+
+msgid "%s (worn)"
+msgstr "%s (i brug)"
+
+msgid "%s gold"
+msgstr "%s guld"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter bekræfter - Esc annullerer"
+
+msgid "Confirm [Enter]"
+msgstr "Bekræft [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Annuller [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Hvor mange guldstykker vil du hæve?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Du har 1 guldstykke. Hvor mange vil du fjerne?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Du har %s guldstykker. Hvor mange vil du fjerne?"
+
+msgid "Stash"
+msgstr "Depot"
+
+msgid "Withdraw gold"
+msgstr "Hæv guld"
+
+msgid "Page %d / %d"
+msgstr "Side %d / %d"
+
+msgid "No active quests yet."
+msgstr "Ingen aktive quests endnu."
+
+msgid "Unknown Quest"
+msgstr "Ukendt quest"
+
+msgid "Completed"
+msgstr "Gennemført"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Cathedral"
+msgstr "Katedralen"
+
+msgid "Catacombs"
+msgstr "Katakomberne"
+
+msgid "Caves"
+msgstr "Hulerne"
+
+msgid "Hell"
+msgstr "Helvede"
+
+msgid "Hell / Sanctum"
+msgstr "Helvede / Helligdom"
+
+msgid "King's Tomb"
+msgstr "Kongens grav"
+
+msgid "Water Cavern"
+msgstr "Vandhulen"
+
+msgid "Unholy Altar"
+msgstr "Unhellig alter"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Find den magiske sten, der faldt ned fra himlen, på dungeon-niveau 5."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Bring den sorte svamp fra niveau 9 til Adria heksen."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Stil den falske gedemand Gharbad på dungeon-niveau 4."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Stil den skøre troldmand Zhar på dungeon-niveau 8."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Find det gyldne elixir for at genoprette den adelige kaptajn Lachdanan."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Vov dig ind i Helvedes hjerte på niveau 16, og ødelæg Rædslens Herre."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Slå den dæmoniske Slagter ihjel, der lurer i sit slagteri på niveau 2."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Find det stjålne kroskilt til Ogden på dungeon-niveau 4."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Find vej gennem De Blindes labyrintiske haller på niveau 7."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Hent den legendariske rustning af Arkaines tapperhed på niveau 5."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Find det tabte Vredens ambolt til Griswold på niveau 10."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Besejr den blodtørstige Blodets Krigsherre på dungeon-niveau 13."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Stig ned i den kongelige krypt på niveau 3, og forvis Skeletkongen."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Rens den forurenede underjordiske vandhule for at redde Tristram."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Afdæk det mytiske Knoglekammer på dungeon-niveau 6."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Stil den forræderiske ærkebiskop Lazarus ved det unhellige alter."
+
+msgid "Continue [Space / Esc]"
+msgstr "Fortsæt [Mellemrum / Esc]"
+
+msgid "Dialogue"
+msgstr "Samtale"
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "Next"
+msgstr "Næste"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d af %d"
+
+msgid "Your Gold: %s"
+msgstr "Dit guld: %s"
+
+msgid "Game Menu"
+msgstr "Spilmenu"
+
+msgid "%s  (level %d)"
+msgstr "%s  (niveau %d)"
+
+msgid "%d life"
+msgstr "%d liv"
+
+msgid "%d mana"
+msgstr "%d mana"
+
+msgid "Monster"
+msgstr "Monster"
+
+msgid "Animal"
+msgstr "Dyr"
+
+msgid "Animal, Demon"
+msgstr "Dyr, dæmon"
+
+msgid "Demon"
+msgstr "Dæmon"
+
+msgid "Undead"
+msgstr "Udød"
+
+msgid "Immune: "
+msgstr "Immun mod: "
+
+msgid "Fire"
+msgstr "Ild"
+
+msgid "Lightning"
+msgstr "Lyn"
+
+msgid "Options"
+msgstr "Indstillinger"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Ændringer træder straks i kraft - luk med Esc"
+
+msgid "Close [Esc]"
+msgstr "Luk [Esc]"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Sound"
+msgstr "Lyd"
+
+msgid "Brightness"
+msgstr "Lysstyrke"
+
+msgid "Speed"
+msgstr "Hastighed"
+
+msgid "Visuals"
+msgstr "Grafik"
+
+msgid "Floor Mist"
+msgstr "Gulvtåge"
+
+msgid "Item Labels"
+msgstr "Genstandsnavne"
+
+msgid "Soft Torchlight"
+msgstr "Blødt fakkellys"
+
+msgid "Atmospheric Fog"
+msgstr "Atmosfærisk tåge"
+
+msgid "Color Profile"
+msgstr "Farveprofil"
+
+msgid "Engine HDR Glow"
+msgstr "Motor-HDR-glød"
+
+msgid "Upscaler"
+msgstr "Opskalering"
+
+msgid "3D Surface Relief"
+msgstr "3D-overfladerelief"
+
+msgid "Wet Floor"
+msgstr "Vådt gulv"
+
+msgid "Definitive Effects"
+msgstr "Definitive effekter"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "Vis FPS"
+
+msgid "On"
+msgstr "Til"
+
+msgid "Off"
+msgstr "Fra"
+
+msgid "Short"
+msgstr "Kort"
+
+msgid "Long"
+msgstr "Lang"
+
+msgid "Cycle"
+msgstr "Skift"
+
+msgid "%d - Fastest"
+msgstr "%d - Hurtigst"
+
+msgid "%d - Faster"
+msgstr "%d - Hurtigere"
+
+msgid "%d - Fast"
+msgstr "%d - Hurtig"
+
+msgid "%d - Normal"
+msgstr "%d - Normal"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - i spillet skifter %s mellem det nye udseende og Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: TIL (144 Hz glat)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: FRA (ubegrænsede FPS)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Blødt fakkellys i dungeon: TIL (varmt stearinlys)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Blødt fakkellys i dungeon: FRA"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Atmosfærisk tåge: FRA (standard)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Atmosfærisk tåge: Kryptetåge (diskret dungeon-dis)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Atmosfærisk tåge: Tæt drift (Hellfire-røg)"
+
+msgid "Color Profile: %s"
+msgstr "Farveprofil: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Vanilla (1996 klassisk 32-bit - grænsefladen urørt - standard)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Mørk gotik (dyb OLED-skiferkontrast)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Helvedeskarmin (varm blodrav)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Krypte-cyan (gotisk kulde)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Afmættet noir (grimdark-film)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Motor-HDR-glød: FRA (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Motor-HDR-glød: 1,0x (diskret naturlig glød - standard)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Motor-HDR-glød: 2,0x (varm strålende glød)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Motor-HDR-glød: 3,0x (intens flammende glød)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Opskalering: xBRZ (4x/5x vektorglatning)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Opskalering: SDF-silhuetglatning"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Opskalering: Kuwahara / bilateralt dither-filter"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Opskalering: AMD FSR 1.0 (EASU + RCAS fuld skærm)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Opskalering: Native 1:1 direkte retro-pixelkunst"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D-overfladerelief: FRA (fladt 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D-overfladerelief: Tilstand 1 (diskret 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D-overfladerelief: Tilstand 2 (afbalanceret 3D-prægning)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D-overfladerelief: Tilstand 3 (dybt 3D-relief - standard)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D-overfladerelief: Tilstand 4 (ekstremt skulptureret 3D-relief)"
+
+msgid "No room in the bag"
+msgstr "Ingen plads i tasken"
+
+msgid "No room on the floor"
+msgstr "Ingen plads på gulvet"
+
+msgid "You cannot use this yet"
+msgstr "Du kan ikke bruge den endnu"
+
+msgid "Not in the middle of a fight move"
+msgstr "Ikke midt i et angrebstræk"
+
+msgid "That does not go there"
+msgstr "Det passer ikke derhen"
+
+msgid "Choose an item to identify"
+msgstr "Vælg en genstand at identificere"
+
+msgid "Choose an item to repair"
+msgstr "Vælg en genstand at reparere"
+
+msgid "Choose a staff to recharge"
+msgstr "Vælg en stav at genoplade"
+
+msgid "Choose an item for the oil"
+msgstr "Vælg en genstand til olien"
+
+msgid "There is nothing to identify on it"
+msgstr "Der er intet at identificere på den"
+
+msgid "It needs no repair"
+msgstr "Den har ingen brug for reparation"
+
+msgid "That is no staff"
+msgstr "Det er ingen stav"
+
+msgid "It does nothing for that item"
+msgstr "Det gør intet ved den genstand"
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Take off"
+msgstr "Tag af"
+
+msgid "Split"
+msgstr "Del"
+
+msgid "Equip"
+msgstr "Tag på"
+
+msgid "Read"
+msgstr "Læs"
+
+msgid "Use"
+msgstr "Brug"
+
+msgid "Drop"
+msgstr "Smid"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Tryk på ringen, den erstatter"
+
+msgid "Belt"
+msgstr "Bælte"
+
+msgid "Armor %d"
+msgstr "Rustning %d"
+
+msgid "Damage %d-%d"
+msgstr "Skade %d-%d"
+
+msgid "Tap an item"
+msgstr "Tryk på en genstand"
+
+msgid "Tap an item, or pull it over"
+msgstr "Tryk på en genstand, eller træk den over"
+
+msgid "To the bag"
+msgstr "Til tasken"
+
+msgid "To the stash"
+msgstr "Til depotet"
+
+msgid "Take gold"
+msgstr "Tag guld"
+
+msgid "Store gold"
+msgstr "Gem guld"
+
+msgid "Take out"
+msgstr "Tag ud"
+
+msgid "How much of %s gold?"
+msgstr "Hvor meget af %s guld?"
+
+msgid "Buy"
+msgstr "Køb"
+
+msgid "Sell for"
+msgstr "Sælg for"
+
+msgid "Repair"
+msgstr "Reparer"
+
+msgid "Recharge"
+msgstr "Genoplad"
+
+msgid "Identify"
+msgstr "Identificer"
+
+msgid "Not enough gold"
+msgstr "Ikke nok guld"
+
+msgid "Hear it again"
+msgstr "Hør igen"
+
+msgid "Done"
+msgstr "Færdig"
+
+msgid "Open"
+msgstr "Åbn"
+
+msgid "No quests yet"
+msgstr "Ingen quests endnu"
+
+msgid "Tap a quest"
+msgstr "Tryk på en quest"
+
+msgid "Choose skill %d"
+msgstr "Vælg færdighed %d"
+
+msgid "Not here and now"
+msgstr "Ikke her og nu"
+
+msgid "Skills"
+msgstr "Færdigheder"
+
+msgid "Tap a spell,"
+msgstr "Tryk på en trylleformular,"
+
+msgid "He knows no spells yet"
+msgstr "Han kender endnu ingen trylleformularer"
+
+msgid "then one of the four places"
+msgstr "så en af de fire pladser"
+
+msgid "%s - %d life"
+msgstr "%s - %d liv"
+
+msgid "%s - %d mana"
+msgstr "%s - %d mana"
+
+msgid "Tap what to disarm"
+msgstr "Tryk på det, der skal afvæbnes"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Tryk på en genstand, en dør eller et monster"
+
+msgid "Tap another hero"
+msgstr "Tryk på en anden helt"
+
+msgid "%s: tap where"
+msgstr "%s: tryk hvor"
+
+msgid "Tap to go on"
+msgstr "Tryk for at fortsætte"
+
+msgid "Down to Diablo"
+msgstr "Ned til Diablo"
+
+msgid "Down to Crypt level %d"
+msgstr "Ned til krypte-niveau %d"
+
+msgid "Down to level %d"
+msgstr "Ned til niveau %d"
+
+msgid "Up to town"
+msgstr "Op til byen"
+
+msgid "Up to Crypt level %d"
+msgstr "Op til krypte-niveau %d"
+
+msgid "Up to Nest level %d"
+msgstr "Op til rede-niveau %d"
+
+msgid "Up to level %d"
+msgstr "Op til niveau %d"
+
+msgid "Exit"
+msgstr "Afslut"
+
+msgid "Leave the game?"
+msgstr "Forlad spillet?"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "MULTIPLAYER"
+msgstr "FLERSPILLER"
+
+msgid "Credits"
+msgstr "Medvirkende"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "STARTEGENSKABER"
+
+msgid "NAME"
+msgstr "NAVN"
+
+msgid "Hero name"
+msgstr "Heltens navn"
+
+msgid "RANDOM"
+msgstr "TILFÆLDIG"
+
+msgid "Hero"
+msgstr "Helt"
+
+msgid "Please enter a name for your hero."
+msgstr "Indtast et navn til din helt."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Navnet må højst have 15 tegn."
+
+msgid "Failed to create the hero."
+msgstr "Helten kunne ikke oprettes."
+
+msgid "ATTRIBUTES"
+msgstr "EGENSKABER"
+
+msgid "DIFFICULTY"
+msgstr "SVÆRHEDSGRAD"
+
+msgid "BACK"
+msgstr "TILBAGE"
+
+msgid "Delete Hero"
+msgstr "Slet helt"
+
+msgid "Yes, delete"
+msgstr "Ja, slet"
+
+msgid "No hero yet"
+msgstr "Ingen helt endnu"
+
+msgid "Create a new hero to begin"
+msgstr "Opret en ny helt for at begynde"
+
+msgid "GAME SETTINGS"
+msgstr "SPILINDSTILLINGER"
+
+msgid "SAVE & CLOSE"
+msgstr "GEM & LUK"
+
+msgid "Select a category on the left to customize options."
+msgstr "Vælg en kategori til venstre for at tilpasse indstillingerne."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Indstillinger gemmes automatisk i diablo.ini."
+
+msgid "ON"
+msgstr "TIL"
+
+msgid "Changed: %s -> %s"
+msgstr "Ændret: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Spillets udseende: Legacy (de oprindelige pixels fra 1996) eller Definitive Edition (vores egen grafik). Dens tast skifter også i spillet."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Tågen over gulvene i katedralen og katakomberne i udseendet Definitive Edition."
+
+msgid "Copy"
+msgstr "Kopiér"
+
+msgid "Copied"
+msgstr "Kopieret"
+
+msgid "Continue"
+msgstr "Fortsæt"
+
+msgid "Picture Test"
+msgstr "Billedtest"
+
+msgid "The Game Stopped Last Time"
+msgstr "Spillet stoppede sidste gang"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Send dette til den, der gav dig spillet: et billede af skærmen, eller kopiér og indsæt det i en besked."
+
+msgid "Your Diablo files"
+msgstr "Dine Diablo-filer"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Filvælgeren åbner ikke. Kopiér filerne selv ind i mappen."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Filvælgeren åbner ikke. Kopiér filerne med kabel."
+
+msgid "The chosen file"
+msgstr "Den valgte fil"
+
+msgid "%s is none of the game's files."
+msgstr "%s er ingen af spillets filer."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s er den gratis prøveversion. Spillet kræver den fulde versions DIABDAT.MPQ."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s er afbrudt. Kopiér den til telefonen igen."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s er afbrudt. Kopiér den igen."
+
+msgid "%s cannot be read."
+msgstr "%s kan ikke læses."
+
+msgid "No room for %s:"
+msgstr "Ingen plads til %s:"
+
+msgid "%d MB more are needed."
+msgstr "Der skal bruges %d MB mere."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s kunne ikke skrives. Er telefonen fuld?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s kunne ikke skrives. Er disken fuld?"
+
+msgid "Choose Files"
+msgstr "Vælg filer"
+
+msgid "Exit the Game"
+msgstr "Afslut spillet"
+
+msgid "Play"
+msgstr "Spil"
+
+msgid "The new files are used from the next start of the game."
+msgstr "De nye filer bruges fra næste start af spillet."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Spillet har brug for filerne fra din egen kopi af Diablo."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ findes på cd'en og i mappen med det installerede spil. Hellfires fire filer er ikke nødvendige."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo er klar. Hellfires fire filer tilføjer to dungeons og tre klasser."
+
+msgid "Everything is in its place."
+msgstr "Alt er på plads."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Helte lavet uden Hellfire står ikke på Hellfires liste."
+
+msgid "Found in %s"
+msgstr "Fundet i %s"
+
+msgid "They go into %s"
+msgstr "De lægges i %s"
+
+msgid "By cable they go into %s"
+msgstr "Med kabel lægges de i %s"
+
+msgid "Game Files"
+msgstr "Spilfiler"
+
+msgid "missing"
+msgstr "mangler"
+
+msgid "in place"
+msgstr "på plads"
+
+msgid "Select Hero"
+msgstr "Vælg helt"
+
+msgid "New Hero"
+msgstr "Ny helt"
+
+msgid "Delete"
+msgstr "Slet"
+
+msgid "Back to My Save"
+msgstr "Tilbage til min gemte fil"
+
+msgid "Looking for your heroes..."
+msgstr "Søger efter dine helte ..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Spillet gemte %s af sig selv, da du forlod appen.\nVil du gå tilbage til din sidste egne gemning? Det, der kom efter den, går tabt."
+
+msgid "Yes, go back"
+msgstr "Ja, gå tilbage"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Slet %s?\nDet kan ikke fortrydes."
+
+msgid "Another"
+msgstr "Anden"
+
+msgid "Create"
+msgstr "Opret"
+
+msgid "Only in the main menu"
+msgstr "Kun i hovedmenuen"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Only in Definitive Edition"
+msgstr "Kun i Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Ikke ved lav kvalitet"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Hvis spillet stopper her, så start det igen: testen fortsætter af sig selv."
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Speed Test"
+msgstr "Hastighedstest"
+
+msgid "Hold to skip"
+msgstr "Hold for at springe over"
+
+msgid "Nightmare"
+msgstr "Mareridt"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Vit"
+msgstr "Vit"
+
+msgid "Developer: %s"
+msgstr "Udvikler: %s"
+
+msgid "Engine: %s"
+msgstr "Motor: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Særlig tak til DevilutionX-teamet\nfor den åbne genimplementering\naf den oprindelige Diablo-motor."
+
+msgid "Android ended the game"
+msgstr "Android afsluttede spillet"
+
+msgid "The phone ran out of memory"
+msgstr "Telefonen løb tør for hukommelse"
+
+msgid "The game crashed (Java)"
+msgstr "Spillet gik ned (Java)"
+
+msgid "The game crashed"
+msgstr "Spillet gik ned"
+
+msgid "The game did not answer for too long"
+msgstr "Spillet svarede ikke i for lang tid"
+
+msgid "Android found that the game took too much"
+msgstr "Android fandt ud af, at spillet tog for meget"
+
+msgid "The game ended without a reason given"
+msgstr "Spillet sluttede uden angivet grund"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "High"
+msgstr "Høj"
+
+msgid "Medium"
+msgstr "Mellem"
+
+msgid "Low"
+msgstr "Lav"
+
+msgid "Single Player"
+msgstr "Enkeltspiller"
+
+msgid "Settings"
+msgstr "Indstillinger"
+
+msgid "Picture"
+msgstr "Billede"
+
+msgid "Game"
+msgstr "Spil"
+
+msgid "Language"
+msgstr "Sprog"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Bard class"
+msgstr "Barde-klasse"
+
+msgid "Barbarian class"
+msgstr "Barbar-klasse"
+
+msgid "Warlock class"
+msgstr "Heksemester-klasse"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barden kan vælges for en ny helt. Når den er fra, vises helte af denne klasse ikke på listen; de bevares."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barbaren kan vælges for en ny helt. Når den er fra, vises helte af denne klasse ikke på listen; de bevares."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Heksemesteren kan vælges for en ny helt. Når den er fra, bliver dem, du har, stående på listen."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Tungt rustet nærkampsmester"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Aidan, prins af Khanduras, vender hjem fra de østlige krige for at stå imod mørket, der stiger under Tristram. Han roser sig af en uovertruffen fysisk styrke og udholdenhed."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Unik færdighed: Reparation af genstande i felten uden Griswolds smedje."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Snigende skarpskytte og spejder"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "En mesterbueskytte fra Søstrene med det blinde øje. Hendes blændende hurtighed og præcise sigte udsletter dæmoniske horder på afstand."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Unik færdighed: Afvæbn fælder på skattekister, tønder og sarkofager."
+
+msgid "Master of Destructive Elements"
+msgstr "Mester over de ødelæggende elementer"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "En lærd fra den gamle Vizjerei-magikerklan. Skrøbelig i nærkamp, men hersker over ild, lyn og arkan ødelæggelse."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Unik færdighed: Genoplad stave direkte fra intern mana."
+
+msgid "Disciplined Martial Artist"
+msgstr "Disciplineret kampkunstner"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "En asketisk rejsende, skolet i stavforsvar og kamp uden våben. Kæmper let rustet med dødbringende præcision."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Unik færdighed: Stavsvip rammer flere omkringliggende dæmoner med ét slag."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Smidig tryllesværdsmand med to våben"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "En alsidig vagabond, dygtig med to klinger og arkan lærdom. Kan føre to sværd samtidig og kaste nyttige forbedringer."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Unik færdighed: Før to sværd, og identificer magiske relikvier uden Deckard Cain."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Vild juggernaut fra Arreat-bjerget"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "En mægtig kriger fra de nordlige ødemarker. Vild raseri og kæmpestyrke giver ham evnen til at svinge tohåndsvåben med én hånd."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Unik færdighed: Berserkerraseri og mestring af enhåndede storvåben."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Dæmonernes mester, der betaler med sit liv"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "En mand af forbudte pagter, kommet ned i dybet ikke for at kæmpe, men for at finde tjenere. Alt, han gør, koster ham liv, og han henter det tilbage fra sine fjender."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Våben: stave og unikke tohåndsvåben, intet skjold, ingen bue. Halvdelen af hans vitalitet tæller mod det, våben kræver, ikke rustning."
+
+msgid "Town portal"
+msgstr "Byportal"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "SKADE"
+
+msgid "ARMOR"
+msgstr "RUSTNING"
+
+msgid "str"
+msgstr "sty"
+
+msgid "dex"
+msgstr "smi"
+
+msgid "mag"
+msgstr "mag"
+
+msgid "[Right Click] Use"
+msgstr "[RMT] Brug"
+
+msgid "Restores all life"
+msgstr "Genopretter alt liv"
+
+msgid "Restores part of your life"
+msgstr "Genopretter noget liv"
+
+msgid "Restores part of your mana"
+msgstr "Genopretter noget mana"
+
+msgid "Restores all mana"
+msgstr "Genopretter alt mana"
+
+msgid "Restores part of life and mana"
+msgstr "Genopretter noget liv og mana"
+
+msgid "Restores all life and mana"
+msgstr "Genopretter alt liv og mana"
+
+msgid "%s Gold"
+msgstr "%s guld"
+
+msgid "Your gold: %s"
+msgstr "Dit guld: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "ENKELTSPILLER"
+
+msgid "SETTINGS"
+msgstr "INDSTILLINGER"
+
+msgid "CREDITS"
+msgstr "MEDVIRKENDE"
+
+msgid "EXIT"
+msgstr "AFSLUT"
+
+msgid "NEW HERO"
+msgstr "NY HELT"
+
+msgid "CREATE"
+msgstr "OPRET"
+
+msgid "CANCEL"
+msgstr "ANNULLER"
+
+msgid "SELECT HERO"
+msgstr "VÆLG HELT"
+
+msgid "PLAY"
+msgstr "SPIL"
+
+msgid "DELETE"
+msgstr "SLET"
+
+msgid "OFF"
+msgstr "FRA"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Slet %s? Det kan ikke fortrydes."
+
+msgid "Game Mode Settings"
+msgstr "Indstillinger for spiltilstand"
+
+msgid "Frame Rate Control"
+msgstr "Styring af billedhastighed"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Styrer billedhastigheden for at balancere ydelse, mindske billedrivning eller spare strøm."
+
+msgid "Limit FPS"
+msgstr "Begræns FPS"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Slå lodret synkronisering (skærmsynk) til for jævn billedrytme. Erstatter styring af billedhastighed."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: lys, tåge, farver og effekter"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Varmt stearinlys om helten i dungeons."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Volumetrisk tågeatmosfære i dungeons."
+
+msgid "Color grading preset for the playfield."
+msgstr "Farvegradering-forudindstilling for spilfeltet."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "FRA (1996 klassisk - grænsefladen urørt)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Styrke af bloom / glød for spilfeltet."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Opskaleringsmetode for spilfeltet."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Bump-mappet overfladerelief for spilfeltet."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Vådt, blankt brosten (blanke pytter)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Kampblod og tryllevisuelle effekter (blodstænk, knoglesplinter, ildkugle-eksplosioner)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Når den er slået til, kan Kedler, Fascinerende Helligdomme, Gedehelligdomme, Udsmykkede Helligdomme, Hellige Helligdomme og Murphys Helligdomme ikke klikkes på og vises som deaktiverede."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Kryptetåge (diskret dungeon-dis)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Tæt drift (Hellfire-røg)"
+
+msgid "OFF (0.0x)"
+msgstr "FRA (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (diskret naturlig glød)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (varm strålende glød)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (intens flammende glød)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x vektorglatning)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF-silhuetglatning"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / bilateralt dither-filter"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS fuld skærm)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "Native 1:1 direkte retro-pixelkunst"
+
+msgid "OFF (Flat 2D)"
+msgstr "FRA (fladt 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "Tilstand 1 (diskret 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "Tilstand 2 (afbalanceret 3D-prægning)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "Tilstand 3 (dybt 3D-relief)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Tilstand 4 (ekstremt skulptureret 3D-relief)"
+
+msgid "Save Game"
+msgstr "Gem spil"
+
+msgid "New Game"
+msgstr "Nyt spil"
+
+msgid "Load Game"
+msgstr "Indlæs spil"
+
+msgid "Quit Game"
+msgstr "Afslut spil"
+
+msgid "Restart In Town"
+msgstr "Genstart i byen"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Kriger"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Skytte"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Troldmand"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Munk"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Barde"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Barbar"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Heksemester"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Eventyrer"

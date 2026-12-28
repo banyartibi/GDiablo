@@ -8,6 +8,7 @@ extends Node
 ## (2026-12-27), and the log held nothing. It is in the player's folder of the game, logs/.
 
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 
 const BUILD := "res://build_id.txt"    # written by scripts/build_android.sh
 const MARK := "running.txt"
@@ -181,16 +182,17 @@ static func android_reason() -> Dictionary:
 	return {"reason": int(last.getReason()), "status": int(last.getStatus()), "rss_mb": int(last.getRss()) >> 10, "description": str(last.getDescription())}
 
 
-static func reason_words(r: Dictionary, hungarian: bool) -> String:
-	var both: Array = {
-		2: ["Android ended the game", "Az Android leállította a játékot"],
-		3: ["The phone ran out of memory", "Elfogyott a telefon memóriája"],
-		4: ["The game crashed (Java)", "A játék összeomlott (Java)"],
-		5: ["The game crashed", "A játék összeomlott"],
-		6: ["The game did not answer for too long", "A játék túl sokáig nem válaszolt"],
-		9: ["Android found that the game took too much", "Az Android szerint a játék túl sokat fogyasztott"],
-	}.get(int(r.get("reason", 0)), ["The game ended without a reason given", "A játék ok megjelölése nélkül állt le"])
-	var out: String = both[1 if hungarian else 0]
+static func reason_words(r: Dictionary, english := false) -> String:
+	var out: String = {
+		2: "Android ended the game",
+		3: "The phone ran out of memory",
+		4: "The game crashed (Java)",
+		5: "The game crashed",
+		6: "The game did not answer for too long",
+		9: "Android found that the game took too much",
+	}.get(int(r.get("reason", 0)), "The game ended without a reason given")
+	if not english:
+		out = GameLanguage.say(out)
 	if int(r.get("status", 0)) != 0:
 		out += ", signal %d" % r["status"]
 	if int(r.get("rss_mb", 0)) != 0:
@@ -222,9 +224,9 @@ static func phone_text() -> String:
 		"screen %s, free %s, Android's buttons %s px" % [DisplayServer.window_get_size(), DisplayServer.get_display_safe_area(), Layout.android_bars()]]))
 
 
-## The whole note, to be read from a photo or sent as a message.
-static func text(r: Dictionary, hungarian: bool) -> String:
-	var out := PackedStringArray([reason_words(r, hungarian)]) + phone_text().split("\n")
+## The whole note, to be read from a photo or sent as a message; what Copy sends is in English, whatever the game speaks.
+static func text(r: Dictionary, english := false) -> String:
+	var out := PackedStringArray([reason_words(r, english)]) + phone_text().split("\n")
 	for line: String in r.get("crash", PackedStringArray()):
 		out.append(line.left(LONGEST_LINE))
 	var log: Array = Array(r.get("log", PackedStringArray()))

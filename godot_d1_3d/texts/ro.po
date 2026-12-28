@@ -1,0 +1,1632 @@
+# Romanian: what this project writes itself. The engine's own texts are in DevilutionX/Translations/ro.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Viață"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Experience"
+msgstr "Experiență"
+
+msgid "Level"
+msgstr "Nivel"
+
+msgid "Life %d / %d"
+msgstr "Viață %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Mana %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Experiență %d / %d"
+
+msgid "Level %d"
+msgstr "Nivel %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Creștere de nivel (%d)"
+
+msgid "Healing"
+msgstr "Vindecare"
+
+msgid "Rejuvenation"
+msgstr "Întinerire"
+
+msgid "Town Portal"
+msgstr "Portal oraș"
+
+msgid "Empty"
+msgstr "Gol"
+
+msgid "Empty: press %s to bind"
+msgstr "Gol: apasă %s pentru legare"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Tastă rapidă"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[CS] Citește pergament\n[CD] Citește pergament"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[CS] Aplică ulei\n[CD] Aplică ulei"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[CS] Gravează runa\n[CD] Gravează runa"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[CS] Bea / Mută\n[CD] Bea"
+
+msgid "Pause"
+msgstr "Pauză"
+
+msgid "Messages"
+msgstr "Mesaje"
+
+msgid "No messages yet"
+msgstr "Încă nu sunt mesaje"
+
+msgid "Loading..."
+msgstr "Se încarcă..."
+
+msgid "Healing potion"
+msgstr "Poțiune de vindecare"
+
+msgid "Mana potion"
+msgstr "Poțiune de mana"
+
+msgid "Rejuvenation potion"
+msgstr "Poțiune de întinerire"
+
+msgid "Quick skill %d"
+msgstr "Abilitate rapidă %d"
+
+msgid "Belt %d"
+msgstr "Curea %d"
+
+msgid "Speedbook"
+msgstr "Carte de viteză"
+
+msgid "Character"
+msgstr "Personaj"
+
+msgid "Inventory"
+msgstr "Inventar"
+
+msgid "Spellbook"
+msgstr "Carte de vrăji"
+
+msgid "Quest Log"
+msgstr "Jurnal de misiuni"
+
+msgid "Automap"
+msgstr "Hartă"
+
+msgid "Item labels while held"
+msgstr "Etichete de obiecte cât le ții"
+
+msgid "Item labels on and off"
+msgstr "Etichete de obiecte pornite și oprite"
+
+msgid "Close everything"
+msgstr "Închide tot"
+
+msgid "Quick save"
+msgstr "Salvare rapidă"
+
+msgid "Quick load"
+msgstr "Încărcare rapidă"
+
+msgid "Stop the hero"
+msgstr "Oprește eroul"
+
+msgid "Game version"
+msgstr "Versiunea jocului"
+
+msgid "Space"
+msgstr "Spațiu"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Apasă o tastă, apoi apasă pe cea nouă. Esc o lasă cum era, Delete o lasă fără tastă."
+
+msgid "All keys"
+msgstr "Toate tastele"
+
+msgid "Gives every action the key it had at first."
+msgstr "Dă fiecărei acțiuni tasta pe care o avea la început."
+
+msgid "As they were at first"
+msgstr "Cum erau la început"
+
+msgid "All keys are as they were at first."
+msgstr "Toate tastele sunt cum erau la început."
+
+msgid "Press a key..."
+msgstr "Apasă o tastă..."
+
+msgid "%s has no key now."
+msgstr "%s nu are acum nicio tastă."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s are o treabă a lui; alege altă tastă."
+
+msgid "taken from: %s"
+msgstr "luat de la: %s"
+
+msgid "Strength"
+msgstr "Forță"
+
+msgid "Magic"
+msgstr "Magie"
+
+msgid "Dexterity"
+msgstr "Dexteritate"
+
+msgid "Vitality"
+msgstr "Vitalitate"
+
+msgid "Level %d %s"
+msgstr "Nivel %d %s"
+
+msgid "Gold"
+msgstr "Galbeni"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "Puncte de cheltuit: %d"
+
+msgid "Damage"
+msgstr "Daune"
+
+msgid "To hit"
+msgstr "Lovire"
+
+msgid "Armor"
+msgstr "Armură"
+
+msgid "Resist magic"
+msgstr "Rez. magie"
+
+msgid "Resist fire"
+msgstr "Rez. foc"
+
+msgid "Resist lightning"
+msgstr "Rez. fulger"
+
+msgid "Bound demons"
+msgstr "Legați"
+
+msgid "Life they hold"
+msgstr "Viață reținută"
+
+msgid "Resist"
+msgstr "Rezistență"
+
+msgid "magic"
+msgstr "magie"
+
+msgid "fire"
+msgstr "foc"
+
+msgid "lightning"
+msgstr "fulger"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Este mort. Legarea pe pământ gol îl cheamă înapoi."
+
+msgid "It waits for you outside of Town."
+msgstr "Te așteaptă în afara orașului."
+
+msgid "%d points to give"
+msgstr "%d puncte de dat"
+
+msgid "One point to give"
+msgstr "Un punct de dat"
+
+msgid "Head"
+msgstr "Cap"
+
+msgid "Left ring"
+msgstr "Inel stâng"
+
+msgid "Right ring"
+msgstr "Inel drept"
+
+msgid "Amulet"
+msgstr "Amuletă"
+
+msgid "Left hand"
+msgstr "Mâna stângă"
+
+msgid "Right hand"
+msgstr "Mâna dreaptă"
+
+msgid "Chest"
+msgstr "Piept"
+
+msgid "Helm"
+msgstr "Coif"
+
+msgid "Weapon"
+msgstr "Armă"
+
+msgid "Shield"
+msgstr "Scut"
+
+msgid "Ring"
+msgstr "Inel"
+
+msgid "Item"
+msgstr "Obiect"
+
+msgid "Sword"
+msgstr "Sabie"
+
+msgid "Axe"
+msgstr "Topor"
+
+msgid "Bow"
+msgstr "Arc"
+
+msgid "Mace"
+msgstr "Ciomag"
+
+msgid "Staff"
+msgstr "Toiag"
+
+msgid "Heavy Armor"
+msgstr "Armură grea"
+
+msgid "Light Armor"
+msgstr "Armură ușoară"
+
+msgid "Consumable"
+msgstr "Consumabil"
+
+msgid "Equipment"
+msgstr "Echipament"
+
+msgid "%s durability %d / %d"
+msgstr "%s durabilitate %d / %d"
+
+msgid "Durability"
+msgstr "Durabilitate"
+
+msgid "Dur"
+msgstr "Dur"
+
+msgid "Charges"
+msgstr "Încărcături"
+
+msgid "Indestructible"
+msgstr "Indestructibil"
+
+msgid "Unique Item"
+msgstr "Obiect unic"
+
+msgid "Not Identified"
+msgstr "Neidentificat"
+
+msgid "Requires: "
+msgstr "Necesită: "
+
+msgid "Required"
+msgstr "Necesar"
+
+msgid "Required Strength"
+msgstr "Forță necesară"
+
+msgid "Required Magic"
+msgstr "Magie necesară"
+
+msgid "Required Dexterity"
+msgstr "Dexteritate necesară"
+
+msgid "Str"
+msgstr "For"
+
+msgid "Dex"
+msgstr "Dex"
+
+msgid "Mag"
+msgstr "Mag"
+
+msgid "Sell Value: %d Gold"
+msgstr "Valoare de vânzare: %d galbeni"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Click stânga pentru ridicare ]"
+
+msgid "[Right Click] Drink"
+msgstr "[Click dreapta] Bea"
+
+msgid "[Right Click] Cast"
+msgstr "[Click dreapta] Lansează"
+
+msgid "[Right Click] Apply"
+msgstr "[Click dreapta] Aplică"
+
+msgid "[Right Click] Read"
+msgstr "[Click dreapta] Citește"
+
+msgid "Restores partial Life"
+msgstr "Restabilește parțial viața"
+
+msgid "Restores all Life"
+msgstr "Restabilește toată viața"
+
+msgid "Restores partial Mana"
+msgstr "Restabilește parțial mana"
+
+msgid "Restores all Mana"
+msgstr "Restabilește toată mana"
+
+msgid "Restores partial Life & Mana"
+msgstr "Restabilește parțial viața și mana"
+
+msgid "Restores all Life & Mana"
+msgstr "Restabilește toată viața și mana"
+
+msgid "Single use spell scroll"
+msgstr "Pergament de vrajă de unică folosință"
+
+msgid "Oil"
+msgstr "Ulei"
+
+msgid "Rune"
+msgstr "Rună"
+
+msgid "Restores Life"
+msgstr "Restabilește viața"
+
+msgid "Restores Mana"
+msgstr "Restabilește mana"
+
+msgid "Restores Life & Mana"
+msgstr "Restabilește viața și mana"
+
+msgid "Spell scroll"
+msgstr "Pergament de vrajă"
+
+msgid "Raises strength for good"
+msgstr "Crește forța pentru totdeauna"
+
+msgid "Raises magic for good"
+msgstr "Crește magia pentru totdeauna"
+
+msgid "Raises dexterity for good"
+msgstr "Crește dexteritatea pentru totdeauna"
+
+msgid "Raises vitality for good"
+msgstr "Crește vitalitatea pentru totdeauna"
+
+msgid "Casts its spell once"
+msgstr "Lansează vraja o dată"
+
+msgid "Teaches its spell"
+msgstr "Învață vraja"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Crește șansa de lovitură a armei"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Crește mult șansa de lovitură a armei"
+
+msgid "Raises a weapon's damage"
+msgstr "Crește daunele armei"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Crește mult daunele armei, nu ale arcului"
+
+msgid "Lowers what an item asks for"
+msgstr "Scade ce cere un obiect"
+
+msgid "Restores part of an item's durability"
+msgstr "Restabilește o parte din durabilitatea obiectului"
+
+msgid "Raises an item's durability"
+msgstr "Crește durabilitatea obiectului"
+
+msgid "Makes an item indestructible"
+msgstr "Face obiectul indestructibil"
+
+msgid "Raises armor"
+msgstr "Crește armura"
+
+msgid "Greatly raises armor"
+msgstr "Crește mult armura"
+
+msgid "Raises all attributes for good"
+msgstr "Crește toate atributele pentru totdeauna"
+
+msgid "A trap of fire"
+msgstr "Capcană de foc"
+
+msgid "A trap of lightning"
+msgstr "Capcană de fulger"
+
+msgid "A trap of much lightning"
+msgstr "Capcană de mult fulger"
+
+msgid "A trap of much fire"
+msgstr "Capcană de mult foc"
+
+msgid "A trap that turns to stone"
+msgstr "Capcană care transformă în piatră"
+
+msgid "worn %d-%d"
+msgstr "purtat %d-%d"
+
+msgid "worn %d"
+msgstr "purtat %d"
+
+msgid "Worn: %s"
+msgstr "Purtat: %s"
+
+msgid "%s (worn)"
+msgstr "%s (purtat)"
+
+msgid "%s gold"
+msgstr "%s galbeni"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter confirmă - Esc anulează"
+
+msgid "Confirm [Enter]"
+msgstr "Confirmă [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Anulează [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Câți galbeni vrei să scoți?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Ai 1 galben. Câți vrei să iei?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Ai %s galbeni. Câți vrei să iei?"
+
+msgid "Stash"
+msgstr "Ascunzătoare"
+
+msgid "Withdraw gold"
+msgstr "Scoate aur"
+
+msgid "Page %d / %d"
+msgstr "Pagina %d / %d"
+
+msgid "No active quests yet."
+msgstr "Încă nu ai misiuni active."
+
+msgid "Unknown Quest"
+msgstr "Misiune necunoscută"
+
+msgid "Completed"
+msgstr "Terminată"
+
+msgid "Active"
+msgstr "Activă"
+
+msgid "Cathedral"
+msgstr "Catedrala"
+
+msgid "Catacombs"
+msgstr "Catacombele"
+
+msgid "Caves"
+msgstr "Peșterile"
+
+msgid "Hell"
+msgstr "Iad"
+
+msgid "Hell / Sanctum"
+msgstr "Iad / Sanctuar"
+
+msgid "King's Tomb"
+msgstr "Mormântul regelui"
+
+msgid "Water Cavern"
+msgstr "Peștera apei"
+
+msgid "Unholy Altar"
+msgstr "Altarul necurat"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Găsește Piatra Magică ce a căzut din cer la Nivelul 5 al Temniței."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Du Ciuperca Neagră de la Nivelul 9 la vrăjitoarea Adria."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Înfruntă ticălosul om-capră Gharbad la Nivelul 4 al Temniței."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Înfruntă vrăjitorul nebun Zhar la Nivelul 8 al Temniței."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Găsește Elixirul de aur ca să-l readuci pe nobilul căpitan Lachdanan."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Pătrunde în inima Iadului la Nivelul 16 și distruge Stăpânul Terorii."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Ucide Măcelarul demonic care se ascunde în abatorul lui de la Nivelul 2."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Recuperează firma furată a tavernei pentru Ogden, la Nivelul 4 al Temniței."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Străbate labirinticele Săli ale Orbilor de la Nivelul 7."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Recuperează legendara Armură a Vitejiei lui Arkaine, de la Nivelul 5."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Recuperează Nicovala pierdută a Furiei pentru Griswold, la Nivelul 10."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Învinge Războinicul Sângelui, însetat de sânge, la Nivelul 13 al Temniței."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Coboară în Cripta Regală, la Nivelul 3, și alungă Regele Schelet."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Curăță peștera subterană otrăvită de apă ca să salvezi Tristram."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Descoperă mitica Încăpere a Oaselor la Nivelul 6 al Temniței."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Înfruntă trădătorul Arhiepiscop Lazarus la Altarul necurat."
+
+msgid "Continue [Space / Esc]"
+msgstr "Continuă [Spațiu / Esc]"
+
+msgid "Dialogue"
+msgstr "Dialog"
+
+msgid "Previous"
+msgstr "Înapoi"
+
+msgid "Next"
+msgstr "Înainte"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d din %d"
+
+msgid "Your Gold: %s"
+msgstr "Aurul tău: %s"
+
+msgid "Game Menu"
+msgstr "Meniul jocului"
+
+msgid "%s  (level %d)"
+msgstr "%s  (nivelul %d)"
+
+msgid "%d life"
+msgstr "%d viață"
+
+msgid "%d mana"
+msgstr "%d mana"
+
+msgid "Monster"
+msgstr "Monstru"
+
+msgid "Animal"
+msgstr "Animal"
+
+msgid "Animal, Demon"
+msgstr "Animal, demon"
+
+msgid "Demon"
+msgstr "Demon"
+
+msgid "Undead"
+msgstr "Nemort"
+
+msgid "Immune: "
+msgstr "Imun: "
+
+msgid "Fire"
+msgstr "Foc"
+
+msgid "Lightning"
+msgstr "Fulger"
+
+msgid "Options"
+msgstr "Opțiuni"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Schimbările se aplică imediat - închide cu Esc"
+
+msgid "Close [Esc]"
+msgstr "Închide [Esc]"
+
+msgid "Music"
+msgstr "Muzică"
+
+msgid "Sound"
+msgstr "Sunet"
+
+msgid "Brightness"
+msgstr "Luminozitate"
+
+msgid "Speed"
+msgstr "Viteză"
+
+msgid "Visuals"
+msgstr "Vizual"
+
+msgid "Floor Mist"
+msgstr "Ceață pe podea"
+
+msgid "Item Labels"
+msgstr "Etichete obiecte"
+
+msgid "Soft Torchlight"
+msgstr "Lumină moale de torță"
+
+msgid "Atmospheric Fog"
+msgstr "Ceață atmosferică"
+
+msgid "Color Profile"
+msgstr "Profil de culori"
+
+msgid "Engine HDR Glow"
+msgstr "Strălucire HDR a motorului"
+
+msgid "Upscaler"
+msgstr "Scalare"
+
+msgid "3D Surface Relief"
+msgstr "Relief 3D al suprafeței"
+
+msgid "Wet Floor"
+msgstr "Podea umedă"
+
+msgid "Definitive Effects"
+msgstr "Efecte definitive"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "Arată FPS"
+
+msgid "On"
+msgstr "PORNIT"
+
+msgid "Off"
+msgstr "OPRIT"
+
+msgid "Short"
+msgstr "Scurte"
+
+msgid "Long"
+msgstr "Lungi"
+
+msgid "Cycle"
+msgstr "Schimbă"
+
+msgid "%d - Fastest"
+msgstr "%d - Cel mai rapid"
+
+msgid "%d - Faster"
+msgstr "%d - Mai rapid"
+
+msgid "%d - Fast"
+msgstr "%d - Rapid"
+
+msgid "%d - Normal"
+msgstr "%d - Normal"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - în joc, %s trece între aspectul nou și Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: PORNIT (144 Hz fluid)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: OPRIT (FPS nelimitat)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Lumina moale de torță în temniță: PORNITĂ (lumânare caldă)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Lumina moale de torță în temniță: OPRITĂ"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Ceață atmosferică: OPRITĂ (implicit)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Ceață atmosferică: Ceața criptei (abur discret de temniță)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Ceață atmosferică: Derivă deasă (fum de Hellfire)"
+
+msgid "Color Profile: %s"
+msgstr "Profil de culori: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Vanilla (clasic 1996 pe 32 de biți - interfața nemodificată - implicit)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Gotic întunecat (contrast adânc de ardezie OLED)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Carmin infernal (sânge cald și chihlimbar)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Cian al criptei (frig gotic)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Noir desaturat (film grimdark)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Strălucire HDR a motorului: OPRITĂ (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Strălucire HDR a motorului: 1,0x (strălucire naturală discretă - implicit)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Strălucire HDR a motorului: 2,0x (strălucire caldă radiantă)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Strălucire HDR a motorului: 3,0x (strălucire intensă arzătoare)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Scalare: xBRZ (netezire vectorială 4x/5x)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Scalare: netezire SDF a siluetelor"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Scalare: Kuwahara / filtru bilateral cu tramă"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Scalare: AMD FSR 1.0 (EASU + RCAS pe tot ecranul)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Scalare: nativ 1:1, pixel-art retro direct"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "Relief 3D al suprafeței: OPRIT (2D plat)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "Relief 3D al suprafeței: Mod 1 (3D discret)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "Relief 3D al suprafeței: Mod 2 (relief 3D echilibrat)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "Relief 3D al suprafeței: Mod 3 (relief 3D adânc - implicit)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Relief 3D al suprafeței: Mod 4 (relief 3D sculptat extrem)"
+
+msgid "No room in the bag"
+msgstr "Nu e loc în sac"
+
+msgid "No room on the floor"
+msgstr "Nu e loc pe jos"
+
+msgid "You cannot use this yet"
+msgstr "Nu poți folosi asta încă"
+
+msgid "Not in the middle of a fight move"
+msgstr "Nu în mijlocul unei mișcări de luptă"
+
+msgid "That does not go there"
+msgstr "Acolo nu merge"
+
+msgid "Choose an item to identify"
+msgstr "Alege un obiect de identificat"
+
+msgid "Choose an item to repair"
+msgstr "Alege un obiect de reparat"
+
+msgid "Choose a staff to recharge"
+msgstr "Alege un toiag de reîncărcat"
+
+msgid "Choose an item for the oil"
+msgstr "Alege un obiect pentru ulei"
+
+msgid "There is nothing to identify on it"
+msgstr "Nu are nimic de identificat"
+
+msgid "It needs no repair"
+msgstr "Nu are nevoie de reparație"
+
+msgid "That is no staff"
+msgstr "Acela nu este toiag"
+
+msgid "It does nothing for that item"
+msgstr "Nu face nimic pentru obiectul acela"
+
+msgid "Cancel"
+msgstr "Anulare"
+
+msgid "Take off"
+msgstr "Dezechipează"
+
+msgid "Split"
+msgstr "Împarte"
+
+msgid "Equip"
+msgstr "Echipează"
+
+msgid "Read"
+msgstr "Citește"
+
+msgid "Use"
+msgstr "Folosește"
+
+msgid "Drop"
+msgstr "Aruncă"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Atinge inelul pe care îl înlocuiește"
+
+msgid "Belt"
+msgstr "Curea"
+
+msgid "Armor %d"
+msgstr "Armură %d"
+
+msgid "Damage %d-%d"
+msgstr "Daune %d-%d"
+
+msgid "Tap an item"
+msgstr "Atinge un obiect"
+
+msgid "Tap an item, or pull it over"
+msgstr "Atinge un obiect sau trage-l peste"
+
+msgid "To the bag"
+msgstr "În sac"
+
+msgid "To the stash"
+msgstr "În ascunzătoare"
+
+msgid "Take gold"
+msgstr "Ia aurul"
+
+msgid "Store gold"
+msgstr "Depune aurul"
+
+msgid "Take out"
+msgstr "Scoate"
+
+msgid "How much of %s gold?"
+msgstr "Câți galbeni din %s?"
+
+msgid "Buy"
+msgstr "Cumpără"
+
+msgid "Sell for"
+msgstr "Vinde pentru"
+
+msgid "Repair"
+msgstr "Repară"
+
+msgid "Recharge"
+msgstr "Reîncarcă"
+
+msgid "Identify"
+msgstr "Identifică"
+
+msgid "Not enough gold"
+msgstr "Nu ai destul aur"
+
+msgid "Hear it again"
+msgstr "Ascultă din nou"
+
+msgid "Done"
+msgstr "Gata"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "No quests yet"
+msgstr "Încă nu sunt misiuni"
+
+msgid "Tap a quest"
+msgstr "Atinge o misiune"
+
+msgid "Choose skill %d"
+msgstr "Alege abilitatea %d"
+
+msgid "Not here and now"
+msgstr "Nu aici și acum"
+
+msgid "Skills"
+msgstr "Abilități"
+
+msgid "Tap a spell,"
+msgstr "Atinge o vrajă,"
+
+msgid "He knows no spells yet"
+msgstr "Încă nu știe nicio vrajă"
+
+msgid "then one of the four places"
+msgstr "apoi unul din cele patru locuri"
+
+msgid "%s - %d life"
+msgstr "%s - %d viață"
+
+msgid "%s - %d mana"
+msgstr "%s - %d mana"
+
+msgid "Tap what to disarm"
+msgstr "Atinge ce să dezamorsezi"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Atinge un obiect, o ușă sau un monstru"
+
+msgid "Tap another hero"
+msgstr "Atinge un alt erou"
+
+msgid "%s: tap where"
+msgstr "%s: atinge unde"
+
+msgid "Tap to go on"
+msgstr "Atinge ca să continui"
+
+msgid "Down to Diablo"
+msgstr "Jos la Diablo"
+
+msgid "Down to Crypt level %d"
+msgstr "Jos la Nivelul %d al Criptei"
+
+msgid "Down to level %d"
+msgstr "Jos la Nivelul %d"
+
+msgid "Up to town"
+msgstr "Sus în oraș"
+
+msgid "Up to Crypt level %d"
+msgstr "Sus la Nivelul %d al Criptei"
+
+msgid "Up to Nest level %d"
+msgstr "Sus la Nivelul %d al Cuibului"
+
+msgid "Up to level %d"
+msgstr "Sus la Nivelul %d"
+
+msgid "Exit"
+msgstr "Ieșire"
+
+msgid "Leave the game?"
+msgstr "Ieși din joc?"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "MULTIPLAYER"
+msgstr "MULTIJUCĂTOR"
+
+msgid "Credits"
+msgstr "Creditele"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "ATRIBUTE DE START"
+
+msgid "NAME"
+msgstr "NUME"
+
+msgid "Hero name"
+msgstr "Numele eroului"
+
+msgid "RANDOM"
+msgstr "ALEATORIU"
+
+msgid "Hero"
+msgstr "Erou"
+
+msgid "Please enter a name for your hero."
+msgstr "Scrie un nume pentru eroul tău."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Numele nu poate depăși 15 caractere."
+
+msgid "Failed to create the hero."
+msgstr "Nu s-a putut crea eroul."
+
+msgid "ATTRIBUTES"
+msgstr "ATRIBUTE"
+
+msgid "DIFFICULTY"
+msgstr "DIFICULTATE"
+
+msgid "BACK"
+msgstr "ÎNAPOI"
+
+msgid "Delete Hero"
+msgstr "Șterge eroul"
+
+msgid "Yes, delete"
+msgstr "Da, șterge"
+
+msgid "No hero yet"
+msgstr "Încă nu ai niciun erou"
+
+msgid "Create a new hero to begin"
+msgstr "Creează un erou nou ca să începi"
+
+msgid "GAME SETTINGS"
+msgstr "SETĂRI JOC"
+
+msgid "SAVE & CLOSE"
+msgstr "SALVEAZĂ ȘI ÎNCHIDE"
+
+msgid "Select a category on the left to customize options."
+msgstr "Alege o categorie din stânga ca să personalizezi opțiunile."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Setările se salvează automat în diablo.ini."
+
+msgid "ON"
+msgstr "PORNIT"
+
+msgid "Changed: %s -> %s"
+msgstr "Schimbat: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Aspectul jocului: Legacy (pixelii originali din 1996) sau Definitive Edition (arta noastră); tasta lui îl schimbă și în joc."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Ceața de pe podelele Catedralei și ale Catacombelor, în aspectul Definitive Edition."
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Continue"
+msgstr "Continuă"
+
+msgid "Picture Test"
+msgstr "Test de imagine"
+
+msgid "The Game Stopped Last Time"
+msgstr "Jocul s-a oprit data trecută"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Trimite asta celui care ți-a dat jocul: o fotografie a ecranului sau Copiază și lipește într-un mesaj."
+
+msgid "Your Diablo files"
+msgstr "Fișierele tale Diablo"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Alegerea fișierelor nu se deschide. Copiază fișierele singur în dosar."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Alegerea fișierelor nu se deschide. Copiază fișierele prin cablu."
+
+msgid "The chosen file"
+msgstr "Fișierul ales"
+
+msgid "%s is none of the game's files."
+msgstr "%s nu este niciunul dintre fișierele jocului."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s este versiunea de probă gratuită. Jocul are nevoie de DIABDAT.MPQ din versiunea completă."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s este trunchiat. Copiază-l din nou pe telefon."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s este trunchiat. Copiază-l din nou."
+
+msgid "%s cannot be read."
+msgstr "%s nu poate fi citit."
+
+msgid "No room for %s:"
+msgstr "Nu e loc pentru %s:"
+
+msgid "%d MB more are needed."
+msgstr "Mai sunt necesari %d MB."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s nu a putut fi scris. Telefonul e plin?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s nu a putut fi scris. Discul e plin?"
+
+msgid "Choose Files"
+msgstr "Alege fișierele"
+
+msgid "Exit the Game"
+msgstr "Ieși din joc"
+
+msgid "Play"
+msgstr "Joacă"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Fișierele noi se folosesc de la următoarea pornire a jocului."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Jocul are nevoie de fișierele copiei tale de Diablo."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ este pe CD și în dosarul jocului instalat. Cele patru fișiere ale Hellfire nu sunt obligatorii."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo este gata. Cele patru fișiere ale Hellfire adaugă două temnițe și trei clase."
+
+msgid "Everything is in its place."
+msgstr "Totul este la locul lui."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Eroii făcuți fără Hellfire nu sunt în lista Hellfire."
+
+msgid "Found in %s"
+msgstr "Găsit în %s"
+
+msgid "They go into %s"
+msgstr "Merg în %s"
+
+msgid "By cable they go into %s"
+msgstr "Prin cablu merg în %s"
+
+msgid "Game Files"
+msgstr "Fișierele jocului"
+
+msgid "missing"
+msgstr "lipsă"
+
+msgid "in place"
+msgstr "la locul lui"
+
+msgid "Select Hero"
+msgstr "Alege eroul"
+
+msgid "New Hero"
+msgstr "Erou nou"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Back to My Save"
+msgstr "Înapoi la salvarea mea"
+
+msgid "Looking for your heroes..."
+msgstr "Caut eroii tăi..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Jocul a salvat singur %s când ai ieșit din aplicație.\nRevii la ultima ta salvare? Ce s-a întâmplat după ea se pierde."
+
+msgid "Yes, go back"
+msgstr "Da, revino"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Ștergi %s?\nAsta nu se poate anula."
+
+msgid "Another"
+msgstr "Alt nume"
+
+msgid "Create"
+msgstr "Creează"
+
+msgid "Only in the main menu"
+msgstr "Doar în meniul principal"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Only in Definitive Edition"
+msgstr "Doar în Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Nu la calitate scăzută"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Dacă jocul se oprește aici, pornește-l din nou: testul continuă de la sine."
+
+msgid "Stop"
+msgstr "Oprește"
+
+msgid "Speed Test"
+msgstr "Test de viteză"
+
+msgid "Hold to skip"
+msgstr "Ține apăsat ca să sari"
+
+msgid "Nightmare"
+msgstr "Coșmar"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Vit"
+msgstr "Vit"
+
+msgid "Developer: %s"
+msgstr "Dezvoltator: %s"
+
+msgid "Engine: %s"
+msgstr "Motor: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Mulțumiri speciale echipei DevilutionX\npentru reimplementarea open-source\na motorului original Diablo."
+
+msgid "Android ended the game"
+msgstr "Android a încheiat jocul"
+
+msgid "The phone ran out of memory"
+msgstr "Telefonul a rămas fără memorie"
+
+msgid "The game crashed (Java)"
+msgstr "Jocul s-a blocat (Java)"
+
+msgid "The game crashed"
+msgstr "Jocul s-a blocat"
+
+msgid "The game did not answer for too long"
+msgstr "Jocul nu a răspuns prea mult timp"
+
+msgid "Android found that the game took too much"
+msgstr "Android a constatat că jocul a luat prea mult"
+
+msgid "The game ended without a reason given"
+msgstr "Jocul s-a încheiat fără un motiv indicat"
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "High"
+msgstr "Ridicată"
+
+msgid "Medium"
+msgstr "Medie"
+
+msgid "Low"
+msgstr "Scăzută"
+
+msgid "Single Player"
+msgstr "Un jucător"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Picture"
+msgstr "Imagine"
+
+msgid "Game"
+msgstr "Joc"
+
+msgid "Language"
+msgstr "Limba"
+
+msgid "Quality"
+msgstr "Calitate"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Bard class"
+msgstr "Clasa Bard"
+
+msgid "Barbarian class"
+msgstr "Clasa Barbar"
+
+msgid "Warlock class"
+msgstr "Clasa Ocultist"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Bardul poate fi ales pentru un erou nou. Dezactivat, eroii acestei clase nu apar în listă; sunt păstrați."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barbarul poate fi ales pentru un erou nou. Dezactivat, eroii acestei clase nu apar în listă; sunt păstrați."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Ocultistul poate fi ales pentru un erou nou. Dezactivat, cei pe care îi ai rămân în listă."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Campion corp la corp, în armură grea"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Aidan, Prințul din Khanduras, se întoarce din războaiele din est ca să înfrunte întunericul care crește sub Tristram. Se laudă cu o forță fizică și o rezistență fără egal."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Abilitate unică: repară obiecte pe teren, fără forja lui Griswold."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Trăgător ascuns și cercetaș"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Arcaș de frunte al Surorilor Ochiului Orb. Viteza ei năucitoare și precizia ei fără greș șterg hordele demonice de la distanță."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Abilitate unică: dezamorsează capcanele din lăzile cu comori, butoaie și sarcofage."
+
+msgid "Master of Destructive Elements"
+msgstr "Maestru al elementelor distructive"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Învățat din vechiul clan de magi Vizjerei. Fragil în lupta corp la corp, dar comandă foc, fulgere și nimicire arcană cataclismică."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Abilitate unică: reîncarcă direct toiagurile din mana proprie."
+
+msgid "Disciplined Martial Artist"
+msgstr "Artist marțial disciplinat"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Călător ascet, disciplinat în apărarea cu toiagul și în lupta cu mâinile goale. Luptă purtând armură ușoară, cu precizie marțială letală."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Abilitate unică: măturarea cu toiagul despică mai mulți demoni din jur dintr-o lovitură."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Vrăjitor agil cu două arme"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Un rătăcitor versatil, priceput cu două lame și cu știința arcană. Poate purta două săbii și lansa vrăji de sprijin."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Abilitate unică: poartă două săbii și identifică relicve magice fără Deckard Cain."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Juggernaut feroce de pe Muntele Arreat"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Un războinic puternic din pustiurile nordice. Furia sălbatică și forța colosală îi dau puterea de a mânui într-o mână arme cu două mâini."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Abilitate unică: furie berserker și măiestrie a armelor mari cu o mână."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Stăpânul demonilor care plătește cu viața"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Un om al pactelor interzise, venit în adâncuri nu ca să lupte, ci ca să-și găsească slujitori. Tot ce face îi costă viață, iar el o ia înapoi de la dușmani."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Arme: toiage și arme unice cu două mâini, fără scut, fără arc. Jumătate din vitalitatea lui se socotește la cerințele armelor, nu ale armurii."
+
+msgid "Town portal"
+msgstr "Portal oraș"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "DAUNE"
+
+msgid "ARMOR"
+msgstr "ARMURĂ"
+
+msgid "str"
+msgstr "for"
+
+msgid "dex"
+msgstr "dex"
+
+msgid "mag"
+msgstr "mag"
+
+msgid "[Right Click] Use"
+msgstr "[Click dreapta] Folosește"
+
+msgid "Restores all life"
+msgstr "Restabilește toată viața"
+
+msgid "Restores part of your life"
+msgstr "Restabilește parțial viața"
+
+msgid "Restores part of your mana"
+msgstr "Restabilește parțial mana"
+
+msgid "Restores all mana"
+msgstr "Restabilește toată mana"
+
+msgid "Restores part of life and mana"
+msgstr "Restabilește parțial viața și mana"
+
+msgid "Restores all life and mana"
+msgstr "Restabilește toată viața și mana"
+
+msgid "%s Gold"
+msgstr "%s galbeni"
+
+msgid "Your gold: %s"
+msgstr "Aurul tău: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "UN JUCĂTOR"
+
+msgid "SETTINGS"
+msgstr "SETĂRI"
+
+msgid "CREDITS"
+msgstr "CREDITELE"
+
+msgid "EXIT"
+msgstr "IEȘIRE"
+
+msgid "NEW HERO"
+msgstr "EROU NOU"
+
+msgid "CREATE"
+msgstr "CREEAZĂ"
+
+msgid "CANCEL"
+msgstr "ANULARE"
+
+msgid "SELECT HERO"
+msgstr "ALEGE EROUL"
+
+msgid "PLAY"
+msgstr "JOACĂ"
+
+msgid "DELETE"
+msgstr "ȘTERGE"
+
+msgid "OFF"
+msgstr "OPRIT"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Ștergi %s? Asta nu se poate anula."
+
+msgid "Game Mode Settings"
+msgstr "Setări mod de joc"
+
+msgid "Frame Rate Control"
+msgstr "Control cadre pe secundă"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Controlează cadrele pe secundă: performanță echilibrată, mai puține sfâșieri sau consum redus."
+
+msgid "Limit FPS"
+msgstr "Limitează FPS"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Activează sincronizarea verticală pentru cadre fluide. Înlocuiește controlul cadrelor pe secundă."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: lumină, ceață, culori și efecte"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Lumină caldă de lumânare în jurul eroului din temnițe."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Ceață atmosferică pentru temnițe."
+
+msgid "Color grading preset for the playfield."
+msgstr "Profil de culori pentru câmpul de joc."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "OPRIT (clasic 1996 - interfața nemodificată)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Intensitatea strălucirii pentru câmpul de joc."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Scalare pentru câmpul de joc: cum se mărește și se netezește imaginea."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Relief 3D al suprafeței pentru câmpul de joc."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Pietre de pavaj ude și reflectorizante (bălți lucioase)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Violență și efecte de vrăji (stropi de sânge, așchii de os, explozii de foc)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Când e activată, Cazanele, Sanctuarele Fascinante, Sanctuarele Caprei, Sanctuarele Ornate, Sanctuarele Sacre și Sanctuarele lui Murphy nu pot fi apăsate și sunt marcate ca dezactivate."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Ceața criptei (abur discret de temniță)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Derivă deasă (fum de Hellfire)"
+
+msgid "OFF (0.0x)"
+msgstr "OPRITĂ (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (strălucire naturală discretă)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (strălucire caldă radiantă)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (strălucire intensă arzătoare)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (netezire vectorială 4x/5x)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "netezire SDF a siluetelor"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / filtru bilateral cu tramă"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS pe tot ecranul)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "nativ 1:1, pixel-art retro direct"
+
+msgid "OFF (Flat 2D)"
+msgstr "OPRIT (2D plat)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "Mod 1 (3D discret)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "Mod 2 (relief 3D echilibrat)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "Mod 3 (relief 3D adânc)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Mod 4 (relief 3D sculptat extrem)"
+
+msgid "Save Game"
+msgstr "Salvare joc"
+
+msgid "New Game"
+msgstr "Joc nou"
+
+msgid "Load Game"
+msgstr "Încarcă joc"
+
+msgid "Quit Game"
+msgstr "Ieșire joc"
+
+msgid "Restart In Town"
+msgstr "Restart în oraș"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Războinic"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Hoț"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Vrăjitor"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Călugăr"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Bard"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Barbar"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Ocultist"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Aventurier"

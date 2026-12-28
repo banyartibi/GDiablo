@@ -1,0 +1,1632 @@
+# Turkish: what this project writes itself. The engine's own texts are in DevilutionX/Translations/tr.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Can"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Experience"
+msgstr "Tecrübe"
+
+msgid "Level"
+msgstr "Seviye"
+
+msgid "Life %d / %d"
+msgstr "Can %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Mana %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Tecrübe %d / %d"
+
+msgid "Level %d"
+msgstr "Seviye %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Seviye atladın (%d)"
+
+msgid "Healing"
+msgstr "Şifa"
+
+msgid "Rejuvenation"
+msgstr "Gençleşme"
+
+msgid "Town Portal"
+msgstr "Kasaba Portalı"
+
+msgid "Empty"
+msgstr "Boş"
+
+msgid "Empty: press %s to bind"
+msgstr "Boş: bağlamak için %s tuşuna bas"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Kısayol"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[SolT] Parşömeni oku\n[SağT] Parşömeni oku"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[SolT] Yağı uygula\n[SağT] Yağı uygula"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[SolT] Rünü işle\n[SağT] Rünü işle"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[SolT] İç / Hareket et\n[SağT] İç"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Messages"
+msgstr "Mesajlar"
+
+msgid "No messages yet"
+msgstr "Henüz mesaj yok"
+
+msgid "Loading..."
+msgstr "Yükleniyor..."
+
+msgid "Healing potion"
+msgstr "Şifa iksiri"
+
+msgid "Mana potion"
+msgstr "Mana iksiri"
+
+msgid "Rejuvenation potion"
+msgstr "Gençleşme iksiri"
+
+msgid "Quick skill %d"
+msgstr "Hızlı yetenek %d"
+
+msgid "Belt %d"
+msgstr "Kemer %d"
+
+msgid "Speedbook"
+msgstr "Hızlı Büyü Kitabı"
+
+msgid "Character"
+msgstr "Karakter"
+
+msgid "Inventory"
+msgstr "Envanter"
+
+msgid "Spellbook"
+msgstr "Büyü Kitabı"
+
+msgid "Quest Log"
+msgstr "Görev kayıtları"
+
+msgid "Automap"
+msgstr "Harita"
+
+msgid "Item labels while held"
+msgstr "Tutarken eşya etiketleri"
+
+msgid "Item labels on and off"
+msgstr "Eşya etiketleri açık ve kapalı"
+
+msgid "Close everything"
+msgstr "Her şeyi kapat"
+
+msgid "Quick save"
+msgstr "Hızlı kayıt"
+
+msgid "Quick load"
+msgstr "Hızlı yükle"
+
+msgid "Stop the hero"
+msgstr "Kahramanı durdur"
+
+msgid "Game version"
+msgstr "Oyun sürümü"
+
+msgid "Space"
+msgstr "Boşluk"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Bir tuşa tıkla, sonra yenisine bas. Esc eskisi gibi bırakır, Delete tuşsuz bırakır."
+
+msgid "All keys"
+msgstr "Tüm tuşlar"
+
+msgid "Gives every action the key it had at first."
+msgstr "Her eyleme en başta sahip olduğu tuşu verir."
+
+msgid "As they were at first"
+msgstr "İlk haliyle"
+
+msgid "All keys are as they were at first."
+msgstr "Tüm tuşlar ilk haliyle."
+
+msgid "Press a key..."
+msgstr "Bir tuşa bas..."
+
+msgid "%s has no key now."
+msgstr "%s artık tuşsuz."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s kendi işine sahip; başka bir tuş seç."
+
+msgid "taken from: %s"
+msgstr "şuradan alındı: %s"
+
+msgid "Strength"
+msgstr "Güç"
+
+msgid "Magic"
+msgstr "Büyü"
+
+msgid "Dexterity"
+msgstr "Çeviklik"
+
+msgid "Vitality"
+msgstr "Yaşam"
+
+msgid "Level %d %s"
+msgstr "Seviye %d %s"
+
+msgid "Gold"
+msgstr "Altın"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "Harcanacak puan: %d"
+
+msgid "Damage"
+msgstr "Hasar"
+
+msgid "To hit"
+msgstr "Vuruş"
+
+msgid "Armor"
+msgstr "Zırh"
+
+msgid "Resist magic"
+msgstr "Büyü direnci"
+
+msgid "Resist fire"
+msgstr "Ateş direnci"
+
+msgid "Resist lightning"
+msgstr "Yıldırım direnci"
+
+msgid "Bound demons"
+msgstr "Bağlılar"
+
+msgid "Life they hold"
+msgstr "Tutulan can"
+
+msgid "Resist"
+msgstr "Direnç"
+
+msgid "magic"
+msgstr "büyü"
+
+msgid "fire"
+msgstr "ateş"
+
+msgid "lightning"
+msgstr "yıldırım"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Öldü. Boş zemine bağlamak onu geri çağırır."
+
+msgid "It waits for you outside of Town."
+msgstr "Kasabanın dışında seni bekliyor."
+
+msgid "%d points to give"
+msgstr "Verilecek %d puan"
+
+msgid "One point to give"
+msgstr "Verilecek bir puan"
+
+msgid "Head"
+msgstr "Kafa"
+
+msgid "Left ring"
+msgstr "Sol yüzük"
+
+msgid "Right ring"
+msgstr "Sağ yüzük"
+
+msgid "Amulet"
+msgstr "Muska"
+
+msgid "Left hand"
+msgstr "Sol el"
+
+msgid "Right hand"
+msgstr "Sağ el"
+
+msgid "Chest"
+msgstr "Gövde"
+
+msgid "Helm"
+msgstr "Miğfer"
+
+msgid "Weapon"
+msgstr "Silah"
+
+msgid "Shield"
+msgstr "Kalkan"
+
+msgid "Ring"
+msgstr "Yüzük"
+
+msgid "Item"
+msgstr "Eşya"
+
+msgid "Sword"
+msgstr "Kılıç"
+
+msgid "Axe"
+msgstr "Balta"
+
+msgid "Bow"
+msgstr "Yay"
+
+msgid "Mace"
+msgstr "Gürz"
+
+msgid "Staff"
+msgstr "Asa"
+
+msgid "Heavy Armor"
+msgstr "Ağır zırh"
+
+msgid "Light Armor"
+msgstr "Hafif zırh"
+
+msgid "Consumable"
+msgstr "Tüketilebilir"
+
+msgid "Equipment"
+msgstr "Donanım"
+
+msgid "%s durability %d / %d"
+msgstr "%s dayanıklılık %d / %d"
+
+msgid "Durability"
+msgstr "Dayanıklılık"
+
+msgid "Dur"
+msgstr "Day"
+
+msgid "Charges"
+msgstr "Şarj"
+
+msgid "Indestructible"
+msgstr "Yok edilemez"
+
+msgid "Unique Item"
+msgstr "Eşsiz eşya"
+
+msgid "Not Identified"
+msgstr "Teşhis edilmemiş"
+
+msgid "Requires: "
+msgstr "Gerekli: "
+
+msgid "Required"
+msgstr "Gerekli"
+
+msgid "Required Strength"
+msgstr "Gerekli güç"
+
+msgid "Required Magic"
+msgstr "Gerekli büyü"
+
+msgid "Required Dexterity"
+msgstr "Gerekli çeviklik"
+
+msgid "Str"
+msgstr "Güç"
+
+msgid "Dex"
+msgstr "Çev"
+
+msgid "Mag"
+msgstr "Büy"
+
+msgid "Sell Value: %d Gold"
+msgstr "Satış değeri: %d altın"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Almak için sol tıkla ]"
+
+msgid "[Right Click] Drink"
+msgstr "[Sağ tık] İç"
+
+msgid "[Right Click] Cast"
+msgstr "[Sağ tık] Büyü yap"
+
+msgid "[Right Click] Apply"
+msgstr "[Sağ tık] Uygula"
+
+msgid "[Right Click] Read"
+msgstr "[Sağ tık] Oku"
+
+msgid "Restores partial Life"
+msgstr "Canın bir kısmını yeniler"
+
+msgid "Restores all Life"
+msgstr "Tüm canını yeniler"
+
+msgid "Restores partial Mana"
+msgstr "Manasının bir kısmını yeniler"
+
+msgid "Restores all Mana"
+msgstr "Tüm manasını yeniler"
+
+msgid "Restores partial Life & Mana"
+msgstr "Canının ve manasının bir kısmını yeniler"
+
+msgid "Restores all Life & Mana"
+msgstr "Tüm canını ve manasını yeniler"
+
+msgid "Single use spell scroll"
+msgstr "Tek kullanımlık büyü parşömeni"
+
+msgid "Oil"
+msgstr "Yağ"
+
+msgid "Rune"
+msgstr "Rün"
+
+msgid "Restores Life"
+msgstr "Canını yeniler"
+
+msgid "Restores Mana"
+msgstr "Manasını yeniler"
+
+msgid "Restores Life & Mana"
+msgstr "Canını ve manasını yeniler"
+
+msgid "Spell scroll"
+msgstr "Büyü parşömeni"
+
+msgid "Raises strength for good"
+msgstr "Gücünü kalıcı olarak artırır"
+
+msgid "Raises magic for good"
+msgstr "Büyüsünü kalıcı olarak artırır"
+
+msgid "Raises dexterity for good"
+msgstr "Çevikliğini kalıcı olarak artırır"
+
+msgid "Raises vitality for good"
+msgstr "Yaşamını kalıcı olarak artırır"
+
+msgid "Casts its spell once"
+msgstr "Büyüsünü bir kez yapar"
+
+msgid "Teaches its spell"
+msgstr "Büyüsünü öğretir"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Silahın vuruş şansını artırır"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Silahın vuruş şansını büyük ölçüde artırır"
+
+msgid "Raises a weapon's damage"
+msgstr "Silahın hasarını artırır"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Silahın hasarını büyük ölçüde artırır, yayın değil"
+
+msgid "Lowers what an item asks for"
+msgstr "Eşyanın istediklerini azaltır"
+
+msgid "Restores part of an item's durability"
+msgstr "Eşyanın dayanıklılığının bir kısmını yeniler"
+
+msgid "Raises an item's durability"
+msgstr "Eşyanın dayanıklılığını artırır"
+
+msgid "Makes an item indestructible"
+msgstr "Eşyayı yok edilemez yapar"
+
+msgid "Raises armor"
+msgstr "Zırhı artırır"
+
+msgid "Greatly raises armor"
+msgstr "Zırhı büyük ölçüde artırır"
+
+msgid "Raises all attributes for good"
+msgstr "Tüm özellikleri kalıcı olarak artırır"
+
+msgid "A trap of fire"
+msgstr "Ateş tuzağı"
+
+msgid "A trap of lightning"
+msgstr "Yıldırım tuzağı"
+
+msgid "A trap of much lightning"
+msgstr "Büyük yıldırım tuzağı"
+
+msgid "A trap of much fire"
+msgstr "Büyük ateş tuzağı"
+
+msgid "A trap that turns to stone"
+msgstr "Taşa dönüştüren tuzak"
+
+msgid "worn %d-%d"
+msgstr "kuşanılan %d-%d"
+
+msgid "worn %d"
+msgstr "kuşanılan %d"
+
+msgid "Worn: %s"
+msgstr "Kuşanılan: %s"
+
+msgid "%s (worn)"
+msgstr "%s (kuşanılan)"
+
+msgid "%s gold"
+msgstr "%s altın"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter onaylar - Esc iptal eder"
+
+msgid "Confirm [Enter]"
+msgstr "Onayla [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "İptal [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Ne kadar altın çekmek istiyorsun?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "1 altının var. Kaç tane çıkarmak istiyorsun?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "%s altının var. Kaç tane çıkarmak istiyorsun?"
+
+msgid "Stash"
+msgstr "Depo"
+
+msgid "Withdraw gold"
+msgstr "Altın çek"
+
+msgid "Page %d / %d"
+msgstr "Sayfa %d / %d"
+
+msgid "No active quests yet."
+msgstr "Henüz etkin görev yok."
+
+msgid "Unknown Quest"
+msgstr "Bilinmeyen görev"
+
+msgid "Completed"
+msgstr "Tamamlandı"
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Cathedral"
+msgstr "Katedral"
+
+msgid "Catacombs"
+msgstr "Yeraltı Mezarları"
+
+msgid "Caves"
+msgstr "Mağaralar"
+
+msgid "Hell"
+msgstr "Cehennem"
+
+msgid "Hell / Sanctum"
+msgstr "Cehennem / Tapınak"
+
+msgid "King's Tomb"
+msgstr "Kralın Mezarı"
+
+msgid "Water Cavern"
+msgstr "Su Mağarası"
+
+msgid "Unholy Altar"
+msgstr "Habis Sunak"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Beşinci Zindan Katında gökten düşen Sihirli Kayayı bul."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Siyah Mantarı 9. kattan Cadı Adria'ya götür."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Dördüncü kattaki sahtekâr keçi adam Gharbad'la yüzleş."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Sekizinci kattaki çılgın büyücü Zhar'la yüzleş."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Asil kaptan Lachdanan'ı iyileştirmek için Altın Eliksiri bul."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "16. kattaki Cehennemin kalbine in ve Korku Lordunu yok et."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "2. katta mezbahasında pusuda bekleyen şeytani Kasabı öldür."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Ogden için çalınan meyhane tabelasını 4. zindan katında geri getir."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "7. katta labirent gibi Körlerin Salonlarında yolunu bul."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "5. katta Arkaine'in Cesaretinin efsanevi Zırhını geri getir."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "10. katta Griswold için kayıp Gazap Örsünü geri getir."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "13. zindan katında kana susamış Kan Beyini yen."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "3. katta Kraliyet Mezarlığına in ve İskelet Kralı sür."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Tristram'ı kurtarmak için yeraltındaki lanetli su mağarasını temizle."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "6. zindan katında efsanevi Kemikler Odasını keşfet."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Habis Sunakta hain Başpiskopos Lazarus'la yüzleş."
+
+msgid "Continue [Space / Esc]"
+msgstr "Devam et [Boşluk / Esc]"
+
+msgid "Dialogue"
+msgstr "Diyalog"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d / %d"
+
+msgid "Your Gold: %s"
+msgstr "Altının: %s"
+
+msgid "Game Menu"
+msgstr "Oyun Menüsü"
+
+msgid "%s  (level %d)"
+msgstr "%s  (seviye %d)"
+
+msgid "%d life"
+msgstr "%d can"
+
+msgid "%d mana"
+msgstr "%d mana"
+
+msgid "Monster"
+msgstr "Canavar"
+
+msgid "Animal"
+msgstr "Hayvan"
+
+msgid "Animal, Demon"
+msgstr "Hayvan, iblis"
+
+msgid "Demon"
+msgstr "İblis"
+
+msgid "Undead"
+msgstr "Yaşayan ölü"
+
+msgid "Immune: "
+msgstr "Bağışıklık: "
+
+msgid "Fire"
+msgstr "Ateş"
+
+msgid "Lightning"
+msgstr "Yıldırım"
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Değişiklikler hemen uygulanır - Esc ile kapat"
+
+msgid "Close [Esc]"
+msgstr "Kapat [Esc]"
+
+msgid "Music"
+msgstr "Müzik"
+
+msgid "Sound"
+msgstr "Ses"
+
+msgid "Brightness"
+msgstr "Parlaklık"
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Visuals"
+msgstr "Görünüm"
+
+msgid "Floor Mist"
+msgstr "Zemin sisi"
+
+msgid "Item Labels"
+msgstr "Eşya etiketleri"
+
+msgid "Soft Torchlight"
+msgstr "Yumuşak meşale ışığı"
+
+msgid "Atmospheric Fog"
+msgstr "Atmosferik sis"
+
+msgid "Color Profile"
+msgstr "Renk profili"
+
+msgid "Engine HDR Glow"
+msgstr "Motor HDR parlaması"
+
+msgid "Upscaler"
+msgstr "Ölçekleyici"
+
+msgid "3D Surface Relief"
+msgstr "3B yüzey kabartması"
+
+msgid "Wet Floor"
+msgstr "Islak zemin"
+
+msgid "Definitive Effects"
+msgstr "Kesin efektler"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "FPS göster"
+
+msgid "On"
+msgstr "AÇIK"
+
+msgid "Off"
+msgstr "KAPALI"
+
+msgid "Short"
+msgstr "Kısa"
+
+msgid "Long"
+msgstr "Uzun"
+
+msgid "Cycle"
+msgstr "Değiştir"
+
+msgid "%d - Fastest"
+msgstr "%d - En hızlı"
+
+msgid "%d - Faster"
+msgstr "%d - Hızlı"
+
+msgid "%d - Fast"
+msgstr "%d - Çabuk"
+
+msgid "%d - Normal"
+msgstr "%d - Normal"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - oyunda %s yeni görünüm ile Legacy arasında geçiş yapar"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: AÇIK (144Hz akıcı)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: KAPALI (sınırsız FPS)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Zindanda yumuşak meşale ışığı: AÇIK (sıcak mum ışığı)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Zindanda yumuşak meşale ışığı: KAPALI"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Atmosferik sis: KAPALI (varsayılan)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Atmosferik sis: Mahzen sisi (hafif zindan puslu)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Atmosferik sis: Yoğun sürüklenme (Hellfire dumanı)"
+
+msgid "Color Profile: %s"
+msgstr "Renk profili: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Klasik (1996 32 bit - arayüz değişmemiş - varsayılan)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Koyu Gotik (derin OLED arduvaz karşıtlığı)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Cehennemi kırmızı (sıcak kan ve kehribar)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Mahzen turkuazı (gotik soğuk ürperti)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Doygunluğu azaltılmış noir (karanlık film)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Motor HDR parlaması: KAPALI (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Motor HDR parlaması: 1,0x (hafif doğal parlama - varsayılan)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Motor HDR parlaması: 2,0x (sıcak parlak çiçeklenme)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Motor HDR parlaması: 3,0x (yoğun alevli çiçeklenme)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Ölçekleyici: xBRZ (4x/5x vektör yumuşatma)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Ölçekleyici: SDF siluet yumuşatma"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Ölçekleyici: Kuwahara / iki yönlü dither filtresi"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Ölçekleyici: AMD FSR 1.0 (EASU + RCAS tam ekran)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Ölçekleyici: Yerel 1:1, doğrudan retro piksel sanatı"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3B yüzey kabartması: KAPALI (düz 2B)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3B yüzey kabartması: Mod 1 (hafif 3B)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3B yüzey kabartması: Mod 2 (dengeli 3B kabartma)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3B yüzey kabartması: Mod 3 (derin 3B kabartma - varsayılan)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3B yüzey kabartması: Mod 4 (aşırı işlenmiş 3B kabartma)"
+
+msgid "No room in the bag"
+msgstr "Çantada yer yok"
+
+msgid "No room on the floor"
+msgstr "Yerde yer yok"
+
+msgid "You cannot use this yet"
+msgstr "Bunu henüz kullanamazsın"
+
+msgid "Not in the middle of a fight move"
+msgstr "Dövüşün ortasında olmaz"
+
+msgid "That does not go there"
+msgstr "Oraya gitmiyor"
+
+msgid "Choose an item to identify"
+msgstr "Teşhis edilecek bir eşya seç"
+
+msgid "Choose an item to repair"
+msgstr "Onarılacak bir eşya seç"
+
+msgid "Choose a staff to recharge"
+msgstr "Şarj edilecek bir asa seç"
+
+msgid "Choose an item for the oil"
+msgstr "Yağ için bir eşya seç"
+
+msgid "There is nothing to identify on it"
+msgstr "Üzerinde teşhis edilecek bir şey yok"
+
+msgid "It needs no repair"
+msgstr "Onarıma ihtiyacı yok"
+
+msgid "That is no staff"
+msgstr "Bu bir asa değil"
+
+msgid "It does nothing for that item"
+msgstr "Bu eşya için bir işe yaramaz"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Take off"
+msgstr "Çıkar"
+
+msgid "Split"
+msgstr "Böl"
+
+msgid "Equip"
+msgstr "Kuşan"
+
+msgid "Read"
+msgstr "Oku"
+
+msgid "Use"
+msgstr "Kullan"
+
+msgid "Drop"
+msgstr "Bırak"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Yerini aldığı yüzüğe dokun"
+
+msgid "Belt"
+msgstr "Kemer"
+
+msgid "Armor %d"
+msgstr "Zırh %d"
+
+msgid "Damage %d-%d"
+msgstr "Hasar %d-%d"
+
+msgid "Tap an item"
+msgstr "Bir eşyaya dokun"
+
+msgid "Tap an item, or pull it over"
+msgstr "Bir eşyaya dokun ya da çek"
+
+msgid "To the bag"
+msgstr "Çantaya"
+
+msgid "To the stash"
+msgstr "Depoya"
+
+msgid "Take gold"
+msgstr "Altın al"
+
+msgid "Store gold"
+msgstr "Altın koy"
+
+msgid "Take out"
+msgstr "Çıkar"
+
+msgid "How much of %s gold?"
+msgstr "%s altının ne kadarı?"
+
+msgid "Buy"
+msgstr "Satın al"
+
+msgid "Sell for"
+msgstr "Satış:"
+
+msgid "Repair"
+msgstr "Onar"
+
+msgid "Recharge"
+msgstr "Şarj et"
+
+msgid "Identify"
+msgstr "Teşhis et"
+
+msgid "Not enough gold"
+msgstr "Yeterli altın yok"
+
+msgid "Hear it again"
+msgstr "Tekrar dinle"
+
+msgid "Done"
+msgstr "Tamam"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "No quests yet"
+msgstr "Henüz görev yok"
+
+msgid "Tap a quest"
+msgstr "Bir göreve dokun"
+
+msgid "Choose skill %d"
+msgstr "%d. yeteneği seç"
+
+msgid "Not here and now"
+msgstr "Burada ve şimdi olmaz"
+
+msgid "Skills"
+msgstr "Yetenekler"
+
+msgid "Tap a spell,"
+msgstr "Bir büyüye dokun,"
+
+msgid "He knows no spells yet"
+msgstr "Henüz hiç büyü bilmiyor"
+
+msgid "then one of the four places"
+msgstr "sonra dört yerden birine"
+
+msgid "%s - %d life"
+msgstr "%s - %d can"
+
+msgid "%s - %d mana"
+msgstr "%s - %d mana"
+
+msgid "Tap what to disarm"
+msgstr "Etkisiz hale getirilecek şeye dokun"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Bir eşya, kapı ya da canavara dokun"
+
+msgid "Tap another hero"
+msgstr "Başka bir kahramana dokun"
+
+msgid "%s: tap where"
+msgstr "%s: nereye dokun"
+
+msgid "Tap to go on"
+msgstr "Devam etmek için dokun"
+
+msgid "Down to Diablo"
+msgstr "Diablo'ya in"
+
+msgid "Down to Crypt level %d"
+msgstr "Mahzen %d. kata in"
+
+msgid "Down to level %d"
+msgstr "%d. kata in"
+
+msgid "Up to town"
+msgstr "Kasabaya çık"
+
+msgid "Up to Crypt level %d"
+msgstr "Mahzen %d. kata çık"
+
+msgid "Up to Nest level %d"
+msgstr "Yuva %d. kata çık"
+
+msgid "Up to level %d"
+msgstr "%d. kata çık"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+msgid "Leave the game?"
+msgstr "Oyundan çıkılsın mı?"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "MULTIPLAYER"
+msgstr "ÇOK OYUNCULU"
+
+msgid "Credits"
+msgstr "Yapımcılar"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "BAŞLANGIÇ ÖZELLİKLERİ"
+
+msgid "NAME"
+msgstr "AD"
+
+msgid "Hero name"
+msgstr "Kahraman adı"
+
+msgid "RANDOM"
+msgstr "RASTGELE"
+
+msgid "Hero"
+msgstr "Kahraman"
+
+msgid "Please enter a name for your hero."
+msgstr "Lütfen kahramanın için bir ad gir."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Ad 15 karakteri geçemez."
+
+msgid "Failed to create the hero."
+msgstr "Kahraman oluşturulamadı."
+
+msgid "ATTRIBUTES"
+msgstr "ÖZELLİKLER"
+
+msgid "DIFFICULTY"
+msgstr "ZORLUK"
+
+msgid "BACK"
+msgstr "GERİ"
+
+msgid "Delete Hero"
+msgstr "Kahramanı sil"
+
+msgid "Yes, delete"
+msgstr "Evet, sil"
+
+msgid "No hero yet"
+msgstr "Henüz kahraman yok"
+
+msgid "Create a new hero to begin"
+msgstr "Başlamak için yeni bir kahraman oluştur"
+
+msgid "GAME SETTINGS"
+msgstr "OYUN AYARLARI"
+
+msgid "SAVE & CLOSE"
+msgstr "KAYDET VE KAPAT"
+
+msgid "Select a category on the left to customize options."
+msgstr "Seçenekleri özelleştirmek için soldan bir kategori seç."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Ayarlar diablo.ini dosyasına otomatik kaydedilir."
+
+msgid "ON"
+msgstr "AÇIK"
+
+msgid "Changed: %s -> %s"
+msgstr "Değişti: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Oyunun görünümü: Legacy (özgün 1996 pikselleri) ya da Definitive Edition (kendi sanatımız); tuşu oyunda da değiştirir."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Definitive Edition görünümünde Katedral ve Yeraltı Mezarlarının zeminindeki sis."
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Continue"
+msgstr "Devam et"
+
+msgid "Picture Test"
+msgstr "Resim testi"
+
+msgid "The Game Stopped Last Time"
+msgstr "Oyun geçen sefer durdu"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Bunu oyunu sana verene gönder: ekranın fotoğrafını ya da Kopyala ve bir mesaja yapıştır."
+
+msgid "Your Diablo files"
+msgstr "Diablo dosyaların"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Dosya seçici açılmıyor. Dosyaları klasöre kendin kopyala."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Dosya seçici açılmıyor. Dosyaları kabloyla kopyala."
+
+msgid "The chosen file"
+msgstr "Seçilen dosya"
+
+msgid "%s is none of the game's files."
+msgstr "%s oyunun dosyalarından biri değil."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s ücretsiz deneme. Oyun tam sürümün DIABDAT.MPQ dosyasını ister."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s yarım kalmış. Bir kez daha telefona kopyala."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s yarım kalmış. Bir kez daha kopyala."
+
+msgid "%s cannot be read."
+msgstr "%s okunamıyor."
+
+msgid "No room for %s:"
+msgstr "%s için yer yok:"
+
+msgid "%d MB more are needed."
+msgstr "%d MB daha gerekli."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s yazılamadı. Telefon dolu mu?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s yazılamadı. Disk dolu mu?"
+
+msgid "Choose Files"
+msgstr "Dosya seç"
+
+msgid "Exit the Game"
+msgstr "Oyundan çık"
+
+msgid "Play"
+msgstr "Oyna"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Yeni dosyalar oyunun bir sonraki açılışından itibaren kullanılır."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Oyun, kendi Diablo kopyanın dosyalarına ihtiyaç duyar."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ CD'de ve kurulu oyunun klasöründe. Hellfire'ın dört dosyası zorunlu değil."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo hazır. Hellfire'ın dört dosyası iki zindan ve üç sınıf ekler."
+
+msgid "Everything is in its place."
+msgstr "Her şey yerli yerinde."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Hellfire olmadan yapılan kahramanlar Hellfire listesinde değil."
+
+msgid "Found in %s"
+msgstr "%s içinde bulundu"
+
+msgid "They go into %s"
+msgstr "%s içine gidecek"
+
+msgid "By cable they go into %s"
+msgstr "Kabloyla %s içine gidecek"
+
+msgid "Game Files"
+msgstr "Oyun dosyaları"
+
+msgid "missing"
+msgstr "eksik"
+
+msgid "in place"
+msgstr "yerinde"
+
+msgid "Select Hero"
+msgstr "Kahraman seç"
+
+msgid "New Hero"
+msgstr "Yeni kahraman"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Back to My Save"
+msgstr "Kaydıma dön"
+
+msgid "Looking for your heroes..."
+msgstr "Kahramanların aranıyor..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Uygulamadan çıktığında oyun %s kaydını kendi başına yaptı.\nSon kendi kaydına dönülsün mü? Ondan sonra olanlar kaybolur."
+
+msgid "Yes, go back"
+msgstr "Evet, geri dön"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "%s silinsin mi?\nBu geri alınamaz."
+
+msgid "Another"
+msgstr "Başka"
+
+msgid "Create"
+msgstr "Oluştur"
+
+msgid "Only in the main menu"
+msgstr "Yalnızca ana menüde"
+
+msgid "Start"
+msgstr "Başlat"
+
+msgid "Only in Definitive Edition"
+msgstr "Yalnızca Definitive Edition'da"
+
+msgid "Not at Low quality"
+msgstr "Düşük kalitede olmaz"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Oyun burada durursa yeniden başlat: test kendiliğinden devam eder."
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "Speed Test"
+msgstr "Hız testi"
+
+msgid "Hold to skip"
+msgstr "Atlamak için basılı tut"
+
+msgid "Nightmare"
+msgstr "Kâbus"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Vit"
+msgstr "Yaş."
+
+msgid "Developer: %s"
+msgstr "Geliştirici: %s"
+
+msgid "Engine: %s"
+msgstr "Motor: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "DevilutionX ekibine özel teşekkürler\norijinal Diablo motorunun açık kaynaklı yeniden yazımı için\nDiablo motoru."
+
+msgid "Android ended the game"
+msgstr "Android oyunu sonlandırdı"
+
+msgid "The phone ran out of memory"
+msgstr "Telefonun belleği bitti"
+
+msgid "The game crashed (Java)"
+msgstr "Oyun çöktü (Java)"
+
+msgid "The game crashed"
+msgstr "Oyun çöktü"
+
+msgid "The game did not answer for too long"
+msgstr "Oyun çok uzun süre yanıt vermedi"
+
+msgid "Android found that the game took too much"
+msgstr "Android oyunun çok kaynak kullandığını tespit etti"
+
+msgid "The game ended without a reason given"
+msgstr "Oyun bir neden belirtilmeden sonlandı"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "Single Player"
+msgstr "Tek oyuncu"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Picture"
+msgstr "Resim"
+
+msgid "Game"
+msgstr "Oyun"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Quality"
+msgstr "Kalite"
+
+msgid "Gamma"
+msgstr "Gama"
+
+msgid "Bard class"
+msgstr "Ozan sınıfı"
+
+msgid "Barbarian class"
+msgstr "Barbar sınıfı"
+
+msgid "Warlock class"
+msgstr "Karabüyücü sınıfı"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Ozan yeni bir kahraman için seçilebilir. Kapalıyken bu sınıftaki kahramanlar listelenmez; saklanırlar."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barbar yeni bir kahraman için seçilebilir. Kapalıyken bu sınıftaki kahramanlar listelenmez; saklanırlar."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Karabüyücü yeni bir kahraman için seçilebilir. Kapalıyken sahip olduğun kahramanlar listede kalır."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Ağır zırhlı yakın dövüş şampiyonu"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Khanduras Prensi Aidan, Tristram'ın altında yükselen karanlıkla yüzleşmek için doğudaki savaşlardan döner. Eşsiz fiziksel güce ve dayanıklılığa sahip."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Eşsiz yetenek: Griswold'un ocağına ihtiyaç duymadan sahada eşya onarımı."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Gizli nişancı ve izci"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Görmeyen Göz Tarikatı'nın usta okçusu. Kör edici hızı ve nokta atışı hassasiyetiyle iblis sürülerini uzaktan yok eder."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Eşsiz yetenek: hazine sandıklarındaki, fıçılardaki ve lahitlerdeki tuzakları etkisiz hale getirir."
+
+msgid "Master of Destructive Elements"
+msgstr "Yıkıcı elementlerin ustası"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Kadim Vizjerei büyücü klanının bir bilgini. Yakın dövüşte kırılgan ama yıkıcı ateşe, yıldırıma ve gizemli kıyıma hükmeder."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Eşsiz yetenek: asaları doğrudan iç manasından şarj eder."
+
+msgid "Disciplined Martial Artist"
+msgstr "Disiplinli dövüş sanatçısı"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Asa savunmasında ve silahsız dövüşte disiplinli bir çilekeş gezgin. Hafif zırhla, öldürücü bir dövüş hassasiyetiyle savaşır."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Eşsiz yetenek: asa süpürmesi tek vuruşta çevredeki birçok iblisi biçer."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Çift silahlı çevik kılıç ustası"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "İki bıçak ve gizemli bilgide ustalaşmış çok yönlü bir gezgin. İki kılıç kullanabilir ve yardımcı büyüler yapabilir."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Eşsiz yetenek: çift kılıç kullanımı ve Deckard Cain olmadan sihirli kalıntıları teşhis etme."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Arreat Dağı'nın öfkeli Juggernaut'u"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Kuzey çöllerinden gelen güçlü bir savaşçı. Vahşi öfkesi ve devasa gücü, iki elli silahları tek elle sallamasına imkân verir."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Eşsiz yetenek: Berserk öfkesi ve tek elle büyük silah ustalığı."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Hayatıyla ödeyen iblislerin efendisi"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Yasak anlaşmaların adamı; derinliklere savaşmak için değil, hizmetkâr bulmak için gelmiş. Yaptığı her şey ona can mal olur, o da canı düşmanlarından geri alır."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Silahlar: asalar ve iki elli eşsiz silahlar; kalkan ve yay yok. Çevikliğinin yarısı zırh için değil, silahların gereksinimlerine sayılır."
+
+msgid "Town portal"
+msgstr "Kasaba Portalı"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "HASAR"
+
+msgid "ARMOR"
+msgstr "ZIRH"
+
+msgid "str"
+msgstr "güç"
+
+msgid "dex"
+msgstr "çev"
+
+msgid "mag"
+msgstr "büy"
+
+msgid "[Right Click] Use"
+msgstr "[Sağ tık] Kullan"
+
+msgid "Restores all life"
+msgstr "Tüm canını yeniler"
+
+msgid "Restores part of your life"
+msgstr "Canın bir kısmını yeniler"
+
+msgid "Restores part of your mana"
+msgstr "Manasının bir kısmını yeniler"
+
+msgid "Restores all mana"
+msgstr "Tüm manasını yeniler"
+
+msgid "Restores part of life and mana"
+msgstr "Canının ve manasının bir kısmını yeniler"
+
+msgid "Restores all life and mana"
+msgstr "Tüm canını ve manasını yeniler"
+
+msgid "%s Gold"
+msgstr "%s altın"
+
+msgid "Your gold: %s"
+msgstr "Altının: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "TEK OYUNCU"
+
+msgid "SETTINGS"
+msgstr "AYARLAR"
+
+msgid "CREDITS"
+msgstr "YAPIMCILAR"
+
+msgid "EXIT"
+msgstr "ÇIKIŞ"
+
+msgid "NEW HERO"
+msgstr "YENİ KAHRAMAN"
+
+msgid "CREATE"
+msgstr "OLUŞTUR"
+
+msgid "CANCEL"
+msgstr "İPTAL"
+
+msgid "SELECT HERO"
+msgstr "KAHRAMAN SEÇ"
+
+msgid "PLAY"
+msgstr "OYNA"
+
+msgid "DELETE"
+msgstr "SİL"
+
+msgid "OFF"
+msgstr "KAPALI"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "%s silinsin mi? Bu geri alınamaz."
+
+msgid "Game Mode Settings"
+msgstr "Oyun modu ayarları"
+
+msgid "Frame Rate Control"
+msgstr "Kare hızı denetimi"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Kare hızını denetler: performans dengesi, görüntü kopmalarını azaltma ya da güç tasarrufu."
+
+msgid "Limit FPS"
+msgstr "FPS sınırla"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Dikey senkronu (ekran senkronu) açar, kareler akıcı akar. Kare hızı denetimi yerine geçer."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: ışık, sis, renk ve efektler"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Zindanlarda kahramanın çevresinde sıcak mum ışığı."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Zindanlar için atmosferik sis."
+
+msgid "Color grading preset for the playfield."
+msgstr "Oyun alanı için renk düzeltme ön ayarı."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "KAPALI (1996 Klasik - arayüz değişmemiş)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Oyun alanı için parıltı gücü."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Oyun alanı için ölçekleyici: görüntünün nasıl büyütülüp yumuşatılacağı."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Oyun alanı için 3B yüzey kabartması."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Islak ve yansıtıcı kaldırım taşı (parlak su birikintileri)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Dövüş kanı ve büyü görselleri (kan sıçraması, kemik parçaları, ateş topu patlamaları)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Açıkken Kazanlar, Büyüleyici Mabetler, Keçi Mabedi, Şatafatlı Mabetler, Kutsal Mabetler ve Lanetli Mabetler tıklanamaz olur ve devredışı diye işaretlenir."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Mahzen sisi (hafif zindan puslu)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Yoğun sürüklenme (Hellfire dumanı)"
+
+msgid "OFF (0.0x)"
+msgstr "KAPALI (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (hafif doğal parlama)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (sıcak parlak çiçeklenme)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (yoğun alevli çiçeklenme)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x vektör yumuşatma)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF siluet yumuşatma"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / iki yönlü dither filtresi"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS tam ekran)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "Yerel 1:1, doğrudan retro piksel sanatı"
+
+msgid "OFF (Flat 2D)"
+msgstr "KAPALI (düz 2B)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "Mod 1 (hafif 3B)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "Mod 2 (dengeli 3B kabartma)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "Mod 3 (derin 3B kabartma)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Mod 4 (aşırı işlenmiş 3B kabartma)"
+
+msgid "Save Game"
+msgstr "Oyunu Kaydet"
+
+msgid "New Game"
+msgstr "Yeni Oyun"
+
+msgid "Load Game"
+msgstr "Oyun Yükle"
+
+msgid "Quit Game"
+msgstr "Oyundan çık"
+
+msgid "Restart In Town"
+msgstr "Kasabada Yeniden Başla"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Savaşçı"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Haydut"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Büyücü"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Keşiş"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Ozan"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Barbar"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Karabüyücü"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Maceracı"

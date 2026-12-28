@@ -12,20 +12,18 @@ signal create_hero_requested()
 signal back_requested()
 
 const Style = preload("res://scenes/menu/remake/remake_menu_style.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const HeroSaves = preload("res://scenes/menu/remake/hero_saves.gd")
 
-const CLASS_NAMES_HU = ["Harcos", "Íjásznő", "Varázsló", "Szerzetes", "Bárd", "Barbár", "Boszorkánymester"]
-const CLASS_NAMES_EN = ["Warrior", "Rogue", "Sorcerer", "Monk", "Bard", "Barbarian", "Warlock"]
+const CLASS_NAMES = ["Warrior", "Rogue", "Sorcerer", "Monk", "Bard", "Barbarian", "Warlock"]
 const STAT_KEYS = ["strength", "magic", "dexterity", "vitality"]
-const STAT_NAMES_HU = ["Erősség", "Mágia", "Ügyesség", "Egészség"]   # as on the character sheet (hu.po)
-const STAT_NAMES_EN = ["Strength", "Magic", "Dexterity", "Vitality"]
+const STAT_NAMES = ["Strength", "Magic", "Dexterity", "Vitality"]
 const PANEL_W := 470.0
 
 var diablo_bridge: Node = null
 var hero_list: Array = []
 var selected_index: int = -1
 var selected_difficulty: int = 0   # 0 Normal, 1 Nightmare, 2 Hell
-var is_hungarian: bool = false
 
 var title_label: Label
 var hero_vbox: VBoxContainer
@@ -168,45 +166,42 @@ func _build() -> void:
 
 func _ready() -> void:
 	_set_difficulty(0)
-	apply_localization(is_hungarian)
+	apply_localization()
 
 
 func set_bridge(bridge: Node) -> void:
 	diablo_bridge = bridge
-	if diablo_bridge and diablo_bridge.has_method("get_language_code"):
-		apply_localization(str(diablo_bridge.get_language_code()).to_lower().begins_with("hu"))
+	GameLanguage.follow(diablo_bridge)
+	apply_localization()
 
 
 func get_localized_class_name(class_id: int) -> String:
-	var list = CLASS_NAMES_HU if is_hungarian else CLASS_NAMES_EN
-	if class_id >= 0 and class_id < list.size():
-		return list[class_id]
-	return "Hős" if is_hungarian else "Hero"
+	if class_id >= 0 and class_id < CLASS_NAMES.size():
+		return GameLanguage.of_class(CLASS_NAMES[class_id])
+	return tr("Hero")
 
 
 func class_level_text(h: Dictionary) -> String:
 	var c_name := get_localized_class_name(int(h.get("class_id", 0)))
 	var lvl := int(h.get("level", 1))
-	return ("%d. szintű %s" % [lvl, c_name]) if is_hungarian else ("Level %d %s" % [lvl, c_name])
+	return tr("Level %d %s") % [lvl, c_name]
 
 
-func apply_localization(is_hu: bool) -> void:
-	is_hungarian = is_hu
-	title_label.text = "HŐS VÁLASZTÁS" if is_hu else "SELECT HERO"
-	attributes_title.text = "TULAJDONSÁGOK" if is_hu else "ATTRIBUTES"
+func apply_localization() -> void:
+	title_label.text = tr("SELECT HERO")
+	attributes_title.text = tr("ATTRIBUTES")
 	for i in 4:
-		stat_names[i].text = (STAT_NAMES_HU if is_hu else STAT_NAMES_EN)[i]
-	difficulty_title.text = "NEHÉZSÉG" if is_hu else "DIFFICULTY"
-	var dn = ["Normál", "Rémálom", "Pokol"] if is_hu else ["Normal", "Nightmare", "Hell"]
+		stat_names[i].text = tr(STAT_NAMES[i])
+	difficulty_title.text = tr("DIFFICULTY")
 	for d in 3:
-		diff_buttons[d].text = dn[d]
-	play_button.text = "JÁTÉK" if is_hu else "PLAY"
-	create_button.text = "ÚJ HŐS" if is_hu else "NEW HERO"
-	delete_button.text = "TÖRLÉS" if is_hu else "DELETE"
-	back_button.text = "VISSZA" if is_hu else "BACK"
-	delete_confirm_dialog.title = "Hős törlése" if is_hu else "Delete Hero"
-	delete_confirm_dialog.ok_button_text = "Igen, törlöm" if is_hu else "Yes, delete"
-	delete_confirm_dialog.cancel_button_text = "Mégsem" if is_hu else "Cancel"
+		diff_buttons[d].text = tr(["Normal", "Nightmare", "Hell"][d])
+	play_button.text = tr("PLAY")
+	create_button.text = tr("NEW HERO")
+	delete_button.text = tr("DELETE")
+	back_button.text = tr("BACK")
+	delete_confirm_dialog.title = tr("Delete Hero")
+	delete_confirm_dialog.ok_button_text = tr("Yes, delete")
+	delete_confirm_dialog.cancel_button_text = tr("Cancel")
 	if not hero_list.is_empty():
 		_rebuild_rows()
 		select_hero(clampi(selected_index, 0, hero_list.size() - 1))
@@ -263,8 +258,8 @@ func _paint_rows() -> void:
 func _show_empty() -> void:
 	play_button.disabled = true
 	delete_button.disabled = true
-	caption_name.text = "Nincs mentett hős" if is_hungarian else "No hero yet"
-	caption_class.text = "Hozz létre egy új hőst!" if is_hungarian else "Create a new hero to begin"
+	caption_name.text = tr("No hero yet")
+	caption_class.text = tr("Create a new hero to begin")
 	for val in stat_values:
 		val.text = "--"
 
@@ -329,8 +324,7 @@ func _on_delete_pressed() -> void:
 	if selected_index < 0 or selected_index >= hero_list.size():
 		return
 	var n := str(hero_list[selected_index].get("name", "?"))
-	delete_confirm_dialog.dialog_text = ("Biztosan törlöd %s hőst? Ez nem vonható vissza." % n) if is_hungarian \
-		else ("Delete %s? This cannot be undone." % n)
+	delete_confirm_dialog.dialog_text = tr("Delete %s? This cannot be undone.") % n
 	delete_confirm_dialog.popup_centered()
 
 

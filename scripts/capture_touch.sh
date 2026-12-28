@@ -3,6 +3,7 @@
 #   SHEETS=bag,hero,... ./scripts/capture_touch.sh ...   the full screens instead of the fight, in Town
 #   SHEETS=death TOWN=0 ...                              nobody dies in Town
 #   MENU=main,options,files,heroes,delete,new,keyboard ...   the menus before the game
+#   GAME_LANGUAGE=de ...                                 in another language than the player's own
 #   ./scripts/capture_touch.sh [out folder] [phone|small|wide|tablet ...]
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -16,6 +17,7 @@ mkdir -p "$OUT"
 shoot() { # shape, slot, town, tag
   local work; work="$(mktemp -d "${TMPDIR:-/tmp}/d1de_touch.XXXXXX")"
   cp -p "$SAVES/single_$2.hsv" "$SAVES/diablo.ini" "$work/"
+  [ -z "${GAME_LANGUAGE:-}" ] || sed -i "s/^Code=.*/Code=$GAME_LANGUAGE/" "$work/diablo.ini"
   if [ -n "${MENU:-}" ]; then # each hero also has his own save from before the app was left (the mark: no stash)
     cp -p "$SAVES"/single_5[2-6].hsv "$work/"; mkdir "$work/before_leave"; cp -p "$work"/single_*.hsv "$work/before_leave/"
     for f in "$work"/before_leave/*.hsv; do printf 14695981039346656037 > "$f.mark"; done

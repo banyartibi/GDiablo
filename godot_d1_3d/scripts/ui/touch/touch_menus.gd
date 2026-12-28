@@ -59,14 +59,13 @@ func back() -> bool:
 
 
 func _ask_own_save(hero: Dictionary) -> void:
-	question.ask(heroes.word("Back to My Save", "Vissza a mentésemhez"),
-		heroes.word("The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost.",
-			"A játék magától mentette %s hőst, amikor kiléptél az appból.\nVisszatérsz a saját utolsó mentésedhez? Ami utána történt, elvész.") % str(hero.get("name", "?")),
-		heroes.word("Yes, go back", "Igen, vissza"), heroes.word("Cancel", "Mégsem"), heroes.take_back.bind(hero))
+	question.ask(heroes.tr("Back to My Save"),
+		heroes.tr("The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost.") % str(hero.get("name", "?")),
+		heroes.tr("Yes, go back"), heroes.tr("Cancel"), heroes.take_back.bind(hero))
 
 
 func _ask_delete(hero: Dictionary) -> void:
 	var hero_name := str(hero.get("name", "?"))
-	question.ask(heroes.word("Delete Hero", "Hős törlése"),
-		heroes.word("Delete %s?\nThis cannot be undone.", "Biztosan törlöd %s hőst?\nEz nem vonható vissza.") % hero_name,
-		heroes.word("Yes, delete", "Igen, törlöm"), heroes.word("Cancel", "Mégsem"), heroes.delete_hero.bind(hero))
+	question.ask(heroes.tr("Delete Hero"),
+		heroes.tr("Delete %s?\nThis cannot be undone.") % hero_name,
+		heroes.tr("Yes, delete"), heroes.tr("Cancel"), heroes.delete_hero.bind(hero))

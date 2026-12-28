@@ -1,0 +1,1632 @@
+# German: what this project writes itself. The engine's own texts are in DevilutionX/Translations/de.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Leben"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Experience"
+msgstr "Erfahrung"
+
+msgid "Level"
+msgstr "Level"
+
+msgid "Life %d / %d"
+msgstr "Leben %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Mana %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Erfahrung %d / %d"
+
+msgid "Level %d"
+msgstr "Level %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Level-Aufstieg (%d)"
+
+msgid "Healing"
+msgstr "Heilung"
+
+msgid "Rejuvenation"
+msgstr "Verjüngung"
+
+msgid "Town Portal"
+msgstr "Stadtportal"
+
+msgid "Empty"
+msgstr "Leer"
+
+msgid "Empty: press %s to bind"
+msgstr "Leer: %s drücken zum Belegen"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Schnelltaste"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[LMT] Schriftrolle lesen\n[RMT] Schriftrolle lesen"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[LMT] Öl anwenden\n[RMT] Öl anwenden"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[LMT] Rune einritzen\n[RMT] Rune einritzen"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[LMT] Trinken / Gehen\n[RMT] Trinken"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Messages"
+msgstr "Nachrichten"
+
+msgid "No messages yet"
+msgstr "Noch keine Nachrichten"
+
+msgid "Loading..."
+msgstr "Lade..."
+
+msgid "Healing potion"
+msgstr "Heiltrank"
+
+msgid "Mana potion"
+msgstr "Manatrank"
+
+msgid "Rejuvenation potion"
+msgstr "Verjüngungstrank"
+
+msgid "Quick skill %d"
+msgstr "Schnellfertigkeit %d"
+
+msgid "Belt %d"
+msgstr "Gürtel %d"
+
+msgid "Speedbook"
+msgstr "Schnellzauberleiste"
+
+msgid "Character"
+msgstr "Charakter"
+
+msgid "Inventory"
+msgstr "Inventar"
+
+msgid "Spellbook"
+msgstr "Zauberbuch"
+
+msgid "Quest Log"
+msgstr "Questtagebuch"
+
+msgid "Automap"
+msgstr "Automatische Karte"
+
+msgid "Item labels while held"
+msgstr "Gegenstandsnamen solange gehalten"
+
+msgid "Item labels on and off"
+msgstr "Gegenstandsnamen ein und aus"
+
+msgid "Close everything"
+msgstr "Alles schließen"
+
+msgid "Quick save"
+msgstr "Schnellspeichern"
+
+msgid "Quick load"
+msgstr "Schnellladen"
+
+msgid "Stop the hero"
+msgstr "Held anhalten"
+
+msgid "Game version"
+msgstr "Spielversion"
+
+msgid "Space"
+msgstr "Leertaste"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Klicke auf eine Taste und drücke dann die neue. Esc lässt sie, wie sie war, Entf entfernt die Taste."
+
+msgid "All keys"
+msgstr "Alle Tasten"
+
+msgid "Gives every action the key it had at first."
+msgstr "Gibt jeder Aktion die Taste, die sie am Anfang hatte."
+
+msgid "As they were at first"
+msgstr "Wie am Anfang"
+
+msgid "All keys are as they were at first."
+msgstr "Alle Tasten sind wie am Anfang."
+
+msgid "Press a key..."
+msgstr "Taste drücken ..."
+
+msgid "%s has no key now."
+msgstr "%s hat jetzt keine Taste mehr."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s hat eine eigene Aufgabe; wähle eine andere Taste."
+
+msgid "taken from: %s"
+msgstr "weggenommen von: %s"
+
+msgid "Strength"
+msgstr "Stärke"
+
+msgid "Magic"
+msgstr "Magie"
+
+msgid "Dexterity"
+msgstr "Agilität"
+
+msgid "Vitality"
+msgstr "Vitalität"
+
+msgid "Level %d %s"
+msgstr "Level %d %s"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "XP"
+msgstr "EP"
+
+msgid "Points to spend: %d"
+msgstr "Punkte zu verteilen: %d"
+
+msgid "Damage"
+msgstr "Schaden"
+
+msgid "To hit"
+msgstr "Treffer%"
+
+msgid "Armor"
+msgstr "Rüstung"
+
+msgid "Resist magic"
+msgstr "Magie-Res."
+
+msgid "Resist fire"
+msgstr "Feuer-Res."
+
+msgid "Resist lightning"
+msgstr "Blitz-Res."
+
+msgid "Bound demons"
+msgstr "Gebundene"
+
+msgid "Life they hold"
+msgstr "Ihr Leben"
+
+msgid "Resist"
+msgstr "Resistenz"
+
+msgid "magic"
+msgstr "gegen Magie"
+
+msgid "fire"
+msgstr "gegen Feuer"
+
+msgid "lightning"
+msgstr "gegen Blitz"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Er ist tot. Binden auf leerem Boden holt ihn zurück."
+
+msgid "It waits for you outside of Town."
+msgstr "Er wartet draußen vor der Stadt auf dich."
+
+msgid "%d points to give"
+msgstr "%d Punkte zu vergeben"
+
+msgid "One point to give"
+msgstr "Ein Punkt zu vergeben"
+
+msgid "Head"
+msgstr "Kopf"
+
+msgid "Left ring"
+msgstr "Linker Ring"
+
+msgid "Right ring"
+msgstr "Rechter Ring"
+
+msgid "Amulet"
+msgstr "Amulett"
+
+msgid "Left hand"
+msgstr "Linke Hand"
+
+msgid "Right hand"
+msgstr "Rechte Hand"
+
+msgid "Chest"
+msgstr "Brust"
+
+msgid "Helm"
+msgstr "Helm"
+
+msgid "Weapon"
+msgstr "Waffe"
+
+msgid "Shield"
+msgstr "Schild"
+
+msgid "Ring"
+msgstr "Ring"
+
+msgid "Item"
+msgstr "Gegenstand"
+
+msgid "Sword"
+msgstr "Schwert"
+
+msgid "Axe"
+msgstr "Axt"
+
+msgid "Bow"
+msgstr "Bogen"
+
+msgid "Mace"
+msgstr "Stahlkeule"
+
+msgid "Staff"
+msgstr "Stab"
+
+msgid "Heavy Armor"
+msgstr "Schwere Rüstung"
+
+msgid "Light Armor"
+msgstr "Leichte Rüstung"
+
+msgid "Consumable"
+msgstr "Verbrauchsgut"
+
+msgid "Equipment"
+msgstr "Ausrüstung"
+
+msgid "%s durability %d / %d"
+msgstr "%s Haltbarkeit %d / %d"
+
+msgid "Durability"
+msgstr "Haltbarkeit"
+
+msgid "Dur"
+msgstr "Halt."
+
+msgid "Charges"
+msgstr "Ladungen"
+
+msgid "Indestructible"
+msgstr "Unzerstörbar"
+
+msgid "Unique Item"
+msgstr "Einzigartiger Gegenstand"
+
+msgid "Not Identified"
+msgstr "Nicht identifiziert"
+
+msgid "Requires: "
+msgstr "Benötigt: "
+
+msgid "Required"
+msgstr "Benötigt"
+
+msgid "Required Strength"
+msgstr "Benötigte Stärke"
+
+msgid "Required Magic"
+msgstr "Benötigte Magie"
+
+msgid "Required Dexterity"
+msgstr "Benötigte Agilität"
+
+msgid "Str"
+msgstr "Stär"
+
+msgid "Dex"
+msgstr "Agi"
+
+msgid "Mag"
+msgstr "Mag"
+
+msgid "Sell Value: %d Gold"
+msgstr "Verkaufswert: %d Gold"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Linksklick zum Aufheben ]"
+
+msgid "[Right Click] Drink"
+msgstr "[RMT] Trinken"
+
+msgid "[Right Click] Cast"
+msgstr "[RMT] Zaubern"
+
+msgid "[Right Click] Apply"
+msgstr "[RMT] Anwenden"
+
+msgid "[Right Click] Read"
+msgstr "[RMT] Lesen"
+
+msgid "Restores partial Life"
+msgstr "Stellt etwas Leben wieder her"
+
+msgid "Restores all Life"
+msgstr "Stellt alles Leben wieder her"
+
+msgid "Restores partial Mana"
+msgstr "Stellt etwas Mana wieder her"
+
+msgid "Restores all Mana"
+msgstr "Stellt alles Mana wieder her"
+
+msgid "Restores partial Life & Mana"
+msgstr "Stellt etwas Leben & Mana wieder her"
+
+msgid "Restores all Life & Mana"
+msgstr "Stellt alles Leben & Mana wieder her"
+
+msgid "Single use spell scroll"
+msgstr "Einmalige Zauberschriftrolle"
+
+msgid "Oil"
+msgstr "Öl"
+
+msgid "Rune"
+msgstr "Rune"
+
+msgid "Restores Life"
+msgstr "Stellt Leben wieder her"
+
+msgid "Restores Mana"
+msgstr "Stellt Mana wieder her"
+
+msgid "Restores Life & Mana"
+msgstr "Stellt Leben & Mana wieder her"
+
+msgid "Spell scroll"
+msgstr "Zauberschriftrolle"
+
+msgid "Raises strength for good"
+msgstr "Erhöht die Stärke dauerhaft"
+
+msgid "Raises magic for good"
+msgstr "Erhöht die Magie dauerhaft"
+
+msgid "Raises dexterity for good"
+msgstr "Erhöht die Agilität dauerhaft"
+
+msgid "Raises vitality for good"
+msgstr "Erhöht die Vitalität dauerhaft"
+
+msgid "Casts its spell once"
+msgstr "Wirkt seinen Zauber einmal"
+
+msgid "Teaches its spell"
+msgstr "Lehrt seinen Zauber"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Erhöht die Trefferchance einer Waffe"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Erhöht die Trefferchance einer Waffe stark"
+
+msgid "Raises a weapon's damage"
+msgstr "Erhöht den Schaden einer Waffe"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Erhöht den Schaden einer Waffe stark, nicht den eines Bogens"
+
+msgid "Lowers what an item asks for"
+msgstr "Senkt die Anforderungen eines Gegenstands"
+
+msgid "Restores part of an item's durability"
+msgstr "Stellt einen Teil der Haltbarkeit eines Gegenstands wieder her"
+
+msgid "Raises an item's durability"
+msgstr "Erhöht die Haltbarkeit eines Gegenstands"
+
+msgid "Makes an item indestructible"
+msgstr "Macht einen Gegenstand unzerstörbar"
+
+msgid "Raises armor"
+msgstr "Erhöht die Rüstung"
+
+msgid "Greatly raises armor"
+msgstr "Erhöht die Rüstung stark"
+
+msgid "Raises all attributes for good"
+msgstr "Erhöht alle Werte dauerhaft"
+
+msgid "A trap of fire"
+msgstr "Feuerfalle"
+
+msgid "A trap of lightning"
+msgstr "Blitzfalle"
+
+msgid "A trap of much lightning"
+msgstr "Starke Blitzfalle"
+
+msgid "A trap of much fire"
+msgstr "Starke Feuerfalle"
+
+msgid "A trap that turns to stone"
+msgstr "Falle, die zu Stein wird"
+
+msgid "worn %d-%d"
+msgstr "getragen %d-%d"
+
+msgid "worn %d"
+msgstr "getragen %d"
+
+msgid "Worn: %s"
+msgstr "Getragen: %s"
+
+msgid "%s (worn)"
+msgstr "%s (getragen)"
+
+msgid "%s gold"
+msgstr "%s Gold"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter bestätigt - Esc bricht ab"
+
+msgid "Confirm [Enter]"
+msgstr "Bestätigen [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Abbrechen [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Wie viel Gold möchtest du abheben?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Du hast 1 Goldstück. Wie viele möchtest du ablegen?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Du hast %s Goldstücke. Wie viele möchtest du ablegen?"
+
+msgid "Stash"
+msgstr "Lager"
+
+msgid "Withdraw gold"
+msgstr "Gold abheben"
+
+msgid "Page %d / %d"
+msgstr "Seite %d / %d"
+
+msgid "No active quests yet."
+msgstr "Noch keine aktiven Quests."
+
+msgid "Unknown Quest"
+msgstr "Unbekannte Quest"
+
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Cathedral"
+msgstr "Kathedrale"
+
+msgid "Catacombs"
+msgstr "Katakomben"
+
+msgid "Caves"
+msgstr "Höhlen"
+
+msgid "Hell"
+msgstr "Hölle"
+
+msgid "Hell / Sanctum"
+msgstr "Hölle / Sanktum"
+
+msgid "King's Tomb"
+msgstr "Königsgruft"
+
+msgid "Water Cavern"
+msgstr "Wasserhöhle"
+
+msgid "Unholy Altar"
+msgstr "Unheiliger Altar"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Finde den vom Himmel gefallenen magischen Stein auf Dungeon-Ebene 5."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Bringe den Schwarzen Pilz von Ebene 9 zu Adria der Hexe."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Stelle den falschen Ziegenmann Gharbad auf Dungeon-Ebene 4."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Stelle den wahnsinnigen Zauberer Zhar auf Dungeon-Ebene 8."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Finde das Goldene Elixier, um den edlen Hauptmann Lachdanan zu heilen."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Dring auf Ebene 16 ins Herz der Hölle vor und vernichte den Herrn des Schreckens."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Erschlage den dämonischen Schlächter in seinem Schlachthaus auf Ebene 2."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Hole das gestohlene Wirtshausschild für Ogden auf Dungeon-Ebene 4 zurück."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Finde den Weg durch die labyrinthischen Hallen der Blinden auf Ebene 7."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Beschaffe die legendäre Rüstung von Arkaines Tapferkeit auf Ebene 5."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Finde den verlorenen Amboss des Zornes für Griswold auf Ebene 10."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Besiege den blutdurstigen Kriegsherrn des Blutes auf Dungeon-Ebene 13."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Steig auf Ebene 3 in die Königsgruft hinab und vertreibe den Skelettkönig."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Reinige die verseuchte unterirdische Wasserhöhle, um Tristram zu retten."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Decke die sagenhafte Knochenkammer auf Dungeon-Ebene 6 auf."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Stelle den verräterischen Erzbischof Lazarus am Unheiligen Altar."
+
+msgid "Continue [Space / Esc]"
+msgstr "Weiter [Leertaste / Esc]"
+
+msgid "Dialogue"
+msgstr "Dialog"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d von %d"
+
+msgid "Your Gold: %s"
+msgstr "Dein Gold: %s"
+
+msgid "Game Menu"
+msgstr "Spielmenü"
+
+msgid "%s  (level %d)"
+msgstr "%s  (Level %d)"
+
+msgid "%d life"
+msgstr "%d Leben"
+
+msgid "%d mana"
+msgstr "%d Mana"
+
+msgid "Monster"
+msgstr "Monster"
+
+msgid "Animal"
+msgstr "Tier"
+
+msgid "Animal, Demon"
+msgstr "Tier, Dämon"
+
+msgid "Demon"
+msgstr "Dämon"
+
+msgid "Undead"
+msgstr "Untot"
+
+msgid "Immune: "
+msgstr "Immun gegen: "
+
+msgid "Fire"
+msgstr "Feuer"
+
+msgid "Lightning"
+msgstr "Blitz"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Änderungen wirken sofort - Schließen mit Esc"
+
+msgid "Close [Esc]"
+msgstr "Schließen [Esc]"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Sound"
+msgstr "Ton"
+
+msgid "Brightness"
+msgstr "Helligkeit"
+
+msgid "Speed"
+msgstr "Tempo"
+
+msgid "Visuals"
+msgstr "Grafik"
+
+msgid "Floor Mist"
+msgstr "Bodennebel"
+
+msgid "Item Labels"
+msgstr "Gegenstandsnamen"
+
+msgid "Soft Torchlight"
+msgstr "Weiches Fackellicht"
+
+msgid "Atmospheric Fog"
+msgstr "Atmosphärischer Nebel"
+
+msgid "Color Profile"
+msgstr "Farbprofil"
+
+msgid "Engine HDR Glow"
+msgstr "Engine-HDR-Glanz"
+
+msgid "Upscaler"
+msgstr "Skalierung"
+
+msgid "3D Surface Relief"
+msgstr "3D-Oberflächenrelief"
+
+msgid "Wet Floor"
+msgstr "Nasser Boden"
+
+msgid "Definitive Effects"
+msgstr "Definitive Effekte"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "FPS anzeigen"
+
+msgid "On"
+msgstr "An"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Short"
+msgstr "Kurz"
+
+msgid "Long"
+msgstr "Lang"
+
+msgid "Cycle"
+msgstr "Wechseln"
+
+msgid "%d - Fastest"
+msgstr "%d - Am schnellsten"
+
+msgid "%d - Faster"
+msgstr "%d - Schneller"
+
+msgid "%d - Fast"
+msgstr "%d - Schnell"
+
+msgid "%d - Normal"
+msgstr "%d - Normal"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - Im Spiel wechselt %s zwischen dem neuen Look und Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: AN (144 Hz flüssig)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: AUS (unbegrenzte FPS)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Weiches Fackellicht im Dungeon: AN (warmes Kerzenlicht)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Weiches Fackellicht im Dungeon: AUS"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Atmosphärischer Nebel: AUS (Standard)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Atmosphärischer Nebel: Krypta-Dunst (feiner Dungeon-Dunst)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Atmosphärischer Nebel: Dichter Zug (Hellfire-Rauch)"
+
+msgid "Color Profile: %s"
+msgstr "Farbprofil: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Original (1996, 32 Bit klassisch - Oberfläche unverändert - Standard)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Dunkle Gotik (tiefer OLED-Schiefer-Kontrast)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Höllisches Karmin (warmes Blutbernstein)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Krypta-Cyan (gotische Kühle)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Entsättigtes Noir (Grimdark-Film)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Engine-HDR-Glanz: AUS (0,0-fach)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Engine-HDR-Glanz: 1,0-fach (feiner natürlicher Glanz - Standard)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Engine-HDR-Glanz: 2,0-fach (warmer strahlender Schimmer)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Engine-HDR-Glanz: 3,0-fach (intensiver glühender Schimmer)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Skalierung: xBRZ (4x/5x Vektorglättung)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Skalierung: SDF-Silhouetten-Glättung"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Skalierung: Kuwahara / bilateraler Dithering-Filter"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Skalierung: AMD FSR 1.0 (EASU + RCAS Vollbild)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Skalierung: Nativ 1:1 direkte Retro-Pixelkunst"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D-Oberflächenrelief: AUS (flach 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D-Oberflächenrelief: Stufe 1 (feines 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D-Oberflächenrelief: Stufe 2 (ausgewogene 3D-Prägung)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D-Oberflächenrelief: Stufe 3 (tiefes 3D-Relief - Standard)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D-Oberflächenrelief: Stufe 4 (extremes geformtes 3D-Relief)"
+
+msgid "No room in the bag"
+msgstr "Kein Platz im Beutel"
+
+msgid "No room on the floor"
+msgstr "Kein Platz auf dem Boden"
+
+msgid "You cannot use this yet"
+msgstr "Das kannst du noch nicht benutzen"
+
+msgid "Not in the middle of a fight move"
+msgstr "Nicht während eines Kampfzugs"
+
+msgid "That does not go there"
+msgstr "Das passt dort nicht hin"
+
+msgid "Choose an item to identify"
+msgstr "Wähle einen Gegenstand zum Identifizieren"
+
+msgid "Choose an item to repair"
+msgstr "Wähle einen Gegenstand zum Reparieren"
+
+msgid "Choose a staff to recharge"
+msgstr "Wähle einen Stab zum Aufladen"
+
+msgid "Choose an item for the oil"
+msgstr "Wähle einen Gegenstand für das Öl"
+
+msgid "There is nothing to identify on it"
+msgstr "Daran gibt es nichts zu identifizieren"
+
+msgid "It needs no repair"
+msgstr "Es braucht keine Reparatur"
+
+msgid "That is no staff"
+msgstr "Das ist kein Stab"
+
+msgid "It does nothing for that item"
+msgstr "Dafür bewirkt es bei diesem Gegenstand nichts"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Take off"
+msgstr "Ablegen"
+
+msgid "Split"
+msgstr "Teilen"
+
+msgid "Equip"
+msgstr "Anlegen"
+
+msgid "Read"
+msgstr "Lesen"
+
+msgid "Use"
+msgstr "Benutzen"
+
+msgid "Drop"
+msgstr "Fallen lassen"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Tippe auf den Ring, den er ersetzt"
+
+msgid "Belt"
+msgstr "Gürtel"
+
+msgid "Armor %d"
+msgstr "Rüstung %d"
+
+msgid "Damage %d-%d"
+msgstr "Schaden %d-%d"
+
+msgid "Tap an item"
+msgstr "Antippen"
+
+msgid "Tap an item, or pull it over"
+msgstr "Antippen oder herüberziehen"
+
+msgid "To the bag"
+msgstr "In den Beutel"
+
+msgid "To the stash"
+msgstr "In das Lager"
+
+msgid "Take gold"
+msgstr "Gold nehmen"
+
+msgid "Store gold"
+msgstr "Gold einlagern"
+
+msgid "Take out"
+msgstr "Herausnehmen"
+
+msgid "How much of %s gold?"
+msgstr "Wie viel von %s Gold?"
+
+msgid "Buy"
+msgstr "Kaufen"
+
+msgid "Sell for"
+msgstr "Verkaufen für"
+
+msgid "Repair"
+msgstr "Reparieren"
+
+msgid "Recharge"
+msgstr "Aufladen"
+
+msgid "Identify"
+msgstr "Identifizieren"
+
+msgid "Not enough gold"
+msgstr "Nicht genug Gold"
+
+msgid "Hear it again"
+msgstr "Noch einmal hören"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "No quests yet"
+msgstr "Noch keine Quests"
+
+msgid "Tap a quest"
+msgstr "Tippe auf eine Quest"
+
+msgid "Choose skill %d"
+msgstr "Fertigkeit %d wählen"
+
+msgid "Not here and now"
+msgstr "Hier und jetzt nicht möglich"
+
+msgid "Skills"
+msgstr "Fertigkeiten"
+
+msgid "Tap a spell,"
+msgstr "Tippe einen Zauber an,"
+
+msgid "He knows no spells yet"
+msgstr "Er kennt noch keine Zauber"
+
+msgid "then one of the four places"
+msgstr "dann einen der vier Plätze"
+
+msgid "%s - %d life"
+msgstr "%s - %d Leben"
+
+msgid "%s - %d mana"
+msgstr "%s - %d Mana"
+
+msgid "Tap what to disarm"
+msgstr "Zum Entschärfen"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Tippe auf einen Gegenstand, eine Tür oder ein Monster"
+
+msgid "Tap another hero"
+msgstr "Tippe auf einen anderen Helden"
+
+msgid "%s: tap where"
+msgstr "%s: tippe auf ein Ziel"
+
+msgid "Tap to go on"
+msgstr "Tippen zum Weitermachen"
+
+msgid "Down to Diablo"
+msgstr "Hinab zu Diablo"
+
+msgid "Down to Crypt level %d"
+msgstr "Hinab zu Krypta-Ebene %d"
+
+msgid "Down to level %d"
+msgstr "Hinab zu Ebene %d"
+
+msgid "Up to town"
+msgstr "Hinauf zur Stadt"
+
+msgid "Up to Crypt level %d"
+msgstr "Hinauf zu Krypta-Ebene %d"
+
+msgid "Up to Nest level %d"
+msgstr "Hinauf zu Nest-Ebene %d"
+
+msgid "Up to level %d"
+msgstr "Hinauf zu Ebene %d"
+
+msgid "Exit"
+msgstr "Beenden"
+
+msgid "Leave the game?"
+msgstr "Spiel verlassen?"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "MULTIPLAYER"
+msgstr "MEHRSPIELER"
+
+msgid "Credits"
+msgstr "Mitwirkende"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "STARTWERTE"
+
+msgid "NAME"
+msgstr "NAME"
+
+msgid "Hero name"
+msgstr "Heldenname"
+
+msgid "RANDOM"
+msgstr "ZUFÄLLIG"
+
+msgid "Hero"
+msgstr "Held"
+
+msgid "Please enter a name for your hero."
+msgstr "Bitte gib einen Namen für deinen Helden ein."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Der Name darf höchstens 15 Zeichen haben."
+
+msgid "Failed to create the hero."
+msgstr "Der Held konnte nicht erstellt werden."
+
+msgid "ATTRIBUTES"
+msgstr "WERTE"
+
+msgid "DIFFICULTY"
+msgstr "SCHWIERIGKEIT"
+
+msgid "BACK"
+msgstr "ZURÜCK"
+
+msgid "Delete Hero"
+msgstr "Held löschen"
+
+msgid "Yes, delete"
+msgstr "Ja, löschen"
+
+msgid "No hero yet"
+msgstr "Noch kein Held"
+
+msgid "Create a new hero to begin"
+msgstr "Erstelle einen neuen Helden, um zu beginnen"
+
+msgid "GAME SETTINGS"
+msgstr "SPIELEINSTELLUNGEN"
+
+msgid "SAVE & CLOSE"
+msgstr "SPEICHERN & SCHLIESSEN"
+
+msgid "Select a category on the left to customize options."
+msgstr "Wähle links eine Kategorie, um die Optionen anzupassen."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Einstellungen werden automatisch in diablo.ini gespeichert."
+
+msgid "ON"
+msgstr "AN"
+
+msgid "Changed: %s -> %s"
+msgstr "Geändert: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Der Look des Spiels: Legacy (die Pixel von 1996) oder Definitive Edition (unsere eigene Grafik). Ihre Taste schaltet auch im Spiel um."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Der Nebel über den Böden der Kathedrale und der Katakomben im Look Definitive Edition."
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "Picture Test"
+msgstr "Bildtest"
+
+msgid "The Game Stopped Last Time"
+msgstr "Beim letzten Mal ist das Spiel abgebrochen"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Schick das an die Person, die dir das Spiel gegeben hat: ein Foto des Bildschirms oder kopieren und in eine Nachricht einfügen."
+
+msgid "Your Diablo files"
+msgstr "Deine Diablo-Dateien"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Der Dateiauswahldialog öffnet sich nicht. Kopiere die Dateien selbst in den Ordner."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Der Dateiauswahldialog öffnet sich nicht. Kopiere die Dateien per Kabel."
+
+msgid "The chosen file"
+msgstr "Die gewählte Datei"
+
+msgid "%s is none of the game's files."
+msgstr "%s gehört nicht zu den Dateien des Spiels."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s ist die kostenlose Testversion. Das Spiel braucht die DIABDAT.MPQ der Vollversion."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s ist unvollständig. Kopiere sie noch einmal auf das Telefon."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s ist unvollständig. Kopiere sie noch einmal."
+
+msgid "%s cannot be read."
+msgstr "%s kann nicht gelesen werden."
+
+msgid "No room for %s:"
+msgstr "Kein Platz für %s:"
+
+msgid "%d MB more are needed."
+msgstr "%d MB mehr werden benötigt."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s konnte nicht geschrieben werden. Ist das Telefon voll?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s konnte nicht geschrieben werden. Ist die Festplatte voll?"
+
+msgid "Choose Files"
+msgstr "Dateien wählen"
+
+msgid "Exit the Game"
+msgstr "Spiel beenden"
+
+msgid "Play"
+msgstr "Spielen"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Die neuen Dateien werden ab dem nächsten Start des Spiels verwendet."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Das Spiel braucht die Dateien deiner eigenen Diablo-Kopie."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ liegt auf der CD und im Ordner der installierten Version. Die vier Dateien von Hellfire sind nicht zwingend nötig."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo ist bereit. Die vier Dateien von Hellfire fügen zwei Dungeons und drei Klassen hinzu."
+
+msgid "Everything is in its place."
+msgstr "Alles ist an seinem Platz."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Helden, die ohne Hellfire erstellt wurden, stehen nicht in Hellfires Liste."
+
+msgid "Found in %s"
+msgstr "Gefunden in %s"
+
+msgid "They go into %s"
+msgstr "Sie kommen nach %s"
+
+msgid "By cable they go into %s"
+msgstr "Per Kabel kommen sie nach %s"
+
+msgid "Game Files"
+msgstr "Spieldateien"
+
+msgid "missing"
+msgstr "fehlt"
+
+msgid "in place"
+msgstr "vorhanden"
+
+msgid "Select Hero"
+msgstr "Held wählen"
+
+msgid "New Hero"
+msgstr "Neuer Held"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Back to My Save"
+msgstr "Zurück zu meinem Spielstand"
+
+msgid "Looking for your heroes..."
+msgstr "Deine Helden werden gesucht ..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Das Spiel hat %s selbst gespeichert, als du die App verlassen hast.\nZu deinem letzten eigenen Spielstand zurückkehren? Was danach kam, geht verloren."
+
+msgid "Yes, go back"
+msgstr "Ja, zurückkehren"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "%s löschen?\nDas kann nicht rückgängig gemacht werden."
+
+msgid "Another"
+msgstr "Nochmal"
+
+msgid "Create"
+msgstr "Erstellen"
+
+msgid "Only in the main menu"
+msgstr "Nur im Hauptmenü"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Only in Definitive Edition"
+msgstr "Nur in Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Nicht bei niedriger Qualität"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Wenn das Spiel hier stehen bleibt, starte es neu: Der Test läuft dann von selbst weiter."
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Speed Test"
+msgstr "Geschwindigkeitstest"
+
+msgid "Hold to skip"
+msgstr "Halten zum Überspringen"
+
+msgid "Nightmare"
+msgstr "Alptraum"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Vit"
+msgstr "Vit"
+
+msgid "Developer: %s"
+msgstr "Entwickler: %s"
+
+msgid "Engine: %s"
+msgstr "Engine: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Besonderer Dank an das DevilutionX-Team\nfür die quelloffene Neuumsetzung\nder Engine des originalen Diablo."
+
+msgid "Android ended the game"
+msgstr "Android hat das Spiel beendet"
+
+msgid "The phone ran out of memory"
+msgstr "Dem Telefon ist der Speicher ausgegangen"
+
+msgid "The game crashed (Java)"
+msgstr "Das Spiel ist abgestürzt (Java)"
+
+msgid "The game crashed"
+msgstr "Das Spiel ist abgestürzt"
+
+msgid "The game did not answer for too long"
+msgstr "Das Spiel hat zu lange nicht geantwortet"
+
+msgid "Android found that the game took too much"
+msgstr "Android hat festgestellt, dass das Spiel zu viel verbraucht hat"
+
+msgid "The game ended without a reason given"
+msgstr "Das Spiel wurde ohne Grund beendet"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Low"
+msgstr "Niedrig"
+
+msgid "Single Player"
+msgstr "Einzelspieler"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Game"
+msgstr "Spiel"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Quality"
+msgstr "Qualität"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Bard class"
+msgstr "Klasse Barde"
+
+msgid "Barbarian class"
+msgstr "Klasse Barbar"
+
+msgid "Warlock class"
+msgstr "Klasse Hexenmeister"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Der Barde kann für einen neuen Helden gewählt werden. Ausgeschaltet werden Helden dieser Klasse nicht aufgelistet; sie bleiben erhalten."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Der Barbar kann für einen neuen Helden gewählt werden. Ausgeschaltet werden Helden dieser Klasse nicht aufgelistet; sie bleiben erhalten."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Der Hexenmeister kann für einen neuen Helden gewählt werden. Ausgeschaltet bleiben die, die du schon hast, in der Liste."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Schwer gepanzerter Nahkampf-Champion"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Aidan, Prinz von Khanduras, kehrt aus den östlichen Kriegen zurück, um sich der aufsteigenden Finsternis unter Tristram zu stellen. Er rühmt sich unvergleichlicher körperlicher Stärke und Widerstandskraft."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Einzigartige Fertigkeit: Gegenstände unterwegs reparieren, ohne Griswolds Schmiede zu brauchen."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Heimlicher Meisterschütze & Späher"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Eine Meisterbogenschützin des Schwesternordens vom Blinden Auge. Ihre blendende Schnelligkeit und präzise Treffsicherheit vernichten dämonische Horden aus der Ferne."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Einzigartige Fertigkeit: Fallen an Schatztruhen, Fässern und Sarkophagen entschärfen."
+
+msgid "Master of Destructive Elements"
+msgstr "Meister der zerstörerischen Elemente"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Ein Gelehrter des alten Magierclans der Vizjerei. Im Nahkampf zerbrechlich, doch gebietet er über verheerendes Feuer, Blitz und arkane Vernichtung."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Einzigartige Fertigkeit: Stäbe direkt aus eigenem Mana aufladen."
+
+msgid "Disciplined Martial Artist"
+msgstr "Disziplinierter Kampfkünstler"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Ein asketischer Reisender, geschult in Stabverteidigung und waffenlosem Kampf. Kämpft leicht gerüstet mit tödlicher Präzision."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Einzigartige Fertigkeit: Stabwirbel trifft mit einem Schlag mehrere umstehende Dämonen."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Beidhändiger flinker Zauberschwertkämpfer"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Ein vielseitiger Streuner, der mit zwei Klingen und arkanem Wissen umgehen kann. Führt zwei Schwerter gleichzeitig und wirkt nützliche Verzauberungen."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Einzigartige Fertigkeit: Mit zwei Schwertern kämpfen und magische Relikte ohne Deckard Cain identifizieren."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Wilder Juggernaut vom Berg Arreat"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Ein mächtiger Krieger aus den nördlichen Ödlanden. Wilde Wut und gewaltige Stärke verleihen ihm die Kraft, Zweihandwaffen mit einer Hand zu schwingen."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Einzigartige Fertigkeit: Berserkerwut & Meisterschaft der einhändigen Großwaffen."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Meister der Dämonen, der mit seinem Leben bezahlt"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Ein Mann verbotener Pakte, der in die Tiefen kommt, nicht um zu kämpfen, sondern um Diener zu finden. Alles, was er tut, kostet ihn Leben, und er holt es sich von seinen Feinden zurück."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Waffen: Stäbe und einzigartige Zweihandwaffen, kein Schild, kein Bogen. Die Hälfte seiner Vitalität zählt für das, was Waffen brauchen, nicht für Rüstung."
+
+msgid "Town portal"
+msgstr "Stadtportal"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "SCHADEN"
+
+msgid "ARMOR"
+msgstr "RÜSTUNG"
+
+msgid "str"
+msgstr "stär"
+
+msgid "dex"
+msgstr "agi"
+
+msgid "mag"
+msgstr "mag"
+
+msgid "[Right Click] Use"
+msgstr "[RMT] Benutzen"
+
+msgid "Restores all life"
+msgstr "Stellt alles Leben wieder her"
+
+msgid "Restores part of your life"
+msgstr "Stellt etwas Leben wieder her"
+
+msgid "Restores part of your mana"
+msgstr "Stellt etwas Mana wieder her"
+
+msgid "Restores all mana"
+msgstr "Stellt alles Mana wieder her"
+
+msgid "Restores part of life and mana"
+msgstr "Stellt etwas Leben & Mana wieder her"
+
+msgid "Restores all life and mana"
+msgstr "Stellt alles Leben & Mana wieder her"
+
+msgid "%s Gold"
+msgstr "%s Gold"
+
+msgid "Your gold: %s"
+msgstr "Dein Gold: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "EINZELSPIELER"
+
+msgid "SETTINGS"
+msgstr "EINSTELLUNGEN"
+
+msgid "CREDITS"
+msgstr "MITWIRKENDE"
+
+msgid "EXIT"
+msgstr "BEENDEN"
+
+msgid "NEW HERO"
+msgstr "NEUER HELD"
+
+msgid "CREATE"
+msgstr "ERSTELLEN"
+
+msgid "CANCEL"
+msgstr "ABBRECHEN"
+
+msgid "SELECT HERO"
+msgstr "HELD WÄHLEN"
+
+msgid "PLAY"
+msgstr "SPIELEN"
+
+msgid "DELETE"
+msgstr "LÖSCHEN"
+
+msgid "OFF"
+msgstr "AUS"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "%s löschen? Das kann nicht rückgängig gemacht werden."
+
+msgid "Game Mode Settings"
+msgstr "Einstellungen des Spielmodus"
+
+msgid "Frame Rate Control"
+msgstr "Bildratensteuerung"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Steuert die Bildrate, um Leistung, Bildrisse oder Stromverbrauch auszugleichen."
+
+msgid "Limit FPS"
+msgstr "FPS begrenzen"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Vertikale Synchronisation (Bildschirmsync) für gleichmäßige Bildfolge aktivieren. Ersetzt die Bildratensteuerung."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: Licht, Nebel, Farben und Effekte"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Warmes Kerzenlicht um den Helden in Dungeons."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Volumetrische Nebelatmosphäre für Dungeons."
+
+msgid "Color grading preset for the playfield."
+msgstr "Farbgradations-Voreinstellung für das Spielfeld."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "AUS (1996 klassisch - Oberfläche unverändert)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Stärke von Bloom / Leuchten für das Spielfeld."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Skalierungsverfahren für das Spielfeld."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Per Bump-Mapping erzeugtes Oberflächenrelief für das Spielfeld."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Nasse, spiegelnde Pflastersteine (glänzende Pfützen)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Blut und Zauber-Effekte im Kampf (Blutspritzer, Knochensplitter, Feuerball-Explosionen)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Wenn an, sind Kessel, Faszinierende Schreine, Ziegenschreine, Verzierte Schreine, Geheiligte Schreine und Murphys Schreine nicht anklickbar und als deaktiviert beschriftet."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Krypta-Dunst (feiner Dungeon-Dunst)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Dichter Zug (Hellfire-Rauch)"
+
+msgid "OFF (0.0x)"
+msgstr "AUS (0,0-fach)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0-fach (feiner natürlicher Glanz)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0-fach (warmer strahlender Schimmer)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0-fach (intensiver glühender Schimmer)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x Vektorglättung)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF-Silhouetten-Glättung"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / bilateraler Dithering-Filter"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS Vollbild)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "Nativ 1:1 direkte Retro-Pixelkunst"
+
+msgid "OFF (Flat 2D)"
+msgstr "AUS (flach 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "Stufe 1 (feines 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "Stufe 2 (ausgewogene 3D-Prägung)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "Stufe 3 (tiefes 3D-Relief)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Stufe 4 (extremes geformtes 3D-Relief)"
+
+msgid "Save Game"
+msgstr "Spiel speichern"
+
+msgid "New Game"
+msgstr "Neues Spiel"
+
+msgid "Load Game"
+msgstr "Spiel laden"
+
+msgid "Quit Game"
+msgstr "Spiel beenden"
+
+msgid "Restart In Town"
+msgstr "Neustart in Tristram"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Krieger"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Jägerin"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Magier"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Mönch"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Bardin"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Barbar"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Hexenmeister"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Abenteurer"

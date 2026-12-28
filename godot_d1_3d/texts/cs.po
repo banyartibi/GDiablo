@@ -1,0 +1,1632 @@
+# Czech: what this project writes itself. The engine's own texts are in DevilutionX/Translations/cs.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Život"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Experience"
+msgstr "Zkušenosti"
+
+msgid "Level"
+msgstr "Úroveň"
+
+msgid "Life %d / %d"
+msgstr "Život %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Mana %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Zkušenosti %d / %d"
+
+msgid "Level %d"
+msgstr "Úroveň %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Zvýšení úrovně (%d)"
+
+msgid "Healing"
+msgstr "Léčení"
+
+msgid "Rejuvenation"
+msgstr "Omlazení"
+
+msgid "Town Portal"
+msgstr "Městský portál"
+
+msgid "Empty"
+msgstr "Prázdné"
+
+msgid "Empty: press %s to bind"
+msgstr "Prázdné: stiskni %s pro spoutání"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Zkratka"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[LTM] Přečti svitek\n[PTM] Přečti svitek"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[LTM] Použij olej\n[PTM] Použij olej"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[LTM] Vyryj runu\n[PTM] Vyryj runu"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[LTM] Pij / Pohyb\n[PTM] Pij"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Messages"
+msgstr "Zprávy"
+
+msgid "No messages yet"
+msgstr "Zatím žádné zprávy"
+
+msgid "Loading..."
+msgstr "Načítám..."
+
+msgid "Healing potion"
+msgstr "Lektvar léčení"
+
+msgid "Mana potion"
+msgstr "Lektvar many"
+
+msgid "Rejuvenation potion"
+msgstr "Lektvar omlazení"
+
+msgid "Quick skill %d"
+msgstr "Rychlé kouzlo %d"
+
+msgid "Belt %d"
+msgstr "Pás %d"
+
+msgid "Speedbook"
+msgstr "Rychlá volba kouzel"
+
+msgid "Character"
+msgstr "Postava"
+
+msgid "Inventory"
+msgstr "Inventář"
+
+msgid "Spellbook"
+msgstr "Kniha kouzel"
+
+msgid "Quest Log"
+msgstr "Deník úkolů"
+
+msgid "Automap"
+msgstr "Automapa"
+
+msgid "Item labels while held"
+msgstr "Názvy předmětů, dokud držíš"
+
+msgid "Item labels on and off"
+msgstr "Názvy předmětů zapnout a vypnout"
+
+msgid "Close everything"
+msgstr "Zavřít vše"
+
+msgid "Quick save"
+msgstr "Rychlé uložení"
+
+msgid "Quick load"
+msgstr "Rychlé načtení"
+
+msgid "Stop the hero"
+msgstr "Zastavit hrdinu"
+
+msgid "Game version"
+msgstr "Verze hry"
+
+msgid "Space"
+msgstr "Mezerník"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Klikni na klávesu a pak stiskni novou. Esc ji nechá, jak byla, Delete ji nechá bez klávesy."
+
+msgid "All keys"
+msgstr "Všechny klávesy"
+
+msgid "Gives every action the key it had at first."
+msgstr "Každé akci vrátí klávesu, kterou měla na začátku."
+
+msgid "As they were at first"
+msgstr "Jak byly na začátku"
+
+msgid "All keys are as they were at first."
+msgstr "Všechny klávesy jsou jako na začátku."
+
+msgid "Press a key..."
+msgstr "Stiskni klávesu ..."
+
+msgid "%s has no key now."
+msgstr "%s teď nemá žádnou klávesu."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s má vlastní úkol; vyber jinou klávesu."
+
+msgid "taken from: %s"
+msgstr "odebráno: %s"
+
+msgid "Strength"
+msgstr "Síla"
+
+msgid "Magic"
+msgstr "Magie"
+
+msgid "Dexterity"
+msgstr "Obratnost"
+
+msgid "Vitality"
+msgstr "Vitalita"
+
+msgid "Level %d %s"
+msgstr "Úroveň %d %s"
+
+msgid "Gold"
+msgstr "Zlaťáky"
+
+msgid "XP"
+msgstr "ZK"
+
+msgid "Points to spend: %d"
+msgstr "Bodů k rozdělení: %d"
+
+msgid "Damage"
+msgstr "Poškození"
+
+msgid "To hit"
+msgstr "Zásah"
+
+msgid "Armor"
+msgstr "Brnění"
+
+msgid "Resist magic"
+msgstr "Odol. magie"
+
+msgid "Resist fire"
+msgstr "Odol. ohni"
+
+msgid "Resist lightning"
+msgstr "Odol. blesku"
+
+msgid "Bound demons"
+msgstr "Spoutaní"
+
+msgid "Life they hold"
+msgstr "Drží život"
+
+msgid "Resist"
+msgstr "Odolnost"
+
+msgid "magic"
+msgstr "vůči magii"
+
+msgid "fire"
+msgstr "vůči ohni"
+
+msgid "lightning"
+msgstr "vůči blesku"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Je mrtvý. Spoutání na prázdné zemi ho přivolá zpět."
+
+msgid "It waits for you outside of Town."
+msgstr "Čeká na tebe mimo město."
+
+msgid "%d points to give"
+msgstr "%d bodů k rozdání"
+
+msgid "One point to give"
+msgstr "Jeden bod k rozdání"
+
+msgid "Head"
+msgstr "Hlava"
+
+msgid "Left ring"
+msgstr "Levý prsten"
+
+msgid "Right ring"
+msgstr "Pravý prsten"
+
+msgid "Amulet"
+msgstr "Amulet"
+
+msgid "Left hand"
+msgstr "Levá ruka"
+
+msgid "Right hand"
+msgstr "Pravá ruka"
+
+msgid "Chest"
+msgstr "Hruď"
+
+msgid "Helm"
+msgstr "Helma"
+
+msgid "Weapon"
+msgstr "Zbraň"
+
+msgid "Shield"
+msgstr "Štít"
+
+msgid "Ring"
+msgstr "Prsten"
+
+msgid "Item"
+msgstr "Předmět"
+
+msgid "Sword"
+msgstr "Meč"
+
+msgid "Axe"
+msgstr "Sekera"
+
+msgid "Bow"
+msgstr "Luk"
+
+msgid "Mace"
+msgstr "Palice"
+
+msgid "Staff"
+msgstr "Hůl"
+
+msgid "Heavy Armor"
+msgstr "Těžké brnění"
+
+msgid "Light Armor"
+msgstr "Lehké brnění"
+
+msgid "Consumable"
+msgstr "Spotřební"
+
+msgid "Equipment"
+msgstr "Vybavení"
+
+msgid "%s durability %d / %d"
+msgstr "%s trvanlivost %d / %d"
+
+msgid "Durability"
+msgstr "Trvanlivost"
+
+msgid "Dur"
+msgstr "Trvan."
+
+msgid "Charges"
+msgstr "Náboje"
+
+msgid "Indestructible"
+msgstr "Nezničitelný"
+
+msgid "Unique Item"
+msgstr "Unikátní předmět"
+
+msgid "Not Identified"
+msgstr "Není identifikován"
+
+msgid "Requires: "
+msgstr "Vyžaduje: "
+
+msgid "Required"
+msgstr "Požadováno"
+
+msgid "Required Strength"
+msgstr "Vyžadovaná síla"
+
+msgid "Required Magic"
+msgstr "Vyžadovaná magie"
+
+msgid "Required Dexterity"
+msgstr "Vyžadovaná obratnost"
+
+msgid "Str"
+msgstr "Síla"
+
+msgid "Dex"
+msgstr "Obr"
+
+msgid "Mag"
+msgstr "Mag"
+
+msgid "Sell Value: %d Gold"
+msgstr "Prodejní cena: %d zl."
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Levým tlačítkem zvedni ]"
+
+msgid "[Right Click] Drink"
+msgstr "[PTM] Pít"
+
+msgid "[Right Click] Cast"
+msgstr "[PTM] Seslat"
+
+msgid "[Right Click] Apply"
+msgstr "[PTM] Použít"
+
+msgid "[Right Click] Read"
+msgstr "[PTM] Číst"
+
+msgid "Restores partial Life"
+msgstr "Obnoví část života"
+
+msgid "Restores all Life"
+msgstr "Obnoví veškerý život"
+
+msgid "Restores partial Mana"
+msgstr "Obnoví část many"
+
+msgid "Restores all Mana"
+msgstr "Obnoví veškerou manu"
+
+msgid "Restores partial Life & Mana"
+msgstr "Obnoví část života a many"
+
+msgid "Restores all Life & Mana"
+msgstr "Obnoví veškerý život a manu"
+
+msgid "Single use spell scroll"
+msgstr "Jednorázový kouzelný svitek"
+
+msgid "Oil"
+msgstr "Olej"
+
+msgid "Rune"
+msgstr "Runa"
+
+msgid "Restores Life"
+msgstr "Obnoví život"
+
+msgid "Restores Mana"
+msgstr "Obnoví manu"
+
+msgid "Restores Life & Mana"
+msgstr "Obnoví život a manu"
+
+msgid "Spell scroll"
+msgstr "Kouzelný svitek"
+
+msgid "Raises strength for good"
+msgstr "Trvale zvýší sílu"
+
+msgid "Raises magic for good"
+msgstr "Trvale zvýší magii"
+
+msgid "Raises dexterity for good"
+msgstr "Trvale zvýší obratnost"
+
+msgid "Raises vitality for good"
+msgstr "Trvale zvýší vitalitu"
+
+msgid "Casts its spell once"
+msgstr "Seslá své kouzlo jednou"
+
+msgid "Teaches its spell"
+msgstr "Naučí své kouzlo"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Zvýší zbrani šanci na zásah"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Výrazně zvýší zbrani šanci na zásah"
+
+msgid "Raises a weapon's damage"
+msgstr "Zvýší poškození zbraně"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Výrazně zvýší poškození zbraně, ne luku"
+
+msgid "Lowers what an item asks for"
+msgstr "Sníží, co předmět vyžaduje"
+
+msgid "Restores part of an item's durability"
+msgstr "Obnoví část trvanlivosti předmětu"
+
+msgid "Raises an item's durability"
+msgstr "Zvýší trvanlivost předmětu"
+
+msgid "Makes an item indestructible"
+msgstr "Udělá předmět nezničitelným"
+
+msgid "Raises armor"
+msgstr "Zvýší brnění"
+
+msgid "Greatly raises armor"
+msgstr "Výrazně zvýší brnění"
+
+msgid "Raises all attributes for good"
+msgstr "Trvale zvýší všechny vlastnosti"
+
+msgid "A trap of fire"
+msgstr "Past ohně"
+
+msgid "A trap of lightning"
+msgstr "Past blesku"
+
+msgid "A trap of much lightning"
+msgstr "Past silného blesku"
+
+msgid "A trap of much fire"
+msgstr "Past silného ohně"
+
+msgid "A trap that turns to stone"
+msgstr "Past, která mění v kámen"
+
+msgid "worn %d-%d"
+msgstr "nasazeno %d-%d"
+
+msgid "worn %d"
+msgstr "nasazeno %d"
+
+msgid "Worn: %s"
+msgstr "Nasazeno: %s"
+
+msgid "%s (worn)"
+msgstr "%s (nasazeno)"
+
+msgid "%s gold"
+msgstr "%s zl."
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter potvrdí - Esc zruší"
+
+msgid "Confirm [Enter]"
+msgstr "Potvrdit [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Zrušit [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Kolik zlaťáků chceš vybrat?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Máš 1 zl. Kolik jich chceš odebrat?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Máš %s zl. Kolik jich chceš odebrat?"
+
+msgid "Stash"
+msgstr "Sklad"
+
+msgid "Withdraw gold"
+msgstr "Vybrat zlato"
+
+msgid "Page %d / %d"
+msgstr "Strana %d / %d"
+
+msgid "No active quests yet."
+msgstr "Zatím žádné aktivní úkoly."
+
+msgid "Unknown Quest"
+msgstr "Neznámý úkol"
+
+msgid "Completed"
+msgstr "Splněno"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Cathedral"
+msgstr "Katedrála"
+
+msgid "Catacombs"
+msgstr "Katakomby"
+
+msgid "Caves"
+msgstr "Jeskyně"
+
+msgid "Hell"
+msgstr "Peklo"
+
+msgid "Hell / Sanctum"
+msgstr "Peklo / Svatyně"
+
+msgid "King's Tomb"
+msgstr "Královská hrobka"
+
+msgid "Water Cavern"
+msgstr "Vodní jeskyně"
+
+msgid "Unholy Altar"
+msgstr "Bezbožný oltář"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Najdi Kouzelný kámen, který spadl z nebes, na úrovni 5."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Doruč Černou houbu z úrovně 9 čarodějce Adrii."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Postav se lstivému kozlodoji Gharbadovi na úrovni 4."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Postav se šílenému čaroději Zharovi na úrovni 8."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Najdi Zlatý elixír, který obnoví šlechetného kapitána Lachdanana."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Vydej se do srdce Pekla na úrovni 16 a znič Pána hrůzy."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Zabij démonického Řezníka, který se skrývá ve své jatečně na úrovni 2."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Získej zpět ukradenou hostinskou ceduli pro Ogdena na úrovni 4."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Proplouj bludištěm Síní Slepých na úrovni 7."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Získej legendární brnění Arkainovy statečnosti na úrovni 5."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Najdi ztracenou Kovadlinu Zuřivosti pro Griswolda na úrovni 10."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Poraz krvežíznivého Krvavého Válečníka na úrovni 13."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Sestup do Královské hrobky na úrovni 3 a vyžeň Krále Kostlivců."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Očisti zkažené podzemní vodní jeskyně a zachraň Tristram."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Odhal bájnou Komnatu kostí na úrovni 6."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Postav se zrádnému arcibiskupovi Lazarovi v Bezbožném oltáři."
+
+msgid "Continue [Space / Esc]"
+msgstr "Pokračovat [Mezerník / Esc]"
+
+msgid "Dialogue"
+msgstr "Rozhovor"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d z %d"
+
+msgid "Your Gold: %s"
+msgstr "Tvé zlaťáky: %s"
+
+msgid "Game Menu"
+msgstr "Herní menu"
+
+msgid "%s  (level %d)"
+msgstr "%s  (úroveň %d)"
+
+msgid "%d life"
+msgstr "Život %d"
+
+msgid "%d mana"
+msgstr "Mana %d"
+
+msgid "Monster"
+msgstr "Příšera"
+
+msgid "Animal"
+msgstr "Zvíře"
+
+msgid "Animal, Demon"
+msgstr "Zvíře, démon"
+
+msgid "Demon"
+msgstr "Démon"
+
+msgid "Undead"
+msgstr "Nemrtvý"
+
+msgid "Immune: "
+msgstr "Imunní vůči: "
+
+msgid "Fire"
+msgstr "Oheň"
+
+msgid "Lightning"
+msgstr "Blesk"
+
+msgid "Options"
+msgstr "Nastavení"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Změny platí okamžitě - zavři klávesou Esc"
+
+msgid "Close [Esc]"
+msgstr "Zavřít [Esc]"
+
+msgid "Music"
+msgstr "Hudba"
+
+msgid "Sound"
+msgstr "Zvuky"
+
+msgid "Brightness"
+msgstr "Jas"
+
+msgid "Speed"
+msgstr "Rychlost"
+
+msgid "Visuals"
+msgstr "Grafika"
+
+msgid "Floor Mist"
+msgstr "Mlha na podlaze"
+
+msgid "Item Labels"
+msgstr "Názvy předmětů"
+
+msgid "Soft Torchlight"
+msgstr "Měkké světlo pochodní"
+
+msgid "Atmospheric Fog"
+msgstr "Atmosférická mlha"
+
+msgid "Color Profile"
+msgstr "Barevný profil"
+
+msgid "Engine HDR Glow"
+msgstr "HDR záře enginu"
+
+msgid "Upscaler"
+msgstr "Zvětšování"
+
+msgid "3D Surface Relief"
+msgstr "3D reliéf povrchu"
+
+msgid "Wet Floor"
+msgstr "Mokrá podlaha"
+
+msgid "Definitive Effects"
+msgstr "Definitivní efekty"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "Zobraz FPS"
+
+msgid "On"
+msgstr "ZAP"
+
+msgid "Off"
+msgstr "VYP"
+
+msgid "Short"
+msgstr "Krátké"
+
+msgid "Long"
+msgstr "Dlouhé"
+
+msgid "Cycle"
+msgstr "Přepnout"
+
+msgid "%d - Fastest"
+msgstr "%d - Nejrychleji"
+
+msgid "%d - Faster"
+msgstr "%d - Rychleji"
+
+msgid "%d - Fast"
+msgstr "%d - Rychle"
+
+msgid "%d - Normal"
+msgstr "%d - Normálně"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - ve hře %s přepíná mezi novým vzhledem a Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: ZAP (144 Hz plynule)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: VYP (neomezené FPS)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Měkké světlo pochodní v kobkách: ZAP (teplé svíčky)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Měkké světlo pochodní v kobkách: VYP"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Atmosférická mlha: VYP (výchozí)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Atmosférická mlha: Mlha krypty (jemný opar kobky)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Atmosférická mlha: Hustý vánek (kouř z Hellfire)"
+
+msgid "Color Profile: %s"
+msgstr "Barevný profil: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Vanilla (1996 klasika 32bit - rozhraní nedotčeno - výchozí)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Tmavá gotika (hluboký OLED břidlicový kontrast)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Pekelná karmínová (teplá krev a jantar)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Cyan krypty (gotický chlad)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Odbarvený noir (grimdark film)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "HDR záře enginu: VYP (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "HDR záře enginu: 1,0x (jemná přirozená záře - výchozí)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "HDR záře enginu: 2,0x (teplý zářivý květ)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "HDR záře enginu: 3,0x (intenzivní planoucí květ)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Zvětšování: xBRZ (4x/5x vektorové vyhlazení)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Zvětšování: SDF vyhlazení siluet"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Zvětšování: Kuwahara / bilaterální dither filtr"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Zvětšování: AMD FSR 1.0 (EASU + RCAS celá obrazovka)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Zvětšování: Nativní 1:1 přímá retro pixel-art"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D reliéf povrchu: VYP (ploché 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D reliéf povrchu: Režim 1 (jemné 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D reliéf povrchu: Režim 2 (vyvážený 3D reliéf)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D reliéf povrchu: Režim 3 (hluboký 3D reliéf - výchozí)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D reliéf povrchu: Režim 4 (extrémní vytvarovaný 3D reliéf)"
+
+msgid "No room in the bag"
+msgstr "V batohu není místo"
+
+msgid "No room on the floor"
+msgstr "Na zemi není místo"
+
+msgid "You cannot use this yet"
+msgstr "Zatím to nemůžeš použít"
+
+msgid "Not in the middle of a fight move"
+msgstr "Ne uprostřed útoku"
+
+msgid "That does not go there"
+msgstr "Tam to nepatří"
+
+msgid "Choose an item to identify"
+msgstr "Vyber předmět k identifikaci"
+
+msgid "Choose an item to repair"
+msgstr "Vyber předmět k opravě"
+
+msgid "Choose a staff to recharge"
+msgstr "Vyber hůl k dobití"
+
+msgid "Choose an item for the oil"
+msgstr "Vyber předmět pro olej"
+
+msgid "There is nothing to identify on it"
+msgstr "Na tom není nic k identifikaci"
+
+msgid "It needs no repair"
+msgstr "Nepotřebuje opravu"
+
+msgid "That is no staff"
+msgstr "To není hůl"
+
+msgid "It does nothing for that item"
+msgstr "Na tento předmět to nemá žádný účinek"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Take off"
+msgstr "Sundat"
+
+msgid "Split"
+msgstr "Rozdělit"
+
+msgid "Equip"
+msgstr "Nasadit"
+
+msgid "Read"
+msgstr "Číst"
+
+msgid "Use"
+msgstr "Použít"
+
+msgid "Drop"
+msgstr "Odhodit"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Klepni na prsten, který nahradí"
+
+msgid "Belt"
+msgstr "Pás"
+
+msgid "Armor %d"
+msgstr "Brnění %d"
+
+msgid "Damage %d-%d"
+msgstr "Poškození %d-%d"
+
+msgid "Tap an item"
+msgstr "Klepni na předmět"
+
+msgid "Tap an item, or pull it over"
+msgstr "Klepni na předmět, nebo ho přetáhni"
+
+msgid "To the bag"
+msgstr "Do batohu"
+
+msgid "To the stash"
+msgstr "Do skladu"
+
+msgid "Take gold"
+msgstr "Vzít zlaťáky"
+
+msgid "Store gold"
+msgstr "Uložit zlaťáky"
+
+msgid "Take out"
+msgstr "Vyndat"
+
+msgid "How much of %s gold?"
+msgstr "Kolik z %s zl.?"
+
+msgid "Buy"
+msgstr "Koupit"
+
+msgid "Sell for"
+msgstr "Prodat za"
+
+msgid "Repair"
+msgstr "Opravit"
+
+msgid "Recharge"
+msgstr "Dobít"
+
+msgid "Identify"
+msgstr "Identifikovat"
+
+msgid "Not enough gold"
+msgstr "Nedostatek zlaťáků"
+
+msgid "Hear it again"
+msgstr "Poslechnout znovu"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "No quests yet"
+msgstr "Zatím žádné úkoly"
+
+msgid "Tap a quest"
+msgstr "Klepni na úkol"
+
+msgid "Choose skill %d"
+msgstr "Vyber dovednost %d"
+
+msgid "Not here and now"
+msgstr "Teď a tady ne"
+
+msgid "Skills"
+msgstr "Dovednosti"
+
+msgid "Tap a spell,"
+msgstr "Klepni na kouzlo,"
+
+msgid "He knows no spells yet"
+msgstr "Zatím nezná žádná kouzla"
+
+msgid "then one of the four places"
+msgstr "pak na jedno ze čtyř míst"
+
+msgid "%s - %d life"
+msgstr "%s - život %d"
+
+msgid "%s - %d mana"
+msgstr "%s - mana %d"
+
+msgid "Tap what to disarm"
+msgstr "Klepni na to, co se má odzbrojit"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Klepni na předmět, dveře nebo příšeru"
+
+msgid "Tap another hero"
+msgstr "Klepni na jiného hrdinu"
+
+msgid "%s: tap where"
+msgstr "%s: klepni kam"
+
+msgid "Tap to go on"
+msgstr "Klepnutím pokračuj"
+
+msgid "Down to Diablo"
+msgstr "Dolů k Diablovi"
+
+msgid "Down to Crypt level %d"
+msgstr "Dolů do krypty, úroveň %d"
+
+msgid "Down to level %d"
+msgstr "Dolů na úroveň %d"
+
+msgid "Up to town"
+msgstr "Nahoru do města"
+
+msgid "Up to Crypt level %d"
+msgstr "Nahoru do krypty, úroveň %d"
+
+msgid "Up to Nest level %d"
+msgstr "Nahoru do Hnízda, úroveň %d"
+
+msgid "Up to level %d"
+msgstr "Nahoru na úroveň %d"
+
+msgid "Exit"
+msgstr "Konec"
+
+msgid "Leave the game?"
+msgstr "Opustit hru?"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "MULTIPLAYER"
+msgstr "HRA PRO VÍCE HRÁČŮ"
+
+msgid "Credits"
+msgstr "Autoři"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "POČÁTEČNÍ VLASTNOSTI"
+
+msgid "NAME"
+msgstr "JMÉNO"
+
+msgid "Hero name"
+msgstr "Jméno hrdiny"
+
+msgid "RANDOM"
+msgstr "NÁHODNÉ"
+
+msgid "Hero"
+msgstr "Hrdina"
+
+msgid "Please enter a name for your hero."
+msgstr "Zadej jméno svého hrdiny."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Jméno nesmí mít víc než 15 znaků."
+
+msgid "Failed to create the hero."
+msgstr "Hrdinu se nepodařilo vytvořit."
+
+msgid "ATTRIBUTES"
+msgstr "VLASTNOSTI"
+
+msgid "DIFFICULTY"
+msgstr "OBTÍŽNOST"
+
+msgid "BACK"
+msgstr "ZPĚT"
+
+msgid "Delete Hero"
+msgstr "Smazat hrdinu"
+
+msgid "Yes, delete"
+msgstr "Ano, smazat"
+
+msgid "No hero yet"
+msgstr "Zatím žádný hrdina"
+
+msgid "Create a new hero to begin"
+msgstr "Začni vytvořením nového hrdiny"
+
+msgid "GAME SETTINGS"
+msgstr "NASTAVENÍ HRY"
+
+msgid "SAVE & CLOSE"
+msgstr "ULOŽIT A ZAVŘÍT"
+
+msgid "Select a category on the left to customize options."
+msgstr "Vlevo vyber kategorii, kterou chceš upravit."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Nastavení se automaticky ukládá do diablo.ini."
+
+msgid "ON"
+msgstr "ZAP"
+
+msgid "Changed: %s -> %s"
+msgstr "Změněno: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Vzhled hry: Legacy (původní pixely z roku 1996) nebo Definitive Edition (naše vlastní grafika). Jeho klávesa přepíná i ve hře."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Mlha nad podlahami katedrály a katakomb ve vzhledu Definitive Edition."
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Copied"
+msgstr "Zkopírováno"
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "Picture Test"
+msgstr "Test obrázku"
+
+msgid "The Game Stopped Last Time"
+msgstr "Naposledy se hra zastavila"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Pošli to tomu, kdo ti hru dal: fotku obrazovky, nebo zkopíruj a vlož do zprávy."
+
+msgid "Your Diablo files"
+msgstr "Tvoje soubory Diablo"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Výběr souborů se neotevře. Zkopíruj soubory do složky sám."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Výběr souborů se neotevře. Zkopíruj soubory kabelem."
+
+msgid "The chosen file"
+msgstr "Vybraný soubor"
+
+msgid "%s is none of the game's files."
+msgstr "%s není žádný ze souborů hry."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s je zkušební verze zdarma. Hra potřebuje DIABDAT.MPQ z plné verze."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s je useknutý. Zkopíruj ho do telefonu znovu."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s je useknutý. Zkopíruj ho znovu."
+
+msgid "%s cannot be read."
+msgstr "%s nelze přečíst."
+
+msgid "No room for %s:"
+msgstr "Není místo pro %s:"
+
+msgid "%d MB more are needed."
+msgstr "Potřeba je ještě %d MB."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s nelze zapsat. Je telefon plný?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s nelze zapsat. Je disk plný?"
+
+msgid "Choose Files"
+msgstr "Vybrat soubory"
+
+msgid "Exit the Game"
+msgstr "Ukončit hru"
+
+msgid "Play"
+msgstr "Hrát"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Nové soubory se použijí od příštího spuštění hry."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Hra potřebuje soubory z tvé vlastní kopie Diabla."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ je na CD a ve složce nainstalované hry. Čtyři soubory Hellfire nejsou nutné."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo je připraveno. Čtyři soubory Hellfire přidají dvě kobky a tři povolání."
+
+msgid "Everything is in its place."
+msgstr "Všechno je na svém místě."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Hrdinové vytvoření bez Hellfire nejsou v Hellfireově seznamu."
+
+msgid "Found in %s"
+msgstr "Nalezeno v %s"
+
+msgid "They go into %s"
+msgstr "Půjdou do %s"
+
+msgid "By cable they go into %s"
+msgstr "Kabelem půjdou do %s"
+
+msgid "Game Files"
+msgstr "Herní soubory"
+
+msgid "missing"
+msgstr "chybí"
+
+msgid "in place"
+msgstr "na místě"
+
+msgid "Select Hero"
+msgstr "Vyber hrdinu"
+
+msgid "New Hero"
+msgstr "Nový hrdina"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Back to My Save"
+msgstr "Zpět k mému uložení"
+
+msgid "Looking for your heroes..."
+msgstr "Hledám tvé hrdiny ..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Hra uložila %s sama, když jsi opustil aplikaci.\nVrátit se k tvému poslednímu vlastnímu uložení? Co přišlo potom, je ztraceno."
+
+msgid "Yes, go back"
+msgstr "Ano, vrátit se"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Smazat %s?\nNelze vrátit zpět."
+
+msgid "Another"
+msgstr "Další"
+
+msgid "Create"
+msgstr "Vytvořit"
+
+msgid "Only in the main menu"
+msgstr "Jen v hlavním menu"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Only in Definitive Edition"
+msgstr "Jen v Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Ne při nízké kvalitě"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Pokud se hra zasekne tady, spusť ji znovu: test pak běží sám dál."
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Speed Test"
+msgstr "Test rychlosti"
+
+msgid "Hold to skip"
+msgstr "Podrž pro přeskočení"
+
+msgid "Nightmare"
+msgstr "Noční můra"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Vit"
+msgstr "Vit"
+
+msgid "Developer: %s"
+msgstr "Vývojář: %s"
+
+msgid "Engine: %s"
+msgstr "Engine: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Zvláštní poděkování týmu DevilutionX\nza open-source přepis\npůvodního enginu Diabla."
+
+msgid "Android ended the game"
+msgstr "Android ukončil hru"
+
+msgid "The phone ran out of memory"
+msgstr "Telefonu došla paměť"
+
+msgid "The game crashed (Java)"
+msgstr "Hra havarovala (Java)"
+
+msgid "The game crashed"
+msgstr "Hra havarovala"
+
+msgid "The game did not answer for too long"
+msgstr "Hra dlouho neodpovídala"
+
+msgid "Android found that the game took too much"
+msgstr "Android zjistil, že hra zabrala příliš mnoho"
+
+msgid "The game ended without a reason given"
+msgstr "Hra skončila bez udaného důvodu"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "High"
+msgstr "Vysoká"
+
+msgid "Medium"
+msgstr "Střední"
+
+msgid "Low"
+msgstr "Nízká"
+
+msgid "Single Player"
+msgstr "Hra pro jednoho hráče"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Picture"
+msgstr "Obraz"
+
+msgid "Game"
+msgstr "Hra"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Quality"
+msgstr "Kvalita"
+
+msgid "Gamma"
+msgstr "Gama"
+
+msgid "Bard class"
+msgstr "Povolání bard"
+
+msgid "Barbarian class"
+msgstr "Povolání barbar"
+
+msgid "Warlock class"
+msgstr "Povolání černokněžník"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barda lze vybrat pro nového hrdinu. Když je vypnutý, hrdinové tohoto povolání se v seznamu nezobrazí; zůstanou zachováni."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barbara lze vybrat pro nového hrdinu. Když je vypnutý, hrdinové tohoto povolání se v seznamu nezobrazí; zůstanou zachováni."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Černokněžníka lze vybrat pro nového hrdinu. Když je vypnutý, ti, které máš, zůstanou v seznamu."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Těžce obrněný šampion boje zblízka"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Aidan, princ z Khanduras, se vrací z východních válek, aby se postavil stoupající temnotě pod Tristramem. Vyniká nesrovnatelnou fyzickou silou a odolností."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Jedinečná dovednost: oprava předmětů v terénu bez Griswoldovy kovárny."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Plížící se střelec a zvěd"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Mistryně lukostřelby Sesterstva slepého oka. Její oslnivá rychlost a přesná mířidla vyhlazují démonické hordy zdaleka."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Jedinečná dovednost: odzbrojování pastí na pokladnicích, sudech a sarkofázích."
+
+msgid "Master of Destructive Elements"
+msgstr "Mistr ničivých živlů"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Učenec ze starobylého mágského klanu Vizjerei. Křehký v boji zblízka, ale velí zkázonosnému ohni, blesku a tajemné zkáze."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Jedinečná dovednost: dobíjení holí přímo z vnitřní many."
+
+msgid "Disciplined Martial Artist"
+msgstr "Kázeňský bojový umělec"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Asketický cestovatel, zdatný v obraně holí a boji bez zbraně. Bojuje lehce obrněný se smrtící přesností."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Jedinečná dovednost: úder holí zasáhne jedním máchnutím více démonů kolem."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Obratný kouzelný šermíř s dvěma zbraněmi"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Všestranný toulavec zdatný se dvěma čepelemi a tajným věděním. Dokáže bojovat s meči v obou rukou a sesílat užitečná zaklínadla."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Jedinečná dovednost: boj se dvěma meči a identifikace magických relikvií bez Deckarda Caina."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Zuřivý juggernaut z hory Arreat"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Mocný bojovník ze severních pustin. Divoký vztek a obří síla mu dávají moc držet dvouruční zbraně jednou rukou."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Jedinečná dovednost: zběsilý vztek a mistrovství jednoručních velkých zbraní."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Mistr démonů, který platí svým životem"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Muž zakázaných paktů, který přišel do hlubin ne bojovat, ale hledat služebníky. Vše, co dělá, ho stojí život, a bere si ho zpět od svých nepřátel."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Zbraně: hole a dvouruční jedinečné zbraně, žádný štít, žádný luk. Polovina jeho vitality se počítá k tomu, co zbraně potřebují, ne k brnění."
+
+msgid "Town portal"
+msgstr "Městský portál"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "POŠKOZENÍ"
+
+msgid "ARMOR"
+msgstr "BRNĚNÍ"
+
+msgid "str"
+msgstr "síla"
+
+msgid "dex"
+msgstr "obr"
+
+msgid "mag"
+msgstr "mag"
+
+msgid "[Right Click] Use"
+msgstr "[PTM] Použít"
+
+msgid "Restores all life"
+msgstr "Obnoví veškerý život"
+
+msgid "Restores part of your life"
+msgstr "Obnoví část života"
+
+msgid "Restores part of your mana"
+msgstr "Obnoví část many"
+
+msgid "Restores all mana"
+msgstr "Obnoví veškerou manu"
+
+msgid "Restores part of life and mana"
+msgstr "Obnoví část života a many"
+
+msgid "Restores all life and mana"
+msgstr "Obnoví veškerý život a manu"
+
+msgid "%s Gold"
+msgstr "%s zl."
+
+msgid "Your gold: %s"
+msgstr "Tvé zlaťáky: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "HRA PRO JEDNOHO HRÁČE"
+
+msgid "SETTINGS"
+msgstr "NASTAVENÍ"
+
+msgid "CREDITS"
+msgstr "AUTOŘI"
+
+msgid "EXIT"
+msgstr "KONEC"
+
+msgid "NEW HERO"
+msgstr "NOVÝ HRDINA"
+
+msgid "CREATE"
+msgstr "VYTVOŘIT"
+
+msgid "CANCEL"
+msgstr "ZRUŠIT"
+
+msgid "SELECT HERO"
+msgstr "VYBER HRDINU"
+
+msgid "PLAY"
+msgstr "HRÁT"
+
+msgid "DELETE"
+msgstr "SMAZAT"
+
+msgid "OFF"
+msgstr "VYP"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Smazat %s? Nelze vrátit zpět."
+
+msgid "Game Mode Settings"
+msgstr "Nastavení herního režimu"
+
+msgid "Frame Rate Control"
+msgstr "Řízení snímkové frekvence"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Řídí snímkovou frekvenci: vyrovnává výkon, omezuje trhání obrazu nebo šetří energii."
+
+msgid "Limit FPS"
+msgstr "Omezit FPS"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Zapne vertikální synchronizaci (synchronizaci s displejem) pro plynulé snímky. Nahrazuje řízení snímkové frekvence."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: světlo, mlha, barvy a efekty"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Teplé světlo svíčky kolem hrdiny v kobkách."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Objemová mlha pro atmosféru kobek."
+
+msgid "Color grading preset for the playfield."
+msgstr "Předvolba barevného ladění herní plochy."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "VYP (1996 klasika - rozhraní nedotčeno)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Síla záře (bloom) herní plochy."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Způsob zvětšování obrazu pro herní plochu."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "3D reliéf povrchu herní plochy pomocí bump mappingu."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Mokrá a lesklá dlažba (lesklé kaluže)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Krev a efekty kouzel v boji (krvavé šmouhy, střepiny kostí, výbuchy ohnivých koulí)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Při ZAP nelze Velké Kotle, Fascinující Oltáře, Oltáře Kozlů, Ozdobené Oltáře, Posvátné Oltáře ani Murphyho Oltáře kliknout a jsou označeny jako vypnuté."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Mlha krypty (jemný opar kobky)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Hustý vánek (kouř z Hellfire)"
+
+msgid "OFF (0.0x)"
+msgstr "VYP (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (jemná přirozená záře)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (teplý zářivý květ)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (intenzivní planoucí květ)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x vektorové vyhlazení)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF vyhlazení siluet"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / bilaterální dither filtr"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS celá obrazovka)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "Nativní 1:1 přímá retro pixel-art"
+
+msgid "OFF (Flat 2D)"
+msgstr "VYP (ploché 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "Režim 1 (jemné 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "Režim 2 (vyvážený 3D reliéf)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "Režim 3 (hluboký 3D reliéf)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Režim 4 (extrémní vytvarovaný 3D reliéf)"
+
+msgid "Save Game"
+msgstr "Ulož Hru"
+
+msgid "New Game"
+msgstr "Začít Novou Hru"
+
+msgid "Load Game"
+msgstr "Načíst Hru"
+
+msgid "Quit Game"
+msgstr "Ukončit hru"
+
+msgid "Restart In Town"
+msgstr "Restartuj Hru ve Městě"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Válečník"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Zlodějka"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Čaroděj"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Mnich"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Bard"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Barbar"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Černokněžník"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Dobrodruh"

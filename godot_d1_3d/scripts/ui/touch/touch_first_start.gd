@@ -28,7 +28,6 @@ const GROUND := Color(0.02, 0.018, 0.024)
 
 var in_options := false
 var on_pc := false
-var hungarian := false
 var data_dir := "":
 	set(v):
 		data_dir = v
@@ -40,11 +39,11 @@ var close := Button_.new()
 var message := ""                  # what became of the chosen files
 var changed := false
 var open_chooser := func() -> void:
-	var err := DisplayServer.file_dialog_show(word("Your Diablo files", "A Diablo-fájljaid"), "", "", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILES, PackedStringArray(),
+	var err := DisplayServer.file_dialog_show(tr("Your Diablo files"), "", "", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILES, PackedStringArray(),
 		func(ok: bool, uris: PackedStringArray, filter: int): picked.call_deferred(ok, uris, filter))
 	if err != OK:
-		message = word("The file chooser does not open. Copy the files into the folder yourself.", "A fájlválasztó nem nyílik meg. Másold a fájlokat a mappába.") if on_pc \
-			else word("The file chooser does not open. Copy the files by cable.", "A fájlválasztó nem nyílik meg. Másold át a fájlokat kábellel.")
+		message = tr("The file chooser does not open. Copy the files into the folder yourself.") if on_pc \
+			else tr("The file chooser does not open. Copy the files by cable.")
 		refresh()
 
 var leave_game := func() -> void: get_tree().quit()
@@ -62,7 +61,6 @@ func _init() -> void:
 	super()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	hungarian = GameLanguage.hungarian()
 	_plain.font_names = PackedStringArray(["sans-serif"])
 	add_child(import)
 	import.progress.connect(_on_progress)
@@ -77,10 +75,6 @@ func _init() -> void:
 	close.round_one = true
 	close.pressed.connect(back)
 	add_child(close)
-
-
-func word(english: String, in_hungarian: String) -> String:
-	return in_hungarian if hungarian else english
 
 
 ## Android's Back, the cross, and Escape. In the middle of the copying it does nothing.
@@ -134,14 +128,14 @@ func _on_finished(file: String, problem: String) -> void:
 	if problem == "":
 		changed = true
 	else:
-		var called := file if file != "" else word("The chosen file", "A kiválasztott fájl")
+		var called := file if file != "" else tr("The chosen file")
 		var texts := {
-			"wrong": word("%s is none of the game's files.", "%s nem a játék fájlja."),
-			"trial": word("%s is the free trial. The game needs the full version's DIABDAT.MPQ.", "%s az ingyenes próbaverzió. A teljes változat DIABDAT.MPQ fájlja kell."),
-			"short": word("%s is cut short. Copy it to the phone once more.", "%s csonka. Másold újra a telefonra.") if not on_pc else word("%s is cut short. Copy it once more.", "%s csonka. Másold át újra."),
-			"unreadable": word("%s cannot be read.", "%s nem olvasható."),
-			"room": word("No room for %s:", "Nincs hely ehhez: %s,") + " " + word("%d MB more are needed.", "még %d MB kell.") % import.lacking_mb,
-			"write": word("%s could not be written. Is the phone full?", "%s írása nem sikerült. Megtelt a telefon?") if not on_pc else word("%s could not be written. Is the disk full?", "%s írása nem sikerült. Megtelt a lemez?"),
+			"wrong": tr("%s is none of the game's files."),
+			"trial": tr("%s is the free trial. The game needs the full version's DIABDAT.MPQ."),
+			"short": tr("%s is cut short. Copy it to the phone once more.") if not on_pc else tr("%s is cut short. Copy it once more."),
+			"unreadable": tr("%s cannot be read."),
+			"room": tr("No room for %s:") + " " + tr("%d MB more are needed.") % import.lacking_mb,
+			"write": tr("%s could not be written. Is the phone full?") if not on_pc else tr("%s could not be written. Is the disk full?"),
 		}
 		message = (message + "\n" if message != "" else "") + str(texts[problem]) % called
 	refresh()
@@ -160,9 +154,9 @@ func refresh() -> void:
 	var hellfire: bool = GamePaths.HELLFIRE.all(func(f): return _states[f] == "there")
 	close.visible = in_options or on_pc
 	choose.visible = in_options or not (diablo and hellfire)
-	choose.text = word("Choose Files", "Fájlok kiválasztása")
+	choose.text = tr("Choose Files")
 	play.visible = changed or not in_options
-	play.text = word("Exit the Game", "Kilépés a játékból") if in_options else word("Play", "Játék")
+	play.text = tr("Exit the Game") if in_options else tr("Play")
 	_show_busy()
 	_arrange()
 	queue_redraw()
@@ -205,25 +199,23 @@ func _lines() -> Array:
 	var hellfire: bool = GamePaths.HELLFIRE.all(func(f): return _states.get(f, "") == "there")
 	var out := []
 	if in_options and changed:
-		out.append([word("The new files are used from the next start of the game.", "Az új fájlokat a játék a következő indítástól használja."), UiTheme.GOLD_ACTIVE])
+		out.append([tr("The new files are used from the next start of the game."), UiTheme.GOLD_ACTIVE])
 	elif not diablo:
-		out.append([word("The game needs the files of your own copy of Diablo.", "A játékhoz a saját Diablo-példányod fájljai kellenek."), UiTheme.TEXT])
-		out.append([word("DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must.",
-			"A DIABDAT.MPQ a CD-n és a telepített játék mappájában van. A Hellfire négy fájlja nem kötelező."), DIM])
+		out.append([tr("The game needs the files of your own copy of Diablo."), UiTheme.TEXT])
+		out.append([tr("DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."), DIM])
 	elif not hellfire:
-		out.append([word("Diablo is ready. Hellfire's four files add two dungeons and three classes.",
-			"A Diablo kész. A Hellfire négy fájljával két új helyszín és három kaszt jön hozzá."), UiTheme.TEXT])
+		out.append([tr("Diablo is ready. Hellfire's four files add two dungeons and three classes."), UiTheme.TEXT])
 	else:
-		out.append([word("Everything is in its place.", "Minden a helyén van."), UiTheme.TEXT])
+		out.append([tr("Everything is in its place."), UiTheme.TEXT])
 	if not hellfire and _diablo_heroes():
-		out.append([word("Heroes made without Hellfire are not in Hellfire's list.", "A Hellfire nélkül készült hősök a Hellfire listájában nem látszanak."), DIM])
+		out.append([tr("Heroes made without Hellfire are not in Hellfire's list."), DIM])
 	if _found_in != "":
-		out.append([word("Found in %s", "Itt találtam: %s") % _shown_folder(_found_in), DIM])
+		out.append([tr("Found in %s") % _shown_folder(_found_in), DIM])
 	elif on_pc and not hellfire:
-		out.append([word("They go into %s", "Ide kerülnek: %s") % _shown_folder(data_dir), DIM])
+		out.append([tr("They go into %s") % _shown_folder(data_dir), DIM])
 	elif not hellfire or in_options:
 		var at := data_dir.find("Android/data")
-		out.append([word("By cable they go into %s", "Kábellel ide másold őket: %s") % (data_dir.substr(at) if at >= 0 else data_dir), DIM])
+		out.append([tr("By cable they go into %s") % (data_dir.substr(at) if at >= 0 else data_dir), DIM])
 	return out.slice(0, MOST_LINES)
 
 
@@ -276,7 +268,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), GROUND)
 	var x := _box.position.x
 	var wide := _box.size.x
-	write(word("Game Files", "Játékfájlok") if in_options else "DIABLO", Vector2(x, _box.position.y + HEADER / 2.0 * mm), 3.4 if in_options else 5.0, UiTheme.GOLD_ACTIVE)
+	write(tr("Game Files") if in_options else "DIABLO", Vector2(x, _box.position.y + HEADER / 2.0 * mm), 3.4 if in_options else 5.0, UiTheme.GOLD_ACTIVE)
 	letters = _plain
 	var y := _box.position.y + (HEADER + GAP + LINE_MM / 2.0) * mm
 	for line in _lines():
@@ -302,11 +294,11 @@ func _draw_files(heading: String, files: Array, at: Rect2) -> void:
 		var state := state_of(file)
 		var bar := Rect2(at.position.x, y - row * 0.45, at.size.x, row * 0.9)
 		draw_rect(bar, FILL)
-		var right := word("missing", "hiányzik")
+		var right := tr("missing")
 		if state == "copying":
 			draw_rect(Rect2(bar.position, Vector2(bar.size.x * _part, bar.size.y)), Color(UiTheme.GOLD, 0.35))
 			right = "%d%%" % roundi(_part * 100.0)
 		elif state == "there":
-			right = word("in place", "megvan")
+			right = tr("in place")
 		write(file, Vector2(bar.position.x + mm, y), 2.0, UiTheme.TEXT if state != "missing" else DIM, bar.size.x * 0.6)
 		write(right, Vector2(bar.end.x - mm, y), 2.0, UiTheme.GOLD_ACTIVE if state != "missing" else DIM, bar.size.x * 0.35, HORIZONTAL_ALIGNMENT_RIGHT)

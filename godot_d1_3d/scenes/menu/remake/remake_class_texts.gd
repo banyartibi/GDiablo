@@ -1,54 +1,12 @@
 extends RefCounted
 
 # Plan item 33: the hero classes' names, roles, lore and perks shown on the new-hero screen (moved here from the
-# retired character_create.gd). Index = engine class id (0 Warrior .. 6 Warlock).
+# retired character_create.gd). Index = engine class id (0 Warrior .. 6 Warlock). In English here; shown() gives them in the
+# game's language.
 
-const CLASS_DATA_HU = [
-	{
-		"name": "Harcos",
-		"role": "Nehézvértezetű közelharcos mester",
-		"lore": "Aidan, Khanduras hercege, visszatért a keleti hadjáratból, hogy szembeszálljon a Tristram alatti sötétséggel. A legmagasabb fizikai erővel és védelemmel rendelkezik.",
-		"perk": "Egyedi Képesség: Fegyverjavítás a vadonban Griswold műhelye nélkül."
-	},
-	{
-		"name": "Íjásznő",
-		"role": "Lopakodó távolsági lövész & mesterlövész",
-		"lore": "A Vak Szem Nővériségének halálos íjásza. Villámgyors mozgásával és páratlan pontosságával már messziről elpusztítja a démoni seregeket.",
-		"perk": "Egyedi Képesség: Csapdák Hatástalanítása a kincsesládákról és szarkofágokról."
-	},
-	{
-		"name": "Varázsló",
-		"role": "A pusztító elemi mágia beavatottja",
-		"lore": "A Vizjerei mágusszövetség Keletről érkezett tudósa. A fizikai harcban törékeny, de félelmetes arkánum, tűz és villámvarázslatai hegyeket mozgatnak meg.",
-		"perk": "Egyedi Képesség: Varázsbotok Újratöltése saját manából."
-	},
-	{
-		"name": "Szerzetes",
-		"role": "Fegyelmezett harcművész és botforgató",
-		"lore": "A Hellfire aszkéta vándora. Könnyű páncélzatban, kétkezes bottal vagy pusztakezes harcművészettel küzd halálos hatékonysággal.",
-		"perk": "Egyedi Képesség: Körkörös Botcsapás egyszerre több ellenséget talál el."
-	},
-	{
-		"name": "Bárd",
-		"role": "Kétkezes vívó és sokoldalú mágiahasználó",
-		"lore": "Ravasz utazó dalnok és bajvívó. Képes egyszerre két karddal küzdeni és mágikus tekercseket forgatni.",
-		"perk": "Egyedi Képesség: Kétkezes Kardforgatás & Tárgyazonosítás Cain segítsége nélkül."
-	},
-	{
-		"name": "Barbár",
-		"role": "Az Arreat-hegy vad és félelmetes fia",
-		"lore": "A fagyos északi vadonok gigantikus harcosa. Brutális fizikai ereje lehetővé teszi a kétkezes fegyverek egy kézzel való forgatását.",
-		"perk": "Egyedi Képesség: Féktelen Düh & Kétkezes Fegyverek egy kézzel forgatása."
-	},
-	{
-		"name": "Boszorkánymester",
-		"role": "Démonok ura, aki az életével fizet",
-		"lore": "Tiltott szerződések embere, aki a mélységbe nem harcolni, hanem szolgákért jött. Az élete az ára mindennek, és az ellenségeitől szerzi vissza.",
-		"perk": "Fegyverei: bot és kétkezes egyedi fegyver, pajzs és íj nélkül. Egészségének fele beleszámít a fegyverei követelményeibe, a páncélokéba nem."
-	}
-]
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 
-const CLASS_DATA_EN = [
+const CLASS_DATA = [
 	{
 		"name": "Warrior",
 		"role": "Heavy-armored Melee Champion",
@@ -92,3 +50,10 @@ const CLASS_DATA_EN = [
 		"perk": "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
 	}
 ]
+
+
+## As they are read on the screen, a name with a capital wherever it stands.
+static func shown() -> Array:
+	return CLASS_DATA.map(func(c):
+		var called := GameLanguage.of_class(c["name"])
+		return {"name": called.left(1).to_upper() + called.substr(1), "role": GameLanguage.say(c["role"]), "lore": GameLanguage.say(c["lore"]), "perk": GameLanguage.say(c["perk"])})

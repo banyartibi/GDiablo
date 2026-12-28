@@ -1,5 +1,7 @@
 extends SceneTree
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
+
 # Engine-free. The game reads assets/hu.gmo, which is made from DevilutionX/Translations/hu.po by hand:
 #   msgfmt -o assets/hu.gmo DevilutionX/Translations/hu.po
 # Every text of the .po must be in it, or the player reads English (plan item 105: sixteen of them did).
@@ -30,7 +32,8 @@ func _test_vitality(made: Dictionary) -> void:
 		if text.begins_with("Binds a weakened demon."):
 			said["Bind's card"] = made[text]
 	var classes = load("res://scenes/menu/remake/remake_class_texts.gd")
-	said["the class"] = classes.CLASS_DATA_HU[-1]["perk"]
+	GameLanguage.use("hu")
+	said["the class"] = classes.shown()[-1]["perk"]
 	_check(made.get("Vitality") == "Egészség" and said.size() == 2, "both texts found")
 	for where in said:
 		_check("Egészség" in said[where] and "Életer" not in said[where], "%s calls it Egészség: %s" % [where, said[where]])
@@ -38,11 +41,13 @@ func _test_vitality(made: Dictionary) -> void:
 	# the menus call the four as the character sheet does, or nobody finds what the text speaks of
 	var four := ["Strength", "Magic", "Dexterity", "Vitality"].map(func(n): return made.get(n))
 	for page in ["create", "select"]:
-		var names: Array = load("res://scenes/menu/remake/remake_character_%s.gd" % page).STAT_NAMES_HU
+		var names: Array = load("res://scenes/menu/remake/remake_character_%s.gd" % page).STAT_NAMES.map(GameLanguage.say)
 		_check(names == four, "the PC's page to %s a hero: %s" % [page, names])
 	var pane = load("res://scripts/ui/touch/touch_menu_pane.gd")
-	_check(range(4).all(func(i): return str(four[i]).begins_with(pane.STAT_NAMES[1][i])), "and the phone's, shorter: %s" % [pane.STAT_NAMES[1]])
-	_check("armor" in classes.CLASS_DATA_EN[-1]["perk"], "the class in English too: %s" % classes.CLASS_DATA_EN[-1]["perk"])
+	var short: Array = pane.STAT_NAMES.map(GameLanguage.say)
+	_check(range(4).all(func(i): return str(four[i]).begins_with(short[i])), "and the phone's, shorter: %s" % [short])
+	GameLanguage.use("en")
+	_check("armor" in classes.CLASS_DATA[-1]["perk"], "the class in English too: %s" % classes.CLASS_DATA[-1]["perk"])
 
 
 func _check(ok: bool, what: String) -> void:

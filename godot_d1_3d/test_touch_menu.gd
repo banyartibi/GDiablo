@@ -4,6 +4,7 @@ extends SceneTree
 # them, on a mock bridge. The flow is main_menu.gd's; the panes are touch_menus.gd's.
 
 const Menus = preload("res://scripts/ui/touch/touch_menus.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
 const TouchButton = preload("res://scripts/ui/touch/touch_button.gd")
 
@@ -65,7 +66,7 @@ func _check(ok: bool, what: String) -> void:
 
 
 func _initialize() -> void:
-	create_timer(50.0).timeout.connect(func(): print("FAIL: it hangs"); quit(1))
+	create_timer(80.0).timeout.connect(func(): print("FAIL: it hangs"); quit(1))
 	_run.call_deferred()
 
 
@@ -162,6 +163,7 @@ func _run() -> void:
 	await test_back()
 	await test_credits()
 	await test_language()
+	await test_words()
 	await test_sizes()
 	print("ALL PASS" if _fails == 0 else "FAILED: %d" % _fails)
 	quit(1 if _fails > 0 else 0)
@@ -389,9 +391,37 @@ func test_language() -> void:
 	await _press("Egyjátékos")
 	_check(_button("Játék") != null and _button("Új hős") != null and _button("Rémálom") != null, "the hero choice")
 	await _press("Új hős")
-	_check(_button("Varázsló") != null, "the classes")
+	_check(_button("Mágus") != null, "the classes, by the names the game gives them")
 	menu.back()
 	menu.back()
+	bridge.lang = "en"
+	menu._on_settings_saved()
+	await _frames()
+
+
+# Plan item 137: a longer word gets smaller letters to fit its button; it must stay large enough to read, on the smallest phone too.
+func test_words() -> void:
+	print("-- the words of every language")
+	_glass("small")
+	var worst := {}
+	for code: String in GameLanguage.CODES:
+		bridge.lang = code
+		menu._on_settings_saved()
+		for page in ["main", "heroes", "new"]:
+			if page == "heroes":
+				await _press(GameLanguage.say("Single Player"))
+			elif page == "new":
+				await _press(GameLanguage.say("New Hero"))
+			await _frames()
+			for b in _buttons():
+				if b.text != "":
+					var high: float = b.text_px(b.text, b.text_mm, b.size.x - 1.6 * b.mm) / b.mm
+					if high < worst.get(code, [9.0])[0]:
+						worst[code] = [snappedf(high, 0.01), page, b.text]
+		menu.back()
+		menu.back()
+		await _frames()
+		_check(worst[code][0] >= 1.5, "%s: the smallest letters on a button are %.2f mm high %s" % [code, worst[code][0], worst[code]])
 	bridge.lang = "en"
 	menu._on_settings_saved()
 	await _frames()

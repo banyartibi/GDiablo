@@ -63,7 +63,7 @@ func _check(cond: bool, msg: String) -> void:
 # --- the Bard, the Barbarian and the Warlock are switched in the settings (owner 2026-12-23), first in their list and by a clear name
 func _test_extra_classes(menu, bridge) -> void:
 	var dialog = menu.settings_dialog
-	bridge.lang = "de"
+	bridge.lang = "en"
 	menu.btn_settings.pressed.emit()
 	dialog.set_bridge(bridge)
 	await process_frame
@@ -88,7 +88,7 @@ func _test_extra_classes(menu, bridge) -> void:
 	dialog.set_bridge(bridge)
 	await process_frame
 	_check(names.call().slice(0, 3) == ["Bárd osztály", "Barbár osztály", "Boszorkánymester osztály"], "in Hungarian the game's own words; got %s" % [names.call()])
-	bridge.lang = "de"
+	bridge.lang = "en"
 
 
 func _initialize() -> void:
@@ -122,7 +122,10 @@ func _run() -> void:
 	_check(menu.character_select.diff_buttons[1].text == "Rémálom", "hero select follows the language")
 	bridge.lang = "de"
 	menu._on_settings_saved()
-	_check(menu.btn_settings.text == "SETTINGS", "any other language falls back to English")
+	_check(menu.btn_settings.text == "EINSTELLUNGEN" and menu.character_select.diff_buttons[1].text == "Alptraum", "and German; got %s" % menu.btn_settings.text)
+	bridge.lang = "xx"
+	menu._on_settings_saved()
+	_check(menu.btn_settings.text == "SETTINGS", "one we have no texts in falls back to English")
 
 	# --- single player -> hero select
 	menu.btn_single_player.pressed.emit()
@@ -173,8 +176,8 @@ func _run() -> void:
 	cr.name_input.text = "   "
 	cr._on_create_pressed()
 	_check(bridge.created.is_empty() and cr.error_label.text != "", "an empty name is refused")
-	_check(CreateScreen.validate_name("ABCDEFGHIJKLMNOP", false) != "", "16 characters are too long")
-	_check(CreateScreen.validate_name("ABCDEFGHIJKLMNO", false) == "", "15 characters are fine")
+	_check(CreateScreen.validate_name("ABCDEFGHIJKLMNOP") != "", "16 characters are too long")
+	_check(CreateScreen.validate_name("ABCDEFGHIJKLMNO") == "", "15 characters are fine")
 	cr.name_input.text = "Ilsa"
 	cr._on_create_pressed()
 	_check(bridge.created == [["Ilsa", 1]], "create sends name and class; got %s" % str(bridge.created))

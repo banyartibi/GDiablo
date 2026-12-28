@@ -10,7 +10,7 @@ extends RefCounted
 
 enum {HIGH, MEDIUM, LOW}
 const AUTOMATIC := -1
-const NAMES := [["Automatic", "Automatikus"], ["High", "Magas"], ["Medium", "Közepes"], ["Low", "Alacsony"]]   # from -1 up
+const NAMES := ["Automatic", "High", "Medium", "Low"]   # from -1 up
 
 const VALUES := {
 	&"finest": [1.0, 0.7, 0.5],                # of the screen's resolution, for the 3D picture

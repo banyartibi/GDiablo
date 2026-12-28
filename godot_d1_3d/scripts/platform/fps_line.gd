@@ -7,7 +7,7 @@ extends RefCounted
 const RenderQuality = preload("res://scripts/platform/render_quality.gd")
 
 enum {OFF, SHORT, LONG}
-const NAMES := [["Off", "Ki"], ["Short", "Rövid"], ["Long", "Hosszú"]]
+const NAMES := ["Off", "Short", "Long"]
 const SECTION := "view"
 const KEY := "fps_line_long"
 

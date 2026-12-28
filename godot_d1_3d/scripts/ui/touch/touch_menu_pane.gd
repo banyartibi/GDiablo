@@ -14,10 +14,9 @@ const GAP := 0.8
 const DIM := Color("9a8f78")
 const SHADE := Color(0.02, 0.018, 0.024, 0.9)
 const STAT_KEYS := ["strength", "magic", "dexterity", "vitality"]
-const STAT_NAMES := [["Str", "Mag", "Dex", "Vit"], ["Erő", "Mág", "Ügy", "Egészség"]]
+const STAT_NAMES := ["Str", "Mag", "Dex", "Vit"]
 
 var bridge: Object = null
-var hungarian := false
 var title := ""
 var panel := Rect2()               # px
 var free := Rect2()                # the scene beside it
@@ -54,10 +53,6 @@ func shade() -> Vector2:
 	return Vector2(panel.position.x - 1.5 * mm, size.x)
 
 
-func word(english: String, in_hungarian: String) -> String:
-	return in_hungarian if hungarian else english
-
-
 func add_button(act: Callable, text_mm := MENU_TEXT) -> Button_:
 	var b := Button_.new()
 	b.text_mm = text_mm
@@ -78,14 +73,14 @@ func row(buttons: Array, top: float, high: float, shares: Array) -> void:
 
 
 func class_name_of(id: int) -> String:
-	var data: Array = ClassTexts.CLASS_DATA_HU if hungarian else ClassTexts.CLASS_DATA_EN
-	return str(data[id]["name"]) if id >= 0 and id < data.size() else word("Hero", "Hős")
+	var data: Array = ClassTexts.shown()
+	return str(data[id]["name"]) if id >= 0 and id < data.size() else tr("Hero")
 
 
 func stats_text(stats: Dictionary) -> String:
 	var parts := PackedStringArray()
 	for i in 4:
-		parts.append("%s %d" % [STAT_NAMES[1 if hungarian else 0][i], int(stats.get(STAT_KEYS[i], 0))])
+		parts.append("%s %d" % [tr(STAT_NAMES[i]), int(stats.get(STAT_KEYS[i], 0))])
 	return "   ".join(parts)
 
 

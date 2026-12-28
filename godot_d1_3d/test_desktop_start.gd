@@ -137,7 +137,6 @@ func _page(data: String, files: PackedStringArray) -> Control:
 	var s := FirstStart.new()
 	s.on_pc = true
 	s.data_dir = data
-	s.hungarian = false
 	s.import.free_bytes = func(): return 1 << 40
 	s.place(Vector2(2560, 1440), 9.0, Rect2())
 	root.add_child(s)

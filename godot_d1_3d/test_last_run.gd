@@ -53,7 +53,7 @@ func _test_words() -> void:
 	_write("logs/godot2026-12-24T12.44.00.log", "ERROR: vkCreateGraphicsPipelines failed\n   at: somewhere\nother talk\n" + long)
 	_write("logs/godot.log", "[load] this run\n")
 	var report := _begin({"reason": 5, "status": 11, "rss_mb": 1200, "description": "crash"})
-	var text: String = LastRun.text(report, false)
+	var text: String = LastRun.text(report, true)
 	_check(text.contains("signal 11") and text.contains("1200 MB"), "the reason, with the signal and the memory")
 	_check(text.contains("step 39") and not text.contains("step 2\n"), "the last steps, not all")
 	_check(text.contains("vkCreateGraphicsPipelines"), "the error, however early it came")
@@ -61,8 +61,8 @@ func _test_words() -> void:
 	_check(text.contains(OS.get_model_name()), "the phone's name")
 	_check(not text.contains(OS.get_environment("HOME")), "no folder of the player's in it")
 	for reason in [3, 6]:
-		_check(LastRun.text(_begin({"reason": reason}), true) != LastRun.text(_begin({"reason": 5}), true), "reason %d has its own words" % reason)
-	_check(LastRun.text(_begin(), true) != "", "a phone that gives no reason still gets a page")
+		_check(LastRun.text(_begin({"reason": reason})) != LastRun.text(_begin({"reason": 5})), "reason %d has its own words" % reason)
+	_check(LastRun.text(_begin()) != "", "a phone that gives no reason still gets a page")
 
 
 # What an app may read of Android's log is its own part, the end of its last run included.
@@ -94,7 +94,7 @@ I/godot   ( 9300): this run"""
 	_check(LastRun.memory_mb("MemTotal") > 1000, "the memory is known: %d MB" % LastRun.memory_mb("MemTotal"))
 	_check(LastRun.crash_lines("I/godot   ( 1): all is well").is_empty(), "no crash, no lines")
 	var report := {"reason": 5, "crash": lines}
-	_check(LastRun.text(report, false).contains("libGLES_mali.so"), "it is in the note")
+	_check(LastRun.text(report, true).contains("libGLES_mali.so"), "it is in the note")
 
 
 func _test_page() -> void:
@@ -117,7 +117,7 @@ func _test_page() -> void:
 	page.try_picture.pressed.emit()
 	_check(tested.size() == 1, "it asks for the picture test")
 	page.copy.pressed.emit()
-	_check(copied == [LastRun.text(page.report, false)], "Copy takes the whole text")
+	_check(copied == [LastRun.text(page.report, true)], "Copy takes the whole text")
 	page.go_on.pressed.emit()
 	_check(ended.size() == 1 and LastRun.report.is_empty(), "Continue goes on, and the note is not shown again")
 	page.free()

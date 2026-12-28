@@ -123,9 +123,10 @@ func _paid() -> void:
 	_check(said.contains("Not enough life") or said.contains("Nincs elég életed"), "he is told why")
 	_check(not _arrow()["can_cast"], "and the book says so")
 	dev(HERO_LIFE, 90)
+	var before: Array = bridge.get_active_monsters_data().map(func(m): return m["id"])
 	dev(27, 1000 + ZOMBIE) # on the next free cell, not behind a wall
-	var near := func() -> Array:
-		var found: Array = bridge.get_active_monsters_data().filter(func(m): return m["is_alive"] and Vector2(m["pos_x"], m["pos_y"]).distance_to(hero()) < 4.0)
+	var near := func() -> Array: # the new one: another that magic hurts can stand there too
+		var found: Array = bridge.get_active_monsters_data().filter(func(m): return m["is_alive"] and not before.has(m["id"]) and Vector2(m["pos_x"], m["pos_y"]).distance_to(hero()) < 4.0)
 		return found
 	_until(func(): return not near.call().is_empty(), 2000)
 	var them: Array = near.call()

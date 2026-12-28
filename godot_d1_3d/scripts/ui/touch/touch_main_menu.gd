@@ -10,7 +10,7 @@ const SHARE := 0.39                # of the width, at most: the heroes at the fi
 const ENTRY := 11.0
 const NAME := 7.0
 const UNDER := 3.0
-const ENTRIES := [[&"single", "Single Player", "Egyjátékos"], [&"settings", "Settings", "Beállítások"], [&"credits", "Credits", "Készítők"], [&"exit", "Exit", "Kilépés"]]
+const ENTRIES := [[&"single", "Single Player"], [&"settings", "Settings"], [&"credits", "Credits"], [&"exit", "Exit"]]
 
 var hellfire := true:
 	set(v):
@@ -24,13 +24,12 @@ func _init() -> void:
 	close.visible = false
 	for e in ENTRIES:
 		entries.append(add_button(chosen.emit.bind(e[0]), 3.8))
-	apply_localization(false)
+	apply_localization()
 
 
-func apply_localization(is_hu: bool) -> void:
-	hungarian = is_hu
+func apply_localization() -> void:
 	for i in ENTRIES.size():
-		entries[i].text = word(ENTRIES[i][1], ENTRIES[i][2])
+		entries[i].text = tr(ENTRIES[i][1])
 
 
 func _arrange() -> void:

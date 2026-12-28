@@ -393,7 +393,7 @@ func _has_fps_line() -> bool:
 
 func _show_fps_choice() -> void:
 	if _opt_show_fps_button and _has_fps_line():
-		_opt_show_fps_button.text = FpsLine.NAMES[brightness_host.get_fps_line()][0]
+		_opt_show_fps_button.text = FpsLine.NAMES[brightness_host.get_fps_line()]
 
 # --- slider handlers ---
 

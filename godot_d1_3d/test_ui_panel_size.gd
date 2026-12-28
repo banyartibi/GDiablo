@@ -67,6 +67,8 @@ func _initialize() -> void:
 
 # A Warlock's sheet: the lines of his bound ones come after the panel got its size (until 0.2.7 they stayed small for that).
 func _demons(hud, sheet) -> void:
+	hud.set_process(false)               # it would hide the sheet: no game runs here
+	sheet.visible = true
 	await _lay(hud, QHD)
 	var ones := range(3).map(func(i): return {"name": "Overlord", "hp": 100 + i, "max_hp": 120})
 	var pact := {"held_life": 99, "limit": 3, "bound": [4, 5, 6], "bound_ones": ones, "demon_id": 0, "demon_hp": 278, "demon_max_hp": 278,
@@ -79,7 +81,7 @@ func _demons(hud, sheet) -> void:
 	var info := {"name": "WWWWWWWWWWWWWWW", "class": 6, "level": 50, "gold": 9999999, "exp": 1583495809, "next_exp": 1583495809, "stat_pts": 145,
 		"dmg_min": 100, "dmg_max": 200, "to_hit": 100, "armor": 200, "res_magic": 75, "res_fire": 75, "res_lightning": 75,
 		"hp": 1333, "max_hp": 1333, "mana": 1333, "max_mana": 1333}
-	for language in ["en", "hu"]:
+	for language: String in ["en"] + GameLanguage.CODES:
 		GameLanguage.use(language)
 		sheet.apply(info)
 		sheet.apply_demons(pact)
@@ -87,8 +89,9 @@ func _demons(hud, sheet) -> void:
 			await _lay(hud, screen)
 			# with room to spare: Windows writes the same letters up to 3 px higher in all (0.2.8, seen under Wine)
 			check("%s, %s: a Warlock's full sheet ends well over the bar: %d, %d" % [language, screen, sheet.get_rect().end.y, hud.bar.hud_top()], sheet.get_rect().end.y < hud.bar.hud_top() - 6.0)
-			check("and is no wider than the others' %s" % sheet.size.x, absf(sheet.size.x - 360.0 * UiScale.of(screen)) < 2.0)
+			check("%s: it is on the screen, and no wider than the others' %s" % [language, sheet.size.x], sheet.is_visible_in_tree() and absf(sheet.size.x - 360.0 * UiScale.of(screen)) < 2.0)
 	GameLanguage.use("en")
+	hud.set_process(true)
 
 
 # A Warlock's page says what every spell does (0.2.8): higher than the screen, so its rows scroll and the panel ends over the bar.

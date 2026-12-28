@@ -1,0 +1,1632 @@
+# Japanese: what this project writes itself. The engine's own texts are in DevilutionX/Translations/ja.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "ライフ"
+
+msgid "Mana"
+msgstr "マナ"
+
+msgid "Experience"
+msgstr "経験値"
+
+msgid "Level"
+msgstr "レベル"
+
+msgid "Life %d / %d"
+msgstr "ライフ %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "マナ %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "経験値 %d / %d"
+
+msgid "Level %d"
+msgstr "レベル %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ レベルアップ (%d)"
+
+msgid "Healing"
+msgstr "ヒーリング"
+
+msgid "Rejuvenation"
+msgstr "リジュベネーション"
+
+msgid "Town Portal"
+msgstr "タウンポータル"
+
+msgid "Empty"
+msgstr "空き"
+
+msgid "Empty: press %s to bind"
+msgstr "空き: %s で割り当て"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] ホットキー"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[左クリック] 巻物を読む\n[右クリック] 巻物を読む"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[左クリック] オイルを使う\n[右クリック] オイルを使う"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[左クリック] ルーンを刻む\n[右クリック] ルーンを刻む"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[左クリック] 飲む / 移動\n[右クリック] 飲む"
+
+msgid "Pause"
+msgstr "ポーズ"
+
+msgid "Messages"
+msgstr "メッセージ"
+
+msgid "No messages yet"
+msgstr "まだメッセージはありません"
+
+msgid "Loading..."
+msgstr "ロード中..."
+
+msgid "Healing potion"
+msgstr "ヒーリング・ポーション"
+
+msgid "Mana potion"
+msgstr "マナ・ポーション"
+
+msgid "Rejuvenation potion"
+msgstr "リジュベネーション・ポーション"
+
+msgid "Quick skill %d"
+msgstr "クイックスキル %d"
+
+msgid "Belt %d"
+msgstr "ベルト %d"
+
+msgid "Speedbook"
+msgstr "スピードブック"
+
+msgid "Character"
+msgstr "キャラクター"
+
+msgid "Inventory"
+msgstr "所持品"
+
+msgid "Spellbook"
+msgstr "スペルブック"
+
+msgid "Quest Log"
+msgstr "クエストログ"
+
+msgid "Automap"
+msgstr "オートマップ"
+
+msgid "Item labels while held"
+msgstr "持っている間のアイテム名"
+
+msgid "Item labels on and off"
+msgstr "アイテム名 表示切替"
+
+msgid "Close everything"
+msgstr "すべて閉じる"
+
+msgid "Quick save"
+msgstr "クイックセーブ"
+
+msgid "Quick load"
+msgstr "クイックロード"
+
+msgid "Stop the hero"
+msgstr "ヒーローを停止"
+
+msgid "Game version"
+msgstr "ゲームのバージョン"
+
+msgid "Space"
+msgstr "スペース"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "キーをクリックしてから新しいキーを押してください。Esc で変更なし、Delete でキーなしになります。"
+
+msgid "All keys"
+msgstr "すべてのキー"
+
+msgid "Gives every action the key it had at first."
+msgstr "すべての操作を最初のキーに戻します。"
+
+msgid "As they were at first"
+msgstr "初期設定に戻す"
+
+msgid "All keys are as they were at first."
+msgstr "すべてのキーを初期設定に戻しました。"
+
+msgid "Press a key..."
+msgstr "キーを押してください..."
+
+msgid "%s has no key now."
+msgstr "%s にはキーがなくなりました。"
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s には専用の役割があります。別のキーを選んでください。"
+
+msgid "taken from: %s"
+msgstr "外した割り当て: %s"
+
+msgid "Strength"
+msgstr "ストレングス"
+
+msgid "Magic"
+msgstr "マジック"
+
+msgid "Dexterity"
+msgstr "デクステリティ"
+
+msgid "Vitality"
+msgstr "バイタリティ"
+
+msgid "Level %d %s"
+msgstr "レベル %d %s"
+
+msgid "Gold"
+msgstr "ゴールド"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "割り振りポイント: %d"
+
+msgid "Damage"
+msgstr "ダメージ"
+
+msgid "To hit"
+msgstr "命中率"
+
+msgid "Armor"
+msgstr "防具"
+
+msgid "Resist magic"
+msgstr "魔法耐性"
+
+msgid "Resist fire"
+msgstr "火炎耐性"
+
+msgid "Resist lightning"
+msgstr "電撃耐性"
+
+msgid "Bound demons"
+msgstr "束縛した悪魔"
+
+msgid "Life they hold"
+msgstr "束縛中のライフ"
+
+msgid "Resist"
+msgstr "耐性"
+
+msgid "magic"
+msgstr "魔法"
+
+msgid "fire"
+msgstr "ファイヤー"
+
+msgid "lightning"
+msgstr "ライトニング"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "倒れています。空いた地面で束縛すると呼び戻せます。"
+
+msgid "It waits for you outside of Town."
+msgstr "町の外であなたを待っています。"
+
+msgid "%d points to give"
+msgstr "割り振れるポイント %d"
+
+msgid "One point to give"
+msgstr "割り振れるポイントが 1 つ"
+
+msgid "Head"
+msgstr "頭"
+
+msgid "Left ring"
+msgstr "左指輪"
+
+msgid "Right ring"
+msgstr "右指輪"
+
+msgid "Amulet"
+msgstr "アミュレット"
+
+msgid "Left hand"
+msgstr "左手"
+
+msgid "Right hand"
+msgstr "右手"
+
+msgid "Chest"
+msgstr "胴"
+
+msgid "Helm"
+msgstr "ヘルム"
+
+msgid "Weapon"
+msgstr "武器"
+
+msgid "Shield"
+msgstr "盾"
+
+msgid "Ring"
+msgstr "リング"
+
+msgid "Item"
+msgstr "アイテム"
+
+msgid "Sword"
+msgstr "ソード"
+
+msgid "Axe"
+msgstr "アックス"
+
+msgid "Bow"
+msgstr "ボウ"
+
+msgid "Mace"
+msgstr "メイス"
+
+msgid "Staff"
+msgstr "スタッフ"
+
+msgid "Heavy Armor"
+msgstr "重装防具"
+
+msgid "Light Armor"
+msgstr "軽装防具"
+
+msgid "Consumable"
+msgstr "消耗品"
+
+msgid "Equipment"
+msgstr "装備"
+
+msgid "%s durability %d / %d"
+msgstr "%s 耐久度 %d / %d"
+
+msgid "Durability"
+msgstr "耐久度"
+
+msgid "Dur"
+msgstr "耐久"
+
+msgid "Charges"
+msgstr "チャージ"
+
+msgid "Indestructible"
+msgstr "壊れない"
+
+msgid "Unique Item"
+msgstr "ユニークアイテム"
+
+msgid "Not Identified"
+msgstr "未鑑定"
+
+msgid "Requires: "
+msgstr "必要: "
+
+msgid "Required"
+msgstr "必要能力"
+
+msgid "Required Strength"
+msgstr "必要ストレングス"
+
+msgid "Required Magic"
+msgstr "必要マジック"
+
+msgid "Required Dexterity"
+msgstr "必要デクステリティ"
+
+msgid "Str"
+msgstr "Str"
+
+msgid "Dex"
+msgstr "Dex"
+
+msgid "Mag"
+msgstr "Mag"
+
+msgid "Sell Value: %d Gold"
+msgstr "売値: %d ゴールド"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[左クリックで拾う]"
+
+msgid "[Right Click] Drink"
+msgstr "[右クリック] 飲む"
+
+msgid "[Right Click] Cast"
+msgstr "[右クリック] 詠唱"
+
+msgid "[Right Click] Apply"
+msgstr "[右クリック] 使う"
+
+msgid "[Right Click] Read"
+msgstr "[右クリック] 読む"
+
+msgid "Restores partial Life"
+msgstr "ライフを一部回復"
+
+msgid "Restores all Life"
+msgstr "ライフを全回復"
+
+msgid "Restores partial Mana"
+msgstr "マナを一部回復"
+
+msgid "Restores all Mana"
+msgstr "マナを全回復"
+
+msgid "Restores partial Life & Mana"
+msgstr "ライフとマナを一部回復"
+
+msgid "Restores all Life & Mana"
+msgstr "ライフとマナを全回復"
+
+msgid "Single use spell scroll"
+msgstr "一回使い切りの呪文の巻物"
+
+msgid "Oil"
+msgstr "オイル"
+
+msgid "Rune"
+msgstr "ルーン"
+
+msgid "Restores Life"
+msgstr "ライフを回復"
+
+msgid "Restores Mana"
+msgstr "マナを回復"
+
+msgid "Restores Life & Mana"
+msgstr "ライフとマナを回復"
+
+msgid "Spell scroll"
+msgstr "呪文の巻物"
+
+msgid "Raises strength for good"
+msgstr "ストレングスを永続的に上げる"
+
+msgid "Raises magic for good"
+msgstr "マジックを永続的に上げる"
+
+msgid "Raises dexterity for good"
+msgstr "デクステリティを永続的に上げる"
+
+msgid "Raises vitality for good"
+msgstr "バイタリティを永続的に上げる"
+
+msgid "Casts its spell once"
+msgstr "呪文を一度唱える"
+
+msgid "Teaches its spell"
+msgstr "呪文を覚える"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "武器の命中率を上げる"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "武器の命中率を大きく上げる"
+
+msgid "Raises a weapon's damage"
+msgstr "武器のダメージを上げる"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "武器のダメージを大きく上げる (弓は除く)"
+
+msgid "Lowers what an item asks for"
+msgstr "アイテムの要求能力を下げる"
+
+msgid "Restores part of an item's durability"
+msgstr "アイテムの耐久度を一部回復"
+
+msgid "Raises an item's durability"
+msgstr "アイテムの耐久度を上げる"
+
+msgid "Makes an item indestructible"
+msgstr "アイテムを壊れないようにする"
+
+msgid "Raises armor"
+msgstr "防具を上げる"
+
+msgid "Greatly raises armor"
+msgstr "防具を大きく上げる"
+
+msgid "Raises all attributes for good"
+msgstr "全能力を永続的に上げる"
+
+msgid "A trap of fire"
+msgstr "火炎の罠"
+
+msgid "A trap of lightning"
+msgstr "電撃の罠"
+
+msgid "A trap of much lightning"
+msgstr "強い電撃の罠"
+
+msgid "A trap of much fire"
+msgstr "強い火炎の罠"
+
+msgid "A trap that turns to stone"
+msgstr "石化の罠"
+
+msgid "worn %d-%d"
+msgstr "装備中 %d-%d"
+
+msgid "worn %d"
+msgstr "装備中 %d"
+
+msgid "Worn: %s"
+msgstr "装備中: %s"
+
+msgid "%s (worn)"
+msgstr "%s (装備中)"
+
+msgid "%s gold"
+msgstr "%s ゴールド"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter で決定 - Esc で取り消し"
+
+msgid "Confirm [Enter]"
+msgstr "決定 [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "取り消し [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "ゴールドをいくら引き出しますか？"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "ゴールドは 1 枚です。いくつ減らしますか？"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "ゴールドは %s 枚です。いくつ減らしますか？"
+
+msgid "Stash"
+msgstr "倉庫"
+
+msgid "Withdraw gold"
+msgstr "ゴールドを引き出す"
+
+msgid "Page %d / %d"
+msgstr "ページ %d / %d"
+
+msgid "No active quests yet."
+msgstr "まだ進行中のクエストはありません。"
+
+msgid "Unknown Quest"
+msgstr "不明なクエスト"
+
+msgid "Completed"
+msgstr "完了"
+
+msgid "Active"
+msgstr "進行中"
+
+msgid "Cathedral"
+msgstr "大聖堂"
+
+msgid "Catacombs"
+msgstr "カタコンベ"
+
+msgid "Caves"
+msgstr "洞窟"
+
+msgid "Hell"
+msgstr "ヘル"
+
+msgid "Hell / Sanctum"
+msgstr "ヘル / 聖域"
+
+msgid "King's Tomb"
+msgstr "王家の墓"
+
+msgid "Water Cavern"
+msgstr "水の洞窟"
+
+msgid "Unholy Altar"
+msgstr "不浄の祭壇"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "天から落ちた天界の石を地下5階で見つけてください。"
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "9階の黒いキノコを魔女アドリアに届けてください。"
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "地下4階で欺瞞の山羊男ガーバッドと対決してください。"
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "地下8階で狂った魔術師ザールと対決してください。"
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "高貴な隊長ラックダナンを救うため、ゴールデン・エリクサーを見つけてください。"
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "16階のヘルの奥深くに進み、恐怖の王を倒してください。"
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "2階の屠殺場に潜む悪魔の肉屋ブッチャーを倒してください。"
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "地下4階で盗まれた酒場の看板をオグデンのために取り戻してください。"
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "7階の迷宮のような盲目の広間を進んでください。"
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "5階で伝説の鎧「アーケインの勇気」を取り戻してください。"
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "10階で失われた憤激の鉄床をグリズウォルドのために取り戻してください。"
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "地下13階で血に飢えた鮮血の将軍を倒してください。"
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "3階の王家の墓に降り、スケルトンキングを退けてください。"
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "トリストラムを救うため、汚染された地下の水の洞窟を浄化してください。"
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "地下6階で伝説の納骨堂を発見してください。"
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "不浄の祭壇で裏切りの大司教ラザルスと対決してください。"
+
+msgid "Continue [Space / Esc]"
+msgstr "続ける [スペース / Esc]"
+
+msgid "Dialogue"
+msgstr "会話"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d / 全 %d"
+
+msgid "Your Gold: %s"
+msgstr "所持ゴールド: %s"
+
+msgid "Game Menu"
+msgstr "ゲームメニュー"
+
+msgid "%s  (level %d)"
+msgstr "%s  (レベル %d)"
+
+msgid "%d life"
+msgstr "ライフ %d"
+
+msgid "%d mana"
+msgstr "マナ %d"
+
+msgid "Monster"
+msgstr "モンスター"
+
+msgid "Animal"
+msgstr "動物"
+
+msgid "Animal, Demon"
+msgstr "動物、悪魔"
+
+msgid "Demon"
+msgstr "悪魔"
+
+msgid "Undead"
+msgstr "アンデッド"
+
+msgid "Immune: "
+msgstr "無効: "
+
+msgid "Fire"
+msgstr "火炎"
+
+msgid "Lightning"
+msgstr "電撃"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "変更はすぐに反映されます - Esc で閉じる"
+
+msgid "Close [Esc]"
+msgstr "閉じる [Esc]"
+
+msgid "Music"
+msgstr "音楽"
+
+msgid "Sound"
+msgstr "効果音"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Visuals"
+msgstr "ビジュアル"
+
+msgid "Floor Mist"
+msgstr "床の霧"
+
+msgid "Item Labels"
+msgstr "アイテム名"
+
+msgid "Soft Torchlight"
+msgstr "柔らかいたいまつの光"
+
+msgid "Atmospheric Fog"
+msgstr "雰囲気の霧"
+
+msgid "Color Profile"
+msgstr "カラープロファイル"
+
+msgid "Engine HDR Glow"
+msgstr "エンジン HDR グロー"
+
+msgid "Upscaler"
+msgstr "アップスケーラー"
+
+msgid "3D Surface Relief"
+msgstr "3D 表面の凹凸"
+
+msgid "Wet Floor"
+msgstr "濡れた床"
+
+msgid "Definitive Effects"
+msgstr "ディフィニティブ効果"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "FPS を表示"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Short"
+msgstr "短い"
+
+msgid "Long"
+msgstr "長い"
+
+msgid "Cycle"
+msgstr "切替"
+
+msgid "%d - Fastest"
+msgstr "%d - 最速"
+
+msgid "%d - Faster"
+msgstr "%d - より速い"
+
+msgid "%d - Fast"
+msgstr "%d - 速い"
+
+msgid "%d - Normal"
+msgstr "%d - 通常"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - ゲーム中に %s で新しい見た目と Legacy を切り替えます"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: 有効 (144Hz 滑らか)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: 無効 (FPS 無制限)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "ダンジョンのやわらかいたいまつ: 有効 (温かいロウソクの光)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "ダンジョンのやわらかいたいまつ: 無効"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "雰囲気の霧: オフ (初期設定)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "雰囲気の霧: 地下墓地の霧 (ほのかなダンジョンのもや)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "雰囲気の霧: 濃い漂い (Hellfire の煙)"
+
+msgid "Color Profile: %s"
+msgstr "カラープロファイル: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "バニラ (1996 年のクラシック 32 ビット - UI そのまま - 初期設定)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "ダークゴシック (深い OLED スレートのコントラスト)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "ヘルリッシュ・クリムゾン (温かい血と琥珀)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "地下墓地シアン (ゴシックの冷気)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "脱色ノワール (ダークな映画風)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "エンジン HDR グロー: オフ (0.0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "エンジン HDR グロー: 1.0x (自然な控えめな輝き - 初期設定)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "エンジン HDR グロー: 2.0x (温かく輝く光)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "エンジン HDR グロー: 3.0x (強く燃える光)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "アップスケーラー: xBRZ (4x/5x ベクター平滑化)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "アップスケーラー: SDF シルエット平滑化"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "アップスケーラー: Kuwahara / バイラテラル・ディザフィルター"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "アップスケーラー: AMD FSR 1.0 (EASU + RCAS 全画面)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "アップスケーラー: ネイティブ 1:1 レトロ・ドット絵"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D 表面の凹凸: オフ (平面 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D 表面の凹凸: モード 1 (控えめな 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D 表面の凹凸: モード 2 (バランスの良い 3D エンボス)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D 表面の凹凸: モード 3 (深い 3D エンボス - 初期設定)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D 表面の凹凸: モード 4 (極端な彫刻風 3D)"
+
+msgid "No room in the bag"
+msgstr "持ち物がいっぱいです"
+
+msgid "No room on the floor"
+msgstr "足元に置けません"
+
+msgid "You cannot use this yet"
+msgstr "まだ使えません"
+
+msgid "Not in the middle of a fight move"
+msgstr "戦闘の動作中は使えません"
+
+msgid "That does not go there"
+msgstr "そこには置けません"
+
+msgid "Choose an item to identify"
+msgstr "鑑定するアイテムを選んでください"
+
+msgid "Choose an item to repair"
+msgstr "修理するアイテムを選んでください"
+
+msgid "Choose a staff to recharge"
+msgstr "再チャージするスタッフを選んでください"
+
+msgid "Choose an item for the oil"
+msgstr "オイルを使うアイテムを選んでください"
+
+msgid "There is nothing to identify on it"
+msgstr "鑑定できるものがありません"
+
+msgid "It needs no repair"
+msgstr "修理の必要はありません"
+
+msgid "That is no staff"
+msgstr "それはスタッフではありません"
+
+msgid "It does nothing for that item"
+msgstr "そのアイテムには効果がありません"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Take off"
+msgstr "外す"
+
+msgid "Split"
+msgstr "分割"
+
+msgid "Equip"
+msgstr "装備"
+
+msgid "Read"
+msgstr "読む"
+
+msgid "Use"
+msgstr "使う"
+
+msgid "Drop"
+msgstr "落とす"
+
+msgid "Tap the ring it takes the place of"
+msgstr "入れ替える指輪をタップしてください"
+
+msgid "Belt"
+msgstr "ベルト"
+
+msgid "Armor %d"
+msgstr "防具 %d"
+
+msgid "Damage %d-%d"
+msgstr "ダメージ %d-%d"
+
+msgid "Tap an item"
+msgstr "アイテムをタップしてください"
+
+msgid "Tap an item, or pull it over"
+msgstr "アイテムをタップするか、引き寄せてください"
+
+msgid "To the bag"
+msgstr "持ち物へ"
+
+msgid "To the stash"
+msgstr "倉庫へ"
+
+msgid "Take gold"
+msgstr "ゴールドを取る"
+
+msgid "Store gold"
+msgstr "ゴールドを預ける"
+
+msgid "Take out"
+msgstr "取り出す"
+
+msgid "How much of %s gold?"
+msgstr "%s ゴールドのうちいくら？"
+
+msgid "Buy"
+msgstr "購入"
+
+msgid "Sell for"
+msgstr "売却価格"
+
+msgid "Repair"
+msgstr "修理"
+
+msgid "Recharge"
+msgstr "再チャージ"
+
+msgid "Identify"
+msgstr "鑑定"
+
+msgid "Not enough gold"
+msgstr "ゴールドが足りません"
+
+msgid "Hear it again"
+msgstr "もう一度聞く"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "No quests yet"
+msgstr "まだクエストはありません"
+
+msgid "Tap a quest"
+msgstr "クエストをタップ"
+
+msgid "Choose skill %d"
+msgstr "スキル %d を選ぶ"
+
+msgid "Not here and now"
+msgstr "今ここでは使えません"
+
+msgid "Skills"
+msgstr "スキル"
+
+msgid "Tap a spell,"
+msgstr "呪文をタップし、"
+
+msgid "He knows no spells yet"
+msgstr "まだ呪文を覚えていません"
+
+msgid "then one of the four places"
+msgstr "四つの場所のどれかへ"
+
+msgid "%s - %d life"
+msgstr "%s - ライフ %d"
+
+msgid "%s - %d mana"
+msgstr "%s - マナ %d"
+
+msgid "Tap what to disarm"
+msgstr "解除するものをタップ"
+
+msgid "Tap an item, a door or a monster"
+msgstr "アイテム、扉、モンスターをタップ"
+
+msgid "Tap another hero"
+msgstr "別のヒーローをタップ"
+
+msgid "%s: tap where"
+msgstr "%s: 場所をタップ"
+
+msgid "Tap to go on"
+msgstr "タップして続ける"
+
+msgid "Down to Diablo"
+msgstr "ディアブロのもとへ"
+
+msgid "Down to Crypt level %d"
+msgstr "クリプト地下 %d 階へ"
+
+msgid "Down to level %d"
+msgstr "地下 %d 階へ"
+
+msgid "Up to town"
+msgstr "町へ戻る"
+
+msgid "Up to Crypt level %d"
+msgstr "クリプト地下 %d 階へ戻る"
+
+msgid "Up to Nest level %d"
+msgstr "ネスト地下 %d 階へ戻る"
+
+msgid "Up to level %d"
+msgstr "地下 %d 階へ戻る"
+
+msgid "Exit"
+msgstr "終了"
+
+msgid "Leave the game?"
+msgstr "ゲームを終了しますか？"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "MULTIPLAYER"
+msgstr "マルチプレイ"
+
+msgid "Credits"
+msgstr "クレジット"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "初期能力"
+
+msgid "NAME"
+msgstr "名前"
+
+msgid "Hero name"
+msgstr "ヒーロー名"
+
+msgid "RANDOM"
+msgstr "ランダム"
+
+msgid "Hero"
+msgstr "ヒーロー"
+
+msgid "Please enter a name for your hero."
+msgstr "ヒーローの名前を入力してください。"
+
+msgid "The name cannot exceed 15 characters."
+msgstr "名前は 15 文字までです。"
+
+msgid "Failed to create the hero."
+msgstr "ヒーローを作成できませんでした。"
+
+msgid "ATTRIBUTES"
+msgstr "能力"
+
+msgid "DIFFICULTY"
+msgstr "難易度"
+
+msgid "BACK"
+msgstr "戻る"
+
+msgid "Delete Hero"
+msgstr "ヒーローを削除"
+
+msgid "Yes, delete"
+msgstr "はい、削除します"
+
+msgid "No hero yet"
+msgstr "ヒーローはまだいません"
+
+msgid "Create a new hero to begin"
+msgstr "新しいヒーローを作成して始めましょう"
+
+msgid "GAME SETTINGS"
+msgstr "ゲーム設定"
+
+msgid "SAVE & CLOSE"
+msgstr "保存して閉じる"
+
+msgid "Select a category on the left to customize options."
+msgstr "左のカテゴリを選ぶと設定を変更できます。"
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "設定は diablo.ini に自動で保存されます。"
+
+msgid "ON"
+msgstr "オン"
+
+msgid "Changed: %s -> %s"
+msgstr "変更: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "ゲームの見た目: Legacy (1996 年のオリジナルのドット) または Definitive Edition (独自のアート)。キーでゲーム中も切り替えられます。"
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Definitive Edition の見た目で、大聖堂とカタコンベの床にかかる霧。"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Picture Test"
+msgstr "画像テスト"
+
+msgid "The Game Stopped Last Time"
+msgstr "前回ゲームが停止しました"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "このメッセージを、ゲームを渡してくれた人に送ってください。画面の写真か、コピーして貼り付けてください。"
+
+msgid "Your Diablo files"
+msgstr "Diablo のファイル"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "ファイル選択画面を開けません。フォルダにファイルを手動でコピーしてください。"
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "ファイル選択画面を開けません。ケーブルでファイルをコピーしてください。"
+
+msgid "The chosen file"
+msgstr "選んだファイル"
+
+msgid "%s is none of the game's files."
+msgstr "%s はゲームのファイルではありません。"
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s は体験版です。ゲームには完全版の DIABDAT.MPQ が必要です。"
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s が途中で切れています。もう一度スマホにコピーしてください。"
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s が途中で切れています。もう一度コピーしてください。"
+
+msgid "%s cannot be read."
+msgstr "%s を読み込めません。"
+
+msgid "No room for %s:"
+msgstr "%s の空き容量が足りません:"
+
+msgid "%d MB more are needed."
+msgstr "あと %d MB 必要です。"
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s を書き込めませんでした。スマホの容量がいっぱいではありませんか？"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s を書き込めませんでした。ディスクの容量がいっぱいではありませんか？"
+
+msgid "Choose Files"
+msgstr "ファイルを選ぶ"
+
+msgid "Exit the Game"
+msgstr "ゲームを終了"
+
+msgid "Play"
+msgstr "プレイ"
+
+msgid "The new files are used from the next start of the game."
+msgstr "新しいファイルは次回ゲームを起動したときから使われます。"
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "ゲームには、お手持ちの Diablo のファイルが必要です。"
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ は CD とインストール済みのフォルダにあります。Hellfire の 4 つのファイルは必須ではありません。"
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo の準備ができました。Hellfire の 4 つのファイルで 2 つのダンジョンと 3 つのクラスが増えます。"
+
+msgid "Everything is in its place."
+msgstr "すべて揃っています。"
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Hellfire なしで作成したヒーローは Hellfire の一覧に表示されません。"
+
+msgid "Found in %s"
+msgstr "%s で見つかりました"
+
+msgid "They go into %s"
+msgstr "%s に入ります"
+
+msgid "By cable they go into %s"
+msgstr "ケーブル接続時は %s に入ります"
+
+msgid "Game Files"
+msgstr "ゲームファイル"
+
+msgid "missing"
+msgstr "不足"
+
+msgid "in place"
+msgstr "配置済み"
+
+msgid "Select Hero"
+msgstr "ヒーローを選ぶ"
+
+msgid "New Hero"
+msgstr "新しいヒーロー"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Back to My Save"
+msgstr "自分のセーブに戻る"
+
+msgid "Looking for your heroes..."
+msgstr "ヒーローを探しています..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "アプリを閉じたとき、ゲームが %s を自動保存しました。\n自分の最後のセーブに戻りますか？その後の進行は失われます。"
+
+msgid "Yes, go back"
+msgstr "はい、戻ります"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "%s を削除しますか？\nこの操作は取り消せません。"
+
+msgid "Another"
+msgstr "別の名前 (ランダム)"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Only in the main menu"
+msgstr "メインメニューでのみ使用可能"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Only in Definitive Edition"
+msgstr "Definitive Edition でのみ使用可能"
+
+msgid "Not at Low quality"
+msgstr "画質「低」では使用できません"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "ゲームが止まったら、もう一度起動してください。テストは自動で続きます。"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Speed Test"
+msgstr "速度テスト"
+
+msgid "Hold to skip"
+msgstr "長押しでスキップ"
+
+msgid "Nightmare"
+msgstr "ナイトメア"
+
+msgid "Normal"
+msgstr "ノーマル"
+
+msgid "Vit"
+msgstr "Vit"
+
+msgid "Developer: %s"
+msgstr "開発者: %s"
+
+msgid "Engine: %s"
+msgstr "エンジン: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "DevilutionX チームに特別な感謝を\nオープンソースで元の Diablo エンジンを\n再実装してくださったことに感謝します。"
+
+msgid "Android ended the game"
+msgstr "Android がゲームを終了しました"
+
+msgid "The phone ran out of memory"
+msgstr "スマホのメモリが不足しました"
+
+msgid "The game crashed (Java)"
+msgstr "ゲームがクラッシュしました (Java)"
+
+msgid "The game crashed"
+msgstr "ゲームがクラッシュしました"
+
+msgid "The game did not answer for too long"
+msgstr "ゲームが長時間応答しませんでした"
+
+msgid "Android found that the game took too much"
+msgstr "Android がゲームの負荷が大きすぎると判断しました"
+
+msgid "The game ended without a reason given"
+msgstr "理由が示されずゲームが終了しました"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "High"
+msgstr "高"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Single Player"
+msgstr "シングルプレイヤー"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Picture"
+msgstr "映像"
+
+msgid "Game"
+msgstr "ゲーム"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Quality"
+msgstr "画質"
+
+msgid "Gamma"
+msgstr "ガンマ"
+
+msgid "Bard class"
+msgstr "バードのクラス"
+
+msgid "Barbarian class"
+msgstr "バーバリアンのクラス"
+
+msgid "Warlock class"
+msgstr "ウォーロックのクラス"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "バードを新しいヒーローに選べます。オフにすると、このクラスのヒーローは一覧に出ませんが、残ります。"
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "バーバリアンを新しいヒーローに選べます。オフにすると、このクラスのヒーローは一覧に出ませんが、残ります。"
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "ウォーロックを新しいヒーローに選べます。オフにしても、持っているヒーローは一覧に残ります。"
+
+msgid "Heavy-armored Melee Champion"
+msgstr "重装の近接チャンピオン"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "カンドゥラスの王子エイダンは東方の戦いから戻り、トリストラムの地下に広がる闇に立ち向かいます。並ぶもののない体力と頑強さを誇ります。"
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "特殊スキル: グリズウォルドの鍛冶場を使わず、どこでも装備を修理できます。"
+
+msgid "Stealth Marksman & Scout"
+msgstr "隠密の射手と斥候"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "盲目の目の姉妹会の名うての弓使い。目にも留まらぬ速さと正確な狙いで、遠くから悪魔の群れを一掃します。"
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "特殊スキル: 宝箱、樽、石棺の罠を解除できます。"
+
+msgid "Master of Destructive Elements"
+msgstr "破壊の元素の達人"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "古代ヴィズジェリの魔術師団の学者。近接戦には弱いものの、火炎、電撃、秘術の大破壊を操ります。"
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "特殊スキル: 自身のマナで直接スタッフを再チャージできます。"
+
+msgid "Disciplined Martial Artist"
+msgstr "規律ある武術家"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "スタッフの防御と素手の戦いに鍛えられた禁欲的な旅人。軽装で、正確で致命的な武術で戦います。"
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "特殊スキル: スタッフの一振りで周囲の悪魔を一度になぎ払います。"
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "二刀流の俊敏な魔法剣士"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "双剣と秘術に通じた器用な放浪者。二本の剣を振るい、補助の魔法も唱えられます。"
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "特殊スキル: 双剣の二刀流と、デッカード・ケインなしでの魔法の遺物の鑑定。"
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "アレアトの山の猛々しい怪力者"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "北の荒野の屈強な戦士。野蛮な怒りと巨大な力で、両手武器を片手で振るえます。"
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "特殊スキル: バーサーク・レイジと片手での大武器の熟練。"
+
+msgid "Master of Demons who pays with his Life"
+msgstr "命を代償とする悪魔の支配者"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "禁断の契約を結ぶ男。戦うためではなく、従者を探しに深淵へ来ました。すべての行動が命を削り、敵からその命を奪い返します。"
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "武器: スタッフと両手ユニーク武器のみ。盾も弓も使えません。バイタリティの半分は、防具ではなく武器の要求に数えられます。"
+
+msgid "Town portal"
+msgstr "タウンポータル"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "ダメージ"
+
+msgid "ARMOR"
+msgstr "防具"
+
+msgid "str"
+msgstr "str"
+
+msgid "dex"
+msgstr "dex"
+
+msgid "mag"
+msgstr "mag"
+
+msgid "[Right Click] Use"
+msgstr "[右クリック] 使う"
+
+msgid "Restores all life"
+msgstr "ライフを全回復"
+
+msgid "Restores part of your life"
+msgstr "ライフを一部回復"
+
+msgid "Restores part of your mana"
+msgstr "マナを一部回復"
+
+msgid "Restores all mana"
+msgstr "マナを全回復"
+
+msgid "Restores part of life and mana"
+msgstr "ライフとマナを一部回復"
+
+msgid "Restores all life and mana"
+msgstr "ライフとマナを全回復"
+
+msgid "%s Gold"
+msgstr "%s ゴールド"
+
+msgid "Your gold: %s"
+msgstr "所持ゴールド: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "シングルプレイヤー"
+
+msgid "SETTINGS"
+msgstr "設定"
+
+msgid "CREDITS"
+msgstr "クレジット"
+
+msgid "EXIT"
+msgstr "終了"
+
+msgid "NEW HERO"
+msgstr "新しいヒーロー"
+
+msgid "CREATE"
+msgstr "作成"
+
+msgid "CANCEL"
+msgstr "キャンセル"
+
+msgid "SELECT HERO"
+msgstr "ヒーローを選ぶ"
+
+msgid "PLAY"
+msgstr "プレイ"
+
+msgid "DELETE"
+msgstr "削除"
+
+msgid "OFF"
+msgstr "オフ"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "%s を削除しますか？ この操作は取り消せません。"
+
+msgid "Game Mode Settings"
+msgstr "ゲームモード設定"
+
+msgid "Frame Rate Control"
+msgstr "フレームレート制御"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "性能を保ち、ティアリングを減らし、または電力を節約するためにフレームレートを管理します。"
+
+msgid "Limit FPS"
+msgstr "FPS を制限"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "垂直同期 (ディスプレイ同期) を有効にして、フレームの間隔を滑らかにします。フレームレート制御の代わりになります。"
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: 光、霧、色と効果"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "ダンジョンでヒーローの周りに温かいロウソクの光を灯します。"
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "ダンジョンの立体的な霧の雰囲気。"
+
+msgid "Color grading preset for the playfield."
+msgstr "プレイ画面の色調整プリセット。"
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "オフ (1996 年のクラシック - UI はそのまま)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "プレイ画面の光の輝きの強さ。"
+
+msgid "Upsampler implementation for the playfield."
+msgstr "プレイ画面の拡大方式。"
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "プレイ画面の表面の凹凸 (バンプマッピング) による立体感。"
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "濡れて光沢のある石畳 (光る水たまり)。"
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "戦闘の血しぶきと呪文のエフェクト (血の飛沫、骨の破片、火球の爆発)。"
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "有効にすると、地獄の大釜、魅了の祭壇、山羊の祭壇、華麗なる祭壇、厳粛なる祭壇、マーフィーズ祭壇はクリックできず、「無効」と表示されます。"
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "地下墓地の霧 (ほのかなダンジョンのもや)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "濃い漂い (Hellfire の煙)"
+
+msgid "OFF (0.0x)"
+msgstr "オフ (0.0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1.0x (自然な控えめな輝き)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2.0x (温かく輝く光)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3.0x (強く燃える光)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x ベクター平滑化)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF シルエット平滑化"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / バイラテラル・ディザフィルター"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS 全画面)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "ネイティブ 1:1 レトロ・ドット絵"
+
+msgid "OFF (Flat 2D)"
+msgstr "オフ (平面 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "モード 1 (控えめな 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "モード 2 (バランスの良い 3D エンボス)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "モード 3 (深い 3D エンボス)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "モード 4 (極端な彫刻風 3D)"
+
+msgid "Save Game"
+msgstr "ゲームのセーブ"
+
+msgid "New Game"
+msgstr "新規ゲーム"
+
+msgid "Load Game"
+msgstr "ゲームのロード"
+
+msgid "Quit Game"
+msgstr "ゲームの終了"
+
+msgid "Restart In Town"
+msgstr "町からやり直す"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "ウォリアー"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "ローグ"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "ソーサラー"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "モンク"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "バード"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "バーバリアン"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "ウォーロック"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "冒険者"

@@ -1,0 +1,1632 @@
+# Croatian: what this project writes itself. The engine's own texts are in DevilutionX/Translations/hr.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Život"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Experience"
+msgstr "Iskustvo"
+
+msgid "Level"
+msgstr "Razina"
+
+msgid "Life %d / %d"
+msgstr "Život %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Mana %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Iskustvo %d / %d"
+
+msgid "Level %d"
+msgstr "Razina %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Podizanje razine (%d)"
+
+msgid "Healing"
+msgstr "Iscjeljenje"
+
+msgid "Rejuvenation"
+msgstr "Obnova"
+
+msgid "Town Portal"
+msgstr "Gradski portal"
+
+msgid "Empty"
+msgstr "Prazno"
+
+msgid "Empty: press %s to bind"
+msgstr "Prazno: pritisni %s za vezanje"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Prečac"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[LK] Čitaj svitak\n[DK] Čitaj svitak"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[LK] Primijeni ulje\n[DK] Primijeni ulje"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[LK] Ureži runu\n[DK] Ureži runu"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[LK] Pij / Kreni\n[DK] Pij"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Messages"
+msgstr "Poruke"
+
+msgid "No messages yet"
+msgstr "Još nema poruka"
+
+msgid "Loading..."
+msgstr "Učitavanje..."
+
+msgid "Healing potion"
+msgstr "Napitak iscjeljenja"
+
+msgid "Mana potion"
+msgstr "Napitak mane"
+
+msgid "Rejuvenation potion"
+msgstr "Napitak obnove"
+
+msgid "Quick skill %d"
+msgstr "Brza vještina %d"
+
+msgid "Belt %d"
+msgstr "Pojas %d"
+
+msgid "Speedbook"
+msgstr "Brza knjiga"
+
+msgid "Character"
+msgstr "Lik"
+
+msgid "Inventory"
+msgstr "Inventar"
+
+msgid "Spellbook"
+msgstr "Knjiga magije"
+
+msgid "Quest Log"
+msgstr "Popis zadataka"
+
+msgid "Automap"
+msgstr "Automatska mapa"
+
+msgid "Item labels while held"
+msgstr "Oznake predmeta dok ih držiš"
+
+msgid "Item labels on and off"
+msgstr "Oznake predmeta uključene i isključene"
+
+msgid "Close everything"
+msgstr "Zatvori sve"
+
+msgid "Quick save"
+msgstr "Brzo spremanje"
+
+msgid "Quick load"
+msgstr "Brzo učitavanje"
+
+msgid "Stop the hero"
+msgstr "Zaustavi heroja"
+
+msgid "Game version"
+msgstr "Inačica igre"
+
+msgid "Space"
+msgstr "Razmak"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Klikni tipku, pa pritisni novu. Esc ostavlja kako je bilo, Delete ostavlja bez tipke."
+
+msgid "All keys"
+msgstr "Sve tipke"
+
+msgid "Gives every action the key it had at first."
+msgstr "Svaka radnja dobiva tipku koju je imala na početku."
+
+msgid "As they were at first"
+msgstr "Kako su bile na početku"
+
+msgid "All keys are as they were at first."
+msgstr "Sve tipke su kako su bile na početku."
+
+msgid "Press a key..."
+msgstr "Pritisni tipku..."
+
+msgid "%s has no key now."
+msgstr "%s sada nema tipku."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s ima svoju zadaću; odaberi drugu tipku."
+
+msgid "taken from: %s"
+msgstr "uzeto od: %s"
+
+msgid "Strength"
+msgstr "Snaga"
+
+msgid "Magic"
+msgstr "Magija"
+
+msgid "Dexterity"
+msgstr "Vještina"
+
+msgid "Vitality"
+msgstr "Vitalnost"
+
+msgid "Level %d %s"
+msgstr "Razina %d %s"
+
+msgid "Gold"
+msgstr "Zlato"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "Bodovi za trošenje: %d"
+
+msgid "Damage"
+msgstr "Šteta"
+
+msgid "To hit"
+msgstr "Pogodci"
+
+msgid "Armor"
+msgstr "Oklop"
+
+msgid "Resist magic"
+msgstr "Otpor na magiju"
+
+msgid "Resist fire"
+msgstr "Otpor na vatru"
+
+msgid "Resist lightning"
+msgstr "Otpor na munju"
+
+msgid "Bound demons"
+msgstr "Vezani"
+
+msgid "Life they hold"
+msgstr "Držani život"
+
+msgid "Resist"
+msgstr "Otpor"
+
+msgid "magic"
+msgstr "magiju"
+
+msgid "fire"
+msgstr "vatru"
+
+msgid "lightning"
+msgstr "munju"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Mrtav je. Vezanje na praznom tlu ga doziva natrag."
+
+msgid "It waits for you outside of Town."
+msgstr "Čeka te izvan grada."
+
+msgid "%d points to give"
+msgstr "%d bodova za raspodjelu"
+
+msgid "One point to give"
+msgstr "Jedan bod za raspodjelu"
+
+msgid "Head"
+msgstr "Glava"
+
+msgid "Left ring"
+msgstr "Lijevi prsten"
+
+msgid "Right ring"
+msgstr "Desni prsten"
+
+msgid "Amulet"
+msgstr "Amajlija"
+
+msgid "Left hand"
+msgstr "Lijeva ruka"
+
+msgid "Right hand"
+msgstr "Desna ruka"
+
+msgid "Chest"
+msgstr "Prsa"
+
+msgid "Helm"
+msgstr "Šljem"
+
+msgid "Weapon"
+msgstr "Oružje"
+
+msgid "Shield"
+msgstr "Štit"
+
+msgid "Ring"
+msgstr "Prsten"
+
+msgid "Item"
+msgstr "Predmet"
+
+msgid "Sword"
+msgstr "Mač"
+
+msgid "Axe"
+msgstr "Sjekira"
+
+msgid "Bow"
+msgstr "Luk"
+
+msgid "Mace"
+msgstr "Buzdovan"
+
+msgid "Staff"
+msgstr "Štap"
+
+msgid "Heavy Armor"
+msgstr "Teški oklop"
+
+msgid "Light Armor"
+msgstr "Laki oklop"
+
+msgid "Consumable"
+msgstr "Potrošni"
+
+msgid "Equipment"
+msgstr "Oprema"
+
+msgid "%s durability %d / %d"
+msgstr "%s izdržljivost %d / %d"
+
+msgid "Durability"
+msgstr "Izdržljivost"
+
+msgid "Dur"
+msgstr "Izdr"
+
+msgid "Charges"
+msgstr "Punjenja"
+
+msgid "Indestructible"
+msgstr "Neuništivo"
+
+msgid "Unique Item"
+msgstr "Jedinstveni predmet"
+
+msgid "Not Identified"
+msgstr "Nije identificirano"
+
+msgid "Requires: "
+msgstr "Zahtijeva: "
+
+msgid "Required"
+msgstr "Potrebno"
+
+msgid "Required Strength"
+msgstr "Potrebna snaga"
+
+msgid "Required Magic"
+msgstr "Potrebna magija"
+
+msgid "Required Dexterity"
+msgstr "Potrebna vještina"
+
+msgid "Str"
+msgstr "Sna"
+
+msgid "Dex"
+msgstr "Vje"
+
+msgid "Mag"
+msgstr "Mag"
+
+msgid "Sell Value: %d Gold"
+msgstr "Prodajna vrijednost: %d zlatnika"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ LK za podizanje ]"
+
+msgid "[Right Click] Drink"
+msgstr "[DK] Pij"
+
+msgid "[Right Click] Cast"
+msgstr "[DK] Baci"
+
+msgid "[Right Click] Apply"
+msgstr "[DK] Primijeni"
+
+msgid "[Right Click] Read"
+msgstr "[DK] Čitaj"
+
+msgid "Restores partial Life"
+msgstr "Vraća dio života"
+
+msgid "Restores all Life"
+msgstr "Vraća cijeli život"
+
+msgid "Restores partial Mana"
+msgstr "Vraća dio mane"
+
+msgid "Restores all Mana"
+msgstr "Vraća svu manu"
+
+msgid "Restores partial Life & Mana"
+msgstr "Vraća dio života i mane"
+
+msgid "Restores all Life & Mana"
+msgstr "Vraća sav život i manu"
+
+msgid "Single use spell scroll"
+msgstr "Svitak čarolije za jednu upotrebu"
+
+msgid "Oil"
+msgstr "Ulje"
+
+msgid "Rune"
+msgstr "Runa"
+
+msgid "Restores Life"
+msgstr "Vraća život"
+
+msgid "Restores Mana"
+msgstr "Vraća manu"
+
+msgid "Restores Life & Mana"
+msgstr "Vraća život i manu"
+
+msgid "Spell scroll"
+msgstr "Svitak čarolije"
+
+msgid "Raises strength for good"
+msgstr "Trajno povećava snagu"
+
+msgid "Raises magic for good"
+msgstr "Trajno povećava magiju"
+
+msgid "Raises dexterity for good"
+msgstr "Trajno povećava vještinu"
+
+msgid "Raises vitality for good"
+msgstr "Trajno povećava vitalnost"
+
+msgid "Casts its spell once"
+msgstr "Baca svoju čaroliju jednom"
+
+msgid "Teaches its spell"
+msgstr "Uči svoju čaroliju"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Povećava šansu oružja za pogodak"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Znatno povećava šansu oružja za pogodak"
+
+msgid "Raises a weapon's damage"
+msgstr "Povećava oštećenje oružja"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Znatno povećava oštećenje oružja, ne luka"
+
+msgid "Lowers what an item asks for"
+msgstr "Smanjuje ono što predmet traži"
+
+msgid "Restores part of an item's durability"
+msgstr "Vraća dio izdržljivosti predmeta"
+
+msgid "Raises an item's durability"
+msgstr "Povećava izdržljivost predmeta"
+
+msgid "Makes an item indestructible"
+msgstr "Čini predmet neuništivim"
+
+msgid "Raises armor"
+msgstr "Povećava oklop"
+
+msgid "Greatly raises armor"
+msgstr "Znatno povećava oklop"
+
+msgid "Raises all attributes for good"
+msgstr "Trajno povećava sve atribute"
+
+msgid "A trap of fire"
+msgstr "Zamka vatre"
+
+msgid "A trap of lightning"
+msgstr "Zamka munje"
+
+msgid "A trap of much lightning"
+msgstr "Zamka jake munje"
+
+msgid "A trap of much fire"
+msgstr "Zamka jake vatre"
+
+msgid "A trap that turns to stone"
+msgstr "Zamka koja pretvara u kamen"
+
+msgid "worn %d-%d"
+msgstr "nosiš %d-%d"
+
+msgid "worn %d"
+msgstr "nosiš %d"
+
+msgid "Worn: %s"
+msgstr "Nosiš: %s"
+
+msgid "%s (worn)"
+msgstr "%s (nosiš)"
+
+msgid "%s gold"
+msgstr "%s zlatnika"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter potvrđuje - Esc odustaje"
+
+msgid "Confirm [Enter]"
+msgstr "Potvrdi [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Odustani [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Koliko zlatnika želiš izdvojiti?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Imaš 1 zlatnik. Koliko ga želiš ukloniti?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Imaš %s zlatnika. Koliko ih želiš ukloniti?"
+
+msgid "Stash"
+msgstr "Skrovište"
+
+msgid "Withdraw gold"
+msgstr "Izdvoji zlato"
+
+msgid "Page %d / %d"
+msgstr "Stranica %d / %d"
+
+msgid "No active quests yet."
+msgstr "Još nema aktivnih zadataka."
+
+msgid "Unknown Quest"
+msgstr "Nepoznat zadatak"
+
+msgid "Completed"
+msgstr "Završen"
+
+msgid "Active"
+msgstr "Aktivan"
+
+msgid "Cathedral"
+msgstr "Katedrala"
+
+msgid "Catacombs"
+msgstr "Katakombe"
+
+msgid "Caves"
+msgstr "Špilje"
+
+msgid "Hell"
+msgstr "Pakao"
+
+msgid "Hell / Sanctum"
+msgstr "Pakao / Svetište"
+
+msgid "King's Tomb"
+msgstr "Kraljeva grobnica"
+
+msgid "Water Cavern"
+msgstr "Vodena špilja"
+
+msgid "Unholy Altar"
+msgstr "Nesveti oltar"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Pronađi Čarobni kamen koji je pao s neba na razini 5."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Donesi Crnu gljivu s razine 9 vještici Adriji."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Suoči se s lukavim kozojedom Gharbadom na razini 4."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Suoči se s pomračenim čarobnjakom Zharom na razini 8."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Pronađi Zlatni eliksir i vrati plemenitog kapetana Lachdanana."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Zaroni u srce Pakla na razini 16 i uništi Gospodara užasa."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Ubij demonskog Mesara koji vreba u svojoj klaonici na razini 2."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Vrati ukradeni gostionički znak Ogdenu na razini 4."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Snađi se u labirintskim Dvoranama slijepih na razini 7."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Donesi legendarni Oklop Arkainove hrabrosti s razine 5."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Vrati izgubljeno Nakovanj bijesa Griswoldu na razini 10."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Porazi krvožednog Gospodara krvi na razini 13."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Siđi u Kraljevsku grobnicu na razini 3 i protjeraj Kralja kostura."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Očisti zaraženu podzemnu vodenu špilju i spasi Tristram."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Otkrij mitsku Odaju kostiju na razini 6."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Suoči se s izdajničkim nadbiskupom Lazarom na Nesvetom oltaru."
+
+msgid "Continue [Space / Esc]"
+msgstr "Nastavi [Razmak / Esc]"
+
+msgid "Dialogue"
+msgstr "Razgovor"
+
+msgid "Previous"
+msgstr "Prethodno"
+
+msgid "Next"
+msgstr "Sljedeće"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d od %d"
+
+msgid "Your Gold: %s"
+msgstr "Tvoje zlato: %s"
+
+msgid "Game Menu"
+msgstr "Izbornik igre"
+
+msgid "%s  (level %d)"
+msgstr "%s  (razina %d)"
+
+msgid "%d life"
+msgstr "%d života"
+
+msgid "%d mana"
+msgstr "%d mane"
+
+msgid "Monster"
+msgstr "Čudovište"
+
+msgid "Animal"
+msgstr "Životinja"
+
+msgid "Animal, Demon"
+msgstr "Životinja, demon"
+
+msgid "Demon"
+msgstr "Demon"
+
+msgid "Undead"
+msgstr "Nemrtvi"
+
+msgid "Immune: "
+msgstr "Imun: "
+
+msgid "Fire"
+msgstr "Vatra"
+
+msgid "Lightning"
+msgstr "Munja"
+
+msgid "Options"
+msgstr "Mogućnosti"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Promjene se odmah primjenjuju - zatvori sa Esc"
+
+msgid "Close [Esc]"
+msgstr "Zatvori [Esc]"
+
+msgid "Music"
+msgstr "Glazba"
+
+msgid "Sound"
+msgstr "Zvuk"
+
+msgid "Brightness"
+msgstr "Svjetlina"
+
+msgid "Speed"
+msgstr "Brzina"
+
+msgid "Visuals"
+msgstr "Prikaz"
+
+msgid "Floor Mist"
+msgstr "Magla na podu"
+
+msgid "Item Labels"
+msgstr "Oznake predmeta"
+
+msgid "Soft Torchlight"
+msgstr "Meko svjetlo baklje"
+
+msgid "Atmospheric Fog"
+msgstr "Atmosferska magla"
+
+msgid "Color Profile"
+msgstr "Profil boja"
+
+msgid "Engine HDR Glow"
+msgstr "Engine HDR sjaj"
+
+msgid "Upscaler"
+msgstr "Poboljšanje slike"
+
+msgid "3D Surface Relief"
+msgstr "3D reljef površine"
+
+msgid "Wet Floor"
+msgstr "Mokar pod"
+
+msgid "Definitive Effects"
+msgstr "Definitivni efekti"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "Prikaži sl/s"
+
+msgid "On"
+msgstr "UKLJ"
+
+msgid "Off"
+msgstr "ISKLJ"
+
+msgid "Short"
+msgstr "Kratke"
+
+msgid "Long"
+msgstr "Duge"
+
+msgid "Cycle"
+msgstr "Promijeni"
+
+msgid "%d - Fastest"
+msgstr "%d - Najbrže"
+
+msgid "%d - Faster"
+msgstr "%d - Brže"
+
+msgid "%d - Fast"
+msgstr "%d - Brzo"
+
+msgid "%d - Normal"
+msgstr "%d - Normalno"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - u igri %s mijenja između novog izgleda i Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: UKLJUČEN (144 Hz glatko)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: ISKLJUČEN (neograničeni sl/s)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Meko svjetlo baklje u tamnici: UKLJUČENO (topla svijeća)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Meko svjetlo baklje u tamnici: ISKLJUČENO"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Atmosferska magla: ISKLJUČENA (zadano)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Atmosferska magla: magla kripte (blaga izmaglica tamnice)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Atmosferska magla: gusto strujanje (dim Hellfirea)"
+
+msgid "Color Profile: %s"
+msgstr "Profil boja: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Izvorni (klasika iz 1996., 32 bita - sučelje nepromijenjeno - zadano)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Tamni gotički (duboki tamni kontrast)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Pakleno grimizna (topla krv i jantar)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Cijan kripte (hladna gotička jeza)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Desaturirani noir (mračni film)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Engine HDR sjaj: ISKLJUČEN (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Engine HDR sjaj: 1,0x (blag prirodan sjaj - zadano)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Engine HDR sjaj: 2,0x (topli sjajni cvat)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Engine HDR sjaj: 3,0x (jaki žareći cvat)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Poboljšanje slike: xBRZ (4x/5x vektorsko glačanje)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Poboljšanje slike: SDF glačanje silueta"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Poboljšanje slike: Kuwahara / bilateralni filtar s raspršivanjem"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Poboljšanje slike: AMD FSR 1.0 (EASU + RCAS preko cijelog zaslona)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Poboljšanje slike: izvorno 1:1, izravna retro pixel-art"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D reljef površine: ISKLJUČEN (ravno 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D reljef površine: način 1 (blagi 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D reljef površine: način 2 (uravnoteženi 3D reljef)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D reljef površine: način 3 (duboki 3D reljef - zadano)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D reljef površine: način 4 (ekstremni oblikovani 3D reljef)"
+
+msgid "No room in the bag"
+msgstr "Nema mjesta u torbi"
+
+msgid "No room on the floor"
+msgstr "Nema mjesta na podu"
+
+msgid "You cannot use this yet"
+msgstr "Još ne možeš ovo koristiti"
+
+msgid "Not in the middle of a fight move"
+msgstr "Ne u sred borbe"
+
+msgid "That does not go there"
+msgstr "Tamo to ne ide"
+
+msgid "Choose an item to identify"
+msgstr "Odaberi predmet za identifikaciju"
+
+msgid "Choose an item to repair"
+msgstr "Odaberi predmet za popravak"
+
+msgid "Choose a staff to recharge"
+msgstr "Odaberi štap za punjenje"
+
+msgid "Choose an item for the oil"
+msgstr "Odaberi predmet za ulje"
+
+msgid "There is nothing to identify on it"
+msgstr "Na njemu nema što identificirati"
+
+msgid "It needs no repair"
+msgstr "Ne treba mu popravak"
+
+msgid "That is no staff"
+msgstr "To nije štap"
+
+msgid "It does nothing for that item"
+msgstr "Za taj predmet ne čini ništa"
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Take off"
+msgstr "Skini"
+
+msgid "Split"
+msgstr "Podijeli"
+
+msgid "Equip"
+msgstr "Opremi"
+
+msgid "Read"
+msgstr "Čitaj"
+
+msgid "Use"
+msgstr "Koristi"
+
+msgid "Drop"
+msgstr "Baci"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Dodirni prsten koji zamjenjuje"
+
+msgid "Belt"
+msgstr "Pojas"
+
+msgid "Armor %d"
+msgstr "Oklop %d"
+
+msgid "Damage %d-%d"
+msgstr "Šteta %d-%d"
+
+msgid "Tap an item"
+msgstr "Dodirni predmet"
+
+msgid "Tap an item, or pull it over"
+msgstr "Dodirni predmet ili ga povuci"
+
+msgid "To the bag"
+msgstr "U torbu"
+
+msgid "To the stash"
+msgstr "U skrovište"
+
+msgid "Take gold"
+msgstr "Uzmi zlato"
+
+msgid "Store gold"
+msgstr "Spremi zlato"
+
+msgid "Take out"
+msgstr "Izvadi"
+
+msgid "How much of %s gold?"
+msgstr "Koliko od %s zlata?"
+
+msgid "Buy"
+msgstr "Kupi"
+
+msgid "Sell for"
+msgstr "Prodaj za"
+
+msgid "Repair"
+msgstr "Popravi"
+
+msgid "Recharge"
+msgstr "Napuni"
+
+msgid "Identify"
+msgstr "Identificiraj"
+
+msgid "Not enough gold"
+msgstr "Nema dovoljno zlata"
+
+msgid "Hear it again"
+msgstr "Slušaj ponovo"
+
+msgid "Done"
+msgstr "Gotovo"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "No quests yet"
+msgstr "Još nema zadataka"
+
+msgid "Tap a quest"
+msgstr "Dodirni zadatak"
+
+msgid "Choose skill %d"
+msgstr "Odaberi vještinu %d"
+
+msgid "Not here and now"
+msgstr "Ne ovdje i sada"
+
+msgid "Skills"
+msgstr "Vještine"
+
+msgid "Tap a spell,"
+msgstr "Dodirni čaroliju,"
+
+msgid "He knows no spells yet"
+msgstr "Još ne zna nijednu čaroliju."
+
+msgid "then one of the four places"
+msgstr "zatim jedno od četiri mjesta"
+
+msgid "%s - %d life"
+msgstr "%s - %d života"
+
+msgid "%s - %d mana"
+msgstr "%s - %d mane"
+
+msgid "Tap what to disarm"
+msgstr "Dodirni što da se razoruža"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Dodirni predmet, vrata ili čudovište"
+
+msgid "Tap another hero"
+msgstr "Dodirni drugog heroja"
+
+msgid "%s: tap where"
+msgstr "%s: dodirni gdje"
+
+msgid "Tap to go on"
+msgstr "Dodirni za nastavak"
+
+msgid "Down to Diablo"
+msgstr "Dolje do Diabla"
+
+msgid "Down to Crypt level %d"
+msgstr "Dolje do razine %d kripte"
+
+msgid "Down to level %d"
+msgstr "Dolje do razine %d"
+
+msgid "Up to town"
+msgstr "Gore u grad"
+
+msgid "Up to Crypt level %d"
+msgstr "Gore do razine %d kripte"
+
+msgid "Up to Nest level %d"
+msgstr "Gore do razine %d gnijezda"
+
+msgid "Up to level %d"
+msgstr "Gore do razine %d"
+
+msgid "Exit"
+msgstr "Izlaz"
+
+msgid "Leave the game?"
+msgstr "Napustiti igru?"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "MULTIPLAYER"
+msgstr "VIŠE IGRAČA"
+
+msgid "Credits"
+msgstr "Zasluge"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "POČETNE VRIJEDNOSTI"
+
+msgid "NAME"
+msgstr "IME"
+
+msgid "Hero name"
+msgstr "Ime heroja"
+
+msgid "RANDOM"
+msgstr "SLUČAJNO"
+
+msgid "Hero"
+msgstr "Heroj"
+
+msgid "Please enter a name for your hero."
+msgstr "Upiši ime svog heroja."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Ime ne smije biti duže od 15 znakova."
+
+msgid "Failed to create the hero."
+msgstr "Heroja nije bilo moguće stvoriti."
+
+msgid "ATTRIBUTES"
+msgstr "ATRIBUTI"
+
+msgid "DIFFICULTY"
+msgstr "TEŽINA"
+
+msgid "BACK"
+msgstr "NATRAG"
+
+msgid "Delete Hero"
+msgstr "Obriši heroja"
+
+msgid "Yes, delete"
+msgstr "Da, obriši"
+
+msgid "No hero yet"
+msgstr "Još nema heroja"
+
+msgid "Create a new hero to begin"
+msgstr "Stvori novog heroja za početak"
+
+msgid "GAME SETTINGS"
+msgstr "POSTAVKE IGRE"
+
+msgid "SAVE & CLOSE"
+msgstr "SPREMI I ZATVORI"
+
+msgid "Select a category on the left to customize options."
+msgstr "Odaberi kategoriju lijevo za prilagodbu."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Postavke se automatski spremaju u diablo.ini."
+
+msgid "ON"
+msgstr "UKLJ"
+
+msgid "Changed: %s -> %s"
+msgstr "Promijenjeno: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Izgled igre: Legacy (izvorni pikseli iz 1996.) ili Definitive Edition (naša vlastita grafika); njezina tipka mijenja i u igri."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Magla nad podovima Katedrale i Katakombi u izgledu Definitive Edition."
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "Copied"
+msgstr "Kopirano"
+
+msgid "Continue"
+msgstr "Nastavi"
+
+msgid "Picture Test"
+msgstr "Test slike"
+
+msgid "The Game Stopped Last Time"
+msgstr "Igra je zadnji put stala"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Pošalji ovo onome tko ti je dao igru: fotografiju ekrana ili Kopiraj i zalijepi u poruku."
+
+msgid "Your Diablo files"
+msgstr "Tvoje datoteke Diabla"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Birač datoteka se ne otvara. Kopiraj datoteke sam u mapu."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Birač datoteka se ne otvara. Kopiraj datoteke kabelom."
+
+msgid "The chosen file"
+msgstr "Odabrana datoteka"
+
+msgid "%s is none of the game's files."
+msgstr "%s nije nijedna od datoteka igre."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s je besplatna proba. Igra treba DIABDAT.MPQ pune verzije."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s je skraćena. Kopiraj je ponovo na telefon."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s je skraćena. Kopiraj je ponovo."
+
+msgid "%s cannot be read."
+msgstr "%s se ne može pročitati."
+
+msgid "No room for %s:"
+msgstr "Nema mjesta za %s:"
+
+msgid "%d MB more are needed."
+msgstr "Treba još %d MB."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s nije bilo moguće zapisati. Je li telefon pun?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s nije bilo moguće zapisati. Je li disk pun?"
+
+msgid "Choose Files"
+msgstr "Odaberi datoteke"
+
+msgid "Exit the Game"
+msgstr "Izađi iz igre"
+
+msgid "Play"
+msgstr "Igraj"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Nove datoteke se koriste od sljedećeg pokretanja igre."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Igra treba datoteke tvoje vlastite kopije Diabla."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ je na CD-u i u mapi instalirane igre. Četiri Hellfireove datoteke nisu obavezne."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo je spreman. Četiri Hellfireove datoteke dodaju dvije tamnice i tri klase."
+
+msgid "Everything is in its place."
+msgstr "Sve je na svom mjestu."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Heroji napravljeni bez Hellfirea nisu na Hellfireovu popisu."
+
+msgid "Found in %s"
+msgstr "Nađeno u %s"
+
+msgid "They go into %s"
+msgstr "Idu u %s"
+
+msgid "By cable they go into %s"
+msgstr "Kabelom idu u %s"
+
+msgid "Game Files"
+msgstr "Datoteke igre"
+
+msgid "missing"
+msgstr "nedostaje"
+
+msgid "in place"
+msgstr "na mjestu"
+
+msgid "Select Hero"
+msgstr "Odaberi heroja"
+
+msgid "New Hero"
+msgstr "Novi heroj"
+
+msgid "Delete"
+msgstr "Obriši"
+
+msgid "Back to My Save"
+msgstr "Natrag na spremanje"
+
+msgid "Looking for your heroes..."
+msgstr "Tražim tvoje heroje..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Igra je sama spremila %s kad si izašao iz aplikacije.\nVratiti se na tvoje zadnje vlastito spremanje? Što je poslije njega, izgubljeno je."
+
+msgid "Yes, go back"
+msgstr "Da, vrati se"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Obrisati %s?\nOvo se ne može poništiti."
+
+msgid "Another"
+msgstr "Novo ime"
+
+msgid "Create"
+msgstr "Stvori"
+
+msgid "Only in the main menu"
+msgstr "Samo u glavnom izborniku"
+
+msgid "Start"
+msgstr "Pokreni"
+
+msgid "Only in Definitive Edition"
+msgstr "Samo u Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Nije na niskoj kvaliteti"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Ako igra stane ovdje, pokreni je ponovo: test ide sam od sebe."
+
+msgid "Stop"
+msgstr "Zaustavi"
+
+msgid "Speed Test"
+msgstr "Test brzine"
+
+msgid "Hold to skip"
+msgstr "Drži za preskakanje"
+
+msgid "Nightmare"
+msgstr "Noćna mora"
+
+msgid "Normal"
+msgstr "Normalno"
+
+msgid "Vit"
+msgstr "Vit"
+
+msgid "Developer: %s"
+msgstr "Razvojni programer: %s"
+
+msgid "Engine: %s"
+msgstr "Engine: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Posebna zahvala timu DevilutionX\nna otvorenoj ponovnoj izradi\nizvornog Diablo enginea."
+
+msgid "Android ended the game"
+msgstr "Android je završio igru"
+
+msgid "The phone ran out of memory"
+msgstr "Telefonu je ponestalo memorije"
+
+msgid "The game crashed (Java)"
+msgstr "Igra se srušila (Java)"
+
+msgid "The game crashed"
+msgstr "Igra se srušila"
+
+msgid "The game did not answer for too long"
+msgstr "Igra predugo nije odgovarala"
+
+msgid "Android found that the game took too much"
+msgstr "Android je utvrdio da je igra uzela previše"
+
+msgid "The game ended without a reason given"
+msgstr "Igra je završila bez navedenog razloga"
+
+msgid "Automatic"
+msgstr "Automatski"
+
+msgid "High"
+msgstr "Visoka"
+
+msgid "Medium"
+msgstr "Srednja"
+
+msgid "Low"
+msgstr "Niska"
+
+msgid "Single Player"
+msgstr "Jedan igrač"
+
+msgid "Settings"
+msgstr "Postavke"
+
+msgid "Picture"
+msgstr "Slika"
+
+msgid "Game"
+msgstr "Igra"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Quality"
+msgstr "Kvaliteta"
+
+msgid "Gamma"
+msgstr "Gama"
+
+msgid "Bard class"
+msgstr "Klasa bard"
+
+msgid "Barbarian class"
+msgstr "Klasa barbar"
+
+msgid "Warlock class"
+msgstr "Klasa vještac"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Bard se može odabrati za novog heroja. Kad je isključen, heroji te klase se ne prikazuju; čuvaju se."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Barbar se može odabrati za novog heroja. Kad je isključen, heroji te klase se ne prikazuju; čuvaju se."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Vještac se može odabrati za novog heroja. Kad je isključen, oni koje imaš ostaju na popisu."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Teški oklopljeni borac u bližnjem boju"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Aidan, princ Khandurasa, vraća se iz istočnih ratova da se suprotstavi rastućoj tami ispod Tristrama. Ima nedostižnu tjelesnu snagu i otpornost."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Jedinstvena vještina: popravak predmeta na terenu bez Griswoldove kovačnice."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Snalažljivi strijelac i izviđač"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Majstorica strijela Sestrinstva Slijepog oka. Njezina zaslepljujuća brzina i precizna točnost kose demonske horde s daljine."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Jedinstvena vještina: razoružavanje zamki na sanducima, bačvama i sarkofazima."
+
+msgid "Master of Destructive Elements"
+msgstr "Majstor razornih elemenata"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Učenjak drevnog čarobničkog klana Vizjerei. Krhak u bliskom boju, ali zapovijeda kataklizmičkom vatrom, munjom i tajnom pustošenju."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Jedinstvena vještina: izravno punjenje štapova iz vlastite mane."
+
+msgid "Disciplined Martial Artist"
+msgstr "Disciplinirani borac vještinama"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Asketski putnik vješt u obrani štapom i borbi golim rukama. Bori se u laganom oklopu s smrtonosnom preciznošću."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Jedinstvena vještina: zamah štapom razbija više okolnih demona jednim udarcem."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Okretan spretan mačevalac s dvostrukim oružjem"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Svestran lutalica vješt u dva mača i tajnom znanju. Može nositi dva mača i bacati čarolije pomoći."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Jedinstvena vještina: dvostruko nošenje mačeva i identifikacija magičnih relikvija bez Deckarda Caina."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Žestoki Juggernaut s planine Arreat"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Moćni ratnik sa sjevernih pustara. Divlji bijes i ogromna snaga omogućuju mu da jednom rukom vitla dvoručno oružje."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Jedinstvena vještina: bijes berserkera i majstorstvo jednoručnog velikog oružja."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Gospodar demona koji plaća životom"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Čovjek zabranjenih ugovora, došao u dubine ne da se bori nego da pronađe sluge. Sve što čini stoji ga života, a uzima ga natrag od neprijatelja."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Oružje: štapovi i dvoručna jedinstvena oružja, bez štita i luka. Pola njegove vitalnosti ide u zahtjeve oružja, ne oklopa."
+
+msgid "Town portal"
+msgstr "Gradski portal"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "ŠTETA"
+
+msgid "ARMOR"
+msgstr "OKLOP"
+
+msgid "str"
+msgstr "sna"
+
+msgid "dex"
+msgstr "vje"
+
+msgid "mag"
+msgstr "mag"
+
+msgid "[Right Click] Use"
+msgstr "[DK] Koristi"
+
+msgid "Restores all life"
+msgstr "Vraća cijeli život"
+
+msgid "Restores part of your life"
+msgstr "Vraća dio života"
+
+msgid "Restores part of your mana"
+msgstr "Vraća dio mane"
+
+msgid "Restores all mana"
+msgstr "Vraća svu manu"
+
+msgid "Restores part of life and mana"
+msgstr "Vraća dio života i mane"
+
+msgid "Restores all life and mana"
+msgstr "Vraća sav život i manu"
+
+msgid "%s Gold"
+msgstr "%s zlatnika"
+
+msgid "Your gold: %s"
+msgstr "Tvoje zlato: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "JEDAN IGRAČ"
+
+msgid "SETTINGS"
+msgstr "POSTAVKE"
+
+msgid "CREDITS"
+msgstr "ZASLUGE"
+
+msgid "EXIT"
+msgstr "IZLAZ"
+
+msgid "NEW HERO"
+msgstr "NOVI HEROJ"
+
+msgid "CREATE"
+msgstr "STVORI"
+
+msgid "CANCEL"
+msgstr "ODUSTANI"
+
+msgid "SELECT HERO"
+msgstr "ODABERI HEROJA"
+
+msgid "PLAY"
+msgstr "IGRAJ"
+
+msgid "DELETE"
+msgstr "OBRIŠI"
+
+msgid "OFF"
+msgstr "ISKLJ"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Obrisati %s? Ovo se ne može poništiti."
+
+msgid "Game Mode Settings"
+msgstr "Postavke načina igre"
+
+msgid "Frame Rate Control"
+msgstr "Regulacija sl/s"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Upravlja brojem sličica u sekundi: ravnoteža rada, manje trzanja ili manja potrošnja."
+
+msgid "Limit FPS"
+msgstr "Ograniči sl/s"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Uključuje vertikalnu sinkronizaciju za glatke sličice. Zamjenjuje regulaciju sl/s."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: svjetlo, magla, boje i efekti"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Topla svijeća oko heroja u tamnicama."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Atmosferska magla za tamnice."
+
+msgid "Color grading preset for the playfield."
+msgstr "Predložak boja za igralište."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "ISKLJUČEN (klasika iz 1996. - sučelje nepromijenjeno)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Jačina sjaja za igralište."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Poboljšanje slike za igralište: kako se slika povećava i zaglađuje."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "3D reljef površine za igralište."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Mokri i reflektirajući kaldrm (sjajne lokve)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Krv i efekti čarolija (prskanje krvi, odlomci kostiju, eksplozije vatrene kugle)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Kad je uključeno, kotlovi, Očaravajuća, Kozja, Ukrašena, Sveta i Murphyjeva svetišta ne mogu se kliknuti i označena su kao isključena."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "magla kripte (blaga izmaglica tamnice)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "gusto strujanje (dim Hellfirea)"
+
+msgid "OFF (0.0x)"
+msgstr "ISKLJUČEN (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (blag prirodan sjaj)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (topli sjajni cvat)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (jaki žareći cvat)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x vektorsko glačanje)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF glačanje silueta"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / bilateralni filtar s raspršivanjem"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS preko cijelog zaslona)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "izvorno 1:1, izravna retro pixel-art"
+
+msgid "OFF (Flat 2D)"
+msgstr "ISKLJUČEN (ravno 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "način 1 (blagi 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "način 2 (uravnoteženi 3D reljef)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "način 3 (duboki 3D reljef)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "način 4 (ekstremni oblikovani 3D reljef)"
+
+msgid "Save Game"
+msgstr "Spremi igru"
+
+msgid "New Game"
+msgstr "Nova igra"
+
+msgid "Load Game"
+msgstr "Učitaj igru"
+
+msgid "Quit Game"
+msgstr "Izlaz iz igre"
+
+msgid "Restart In Town"
+msgstr "Ponovno pokreni u gradu"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Ratnik"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Lupež"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Čarobnjak"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Redovnik"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Bard"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Barbar"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Vještac"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Avanturist"

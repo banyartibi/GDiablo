@@ -1,0 +1,1632 @@
+# Chinese (Simplified): what this project writes itself. The engine's own texts are in DevilutionX/Translations/zh_CN.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "生命"
+
+msgid "Mana"
+msgstr "法力"
+
+msgid "Experience"
+msgstr "经验"
+
+msgid "Level"
+msgstr "等级"
+
+msgid "Life %d / %d"
+msgstr "生命 %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "法力 %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "经验 %d / %d"
+
+msgid "Level %d"
+msgstr "等级 %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ 升级 (%d)"
+
+msgid "Healing"
+msgstr "治疗术"
+
+msgid "Rejuvenation"
+msgstr "活力恢复"
+
+msgid "Town Portal"
+msgstr "城镇传送门"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Empty: press %s to bind"
+msgstr "空：按 %s 进行绑定"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] 快捷键"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[左键] 读卷轴\n[右键] 读卷轴"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[左键] 涂抹油\n[右键] 涂抹油"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[左键] 刻画符文\n[右键] 刻画符文"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[左键] 饮用 / 移动\n[右键] 饮用"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Messages"
+msgstr "消息"
+
+msgid "No messages yet"
+msgstr "暂无消息"
+
+msgid "Loading..."
+msgstr "加载中……"
+
+msgid "Healing potion"
+msgstr "治疗药水"
+
+msgid "Mana potion"
+msgstr "法力药水"
+
+msgid "Rejuvenation potion"
+msgstr "活力恢复药水"
+
+msgid "Quick skill %d"
+msgstr "快捷技能 %d"
+
+msgid "Belt %d"
+msgstr "腰带 %d"
+
+msgid "Speedbook"
+msgstr "快捷法术书"
+
+msgid "Character"
+msgstr "角色"
+
+msgid "Inventory"
+msgstr "物品栏"
+
+msgid "Spellbook"
+msgstr "法术书"
+
+msgid "Quest Log"
+msgstr "任务日志"
+
+msgid "Automap"
+msgstr "自动地图"
+
+msgid "Item labels while held"
+msgstr "拿着时显示物品名"
+
+msgid "Item labels on and off"
+msgstr "物品名 开 / 关"
+
+msgid "Close everything"
+msgstr "全部关闭"
+
+msgid "Quick save"
+msgstr "快速保存"
+
+msgid "Quick load"
+msgstr "快速加载"
+
+msgid "Stop the hero"
+msgstr "停止英雄"
+
+msgid "Game version"
+msgstr "游戏版本"
+
+msgid "Space"
+msgstr "空格"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "点击一个按键，再按下新的按键。Esc 保持原样，Delete 则取消该按键。"
+
+msgid "All keys"
+msgstr "所有按键"
+
+msgid "Gives every action the key it had at first."
+msgstr "将每个操作恢复为最初的按键。"
+
+msgid "As they were at first"
+msgstr "恢复初始设置"
+
+msgid "All keys are as they were at first."
+msgstr "所有按键已恢复为初始设置。"
+
+msgid "Press a key..."
+msgstr "请按下一个键……"
+
+msgid "%s has no key now."
+msgstr "%s 现在没有按键了。"
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s 有它自己的用途，请选择其他按键。"
+
+msgid "taken from: %s"
+msgstr "取自：%s"
+
+msgid "Strength"
+msgstr "力量"
+
+msgid "Magic"
+msgstr "魔力"
+
+msgid "Dexterity"
+msgstr "敏捷"
+
+msgid "Vitality"
+msgstr "体力"
+
+msgid "Level %d %s"
+msgstr "等级 %d %s"
+
+msgid "Gold"
+msgstr "金币"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "可分配点数：%d"
+
+msgid "Damage"
+msgstr "伤害"
+
+msgid "To hit"
+msgstr "命中"
+
+msgid "Armor"
+msgstr "护甲"
+
+msgid "Resist magic"
+msgstr "魔法抗性"
+
+msgid "Resist fire"
+msgstr "火焰抗性"
+
+msgid "Resist lightning"
+msgstr "闪电抗性"
+
+msgid "Bound demons"
+msgstr "被束缚的恶魔"
+
+msgid "Life they hold"
+msgstr "它所束缚的生命"
+
+msgid "Resist"
+msgstr "抗性"
+
+msgid "magic"
+msgstr "魔法"
+
+msgid "fire"
+msgstr "火焰"
+
+msgid "lightning"
+msgstr "闪电"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "它已经死了。在空地上绑定可以将它召回。"
+
+msgid "It waits for you outside of Town."
+msgstr "它在城镇之外等着你。"
+
+msgid "%d points to give"
+msgstr "可分配 %d 点"
+
+msgid "One point to give"
+msgstr "可分配 1 点"
+
+msgid "Head"
+msgstr "头部"
+
+msgid "Left ring"
+msgstr "左戒指"
+
+msgid "Right ring"
+msgstr "右戒指"
+
+msgid "Amulet"
+msgstr "护符"
+
+msgid "Left hand"
+msgstr "左手"
+
+msgid "Right hand"
+msgstr "右手"
+
+msgid "Chest"
+msgstr "胸甲"
+
+msgid "Helm"
+msgstr "头盔"
+
+msgid "Weapon"
+msgstr "武器"
+
+msgid "Shield"
+msgstr "盾牌"
+
+msgid "Ring"
+msgstr "戒指"
+
+msgid "Item"
+msgstr "物品"
+
+msgid "Sword"
+msgstr "剑"
+
+msgid "Axe"
+msgstr "斧"
+
+msgid "Bow"
+msgstr "弓"
+
+msgid "Mace"
+msgstr "钉锤"
+
+msgid "Staff"
+msgstr "法杖"
+
+msgid "Heavy Armor"
+msgstr "重甲"
+
+msgid "Light Armor"
+msgstr "轻甲"
+
+msgid "Consumable"
+msgstr "消耗品"
+
+msgid "Equipment"
+msgstr "装备"
+
+msgid "%s durability %d / %d"
+msgstr "%s 耐久 %d / %d"
+
+msgid "Durability"
+msgstr "耐久"
+
+msgid "Dur"
+msgstr "耐久"
+
+msgid "Charges"
+msgstr "充能"
+
+msgid "Indestructible"
+msgstr "坚不可摧"
+
+msgid "Unique Item"
+msgstr "独特装备"
+
+msgid "Not Identified"
+msgstr "未鉴定"
+
+msgid "Requires: "
+msgstr "需要： "
+
+msgid "Required"
+msgstr "需求"
+
+msgid "Required Strength"
+msgstr "需要力量"
+
+msgid "Required Magic"
+msgstr "需要魔力"
+
+msgid "Required Dexterity"
+msgstr "需要敏捷"
+
+msgid "Str"
+msgstr "力量"
+
+msgid "Dex"
+msgstr "敏捷"
+
+msgid "Mag"
+msgstr "魔力"
+
+msgid "Sell Value: %d Gold"
+msgstr "售价：%d 金币"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[左键点击拾取]"
+
+msgid "[Right Click] Drink"
+msgstr "[右键] 饮用"
+
+msgid "[Right Click] Cast"
+msgstr "[右键] 施放"
+
+msgid "[Right Click] Apply"
+msgstr "[右键] 使用"
+
+msgid "[Right Click] Read"
+msgstr "[右键] 阅读"
+
+msgid "Restores partial Life"
+msgstr "恢复部分生命"
+
+msgid "Restores all Life"
+msgstr "恢复全部生命"
+
+msgid "Restores partial Mana"
+msgstr "恢复部分法力"
+
+msgid "Restores all Mana"
+msgstr "恢复全部法力"
+
+msgid "Restores partial Life & Mana"
+msgstr "恢复部分生命与法力"
+
+msgid "Restores all Life & Mana"
+msgstr "恢复全部生命与法力"
+
+msgid "Single use spell scroll"
+msgstr "一次性法术卷轴"
+
+msgid "Oil"
+msgstr "油"
+
+msgid "Rune"
+msgstr "符文"
+
+msgid "Restores Life"
+msgstr "恢复生命"
+
+msgid "Restores Mana"
+msgstr "恢复法力"
+
+msgid "Restores Life & Mana"
+msgstr "恢复生命与法力"
+
+msgid "Spell scroll"
+msgstr "法术卷轴"
+
+msgid "Raises strength for good"
+msgstr "永久提升力量"
+
+msgid "Raises magic for good"
+msgstr "永久提升魔力"
+
+msgid "Raises dexterity for good"
+msgstr "永久提升敏捷"
+
+msgid "Raises vitality for good"
+msgstr "永久提升体力"
+
+msgid "Casts its spell once"
+msgstr "施放一次其法术"
+
+msgid "Teaches its spell"
+msgstr "传授其法术"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "提升武器的命中"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "大幅提升武器的命中"
+
+msgid "Raises a weapon's damage"
+msgstr "提升武器的伤害"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "大幅提升武器的伤害（弓除外）"
+
+msgid "Lowers what an item asks for"
+msgstr "降低物品的需求"
+
+msgid "Restores part of an item's durability"
+msgstr "恢复部分物品耐久"
+
+msgid "Raises an item's durability"
+msgstr "提升物品耐久"
+
+msgid "Makes an item indestructible"
+msgstr "使物品坚不可摧"
+
+msgid "Raises armor"
+msgstr "提升护甲"
+
+msgid "Greatly raises armor"
+msgstr "大幅提升护甲"
+
+msgid "Raises all attributes for good"
+msgstr "永久提升全部属性"
+
+msgid "A trap of fire"
+msgstr "火焰陷阱"
+
+msgid "A trap of lightning"
+msgstr "闪电陷阱"
+
+msgid "A trap of much lightning"
+msgstr "强力闪电陷阱"
+
+msgid "A trap of much fire"
+msgstr "强力火焰陷阱"
+
+msgid "A trap that turns to stone"
+msgstr "石化陷阱"
+
+msgid "worn %d-%d"
+msgstr "装备中 %d-%d"
+
+msgid "worn %d"
+msgstr "装备中 %d"
+
+msgid "Worn: %s"
+msgstr "装备中：%s"
+
+msgid "%s (worn)"
+msgstr "%s（装备中）"
+
+msgid "%s gold"
+msgstr "%s 金币"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter 确认 - Esc 取消"
+
+msgid "Confirm [Enter]"
+msgstr "确认 [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "取消 [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "你要取出多少金币？"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "你有 1 枚金币。要移除多少？"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "你有 %s 枚金币。要移除多少？"
+
+msgid "Stash"
+msgstr "储藏箱"
+
+msgid "Withdraw gold"
+msgstr "取出金币"
+
+msgid "Page %d / %d"
+msgstr "第 %d / %d 页"
+
+msgid "No active quests yet."
+msgstr "暂无进行中的任务。"
+
+msgid "Unknown Quest"
+msgstr "未知任务"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Active"
+msgstr "进行中"
+
+msgid "Cathedral"
+msgstr "大教堂"
+
+msgid "Catacombs"
+msgstr "墓室"
+
+msgid "Caves"
+msgstr "洞窟"
+
+msgid "Hell"
+msgstr "地狱"
+
+msgid "Hell / Sanctum"
+msgstr "地狱 / 圣所"
+
+msgid "King's Tomb"
+msgstr "国王之墓"
+
+msgid "Water Cavern"
+msgstr "水之洞穴"
+
+msgid "Unholy Altar"
+msgstr "邪恶祭坛"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "在地下城第 5 层找到从天而降的魔石。"
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "把第 9 层的黑蘑菇送给女巫阿德莉亚。"
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "在地下城第 4 层与狡诈的山羊人贾巴德对质。"
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "在地下城第 8 层与疯狂的术士扎尔对质。"
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "找到金色药剂，以救回高贵的队长拉齐达南。"
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "深入第 16 层的地狱之心，消灭恐怖之王。"
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "在第 2 层的屠宰场中，杀死潜伏的恶魔屠夫。"
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "在地下城第 4 层为奥格登找回被偷走的酒馆招牌。"
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "穿越第 7 层迷宫般的目盲之厅。"
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "在第 5 层取回传说中的阿凯因勇气之甲。"
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "在第 10 层为格里斯沃尔德找回遗失的愤怒铁砧。"
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "在地下城第 13 层击败嗜血的鲜血战神。"
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "前往第 3 层的皇家墓穴，驱逐骷髅王。"
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "净化受污染的地下水之洞穴，以拯救特里斯特姆。"
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "在地下城第 6 层发现传说中的白骨密室。"
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "在邪恶祭坛与背叛的大主教拉扎鲁斯对质。"
+
+msgid "Continue [Space / Esc]"
+msgstr "继续 [空格 / Esc]"
+
+msgid "Dialogue"
+msgstr "对话"
+
+msgid "Previous"
+msgstr "上一个"
+
+msgid "Next"
+msgstr "下一个"
+
+msgid "%d - %d of %d"
+msgstr "第 %d - %d 个，共 %d 个"
+
+msgid "Your Gold: %s"
+msgstr "你的金币：%s"
+
+msgid "Game Menu"
+msgstr "游戏菜单"
+
+msgid "%s  (level %d)"
+msgstr "%s（等级 %d）"
+
+msgid "%d life"
+msgstr "%d 生命"
+
+msgid "%d mana"
+msgstr "%d 法力"
+
+msgid "Monster"
+msgstr "怪物"
+
+msgid "Animal"
+msgstr "野兽"
+
+msgid "Animal, Demon"
+msgstr "野兽、恶魔"
+
+msgid "Demon"
+msgstr "恶魔"
+
+msgid "Undead"
+msgstr "亡灵"
+
+msgid "Immune: "
+msgstr "免疫： "
+
+msgid "Fire"
+msgstr "火焰"
+
+msgid "Lightning"
+msgstr "闪电"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "更改立即生效 - 按 Esc 关闭"
+
+msgid "Close [Esc]"
+msgstr "关闭 [Esc]"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Sound"
+msgstr "声音"
+
+msgid "Brightness"
+msgstr "亮度"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Visuals"
+msgstr "视觉效果"
+
+msgid "Floor Mist"
+msgstr "地面薄雾"
+
+msgid "Item Labels"
+msgstr "物品名称"
+
+msgid "Soft Torchlight"
+msgstr "柔和火把光"
+
+msgid "Atmospheric Fog"
+msgstr "大气雾气"
+
+msgid "Color Profile"
+msgstr "色彩方案"
+
+msgid "Engine HDR Glow"
+msgstr "引擎 HDR 光晕"
+
+msgid "Upscaler"
+msgstr "放大器"
+
+msgid "3D Surface Relief"
+msgstr "3D 表面浮雕"
+
+msgid "Wet Floor"
+msgstr "湿润地面"
+
+msgid "Definitive Effects"
+msgstr "Definitive 特效"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "显示 FPS"
+
+msgid "On"
+msgstr "开"
+
+msgid "Off"
+msgstr "关"
+
+msgid "Short"
+msgstr "短"
+
+msgid "Long"
+msgstr "长"
+
+msgid "Cycle"
+msgstr "切换"
+
+msgid "%d - Fastest"
+msgstr "%d - 最快"
+
+msgid "%d - Faster"
+msgstr "%d - 较快"
+
+msgid "%d - Fast"
+msgstr "%d - 快"
+
+msgid "%d - Normal"
+msgstr "%d - 正常"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - 游戏中按 %s 可在新外观与 Legacy 之间切换"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync：已开启（144Hz 流畅）"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync：已关闭（不限 FPS）"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "地下城柔和火把：已开启（温暖烛光）"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "地下城柔和火把：已关闭"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "大气雾气：关（默认）"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "大气雾气：地下墓穴雾（细微的地牢雾霭）"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "大气雾气：浓密飘散（Hellfire 烟雾）"
+
+msgid "Color Profile: %s"
+msgstr "色彩方案：%s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "原版（1996 年经典 32 位 - 界面不变 - 默认）"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "暗黑哥特（深邃 OLED 石板对比）"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "地狱深红（温暖的血与琥珀）"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "墓穴青色（哥特式寒意）"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "去色黑色（黑暗电影风）"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "引擎 HDR 光晕：关（0.0x）"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "引擎 HDR 光晕：1.0x（自然微光 - 默认）"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "引擎 HDR 光晕：2.0x（温暖的明亮光晕）"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "引擎 HDR 光晕：3.0x（强烈的炽热光晕）"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "放大器：xBRZ（4x/5x 矢量平滑）"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "放大器：SDF 轮廓平滑"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "放大器：Kuwahara / 双边抖动滤镜"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "放大器：AMD FSR 1.0（EASU + RCAS 全屏）"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "放大器：原生 1:1 复古像素画"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D 表面浮雕：关（平面 2D）"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D 表面浮雕：模式 1（细微 3D）"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D 表面浮雕：模式 2（均衡 3D 浮雕）"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D 表面浮雕：模式 3（深度 3D 浮雕 - 默认）"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D 表面浮雕：模式 4（极致雕刻 3D 浮雕）"
+
+msgid "No room in the bag"
+msgstr "背包已满"
+
+msgid "No room on the floor"
+msgstr "地上没有空间"
+
+msgid "You cannot use this yet"
+msgstr "现在还不能使用"
+
+msgid "Not in the middle of a fight move"
+msgstr "战斗动作中无法进行"
+
+msgid "That does not go there"
+msgstr "那里不能放置"
+
+msgid "Choose an item to identify"
+msgstr "选择要鉴定的物品"
+
+msgid "Choose an item to repair"
+msgstr "选择要修理的物品"
+
+msgid "Choose a staff to recharge"
+msgstr "选择要充能的法杖"
+
+msgid "Choose an item for the oil"
+msgstr "选择要涂抹油的物品"
+
+msgid "There is nothing to identify on it"
+msgstr "它上面没有可鉴定的东西"
+
+msgid "It needs no repair"
+msgstr "它不需要修理"
+
+msgid "That is no staff"
+msgstr "那不是法杖"
+
+msgid "It does nothing for that item"
+msgstr "这对该物品没有效果"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Take off"
+msgstr "脱下"
+
+msgid "Split"
+msgstr "分开"
+
+msgid "Equip"
+msgstr "装备"
+
+msgid "Read"
+msgstr "阅读"
+
+msgid "Use"
+msgstr "使用"
+
+msgid "Drop"
+msgstr "丢弃"
+
+msgid "Tap the ring it takes the place of"
+msgstr "点击它将被替换的戒指"
+
+msgid "Belt"
+msgstr "腰带"
+
+msgid "Armor %d"
+msgstr "护甲 %d"
+
+msgid "Damage %d-%d"
+msgstr "伤害 %d-%d"
+
+msgid "Tap an item"
+msgstr "点击一件物品"
+
+msgid "Tap an item, or pull it over"
+msgstr "点击物品，或将其拉过来"
+
+msgid "To the bag"
+msgstr "放入背包"
+
+msgid "To the stash"
+msgstr "放入储藏箱"
+
+msgid "Take gold"
+msgstr "取金币"
+
+msgid "Store gold"
+msgstr "存金币"
+
+msgid "Take out"
+msgstr "取出"
+
+msgid "How much of %s gold?"
+msgstr "从 %s 金币中取多少？"
+
+msgid "Buy"
+msgstr "购买"
+
+msgid "Sell for"
+msgstr "出售价"
+
+msgid "Repair"
+msgstr "修理"
+
+msgid "Recharge"
+msgstr "充能"
+
+msgid "Identify"
+msgstr "鉴定"
+
+msgid "Not enough gold"
+msgstr "金币不足"
+
+msgid "Hear it again"
+msgstr "再听一次"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "No quests yet"
+msgstr "暂无任务"
+
+msgid "Tap a quest"
+msgstr "点击一项任务"
+
+msgid "Choose skill %d"
+msgstr "选择技能 %d"
+
+msgid "Not here and now"
+msgstr "此时此地无法做到"
+
+msgid "Skills"
+msgstr "技能"
+
+msgid "Tap a spell,"
+msgstr "点击一个法术，"
+
+msgid "He knows no spells yet"
+msgstr "他还没有学会任何法术"
+
+msgid "then one of the four places"
+msgstr "然后点击四个位置之一"
+
+msgid "%s - %d life"
+msgstr "%s - %d 生命"
+
+msgid "%s - %d mana"
+msgstr "%s - %d 法力"
+
+msgid "Tap what to disarm"
+msgstr "点击要解除陷阱的目标"
+
+msgid "Tap an item, a door or a monster"
+msgstr "点击物品、门或怪物"
+
+msgid "Tap another hero"
+msgstr "点击另一名英雄"
+
+msgid "%s: tap where"
+msgstr "%s：点击目标位置"
+
+msgid "Tap to go on"
+msgstr "点击以继续"
+
+msgid "Down to Diablo"
+msgstr "前往迪亚波罗"
+
+msgid "Down to Crypt level %d"
+msgstr "下到墓穴第 %d 层"
+
+msgid "Down to level %d"
+msgstr "下到第 %d 层"
+
+msgid "Up to town"
+msgstr "返回城镇"
+
+msgid "Up to Crypt level %d"
+msgstr "上到墓穴第 %d 层"
+
+msgid "Up to Nest level %d"
+msgstr "上到巢穴第 %d 层"
+
+msgid "Up to level %d"
+msgstr "上到第 %d 层"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Leave the game?"
+msgstr "离开游戏？"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "MULTIPLAYER"
+msgstr "多人游戏"
+
+msgid "Credits"
+msgstr "制作人员"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "初始属性"
+
+msgid "NAME"
+msgstr "名称"
+
+msgid "Hero name"
+msgstr "英雄名称"
+
+msgid "RANDOM"
+msgstr "随机"
+
+msgid "Hero"
+msgstr "英雄"
+
+msgid "Please enter a name for your hero."
+msgstr "请输入英雄的名字。"
+
+msgid "The name cannot exceed 15 characters."
+msgstr "名字不能超过 15 个字符。"
+
+msgid "Failed to create the hero."
+msgstr "无法创建英雄。"
+
+msgid "ATTRIBUTES"
+msgstr "属性"
+
+msgid "DIFFICULTY"
+msgstr "难度"
+
+msgid "BACK"
+msgstr "返回"
+
+msgid "Delete Hero"
+msgstr "删除英雄"
+
+msgid "Yes, delete"
+msgstr "是，删除"
+
+msgid "No hero yet"
+msgstr "还没有英雄"
+
+msgid "Create a new hero to begin"
+msgstr "创建一名新英雄以开始"
+
+msgid "GAME SETTINGS"
+msgstr "游戏设置"
+
+msgid "SAVE & CLOSE"
+msgstr "保存并关闭"
+
+msgid "Select a category on the left to customize options."
+msgstr "在左侧选择一个类别即可自定义选项。"
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "设置会自动保存到 diablo.ini。"
+
+msgid "ON"
+msgstr "开"
+
+msgid "Changed: %s -> %s"
+msgstr "已更改：%s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "游戏外观：Legacy（1996 年原始像素）或 Definitive Edition（我们自己的美术）。在游戏中也可用其按键切换。"
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Definitive Edition 外观中，大教堂与墓室地面上的雾气。"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Picture Test"
+msgstr "画面测试"
+
+msgid "The Game Stopped Last Time"
+msgstr "上次游戏意外停止"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "把这个发给给你游戏的人：屏幕照片，或者复制后粘贴到消息里。"
+
+msgid "Your Diablo files"
+msgstr "你的 Diablo 文件"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "无法打开文件选择器。请自行把文件复制到文件夹中。"
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "无法打开文件选择器。请通过数据线复制文件。"
+
+msgid "The chosen file"
+msgstr "所选文件"
+
+msgid "%s is none of the game's files."
+msgstr "%s 不是游戏文件。"
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s 是免费试玩版。游戏需要完整版的 DIABDAT.MPQ。"
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s 不完整。请重新复制到手机中。"
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s 不完整。请重新复制。"
+
+msgid "%s cannot be read."
+msgstr "无法读取 %s。"
+
+msgid "No room for %s:"
+msgstr "%s 的空间不足："
+
+msgid "%d MB more are needed."
+msgstr "还需要 %d MB。"
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "无法写入 %s。手机存储是否已满？"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "无法写入 %s。磁盘空间是否已满？"
+
+msgid "Choose Files"
+msgstr "选择文件"
+
+msgid "Exit the Game"
+msgstr "退出游戏"
+
+msgid "Play"
+msgstr "开始游戏"
+
+msgid "The new files are used from the next start of the game."
+msgstr "新文件将从下次启动游戏时开始使用。"
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "游戏需要你自己的 Diablo 副本中的文件。"
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ 位于光盘和已安装游戏的文件夹中。Hellfire 的四个文件并非必需。"
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo 已就绪。Hellfire 的四个文件会增加两座地下城和三个职业。"
+
+msgid "Everything is in its place."
+msgstr "一切都已就位。"
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "未使用 Hellfire 创建的英雄不会出现在 Hellfire 的列表中。"
+
+msgid "Found in %s"
+msgstr "在 %s 中找到"
+
+msgid "They go into %s"
+msgstr "将放入 %s"
+
+msgid "By cable they go into %s"
+msgstr "通过数据线将放入 %s"
+
+msgid "Game Files"
+msgstr "游戏文件"
+
+msgid "missing"
+msgstr "缺失"
+
+msgid "in place"
+msgstr "已就位"
+
+msgid "Select Hero"
+msgstr "选择英雄"
+
+msgid "New Hero"
+msgstr "新英雄"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Back to My Save"
+msgstr "返回我的存档"
+
+msgid "Looking for your heroes..."
+msgstr "正在查找你的英雄……"
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "你退出应用时，游戏已自动保存了 %s。\n要返回你自己上一次的存档吗？之后的进度将会丢失。"
+
+msgid "Yes, go back"
+msgstr "是，返回"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "要删除 %s 吗？\n此操作无法撤销。"
+
+msgid "Another"
+msgstr "换一个（随机名字）"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Only in the main menu"
+msgstr "仅限主菜单"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Only in Definitive Edition"
+msgstr "仅限 Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "画质为低时不可用"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "如果游戏停在这里，请重新启动：测试会自动继续。"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Speed Test"
+msgstr "速度测试"
+
+msgid "Hold to skip"
+msgstr "按住跳过"
+
+msgid "Nightmare"
+msgstr "噩梦"
+
+msgid "Normal"
+msgstr "普通"
+
+msgid "Vit"
+msgstr "体力"
+
+msgid "Developer: %s"
+msgstr "开发者：%s"
+
+msgid "Engine: %s"
+msgstr "引擎：%s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "特别感谢 DevilutionX 团队\n将原版 Diablo 引擎以开源方式重新实现。\n谢谢你们。"
+
+msgid "Android ended the game"
+msgstr "Android 结束了游戏"
+
+msgid "The phone ran out of memory"
+msgstr "手机内存不足"
+
+msgid "The game crashed (Java)"
+msgstr "游戏崩溃（Java）"
+
+msgid "The game crashed"
+msgstr "游戏崩溃"
+
+msgid "The game did not answer for too long"
+msgstr "游戏长时间无响应"
+
+msgid "Android found that the game took too much"
+msgstr "Android 认为游戏占用的资源过多"
+
+msgid "The game ended without a reason given"
+msgstr "游戏结束，未给出原因"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "High"
+msgstr "高"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Single Player"
+msgstr "单人游戏"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Picture"
+msgstr "画面"
+
+msgid "Game"
+msgstr "游戏"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Quality"
+msgstr "画质"
+
+msgid "Gamma"
+msgstr "伽马"
+
+msgid "Bard class"
+msgstr "吟游诗人职业"
+
+msgid "Barbarian class"
+msgstr "野蛮人职业"
+
+msgid "Warlock class"
+msgstr "术士职业"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "可在新建英雄时选择吟游诗人。关闭后，该职业的英雄不会出现在列表中，但会保留。"
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "可在新建英雄时选择野蛮人。关闭后，该职业的英雄不会出现在列表中，但会保留。"
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "可在新建英雄时选择术士。关闭后，你已有的英雄仍会留在列表中。"
+
+msgid "Heavy-armored Melee Champion"
+msgstr "重甲近战勇士"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "坎杜拉斯的王子艾丹从东方战争中归来，要在特里斯特姆地下正面迎战日益高涨的黑暗。他的体力与坚韧无人能及。"
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "独特技能：无需格里斯沃尔德的熔炉，即可在野外修理装备。"
+
+msgid "Stealth Marksman & Scout"
+msgstr "潜行神射手与侦察兵"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "无形之眼姐妹会的神箭手。她目眩神迷的速度与精准的射击，能从远处歼灭恶魔大军。"
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "独特技能：可解除宝箱、木桶和石棺上的陷阱。"
+
+msgid "Master of Destructive Elements"
+msgstr "毁灭元素大师"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "古老维兹杰里法师团的学者。近身作战脆弱，却能驾驭毁灭性的火焰、闪电与奥术冲击。"
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "独特技能：可直接用自身法力为法杖充能。"
+
+msgid "Disciplined Martial Artist"
+msgstr "纪律严明的武术家"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "以法杖防御与徒手格斗为修行的苦行旅人。身披轻甲，以致命的武术精准作战。"
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "独特技能：法杖横扫可一击同时劈中周围多个恶魔。"
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "双持敏捷魔剑士"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "精通双刃与奥术知识的多面游侠。能够双持剑刃，并施放实用的附魔。"
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "独特技能：双持剑刃，并且无需德卡德·凯恩即可鉴定魔法遗物。"
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "阿瑞特山的凶猛巨人"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "来自北方荒原的强大战士。野蛮的狂怒与巨大的力量，使他能单手挥舞双手武器。"
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "独特技能：狂暴之怒与单手巨型武器精通。"
+
+msgid "Master of Demons who pays with his Life"
+msgstr "以生命为代价的恶魔主宰"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "一个签下禁忌契约的人，来到深渊不是为了战斗，而是为了寻找仆从。他做的每件事都会耗费生命，而他会从敌人身上夺回生命。"
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "武器：法杖和双手独特武器，不能用盾，也不能用弓。他体力的一半计入武器的需求，而不计入护甲。"
+
+msgid "Town portal"
+msgstr "城镇传送门"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "伤害"
+
+msgid "ARMOR"
+msgstr "护甲"
+
+msgid "str"
+msgstr "力量"
+
+msgid "dex"
+msgstr "敏捷"
+
+msgid "mag"
+msgstr "魔力"
+
+msgid "[Right Click] Use"
+msgstr "[右键] 使用"
+
+msgid "Restores all life"
+msgstr "恢复全部生命"
+
+msgid "Restores part of your life"
+msgstr "恢复部分生命"
+
+msgid "Restores part of your mana"
+msgstr "恢复部分法力"
+
+msgid "Restores all mana"
+msgstr "恢复全部法力"
+
+msgid "Restores part of life and mana"
+msgstr "恢复部分生命与法力"
+
+msgid "Restores all life and mana"
+msgstr "恢复全部生命与法力"
+
+msgid "%s Gold"
+msgstr "%s 金币"
+
+msgid "Your gold: %s"
+msgstr "你的金币：%s"
+
+msgid "SINGLE PLAYER"
+msgstr "单人游戏"
+
+msgid "SETTINGS"
+msgstr "设置"
+
+msgid "CREDITS"
+msgstr "制作人员"
+
+msgid "EXIT"
+msgstr "退出"
+
+msgid "NEW HERO"
+msgstr "新英雄"
+
+msgid "CREATE"
+msgstr "创建"
+
+msgid "CANCEL"
+msgstr "取消"
+
+msgid "SELECT HERO"
+msgstr "选择英雄"
+
+msgid "PLAY"
+msgstr "开始游戏"
+
+msgid "DELETE"
+msgstr "删除"
+
+msgid "OFF"
+msgstr "关"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "要删除 %s 吗？ 此操作无法撤销。"
+
+msgid "Game Mode Settings"
+msgstr "游戏模式设置"
+
+msgid "Frame Rate Control"
+msgstr "帧率控制"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "管理帧率，以平衡性能、减少撕裂或节省电量。"
+
+msgid "Limit FPS"
+msgstr "限制 FPS"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "开启垂直同步（显示器同步），使画面节奏平稳。取代帧率控制。"
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: 光线、雾气、色彩与效果"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "地下城中英雄周围的温暖烛光。"
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "地下城的立体雾气氛围。"
+
+msgid "Color grading preset for the playfield."
+msgstr "游戏画面的色彩调整预设。"
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "关（1996 经典 - 界面不变）"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "游戏画面的辉光强度。"
+
+msgid "Upsampler implementation for the playfield."
+msgstr "游戏画面的放大方式。"
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "游戏画面的凹凸贴图表面浮雕。"
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "湿润反光的鹅卵石路面（光亮的水洼）。"
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "战斗血腥与法术特效（血溅、骨片、火球爆发）。"
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "开启后，坩埚、炫目圣坛、山羊圣坛、华丽圣坛、圣洁圣坛和浑浊圣坛无法点击，并标示为已禁用。"
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "地下墓穴雾（细微的地牢雾霭）"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "浓密飘散（Hellfire 烟雾）"
+
+msgid "OFF (0.0x)"
+msgstr "关（0.0x）"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1.0x（自然微光）"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2.0x（温暖的明亮光晕）"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3.0x（强烈的炽热光晕）"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ（4x/5x 矢量平滑）"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF 轮廓平滑"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / 双边抖动滤镜"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0（EASU + RCAS 全屏）"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "原生 1:1 复古像素画"
+
+msgid "OFF (Flat 2D)"
+msgstr "关（平面 2D）"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "模式 1（细微 3D）"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "模式 2（均衡 3D 浮雕）"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "模式 3（深度 3D 浮雕）"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "模式 4（极致雕刻 3D 浮雕）"
+
+msgid "Save Game"
+msgstr "保存游戏"
+
+msgid "New Game"
+msgstr "新游戏"
+
+msgid "Load Game"
+msgstr "加载游戏"
+
+msgid "Quit Game"
+msgstr "退出游戏"
+
+msgid "Restart In Town"
+msgstr "在城里重新开始"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "战士"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "流亡者"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "巫师"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "武僧"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "吟游诗人"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "野蛮人"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "术士"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "冒险者"

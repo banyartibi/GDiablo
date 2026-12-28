@@ -1,0 +1,1632 @@
+# Hungarian: what this project writes itself. The engine's own texts are in DevilutionX/Translations/hu.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Életerő"
+
+msgid "Mana"
+msgstr "Varázserő"
+
+msgid "Experience"
+msgstr "Tapasztalat"
+
+msgid "Level"
+msgstr "Szint"
+
+msgid "Life %d / %d"
+msgstr "Életerő %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Varázserő %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Tapasztalat %d / %d"
+
+msgid "Level %d"
+msgstr "%d. szint"
+
+msgid "+ Level up (%d)"
+msgstr "+ Szintlépés (%d)"
+
+msgid "Healing"
+msgstr "Gyógyítás"
+
+msgid "Rejuvenation"
+msgstr "Megújulás"
+
+msgid "Town Portal"
+msgstr "Varázskapu"
+
+msgid "Empty"
+msgstr "Üres"
+
+msgid "Empty: press %s to bind"
+msgstr "Üres: %s billentyűvel rendelsz hozzá"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Gyorsbillentyű"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[Bal gomb] Tekercs olvasása\n[Jobb gomb] Tekercs olvasása"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[Bal gomb] Olaj használata\n[Jobb gomb] Olaj használata"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[Bal gomb] Rúna használata\n[Jobb gomb] Rúna használata"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[Bal gomb] Ital / áthelyezés\n[Jobb gomb] Megivás"
+
+msgid "Pause"
+msgstr "Szünet"
+
+msgid "Messages"
+msgstr "Üzenetek"
+
+msgid "No messages yet"
+msgstr "Még nincs üzenet"
+
+msgid "Loading..."
+msgstr "Töltés..."
+
+msgid "Healing potion"
+msgstr "Gyógyító fiola"
+
+msgid "Mana potion"
+msgstr "Varázs fiola"
+
+msgid "Rejuvenation potion"
+msgstr "A megújulás fiolája"
+
+msgid "Town portal"
+msgstr "Varázskapu"
+
+msgid "Quick skill %d"
+msgstr "%d. gyorskészség"
+
+msgid "Belt %d"
+msgstr "%d. hely az övben"
+
+msgid "Speedbook"
+msgstr "Gyorsvarázs"
+
+msgid "Character"
+msgstr "Szereplő"
+
+msgid "Inventory"
+msgstr "Eszköztár"
+
+msgid "Spellbook"
+msgstr "Varázsige könyv"
+
+msgid "Quest Log"
+msgstr "Küldetések"
+
+msgid "Automap"
+msgstr "Térkép"
+
+msgid "Item labels while held"
+msgstr "Tárgyak nevei, amíg lenyomva tartod"
+
+msgid "Item labels on and off"
+msgstr "Tárgyak nevei be és ki"
+
+msgid "Close everything"
+msgstr "Minden ablak bezárása"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "Quick save"
+msgstr "Gyorsmentés"
+
+msgid "Quick load"
+msgstr "Gyorstöltés"
+
+msgid "Stop the hero"
+msgstr "Hős megállítása"
+
+msgid "Game version"
+msgstr "A játék verziója"
+
+msgid "Space"
+msgstr "Szóköz"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Kattints egy billentyűre, majd nyomd meg az újat. Az Esc meghagyja a régit, a Delete után nem lesz billentyűje."
+
+msgid "All keys"
+msgstr "Minden billentyű"
+
+msgid "Gives every action the key it had at first."
+msgstr "Minden művelet az eredeti billentyűjét kapja vissza."
+
+msgid "As they were at first"
+msgstr "Eredeti kiosztás"
+
+msgid "All keys are as they were at first."
+msgstr "Minden billentyű újra az eredeti."
+
+msgid "Press a key..."
+msgstr "Nyomj egy billentyűt..."
+
+msgid "%s has no key now."
+msgstr "%s: most nincs billentyűje."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s: ennek saját szerepe van, válassz másikat."
+
+msgid "taken from: %s"
+msgstr "eddig ezé volt: %s"
+
+msgid "Strength"
+msgstr "Erősség"
+
+msgid "Magic"
+msgstr "Mágia"
+
+msgid "Dexterity"
+msgstr "Ügyesség"
+
+msgid "Vitality"
+msgstr "Egészség"
+
+msgid "Level %d %s"
+msgstr "%d. szintű %s"
+
+msgid "Gold"
+msgstr "Arany"
+
+msgid "XP"
+msgstr "Tapasztalat"
+
+msgid "Points to spend: %d"
+msgstr "Elosztható pontok: %d"
+
+msgid "Damage"
+msgstr "Sebzés"
+
+msgid "To hit"
+msgstr "Találat"
+
+msgid "Armor"
+msgstr "Páncél"
+
+msgid "Resist magic"
+msgstr "Bűbáj ellenállás"
+
+msgid "Resist fire"
+msgstr "Tűz ellenállás"
+
+msgid "Resist lightning"
+msgstr "Villám ellenállás"
+
+msgid "Bound demons"
+msgstr "Leigázott démonok"
+
+msgid "Life they hold"
+msgstr "Lekötött életerő"
+
+msgid "Resist"
+msgstr "Ellenállás"
+
+msgid "magic"
+msgstr "bűbáj"
+
+msgid "fire"
+msgstr "tűz"
+
+msgid "lightning"
+msgstr "villám"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Meghalt. Az üres földre mondott leigázás visszahívja."
+
+msgid "It waits for you outside of Town."
+msgstr "A városon kívül vár rád."
+
+msgid "%d points to give"
+msgstr "%d elosztható pont"
+
+msgid "One point to give"
+msgstr "Egy elosztható pont"
+
+msgid "Head"
+msgstr "Fej"
+
+msgid "Left ring"
+msgstr "Bal gyűrű"
+
+msgid "Right ring"
+msgstr "Jobb gyűrű"
+
+msgid "Amulet"
+msgstr "Nyaklánc"
+
+msgid "Left hand"
+msgstr "Bal kéz"
+
+msgid "Right hand"
+msgstr "Jobb kéz"
+
+msgid "Chest"
+msgstr "Mellkas"
+
+msgid "Helm"
+msgstr "Sisak"
+
+msgid "Weapon"
+msgstr "Fegyver"
+
+msgid "Shield"
+msgstr "Pajzs"
+
+msgid "Ring"
+msgstr "Gyűrű"
+
+msgid "Item"
+msgstr "Tárgy"
+
+msgid "Sword"
+msgstr "Kard"
+
+msgid "Axe"
+msgstr "Balta"
+
+msgid "Bow"
+msgstr "Íj"
+
+msgid "Mace"
+msgstr "Buzogány"
+
+msgid "Staff"
+msgstr "Bot"
+
+msgid "Heavy Armor"
+msgstr "Nehéz páncél"
+
+msgid "Light Armor"
+msgstr "Könnyű páncél"
+
+msgid "Consumable"
+msgstr "Használati tárgy"
+
+msgid "Equipment"
+msgstr "Felszerelés"
+
+msgid "%s durability %d / %d"
+msgstr "%s állapota %d / %d"
+
+msgid "DAMAGE"
+msgstr "SEBZÉS"
+
+msgid "ARMOR"
+msgstr "PÁNCÉL"
+
+msgid "Durability"
+msgstr "Állapot"
+
+msgid "Dur"
+msgstr "Állapot"
+
+msgid "Charges"
+msgstr "Töltések"
+
+msgid "Indestructible"
+msgstr "Elpusztíthatatlan"
+
+msgid "Unique Item"
+msgstr "Különleges tárgy"
+
+msgid "Not Identified"
+msgstr "Azonosítatlan"
+
+msgid "Requires: "
+msgstr "Szükséges: "
+
+msgid "Required"
+msgstr "Szükséges"
+
+msgid "Required Strength"
+msgstr "Szükséges erősség"
+
+msgid "Required Magic"
+msgstr "Szükséges mágia"
+
+msgid "Required Dexterity"
+msgstr "Szükséges ügyesség"
+
+msgid "Str"
+msgstr "Erő"
+
+msgid "Dex"
+msgstr "Ügy"
+
+msgid "Mag"
+msgstr "Mág"
+
+msgid "str"
+msgstr "erő"
+
+msgid "dex"
+msgstr "ügy"
+
+msgid "mag"
+msgstr "mág"
+
+msgid "Sell Value: %d Gold"
+msgstr "Eladási ár: %d arany"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Bal kattintással veszed fel ]"
+
+msgid "[Right Click] Drink"
+msgstr "[Jobb kattintás] Megivás"
+
+msgid "[Right Click] Cast"
+msgstr "[Jobb kattintás] Varázslás"
+
+msgid "[Right Click] Apply"
+msgstr "[Jobb kattintás] Használat"
+
+msgid "[Right Click] Use"
+msgstr "[Jobb kattintás] Használat"
+
+msgid "[Right Click] Read"
+msgstr "[Jobb kattintás] Olvasás"
+
+msgid "Restores partial Life"
+msgstr "Részben visszaadja az életerőt"
+
+msgid "Restores all Life"
+msgstr "Teljesen visszaadja az életerőt"
+
+msgid "Restores partial Mana"
+msgstr "Részben visszaadja a varázserőt"
+
+msgid "Restores all Mana"
+msgstr "Teljesen visszaadja a varázserőt"
+
+msgid "Restores partial Life & Mana"
+msgstr "Részben visszaadja az életerőt és a varázserőt"
+
+msgid "Restores all Life & Mana"
+msgstr "Teljesen visszaadja az életerőt és a varázserőt"
+
+msgid "Single use spell scroll"
+msgstr "Egyszer használható tekercs"
+
+msgid "Oil"
+msgstr "Olaj"
+
+msgid "Rune"
+msgstr "Rúna"
+
+msgid "Restores Life"
+msgstr "Életerőt ad vissza"
+
+msgid "Restores Mana"
+msgstr "Varázserőt ad vissza"
+
+msgid "Restores Life & Mana"
+msgstr "Életerőt és varázserőt ad vissza"
+
+msgid "Spell scroll"
+msgstr "Varázstekercs"
+
+msgid "Restores all life"
+msgstr "Teljesen visszaadja az életerőt"
+
+msgid "Restores part of your life"
+msgstr "Részben visszaadja az életerőt"
+
+msgid "Restores part of your mana"
+msgstr "Részben visszaadja a varázserőt"
+
+msgid "Restores all mana"
+msgstr "Teljesen visszaadja a varázserőt"
+
+msgid "Raises strength for good"
+msgstr "Végleg növeli az erősséget"
+
+msgid "Raises magic for good"
+msgstr "Végleg növeli a mágiát"
+
+msgid "Raises dexterity for good"
+msgstr "Végleg növeli az ügyességet"
+
+msgid "Raises vitality for good"
+msgstr "Végleg növeli az egészséget"
+
+msgid "Restores part of life and mana"
+msgstr "Részben visszaadja az életerőt és a varázserőt"
+
+msgid "Restores all life and mana"
+msgstr "Teljesen visszaadja az életerőt és a varázserőt"
+
+msgid "Casts its spell once"
+msgstr "Egyszer elmondja a varázsigéjét"
+
+msgid "Teaches its spell"
+msgstr "Megtanítja a varázsigéjét"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Növeli egy fegyver találati esélyét"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Nagyon növeli egy fegyver találati esélyét"
+
+msgid "Raises a weapon's damage"
+msgstr "Növeli egy fegyver sebzését"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Nagyon növeli egy fegyver sebzését, íjét nem"
+
+msgid "Lowers what an item asks for"
+msgstr "Csökkenti, amit egy tárgy megkövetel"
+
+msgid "Restores part of an item's durability"
+msgstr "Részben megjavít egy tárgyat"
+
+msgid "Raises an item's durability"
+msgstr "Tartósabbá tesz egy tárgyat"
+
+msgid "Makes an item indestructible"
+msgstr "Elpusztíthatatlanná tesz egy tárgyat"
+
+msgid "Raises armor"
+msgstr "Növeli a páncélt"
+
+msgid "Greatly raises armor"
+msgstr "Nagyon növeli a páncélt"
+
+msgid "Raises all attributes for good"
+msgstr "Végleg növel minden tulajdonságot"
+
+msgid "A trap of fire"
+msgstr "Tűzcsapda"
+
+msgid "A trap of lightning"
+msgstr "Villámcsapda"
+
+msgid "A trap of much lightning"
+msgstr "Erős villámcsapda"
+
+msgid "A trap of much fire"
+msgstr "Erős tűzcsapda"
+
+msgid "A trap that turns to stone"
+msgstr "Kővé dermesztő csapda"
+
+msgid "worn %d-%d"
+msgstr "rajtad %d-%d"
+
+msgid "worn %d"
+msgstr "rajtad %d"
+
+msgid "Worn: %s"
+msgstr "Rajtad: %s"
+
+msgid "%s (worn)"
+msgstr "%s (rajtad)"
+
+msgid "%s gold"
+msgstr "%s arany"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter: rendben - Esc: mégse"
+
+msgid "Confirm [Enter]"
+msgstr "Rendben [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Mégse [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Hány aranyat veszel ki?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "1 aranyad van. Mennyit veszel el belőle?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "%s aranyad van. Mennyit veszel el belőle?"
+
+msgid "Stash"
+msgstr "Láda"
+
+msgid "Withdraw gold"
+msgstr "Arany kivétele"
+
+msgid "Page %d / %d"
+msgstr "%d. oldal / %d"
+
+msgid "No active quests yet."
+msgstr "Még nincs küldetésed."
+
+msgid "Unknown Quest"
+msgstr "Ismeretlen küldetés"
+
+msgid "Completed"
+msgstr "Teljesítve"
+
+msgid "Active"
+msgstr "Folyamatban"
+
+msgid "Cathedral"
+msgstr "Katedrális"
+
+msgid "Catacombs"
+msgstr "Sírkamra"
+
+msgid "Caves"
+msgstr "Barlang"
+
+msgid "Hell"
+msgstr "Pokol"
+
+msgid "Hell / Sanctum"
+msgstr "Pokol / Szentély"
+
+msgid "King's Tomb"
+msgstr "A király sírja"
+
+msgid "Water Cavern"
+msgstr "Vízi barlang"
+
+msgid "Unholy Altar"
+msgstr "Szentségtelen oltár"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Találd meg az égből hullott varázskövet az 5. szinten."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Vidd el a fekete gombát a 9. szintről Adriának, a boszorkánynak."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Szállj szembe a csalárd kecskeemberrel, Gharbaddal a 4. szinten."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Szállj szembe Zharral, az őrült mágussal a 8. szinten."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Találd meg az arany elixírt, hogy megváltsd a nemes Lachdanan kapitányt."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Hatolj a pokol szívébe a 16. szinten, és pusztítsd el a rettenet urát."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Öld meg a démoni Mészárost, aki a 2. szinten, a vágóhídján leselkedik."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Szerezd vissza Ogden ellopott cégérét a 4. szintről."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Találj utat a vakok csarnokának útvesztőjében a 7. szinten."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Szerezd meg Arkaine legendás páncélját az 5. szinten."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Szerezd vissza Griswoldnak a düh elveszett üllőjét a 10. szintről."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Győzd le a vérszomjas vér hadurát a 13. szinten."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Szállj le a királyi kriptába a 3. szinten, és űzd el a Csontváz Királyt."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Tisztítsd meg a megmérgezett föld alatti vizet, hogy megmentsd Tristramot."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Fedezd fel a legendás Koponya Kamrát a 6. szinten."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Szállj szembe az áruló Lazarus érsekkel a szentségtelen oltárnál."
+
+msgid "Continue [Space / Esc]"
+msgstr "Tovább [Szóköz / Esc]"
+
+msgid "Dialogue"
+msgstr "Beszélgetés"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d, összesen %d"
+
+msgid "Your Gold: %s"
+msgstr "Aranyad: %s"
+
+msgid "Game Menu"
+msgstr "Játék menü"
+
+msgid "%s Gold"
+msgstr "%s arany"
+
+msgid "%s  (level %d)"
+msgstr "%s  (%d. szint)"
+
+msgid "%d life"
+msgstr "%d életerő"
+
+msgid "%d mana"
+msgstr "%d varázserő"
+
+msgid "Monster"
+msgstr "Szörny"
+
+msgid "Animal"
+msgstr "Állat"
+
+msgid "Animal, Demon"
+msgstr "Állat, démon"
+
+msgid "Demon"
+msgstr "Démon"
+
+msgid "Undead"
+msgstr "Élőhalott"
+
+msgid "Immune: "
+msgstr "Immunis: "
+
+msgid "Fire"
+msgstr "Tűz"
+
+msgid "Lightning"
+msgstr "Villám"
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "A változás azonnal érvényes - Esc: bezárás"
+
+msgid "Close [Esc]"
+msgstr "Bezárás [Esc]"
+
+msgid "Music"
+msgstr "Zene"
+
+msgid "Sound"
+msgstr "Hang"
+
+msgid "Brightness"
+msgstr "Fényerő"
+
+msgid "Speed"
+msgstr "Sebesség"
+
+msgid "Visuals"
+msgstr "Látvány"
+
+msgid "Floor Mist"
+msgstr "Padlóköd"
+
+msgid "Item Labels"
+msgstr "Tárgyak nevei"
+
+msgid "Soft Torchlight"
+msgstr "Lágy fáklyafény"
+
+msgid "Atmospheric Fog"
+msgstr "Légköri köd"
+
+msgid "Color Profile"
+msgstr "Színvilág"
+
+msgid "Engine HDR Glow"
+msgstr "Fények ragyogása"
+
+msgid "Upscaler"
+msgstr "Képsimítás"
+
+msgid "3D Surface Relief"
+msgstr "Felületek domborzata"
+
+msgid "Wet Floor"
+msgstr "Nedves padló"
+
+msgid "Definitive Effects"
+msgstr "Látványeffektek"
+
+msgid "V-Sync"
+msgstr "Függőleges szinkron"
+
+msgid "Show FPS"
+msgstr "FPS kijelzése"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Off"
+msgstr "Ki"
+
+msgid "Short"
+msgstr "Rövid"
+
+msgid "Long"
+msgstr "Hosszú"
+
+msgid "Cycle"
+msgstr "Váltás"
+
+msgid "%d - Fastest"
+msgstr "%d - Leggyorsabb"
+
+msgid "%d - Faster"
+msgstr "%d - Gyorsabb"
+
+msgid "%d - Fast"
+msgstr "%d - Gyors"
+
+msgid "%d - Normal"
+msgstr "%d - Alapértelmezett"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - játék közben %s vált az új kinézet és a Legacy között"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "Függőleges szinkron: BE"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "Függőleges szinkron: KI"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Lágy fáklyafény: BE"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Lágy fáklyafény: KI"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Légköri köd: KI"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Légköri köd: kriptaköd (enyhe pára)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Légköri köd: sűrű köd (pokoli füst)"
+
+msgid "Color Profile: %s"
+msgstr "Színvilág: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "KI (az 1996-os eredeti)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Sötét gótikus (mély kontraszt)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Pokoli bíbor (meleg vérvörös)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Kriptakék (hideg gótikus)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Fakó noir (sötét film)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Fények ragyogása: KI (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Fények ragyogása: 1,0x (enyhe, természetes)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Fények ragyogása: 2,0x (meleg, sugárzó)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Fények ragyogása: 3,0x (erős, lángoló)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Képsimítás: xBRZ (4x/5x vektoros)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Képsimítás: SDF körvonal"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Képsimítás: Kuwahara / bilaterális szűrő"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Képsimítás: AMD FSR 1.0 (teljes képernyő)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Képsimítás: eredeti pixelek 1:1"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "Felületek domborzata: KI (sík 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "Felületek domborzata: 1. fokozat (enyhe)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "Felületek domborzata: 2. fokozat (kiegyensúlyozott)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "Felületek domborzata: 3. fokozat (mély)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Felületek domborzata: 4. fokozat (nagyon mély)"
+
+msgid "No room in the bag"
+msgstr "Nincs hely a táskában"
+
+msgid "No room on the floor"
+msgstr "Nincs hely a földön"
+
+msgid "You cannot use this yet"
+msgstr "Ezt még nem tudod használni"
+
+msgid "Not in the middle of a fight move"
+msgstr "Harci mozdulat közben nem"
+
+msgid "That does not go there"
+msgstr "Az nem oda való"
+
+msgid "Choose an item to identify"
+msgstr "Válaszd ki, mit azonosítsunk"
+
+msgid "Choose an item to repair"
+msgstr "Válaszd ki, mit javítsunk"
+
+msgid "Choose a staff to recharge"
+msgstr "Válassz egy botot a feltöltéshez"
+
+msgid "Choose an item for the oil"
+msgstr "Válassz tárgyat az olajhoz"
+
+msgid "There is nothing to identify on it"
+msgstr "Ezen nincs mit azonosítani"
+
+msgid "It needs no repair"
+msgstr "Ezt nem kell javítani"
+
+msgid "That is no staff"
+msgstr "Ez nem bot"
+
+msgid "It does nothing for that item"
+msgstr "Annak a tárgynak nem használ"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Take off"
+msgstr "Levétel"
+
+msgid "Split"
+msgstr "Szétosztás"
+
+msgid "Equip"
+msgstr "Felvétel"
+
+msgid "Read"
+msgstr "Olvasás"
+
+msgid "Use"
+msgstr "Használat"
+
+msgid "Drop"
+msgstr "Eldobás"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Koppints arra a gyűrűre, amelyiket leváltja"
+
+msgid "Belt"
+msgstr "Öv"
+
+msgid "Armor %d"
+msgstr "Páncél %d"
+
+msgid "Damage %d-%d"
+msgstr "Sebzés %d-%d"
+
+msgid "Tap an item"
+msgstr "Koppints egy tárgyra"
+
+msgid "Tap an item, or pull it over"
+msgstr "Koppints egy tárgyra, vagy húzd át"
+
+msgid "To the bag"
+msgstr "A táskába"
+
+msgid "To the stash"
+msgstr "A ládába"
+
+msgid "Take gold"
+msgstr "Arany kivétele"
+
+msgid "Store gold"
+msgstr "Arany berakása"
+
+msgid "Take out"
+msgstr "Kivétel"
+
+msgid "How much of %s gold?"
+msgstr "Mennyit %s aranyból?"
+
+msgid "Buy"
+msgstr "Vétel:"
+
+msgid "Sell for"
+msgstr "Eladás:"
+
+msgid "Repair"
+msgstr "Javítás:"
+
+msgid "Recharge"
+msgstr "Feltöltés:"
+
+msgid "Identify"
+msgstr "Azonosítás:"
+
+msgid "Not enough gold"
+msgstr "Nincs elég arany"
+
+msgid "Your gold: %s"
+msgstr "Aranyad: %s"
+
+msgid "Hear it again"
+msgstr "Meghallgatom újra"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "Open"
+msgstr "Folyamatban"
+
+msgid "No quests yet"
+msgstr "Még nincs küldetésed"
+
+msgid "Tap a quest"
+msgstr "Koppints egy küldetésre"
+
+msgid "Choose skill %d"
+msgstr "%d. készség kiválasztása"
+
+msgid "Not here and now"
+msgstr "Itt és most nem"
+
+msgid "Skills"
+msgstr "Készségek"
+
+msgid "Tap a spell,"
+msgstr "Koppints egy varázsigére,"
+
+msgid "He knows no spells yet"
+msgstr "Még nem ismer varázsigét"
+
+msgid "then one of the four places"
+msgstr "majd a négy hely egyikére"
+
+msgid "%s - %d life"
+msgstr "%s - %d életerő"
+
+msgid "%s - %d mana"
+msgstr "%s - %d varázserő"
+
+msgid "Tap what to disarm"
+msgstr "Koppints arra, amit hatástalanítasz"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Koppints tárgyra, ajtóra vagy szörnyre"
+
+msgid "Tap another hero"
+msgstr "Koppints egy másik hősre"
+
+msgid "%s: tap where"
+msgstr "%s: koppints oda, ahová szánod"
+
+msgid "Tap to go on"
+msgstr "Koppints a folytatáshoz"
+
+msgid "Down to Diablo"
+msgstr "Le Diablóhoz"
+
+msgid "Down to Crypt level %d"
+msgstr "Le a kripta %d. szintjére"
+
+msgid "Down to level %d"
+msgstr "Le a %d. szintre"
+
+msgid "Up to town"
+msgstr "Fel a városba"
+
+msgid "Up to Crypt level %d"
+msgstr "Fel a kripta %d. szintjére"
+
+msgid "Up to Nest level %d"
+msgstr "Fel a fészek %d. szintjére"
+
+msgid "Up to level %d"
+msgstr "Fel a %d. szintre"
+
+msgid "Exit"
+msgstr "Kilépés"
+
+msgid "Leave the game?"
+msgstr "Kilépsz a játékból?"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "SINGLE PLAYER"
+msgstr "EGYJÁTÉKOS"
+
+msgid "MULTIPLAYER"
+msgstr "TÖBBJÁTÉKOS"
+
+msgid "SETTINGS"
+msgstr "BEÁLLÍTÁSOK"
+
+msgid "CREDITS"
+msgstr "KÉSZÍTŐK"
+
+msgid "EXIT"
+msgstr "KILÉPÉS"
+
+msgid "Credits"
+msgstr "Készítők"
+
+msgid "NEW HERO"
+msgstr "ÚJ HŐS"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "KEZDŐ TULAJDONSÁGOK"
+
+msgid "NAME"
+msgstr "NÉV"
+
+msgid "Hero name"
+msgstr "A hős neve"
+
+msgid "RANDOM"
+msgstr "VÉLETLEN"
+
+msgid "CREATE"
+msgstr "LÉTREHOZÁS"
+
+msgid "CANCEL"
+msgstr "MÉGSEM"
+
+msgid "Hero"
+msgstr "Hős"
+
+msgid "Please enter a name for your hero."
+msgstr "Adj nevet a hősnek!"
+
+msgid "The name cannot exceed 15 characters."
+msgstr "A név legfeljebb 15 karakter lehet."
+
+msgid "Failed to create the hero."
+msgstr "Nem sikerült menteni a hőst."
+
+msgid "SELECT HERO"
+msgstr "HŐS VÁLASZTÁS"
+
+msgid "ATTRIBUTES"
+msgstr "TULAJDONSÁGOK"
+
+msgid "DIFFICULTY"
+msgstr "NEHÉZSÉG"
+
+msgid "PLAY"
+msgstr "JÁTÉK"
+
+msgid "DELETE"
+msgstr "TÖRLÉS"
+
+msgid "BACK"
+msgstr "VISSZA"
+
+msgid "Delete Hero"
+msgstr "Hős törlése"
+
+msgid "Yes, delete"
+msgstr "Igen, törlöm"
+
+msgid "No hero yet"
+msgstr "Még nincs hősöd"
+
+msgid "Create a new hero to begin"
+msgstr "Hozz létre egy új hőst!"
+
+msgid "GAME SETTINGS"
+msgstr "JÁTÉK BEÁLLÍTÁSOK"
+
+msgid "SAVE & CLOSE"
+msgstr "MENTÉS & BEZÁRÁS"
+
+msgid "Select a category on the left to customize options."
+msgstr "Válassz ki egy kategóriát az opciók testreszabásához."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "A beállítások automatikusan mentésre kerülnek a diablo.ini fájlba."
+
+msgid "ON"
+msgstr "BE"
+
+msgid "OFF"
+msgstr "KI"
+
+msgid "Changed: %s -> %s"
+msgstr "Módosítva: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "A játék kinézete: Legacy (az eredeti 1996-os pixelek) vagy Definitive Edition (a saját grafikánk); játék közben a billentyűje is átváltja."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Köd a katedrális és a katakombák padlója fölött, a Definitive Edition kinézetben."
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Copied"
+msgstr "Kimásolva"
+
+msgid "Continue"
+msgstr "Tovább"
+
+msgid "Picture Test"
+msgstr "Képpróba"
+
+msgid "The Game Stopped Last Time"
+msgstr "Legutóbb leállt a játék"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Küldd el annak, akitől a játékot kaptad: fotózd le a képernyőt, vagy nyomd meg a Másolást, és illeszd be egy üzenetbe."
+
+msgid "Your Diablo files"
+msgstr "A Diablo-fájljaid"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "A fájlválasztó nem nyílik meg. Másold a fájlokat a mappába."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "A fájlválasztó nem nyílik meg. Másold át a fájlokat kábellel."
+
+msgid "The chosen file"
+msgstr "A kiválasztott fájl"
+
+msgid "%s is none of the game's files."
+msgstr "%s nem a játék fájlja."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s az ingyenes próbaverzió. A teljes változat DIABDAT.MPQ fájlja kell."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s csonka. Másold újra a telefonra."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s csonka. Másold át újra."
+
+msgid "%s cannot be read."
+msgstr "%s nem olvasható."
+
+msgid "No room for %s:"
+msgstr "Nincs hely ehhez: %s,"
+
+msgid "%d MB more are needed."
+msgstr "még %d MB kell."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s írása nem sikerült. Megtelt a telefon?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s írása nem sikerült. Megtelt a lemez?"
+
+msgid "Choose Files"
+msgstr "Fájlok kiválasztása"
+
+msgid "Exit the Game"
+msgstr "Kilépés a játékból"
+
+msgid "Play"
+msgstr "Játék"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Az új fájlokat a játék a következő indítástól használja."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "A játékhoz a saját Diablo-példányod fájljai kellenek."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "A DIABDAT.MPQ a CD-n és a telepített játék mappájában van. A Hellfire négy fájlja nem kötelező."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "A Diablo kész. A Hellfire négy fájljával két új helyszín és három kaszt jön hozzá."
+
+msgid "Everything is in its place."
+msgstr "Minden a helyén van."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "A Hellfire nélkül készült hősök a Hellfire listájában nem látszanak."
+
+msgid "Found in %s"
+msgstr "Itt találtam: %s"
+
+msgid "They go into %s"
+msgstr "Ide kerülnek: %s"
+
+msgid "By cable they go into %s"
+msgstr "Kábellel ide másold őket: %s"
+
+msgid "Game Files"
+msgstr "Játékfájlok"
+
+msgid "missing"
+msgstr "hiányzik"
+
+msgid "in place"
+msgstr "megvan"
+
+msgid "Select Hero"
+msgstr "Hős választás"
+
+msgid "New Hero"
+msgstr "Új hős"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Back to My Save"
+msgstr "Vissza a mentésemhez"
+
+msgid "Looking for your heroes..."
+msgstr "Hősök keresése..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "A játék magától mentette %s hőst, amikor kiléptél az appból.\nVisszatérsz a saját utolsó mentésedhez? Ami utána történt, elvész."
+
+msgid "Yes, go back"
+msgstr "Igen, vissza"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Biztosan törlöd %s hőst?\nEz nem vonható vissza."
+
+msgid "Another"
+msgstr "Másik"
+
+msgid "Create"
+msgstr "Létrehozás"
+
+msgid "Only in the main menu"
+msgstr "Csak a főmenüben"
+
+msgid "Start"
+msgstr "Indítás"
+
+msgid "Only in Definitive Edition"
+msgstr "Csak a Definitive Edition látványban"
+
+msgid "Not at Low quality"
+msgstr "Alacsony minőségnél nincs"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Ha itt leáll a játék, indítsd el újra: a próba magától folytatódik."
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Speed Test"
+msgstr "Sebességpróba"
+
+msgid "Hold to skip"
+msgstr "Az átugráshoz tartsd nyomva"
+
+msgid "Nightmare"
+msgstr "Rémálom"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Vit"
+msgstr "Egészség"
+
+msgid "Developer: %s"
+msgstr "Fejlesztő: %s"
+
+msgid "Engine: %s"
+msgstr "Motor: %s"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Biztosan törlöd %s hőst? Ez nem vonható vissza."
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Köszönet a DevilutionX csapatnak\naz eredeti Diablo motor\nnyílt forráskódú újraírásáért."
+
+msgid "Android ended the game"
+msgstr "Az Android leállította a játékot"
+
+msgid "The phone ran out of memory"
+msgstr "Elfogyott a telefon memóriája"
+
+msgid "The game crashed (Java)"
+msgstr "A játék összeomlott (Java)"
+
+msgid "The game crashed"
+msgstr "A játék összeomlott"
+
+msgid "The game did not answer for too long"
+msgstr "A játék túl sokáig nem válaszolt"
+
+msgid "Android found that the game took too much"
+msgstr "Az Android szerint a játék túl sokat fogyasztott"
+
+msgid "The game ended without a reason given"
+msgstr "A játék ok megjelölése nélkül állt le"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "High"
+msgstr "Magas"
+
+msgid "Medium"
+msgstr "Közepes"
+
+msgid "Low"
+msgstr "Alacsony"
+
+msgid "Single Player"
+msgstr "Egyjátékos"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Picture"
+msgstr "Kép"
+
+msgid "Game"
+msgstr "Játék"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Quality"
+msgstr "Minőség"
+
+msgid "Gamma"
+msgstr "Gamma"
+
+msgid "Bard class"
+msgstr "Bárd osztály"
+
+msgid "Barbarian class"
+msgstr "Barbár osztály"
+
+msgid "Warlock class"
+msgstr "Boszorkánymester osztály"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Új hősnél választható ez a kaszt. Kikapcsolva az ilyen hőseid nem látszanak a listában, de megmaradnak."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Új hősnél választható ez a kaszt. Kikapcsolva az ilyen hőseid nem látszanak a listában, de megmaradnak."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Új hősnél választható ez a kaszt. Kikapcsolva a meglévő ilyen hőseid a listában maradnak."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Nehézvértezetű közelharcos mester"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Aidan, Khanduras hercege, visszatért a keleti hadjáratból, hogy szembeszálljon a Tristram alatti sötétséggel. A legmagasabb fizikai erővel és védelemmel rendelkezik."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Egyedi Képesség: Fegyverjavítás a vadonban Griswold műhelye nélkül."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Lopakodó távolsági lövész & mesterlövész"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "A Vak Szem Nővériségének halálos íjásza. Villámgyors mozgásával és páratlan pontosságával már messziről elpusztítja a démoni seregeket."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Egyedi Képesség: Csapdák Hatástalanítása a kincsesládákról és szarkofágokról."
+
+msgid "Master of Destructive Elements"
+msgstr "A pusztító elemi mágia beavatottja"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "A Vizjerei mágusszövetség Keletről érkezett tudósa. A fizikai harcban törékeny, de félelmetes arkánum, tűz és villámvarázslatai hegyeket mozgatnak meg."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Egyedi Képesség: Varázsbotok Újratöltése saját manából."
+
+msgid "Disciplined Martial Artist"
+msgstr "Fegyelmezett harcművész és botforgató"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "A Hellfire aszkéta vándora. Könnyű páncélzatban, kétkezes bottal vagy pusztakezes harcművészettel küzd halálos hatékonysággal."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Egyedi Képesség: Körkörös Botcsapás egyszerre több ellenséget talál el."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Kétkezes vívó és sokoldalú mágiahasználó"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Ravasz utazó dalnok és bajvívó. Képes egyszerre két karddal küzdeni és mágikus tekercseket forgatni."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Egyedi Képesség: Kétkezes Kardforgatás & Tárgyazonosítás Cain segítsége nélkül."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Az Arreat-hegy vad és félelmetes fia"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "A fagyos északi vadonok gigantikus harcosa. Brutális fizikai ereje lehetővé teszi a kétkezes fegyverek egy kézzel való forgatását."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Egyedi Képesség: Féktelen Düh & Kétkezes Fegyverek egy kézzel forgatása."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Démonok ura, aki az életével fizet"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Tiltott szerződések embere, aki a mélységbe nem harcolni, hanem szolgákért jött. Az élete az ára mindennek, és az ellenségeitől szerzi vissza."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Fegyverei: bot és kétkezes egyedi fegyver, pajzs és íj nélkül. Egészségének fele beleszámít a fegyverei követelményeibe, a páncélokéba nem."
+
+msgid "Game Mode Settings"
+msgstr "Játékmód beállításai"
+
+msgid "Frame Rate Control"
+msgstr "Képkockaszám szabályozása"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "A képkockaszámot szabályozza: egyenletesebb játék, kevesebb képtörés vagy kisebb fogyasztás."
+
+msgid "Limit FPS"
+msgstr "FPS korlátozása"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Függőleges szinkron a kijelzőhöz, egyenletes képkockákkal. A képkockaszám szabályozása helyett."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: fény, köd, színek és effektek"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Meleg gyertyafény a hős körül a labirintusban."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Térbeli köd a labirintusban."
+
+msgid "Color grading preset for the playfield."
+msgstr "A játéktér színeinek hangulata."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "KI (az 1996-os eredeti)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Mennyire ragyognak a fények a játéktéren."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Hogyan simítsa el a játéktér pixeleit."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Domború felületek a játéktéren."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Nedvesen csillogó kövezet, tükröződő tócsák."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Vér, csontszilánkok és a varázslatok effektjei."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Bekapcsolva az üstök, valamint a lenyűgöző, a kecske-, a díszes, a szent és Murphy szentélye nem kattintható, és kikapcsoltként jelenik meg."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Kriptaköd (enyhe pára)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Sűrű köd (pokoli füst)"
+
+msgid "OFF (0.0x)"
+msgstr "KI (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (enyhe, természetes)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (meleg, sugárzó)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (erős, lángoló)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x vektoros)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF körvonal"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / bilaterális szűrő"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (teljes képernyő)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "Eredeti pixelek 1:1"
+
+msgid "OFF (Flat 2D)"
+msgstr "KI (sík 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "1. fokozat (enyhe)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "2. fokozat (kiegyensúlyozott)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "3. fokozat (mély)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "4. fokozat (nagyon mély)"
+
+msgid "Save Game"
+msgstr "Játék mentése"
+
+msgid "New Game"
+msgstr "Új játék kezdése"
+
+msgid "Load Game"
+msgstr "Játék betöltése"
+
+msgid "Quit Game"
+msgstr "Kilépés"
+
+msgid "Restart In Town"
+msgstr "Folytatás a városból"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "harcos"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "zsivány"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "mágus"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "szerzetes"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "bárd"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "barbár"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "boszorkánymester"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "kalandozó"

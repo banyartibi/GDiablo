@@ -11,17 +11,16 @@ signal hero_created(save_num: int)
 signal cancelled()
 
 const Style = preload("res://scenes/menu/remake/remake_menu_style.gd")
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const ClassTexts = preload("res://scenes/menu/remake/remake_class_texts.gd")
 
 const STAT_KEYS = ["strength", "magic", "dexterity", "vitality"]
-const STAT_NAMES_HU = ["Erősség", "Mágia", "Ügyesség", "Egészség"]   # as on the character sheet (hu.po)
-const STAT_NAMES_EN = ["Strength", "Magic", "Dexterity", "Vitality"]
+const STAT_NAMES = ["Strength", "Magic", "Dexterity", "Vitality"]
 const NAME_MAX := 15
 const PANEL_W := 470.0
 
 var diablo_bridge: Node = null
 var selected_class: int = 0
-var is_hungarian: bool = false
 var available_classes: Array[int] = [0, 1, 2, 3, 4, 5, 6]
 var _auto_name := ""                 # the last generated name: replaced on a class change, a typed one is kept
 
@@ -157,15 +156,14 @@ func _build() -> void:
 
 
 func _ready() -> void:
-	apply_localization(is_hungarian)
+	apply_localization()
 
 
 func set_bridge(bridge: Node) -> void:
 	diablo_bridge = bridge
-	if diablo_bridge and diablo_bridge.has_method("get_language_code"):
-		is_hungarian = str(diablo_bridge.get_language_code()).to_lower().begins_with("hu")
+	GameLanguage.follow(diablo_bridge)
 	update_available_classes()
-	apply_localization(is_hungarian)
+	apply_localization()
 
 
 func update_available_classes() -> void:
@@ -185,20 +183,19 @@ func update_available_classes() -> void:
 
 
 func _data() -> Array:
-	return ClassTexts.CLASS_DATA_HU if is_hungarian else ClassTexts.CLASS_DATA_EN
+	return ClassTexts.shown()
 
 
-func apply_localization(is_hu: bool) -> void:
-	is_hungarian = is_hu
-	title_label.text = "ÚJ HŐS" if is_hu else "NEW HERO"
-	stats_title.text = "KEZDŐ TULAJDONSÁGOK" if is_hu else "STARTING ATTRIBUTES"
+func apply_localization() -> void:
+	title_label.text = tr("NEW HERO")
+	stats_title.text = tr("STARTING ATTRIBUTES")
 	for i in 4:
-		stat_names[i].text = (STAT_NAMES_HU if is_hu else STAT_NAMES_EN)[i]
-	name_title.text = "NÉV" if is_hu else "NAME"
-	name_input.placeholder_text = "A hős neve" if is_hu else "Hero name"
-	random_name_btn.text = "VÉLETLEN" if is_hu else "RANDOM"
-	create_btn.text = "LÉTREHOZÁS" if is_hu else "CREATE"
-	cancel_btn.text = "MÉGSEM" if is_hu else "CANCEL"
+		stat_names[i].text = tr(STAT_NAMES[i])
+	name_title.text = tr("NAME")
+	name_input.placeholder_text = tr("Hero name")
+	random_name_btn.text = tr("RANDOM")
+	create_btn.text = tr("CREATE")
+	cancel_btn.text = tr("CANCEL")
 	_setup_class_buttons()
 	select_class(selected_class)
 
@@ -251,7 +248,7 @@ func select_class(class_id: int) -> void:
 
 
 func _generate_name() -> void:
-	var n := "Hős" if is_hungarian else "Hero"
+	var n := tr("Hero")
 	if diablo_bridge and diablo_bridge.has_method("get_random_hero_name"):
 		n = str(diablo_bridge.get_random_hero_name(selected_class))
 	name_input.text = n
@@ -259,17 +256,17 @@ func _generate_name() -> void:
 
 
 ## The name check the engine's own dialog does: not empty, at most 15 characters.
-static func validate_name(h_name: String, hu: bool) -> String:
+static func validate_name(h_name: String) -> String:
 	if h_name.is_empty():
-		return "Adj nevet a hősnek!" if hu else "Please enter a name for your hero."
+		return GameLanguage.say("Please enter a name for your hero.")
 	if h_name.length() > NAME_MAX:
-		return "A név legfeljebb 15 karakter lehet." if hu else "The name cannot exceed 15 characters."
+		return GameLanguage.say("The name cannot exceed 15 characters.")
 	return ""
 
 
 func _on_create_pressed() -> void:
 	var h_name := name_input.text.strip_edges()
-	error_label.text = validate_name(h_name, is_hungarian)
+	error_label.text = validate_name(h_name)
 	if error_label.text != "":
 		return
 	if diablo_bridge and diablo_bridge.has_method("create_hero"):
@@ -277,7 +274,7 @@ func _on_create_pressed() -> void:
 			name_input.text = ""
 			hero_created.emit(0)
 		else:
-			error_label.text = "Nem sikerült menteni a hőst." if is_hungarian else "Failed to create the hero."
+			error_label.text = tr("Failed to create the hero.")
 	else:
 		hero_created.emit(0)
 

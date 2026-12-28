@@ -22,7 +22,6 @@ const GROUND := Color(0.02, 0.018, 0.024)
 const DIM := Color("9a8f78")
 
 var report := {}
-var hungarian := GameLanguage.hungarian()
 var copy := Button_.new()
 var try_picture := Button_.new()
 var go_on := Button_.new()
@@ -39,23 +38,19 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_plain.font_names = PackedStringArray(["sans-serif"])
-	copy.text = word("Copy", "Másolás")
+	copy.text = tr("Copy")
 	copy.lit = true
 	copy.pressed.connect(func():
-		put_on_clipboard.call(LastRun.text(report, false))
-		copy.text = word("Copied", "Kimásolva")
+		put_on_clipboard.call(LastRun.text(report, true))
+		copy.text = tr("Copied")
 		copy.queue_redraw())
-	go_on.text = word("Continue", "Tovább")
+	go_on.text = tr("Continue")
 	go_on.pressed.connect(leave)
-	try_picture.text = word("Picture Test", "Képpróba")
+	try_picture.text = tr("Picture Test")
 	try_picture.pressed.connect(test_asked.emit)
 	for b in [copy, try_picture, go_on]:
 		b.text_mm = 2.8
 		add_child(b)
-
-
-func word(english: String, in_hungarian: String) -> String:
-	return in_hungarian if hungarian else english
 
 
 func leave() -> void:
@@ -92,7 +87,7 @@ func _put(screen: Vector2, px_mm: float, safe: Rect2) -> void:
 
 
 func _lines() -> PackedStringArray:
-	return LastRun.text(report, hungarian).split("\n")
+	return LastRun.text(report).split("\n")
 
 
 ## The small lines take what is left between the heading and the buttons.
@@ -109,11 +104,10 @@ func _draw() -> void:
 	letters = UiTheme.font()
 	draw_rect(Rect2(Vector2.ZERO, size), GROUND)
 	var x := _box.position.x
-	write(word("The Game Stopped Last Time", "Legutóbb leállt a játék"), Vector2(x, _box.position.y + HEADER / 2.0 * mm), 3.4, UiTheme.GOLD_ACTIVE, _box.size.x)
+	write(tr("The Game Stopped Last Time"), Vector2(x, _box.position.y + HEADER / 2.0 * mm), 3.4, UiTheme.GOLD_ACTIVE, _box.size.x)
 	letters = _plain
 	var y := _box.position.y + (HEADER + GAP + LINE_MM / 2.0) * mm
-	write(word("Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message.",
-		"Küldd el annak, akitől a játékot kaptad: fotózd le a képernyőt, vagy nyomd meg a Másolást, és illeszd be egy üzenetbe."), Vector2(x, y), TEXT_MM, UiTheme.TEXT, _box.size.x)
+	write(tr("Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."), Vector2(x, y), TEXT_MM, UiTheme.TEXT, _box.size.x)
 	y = _box.position.y + (HEADER + GAP + 2.0 * LINE_MM) * mm
 	var step := _small_line()
 	var lines := _lines()

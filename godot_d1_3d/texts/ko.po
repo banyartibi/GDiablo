@@ -1,0 +1,1632 @@
+# Korean: what this project writes itself. The engine's own texts are in DevilutionX/Translations/ko.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "생명력"
+
+msgid "Mana"
+msgstr "마나"
+
+msgid "Experience"
+msgstr "경험치"
+
+msgid "Level"
+msgstr "레벨"
+
+msgid "Life %d / %d"
+msgstr "생명력 %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "마나 %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "경험치 %d / %d"
+
+msgid "Level %d"
+msgstr "레벨 %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ 레벨 상승 (%d)"
+
+msgid "Healing"
+msgstr "회복"
+
+msgid "Rejuvenation"
+msgstr "회복 물약"
+
+msgid "Town Portal"
+msgstr "마을 차원문"
+
+msgid "Empty"
+msgstr "비어 있음"
+
+msgid "Empty: press %s to bind"
+msgstr "비어 있음: %s 키를 눌러 속박"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] 단축키"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[좌클릭] 두루마리 읽기\n[우클릭] 두루마리 읽기"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[좌클릭] 기름 바르기\n[우클릭] 기름 바르기"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[좌클릭] 룬 새기기\n[우클릭] 룬 새기기"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[좌클릭] 마시기 / 이동\n[우클릭] 마시기"
+
+msgid "Pause"
+msgstr "일시 정지"
+
+msgid "Messages"
+msgstr "메시지"
+
+msgid "No messages yet"
+msgstr "아직 메시지가 없습니다"
+
+msgid "Loading..."
+msgstr "불러오는 중..."
+
+msgid "Healing potion"
+msgstr "생명력 회복 물약"
+
+msgid "Mana potion"
+msgstr "마나 회복 물약"
+
+msgid "Rejuvenation potion"
+msgstr "회복 물약"
+
+msgid "Quick skill %d"
+msgstr "빠른 기술 %d"
+
+msgid "Belt %d"
+msgstr "벨트 %d"
+
+msgid "Speedbook"
+msgstr "신속서"
+
+msgid "Character"
+msgstr "캐릭터"
+
+msgid "Inventory"
+msgstr "소지품"
+
+msgid "Spellbook"
+msgstr "주문서"
+
+msgid "Quest Log"
+msgstr "퀘스트 기록"
+
+msgid "Automap"
+msgstr "지도"
+
+msgid "Item labels while held"
+msgstr "들고 있을 때 아이템 이름"
+
+msgid "Item labels on and off"
+msgstr "아이템 이름 켜기/끄기"
+
+msgid "Close everything"
+msgstr "모두 닫기"
+
+msgid "Quick save"
+msgstr "빠른 저장"
+
+msgid "Quick load"
+msgstr "빠른 불러오기"
+
+msgid "Stop the hero"
+msgstr "영웅 정지"
+
+msgid "Game version"
+msgstr "게임 버전"
+
+msgid "Space"
+msgstr "스페이스"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "키를 누른 뒤 새 키를 누르십시오. Esc는 원래대로 두고, Delete는 키를 없앱니다."
+
+msgid "All keys"
+msgstr "모든 키"
+
+msgid "Gives every action the key it had at first."
+msgstr "모든 동작에 처음 키를 되돌립니다."
+
+msgid "As they were at first"
+msgstr "처음 상태로"
+
+msgid "All keys are as they were at first."
+msgstr "모든 키를 처음 상태로 되돌렸습니다."
+
+msgid "Press a key..."
+msgstr "키를 누르십시오..."
+
+msgid "%s has no key now."
+msgstr "%s에는 이제 키가 없습니다."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "%s에는 고유한 역할이 있습니다. 다른 키를 고르십시오."
+
+msgid "taken from: %s"
+msgstr "기존 할당 해제: %s"
+
+msgid "Strength"
+msgstr "힘"
+
+msgid "Magic"
+msgstr "마력"
+
+msgid "Dexterity"
+msgstr "민첩"
+
+msgid "Vitality"
+msgstr "활력"
+
+msgid "Level %d %s"
+msgstr "레벨 %d %s"
+
+msgid "Gold"
+msgstr "금화"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "사용할 포인트: %d"
+
+msgid "Damage"
+msgstr "피해"
+
+msgid "To hit"
+msgstr "명중률"
+
+msgid "Armor"
+msgstr "갑옷"
+
+msgid "Resist magic"
+msgstr "마법저항"
+
+msgid "Resist fire"
+msgstr "화염저항"
+
+msgid "Resist lightning"
+msgstr "번개저항"
+
+msgid "Bound demons"
+msgstr "속박된 악마"
+
+msgid "Life they hold"
+msgstr "붙잡힌 생명력"
+
+msgid "Resist"
+msgstr "저항"
+
+msgid "magic"
+msgstr "마법"
+
+msgid "fire"
+msgstr "화염"
+
+msgid "lightning"
+msgstr "번개"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "쓰러졌습니다. 빈 땅에서 속박하면 되살아납니다."
+
+msgid "It waits for you outside of Town."
+msgstr "마을 밖에서 기다리고 있습니다."
+
+msgid "%d points to give"
+msgstr "줄 포인트 %d"
+
+msgid "One point to give"
+msgstr "줄 포인트 1"
+
+msgid "Head"
+msgstr "머리"
+
+msgid "Left ring"
+msgstr "왼손 반지"
+
+msgid "Right ring"
+msgstr "오른손 반지"
+
+msgid "Amulet"
+msgstr "목걸이"
+
+msgid "Left hand"
+msgstr "왼손"
+
+msgid "Right hand"
+msgstr "오른손"
+
+msgid "Chest"
+msgstr "가슴"
+
+msgid "Helm"
+msgstr "투구"
+
+msgid "Weapon"
+msgstr "무기"
+
+msgid "Shield"
+msgstr "방패"
+
+msgid "Ring"
+msgstr "반지"
+
+msgid "Item"
+msgstr "아이템"
+
+msgid "Sword"
+msgstr "검"
+
+msgid "Axe"
+msgstr "도끼"
+
+msgid "Bow"
+msgstr "활"
+
+msgid "Mace"
+msgstr "철퇴"
+
+msgid "Staff"
+msgstr "지팡이"
+
+msgid "Heavy Armor"
+msgstr "중갑"
+
+msgid "Light Armor"
+msgstr "경갑"
+
+msgid "Consumable"
+msgstr "소모품"
+
+msgid "Equipment"
+msgstr "장비"
+
+msgid "%s durability %d / %d"
+msgstr "%s 내구도 %d / %d"
+
+msgid "Durability"
+msgstr "내구도"
+
+msgid "Dur"
+msgstr "내구"
+
+msgid "Charges"
+msgstr "충전"
+
+msgid "Indestructible"
+msgstr "파괴 불가"
+
+msgid "Unique Item"
+msgstr "고유 아이템"
+
+msgid "Not Identified"
+msgstr "미식별"
+
+msgid "Requires: "
+msgstr "요구: "
+
+msgid "Required"
+msgstr "요구치"
+
+msgid "Required Strength"
+msgstr "요구 힘"
+
+msgid "Required Magic"
+msgstr "요구 마력"
+
+msgid "Required Dexterity"
+msgstr "요구 민첩"
+
+msgid "Str"
+msgstr "힘"
+
+msgid "Dex"
+msgstr "민첩"
+
+msgid "Mag"
+msgstr "마력"
+
+msgid "Sell Value: %d Gold"
+msgstr "판매가: %d 금화"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[좌클릭으로 줍기]"
+
+msgid "[Right Click] Drink"
+msgstr "[우클릭] 마시기"
+
+msgid "[Right Click] Cast"
+msgstr "[우클릭] 시전"
+
+msgid "[Right Click] Apply"
+msgstr "[우클릭] 사용"
+
+msgid "[Right Click] Read"
+msgstr "[우클릭] 읽기"
+
+msgid "Restores partial Life"
+msgstr "생명력 일부 회복"
+
+msgid "Restores all Life"
+msgstr "생명력 모두 회복"
+
+msgid "Restores partial Mana"
+msgstr "마나 일부 회복"
+
+msgid "Restores all Mana"
+msgstr "마나 모두 회복"
+
+msgid "Restores partial Life & Mana"
+msgstr "생명력과 마나 일부 회복"
+
+msgid "Restores all Life & Mana"
+msgstr "생명력과 마나 모두 회복"
+
+msgid "Single use spell scroll"
+msgstr "일회용 주문 두루마리"
+
+msgid "Oil"
+msgstr "기름"
+
+msgid "Rune"
+msgstr "룬"
+
+msgid "Restores Life"
+msgstr "생명력 회복"
+
+msgid "Restores Mana"
+msgstr "마나 회복"
+
+msgid "Restores Life & Mana"
+msgstr "생명력과 마나 회복"
+
+msgid "Spell scroll"
+msgstr "주문 두루마리"
+
+msgid "Raises strength for good"
+msgstr "힘을 영구히 올림"
+
+msgid "Raises magic for good"
+msgstr "마력을 영구히 올림"
+
+msgid "Raises dexterity for good"
+msgstr "민첩을 영구히 올림"
+
+msgid "Raises vitality for good"
+msgstr "활력을 영구히 올림"
+
+msgid "Casts its spell once"
+msgstr "주문을 한 번 시전"
+
+msgid "Teaches its spell"
+msgstr "주문을 가르침"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "무기의 명중률을 올림"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "무기의 명중률을 크게 올림"
+
+msgid "Raises a weapon's damage"
+msgstr "무기의 피해를 올림"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "무기의 피해를 크게 올림 (활 제외)"
+
+msgid "Lowers what an item asks for"
+msgstr "아이템의 요구치를 낮춤"
+
+msgid "Restores part of an item's durability"
+msgstr "아이템 내구도를 일부 회복"
+
+msgid "Raises an item's durability"
+msgstr "아이템의 내구도를 올림"
+
+msgid "Makes an item indestructible"
+msgstr "아이템을 파괴 불가로 만듦"
+
+msgid "Raises armor"
+msgstr "갑옷을 올림"
+
+msgid "Greatly raises armor"
+msgstr "갑옷을 크게 올림"
+
+msgid "Raises all attributes for good"
+msgstr "모든 능력치를 영구히 올림"
+
+msgid "A trap of fire"
+msgstr "화염 함정"
+
+msgid "A trap of lightning"
+msgstr "번개 함정"
+
+msgid "A trap of much lightning"
+msgstr "강한 번개 함정"
+
+msgid "A trap of much fire"
+msgstr "강한 화염 함정"
+
+msgid "A trap that turns to stone"
+msgstr "석화 함정"
+
+msgid "worn %d-%d"
+msgstr "착용 %d-%d"
+
+msgid "worn %d"
+msgstr "착용 %d"
+
+msgid "Worn: %s"
+msgstr "착용: %s"
+
+msgid "%s (worn)"
+msgstr "%s (착용 중)"
+
+msgid "%s gold"
+msgstr "%s 금화"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter로 확인 - Esc로 취소"
+
+msgid "Confirm [Enter]"
+msgstr "확인 [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "취소 [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "금화를 얼마나 인출하시겠습니까?"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "금화가 1개 있습니다. 얼마나 제거하시겠습니까?"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "금화가 %s개 있습니다. 얼마나 제거하시겠습니까?"
+
+msgid "Stash"
+msgstr "창고"
+
+msgid "Withdraw gold"
+msgstr "금화 인출"
+
+msgid "Page %d / %d"
+msgstr "페이지 %d / %d"
+
+msgid "No active quests yet."
+msgstr "아직 진행 중인 퀘스트가 없습니다."
+
+msgid "Unknown Quest"
+msgstr "알 수 없는 퀘스트"
+
+msgid "Completed"
+msgstr "완료"
+
+msgid "Active"
+msgstr "진행 중"
+
+msgid "Cathedral"
+msgstr "대성당"
+
+msgid "Catacombs"
+msgstr "지하묘지"
+
+msgid "Caves"
+msgstr "동굴"
+
+msgid "Hell"
+msgstr "지옥"
+
+msgid "Hell / Sanctum"
+msgstr "지옥 / 성역"
+
+msgid "King's Tomb"
+msgstr "왕의 무덤"
+
+msgid "Water Cavern"
+msgstr "물의 동굴"
+
+msgid "Unholy Altar"
+msgstr "불경한 제단"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "던전 5층에 떨어진 마석을 찾으십시오."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "9층의 검은 버섯을 마녀 아드리아에게 전달하십시오."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "던전 4층에서 기만적인 염소인간 가바드와 맞서십시오."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "던전 8층에서 미친 마법사 자르와 맞서십시오."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "고귀한 대장 라크다난을 구하기 위해 황금 영약을 찾으십시오."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "16층 지옥의 심장으로 들어가 공포의 군주를 무찌르십시오."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "2층의 도살장에 숨은 악마 도살자를 처치하십시오."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "던전 4층에서 도난당한 주점 간판을 오그덴을 위해 되찾으십시오."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "7층의 미로 같은 눈먼 자의 전당을 헤쳐 나가십시오."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "5층에서 전설의 아르카인의 용기 갑옷을 되찾으십시오."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "10층에서 잃어버린 분노의 모루를 그리스월드를 위해 되찾으십시오."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "던전 13층에서 피에 굶주린 피의 전쟁군주를 쓰러뜨리십시오."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "3층의 왕실 지하묘지로 내려가 해골왕을 몰아내십시오."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "트리스트람을 구하기 위해 오염된 지하 물의 동굴을 정화하십시오."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "던전 6층에서 전설의 뼈의 방을 찾아내십시오."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "불경한 제단에서 배신자 대주교 라자루스와 맞서십시오."
+
+msgid "Continue [Space / Esc]"
+msgstr "계속 [스페이스 / Esc]"
+
+msgid "Dialogue"
+msgstr "대화"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d / 전체 %d"
+
+msgid "Your Gold: %s"
+msgstr "보유 금화: %s"
+
+msgid "Game Menu"
+msgstr "게임 메뉴"
+
+msgid "%s  (level %d)"
+msgstr "%s  (레벨 %d)"
+
+msgid "%d life"
+msgstr "생명력 %d"
+
+msgid "%d mana"
+msgstr "마나 %d"
+
+msgid "Monster"
+msgstr "몬스터"
+
+msgid "Animal"
+msgstr "짐승"
+
+msgid "Animal, Demon"
+msgstr "짐승, 악마"
+
+msgid "Demon"
+msgstr "악마"
+
+msgid "Undead"
+msgstr "언데드"
+
+msgid "Immune: "
+msgstr "면역: "
+
+msgid "Fire"
+msgstr "화염"
+
+msgid "Lightning"
+msgstr "번개"
+
+msgid "Options"
+msgstr "설정"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "변경 사항은 바로 적용됩니다 - Esc로 닫기"
+
+msgid "Close [Esc]"
+msgstr "닫기 [Esc]"
+
+msgid "Music"
+msgstr "음악"
+
+msgid "Sound"
+msgstr "효과음"
+
+msgid "Brightness"
+msgstr "밝기"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Visuals"
+msgstr "시각 효과"
+
+msgid "Floor Mist"
+msgstr "바닥 안개"
+
+msgid "Item Labels"
+msgstr "아이템 이름"
+
+msgid "Soft Torchlight"
+msgstr "부드러운 횃불 빛"
+
+msgid "Atmospheric Fog"
+msgstr "대기 안개"
+
+msgid "Color Profile"
+msgstr "색상 프로필"
+
+msgid "Engine HDR Glow"
+msgstr "엔진 HDR 광휘"
+
+msgid "Upscaler"
+msgstr "업스케일러"
+
+msgid "3D Surface Relief"
+msgstr "3D 표면 굴곡"
+
+msgid "Wet Floor"
+msgstr "젖은 바닥"
+
+msgid "Definitive Effects"
+msgstr "디피니티브 효과"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "FPS 표시"
+
+msgid "On"
+msgstr "켜기"
+
+msgid "Off"
+msgstr "끄기"
+
+msgid "Short"
+msgstr "짧게"
+
+msgid "Long"
+msgstr "길게"
+
+msgid "Cycle"
+msgstr "순환"
+
+msgid "%d - Fastest"
+msgstr "%d - 가장 빠름"
+
+msgid "%d - Faster"
+msgstr "%d - 빠름"
+
+msgid "%d - Fast"
+msgstr "%d - 조금 빠름"
+
+msgid "%d - Normal"
+msgstr "%d - 보통"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - 게임 중 %s로 새 모습과 Legacy를 전환합니다"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: 사용 (144Hz 부드럽게)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: 사용 안 함 (FPS 제한 없음)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "던전 부드러운 횃불: 사용 (따뜻한 촛불)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "던전 부드러운 횃불: 사용 안 함"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "대기 안개: 끄기 (기본)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "대기 안개: 지하묘지 안개 (은은한 던전 아지랑이)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "대기 안개: 짙은 흐름 (Hellfire 연기)"
+
+msgid "Color Profile: %s"
+msgstr "색상 프로필: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "바닐라 (1996년 클래식 32비트 - UI 그대로 - 기본)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "어두운 고딕 (깊은 OLED 슬레이트 대비)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "지옥의 진홍 (따뜻한 피와 호박빛)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "지하묘지 청록 (고딕의 차가운 냉기)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "탈색 누아르 (어두운 영화 느낌)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "엔진 HDR 광휘: 끄기 (0.0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "엔진 HDR 광휘: 1.0x (은은한 자연광 - 기본)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "엔진 HDR 광휘: 2.0x (따뜻하고 빛나는 번짐)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "엔진 HDR 광휘: 3.0x (강렬하게 타오르는 번짐)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "업스케일러: xBRZ (4x/5x 벡터 부드럽게)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "업스케일러: SDF 윤곽 부드럽게"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "업스케일러: Kuwahara / 양방향 디더 필터"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "업스케일러: AMD FSR 1.0 (EASU + RCAS 전체 화면)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "업스케일러: 기본 1:1 레트로 픽셀 아트"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "3D 표면 굴곡: 끄기 (평면 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "3D 표면 굴곡: 1단계 (은은한 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "3D 표면 굴곡: 2단계 (균형 잡힌 3D 엠보스)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "3D 표면 굴곡: 3단계 (깊은 3D 엠보스 - 기본)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "3D 표면 굴곡: 4단계 (극단적인 조각 3D 굴곡)"
+
+msgid "No room in the bag"
+msgstr "가방에 빈 자리가 없습니다"
+
+msgid "No room on the floor"
+msgstr "바닥에 빈 자리가 없습니다"
+
+msgid "You cannot use this yet"
+msgstr "아직 사용할 수 없습니다"
+
+msgid "Not in the middle of a fight move"
+msgstr "전투 동작 중에는 할 수 없습니다"
+
+msgid "That does not go there"
+msgstr "그곳에는 놓을 수 없습니다"
+
+msgid "Choose an item to identify"
+msgstr "감별할 아이템을 고르십시오"
+
+msgid "Choose an item to repair"
+msgstr "수리할 아이템을 고르십시오"
+
+msgid "Choose a staff to recharge"
+msgstr "충전할 지팡이를 고르십시오"
+
+msgid "Choose an item for the oil"
+msgstr "기름을 바를 아이템을 고르십시오"
+
+msgid "There is nothing to identify on it"
+msgstr "감별할 것이 없습니다"
+
+msgid "It needs no repair"
+msgstr "수리가 필요 없습니다"
+
+msgid "That is no staff"
+msgstr "그것은 지팡이가 아닙니다"
+
+msgid "It does nothing for that item"
+msgstr "그 아이템에는 효과가 없습니다"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Take off"
+msgstr "벗기"
+
+msgid "Split"
+msgstr "나누기"
+
+msgid "Equip"
+msgstr "장착"
+
+msgid "Read"
+msgstr "읽기"
+
+msgid "Use"
+msgstr "사용"
+
+msgid "Drop"
+msgstr "버리기"
+
+msgid "Tap the ring it takes the place of"
+msgstr "교체될 반지를 누르십시오"
+
+msgid "Belt"
+msgstr "벨트"
+
+msgid "Armor %d"
+msgstr "갑옷 %d"
+
+msgid "Damage %d-%d"
+msgstr "피해 %d-%d"
+
+msgid "Tap an item"
+msgstr "아이템을 누르십시오"
+
+msgid "Tap an item, or pull it over"
+msgstr "아이템을 누르거나 끌어당기십시오"
+
+msgid "To the bag"
+msgstr "가방으로"
+
+msgid "To the stash"
+msgstr "창고로"
+
+msgid "Take gold"
+msgstr "금화 가져오기"
+
+msgid "Store gold"
+msgstr "금화 보관"
+
+msgid "Take out"
+msgstr "꺼내기"
+
+msgid "How much of %s gold?"
+msgstr "%s 금화 중 얼마를?"
+
+msgid "Buy"
+msgstr "구매"
+
+msgid "Sell for"
+msgstr "판매가"
+
+msgid "Repair"
+msgstr "수리"
+
+msgid "Recharge"
+msgstr "충전"
+
+msgid "Identify"
+msgstr "감별"
+
+msgid "Not enough gold"
+msgstr "금화가 부족합니다"
+
+msgid "Hear it again"
+msgstr "다시 듣기"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "No quests yet"
+msgstr "아직 퀘스트가 없습니다"
+
+msgid "Tap a quest"
+msgstr "퀘스트를 누르십시오"
+
+msgid "Choose skill %d"
+msgstr "기술 %d 선택"
+
+msgid "Not here and now"
+msgstr "지금 여기서는 안 됩니다"
+
+msgid "Skills"
+msgstr "기술"
+
+msgid "Tap a spell,"
+msgstr "주문을 누르고,"
+
+msgid "He knows no spells yet"
+msgstr "아직 주문을 모릅니다"
+
+msgid "then one of the four places"
+msgstr "네 개의 자리 중 하나로"
+
+msgid "%s - %d life"
+msgstr "%s - 생명력 %d"
+
+msgid "%s - %d mana"
+msgstr "%s - 마나 %d"
+
+msgid "Tap what to disarm"
+msgstr "해제할 대상을 누르십시오"
+
+msgid "Tap an item, a door or a monster"
+msgstr "아이템, 문, 몬스터를 누르십시오"
+
+msgid "Tap another hero"
+msgstr "다른 영웅을 누르십시오"
+
+msgid "%s: tap where"
+msgstr "%s: 위치를 누르십시오"
+
+msgid "Tap to go on"
+msgstr "누르면 계속합니다"
+
+msgid "Down to Diablo"
+msgstr "디아블로에게로 내려가기"
+
+msgid "Down to Crypt level %d"
+msgstr "지하묘지 %d층으로 내려가기"
+
+msgid "Down to level %d"
+msgstr "%d층으로 내려가기"
+
+msgid "Up to town"
+msgstr "마을로 올라가기"
+
+msgid "Up to Crypt level %d"
+msgstr "지하묘지 %d층으로 올라가기"
+
+msgid "Up to Nest level %d"
+msgstr "둥지 %d층으로 올라가기"
+
+msgid "Up to level %d"
+msgstr "%d층으로 올라가기"
+
+msgid "Exit"
+msgstr "나가기"
+
+msgid "Leave the game?"
+msgstr "게임을 끝내시겠습니까?"
+
+msgid "Yes"
+msgstr "예"
+
+msgid "MULTIPLAYER"
+msgstr "멀티플레이"
+
+msgid "Credits"
+msgstr "크레딧"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "시작 능력치"
+
+msgid "NAME"
+msgstr "이름"
+
+msgid "Hero name"
+msgstr "영웅 이름"
+
+msgid "RANDOM"
+msgstr "무작위"
+
+msgid "Hero"
+msgstr "영웅"
+
+msgid "Please enter a name for your hero."
+msgstr "영웅의 이름을 입력하십시오."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "이름은 15자를 넘을 수 없습니다."
+
+msgid "Failed to create the hero."
+msgstr "영웅을 만들지 못했습니다."
+
+msgid "ATTRIBUTES"
+msgstr "능력치"
+
+msgid "DIFFICULTY"
+msgstr "난이도"
+
+msgid "BACK"
+msgstr "뒤로"
+
+msgid "Delete Hero"
+msgstr "영웅 삭제"
+
+msgid "Yes, delete"
+msgstr "예, 삭제합니다"
+
+msgid "No hero yet"
+msgstr "아직 영웅이 없습니다"
+
+msgid "Create a new hero to begin"
+msgstr "새 영웅을 만들어 시작하십시오"
+
+msgid "GAME SETTINGS"
+msgstr "게임 설정"
+
+msgid "SAVE & CLOSE"
+msgstr "저장하고 닫기"
+
+msgid "Select a category on the left to customize options."
+msgstr "왼쪽에서 항목을 고르면 설정을 바꿀 수 있습니다."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "설정은 diablo.ini에 자동으로 저장됩니다."
+
+msgid "ON"
+msgstr "켜기"
+
+msgid "Changed: %s -> %s"
+msgstr "변경: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "게임의 모습: Legacy (1996년 원래 픽셀) 또는 Definitive Edition (자체 제작 그래픽). 이 키로 게임 중에도 바꿀 수 있습니다."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Definitive Edition 모습에서 대성당과 지하묘지 바닥에 깔리는 안개입니다."
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Copied"
+msgstr "복사했습니다"
+
+msgid "Continue"
+msgstr "계속"
+
+msgid "Picture Test"
+msgstr "화면 테스트"
+
+msgid "The Game Stopped Last Time"
+msgstr "지난번 게임이 멈췄습니다"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "이것을 게임을 준 사람에게 보내십시오: 화면 사진이나, 복사해서 메시지에 붙여넣기."
+
+msgid "Your Diablo files"
+msgstr "Diablo 파일"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "파일 선택 창을 열 수 없습니다. 파일을 폴더에 직접 복사하십시오."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "파일 선택 창을 열 수 없습니다. 케이블로 파일을 복사하십시오."
+
+msgid "The chosen file"
+msgstr "선택한 파일"
+
+msgid "%s is none of the game's files."
+msgstr "%s은(는) 게임 파일이 아닙니다."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "%s은(는) 체험판입니다. 게임에는 정식판의 DIABDAT.MPQ가 필요합니다."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "%s이(가) 잘렸습니다. 휴대폰에 다시 복사하십시오."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "%s이(가) 잘렸습니다. 다시 복사하십시오."
+
+msgid "%s cannot be read."
+msgstr "%s을(를) 읽을 수 없습니다."
+
+msgid "No room for %s:"
+msgstr "%s을(를) 위한 공간이 부족합니다:"
+
+msgid "%d MB more are needed."
+msgstr "%d MB가 더 필요합니다."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "%s을(를) 쓸 수 없습니다. 휴대폰 저장 공간이 가득 찼습니까?"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "%s을(를) 쓸 수 없습니다. 디스크 공간이 가득 찼습니까?"
+
+msgid "Choose Files"
+msgstr "파일 선택"
+
+msgid "Exit the Game"
+msgstr "게임 종료"
+
+msgid "Play"
+msgstr "플레이"
+
+msgid "The new files are used from the next start of the game."
+msgstr "새 파일은 다음 게임 시작부터 사용됩니다."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "게임에는 여러분이 가진 Diablo 원본의 파일이 필요합니다."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "DIABDAT.MPQ는 CD와 설치된 게임 폴더에 있습니다. Hellfire의 파일 4개는 꼭 필요하지 않습니다."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Diablo가 준비되었습니다. Hellfire의 파일 4개를 더하면 던전 2개와 직업 3개가 추가됩니다."
+
+msgid "Everything is in its place."
+msgstr "모든 파일이 제자리에 있습니다."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Hellfire 없이 만든 영웅은 Hellfire 목록에 없습니다."
+
+msgid "Found in %s"
+msgstr "%s에서 찾음"
+
+msgid "They go into %s"
+msgstr "%s에 들어갑니다"
+
+msgid "By cable they go into %s"
+msgstr "케이블로 연결하면 %s에 들어갑니다"
+
+msgid "Game Files"
+msgstr "게임 파일"
+
+msgid "missing"
+msgstr "없음"
+
+msgid "in place"
+msgstr "제자리에 있음"
+
+msgid "Select Hero"
+msgstr "영웅 선택"
+
+msgid "New Hero"
+msgstr "새 영웅"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Back to My Save"
+msgstr "내 저장으로 돌아가기"
+
+msgid "Looking for your heroes..."
+msgstr "영웅을 찾는 중..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "앱을 나갈 때 게임이 %s을(를) 자동으로 저장했습니다.\n마지막으로 직접 한 저장으로 돌아갈까요? 그 이후의 진행은 사라집니다."
+
+msgid "Yes, go back"
+msgstr "예, 돌아갑니다"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "%s을(를) 삭제할까요?\n이 작업은 되돌릴 수 없습니다."
+
+msgid "Another"
+msgstr "다른 이름 (무작위)"
+
+msgid "Create"
+msgstr "만들기"
+
+msgid "Only in the main menu"
+msgstr "메인 메뉴에서만 가능"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Only in Definitive Edition"
+msgstr "Definitive Edition에서만 가능"
+
+msgid "Not at Low quality"
+msgstr "화질 낮음에서는 안 됩니다"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "게임이 여기서 멈추면 다시 시작하십시오. 테스트는 저절로 계속됩니다."
+
+msgid "Stop"
+msgstr "중지"
+
+msgid "Speed Test"
+msgstr "속도 테스트"
+
+msgid "Hold to skip"
+msgstr "길게 눌러 건너뛰기"
+
+msgid "Nightmare"
+msgstr "악몽"
+
+msgid "Normal"
+msgstr "보통"
+
+msgid "Vit"
+msgstr "활력"
+
+msgid "Developer: %s"
+msgstr "개발자: %s"
+
+msgid "Engine: %s"
+msgstr "엔진: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "DevilutionX 팀에 특별히 감사드립니다\n오픈소스로 원래 Diablo 엔진을\n다시 구현해 주셨기 때문입니다."
+
+msgid "Android ended the game"
+msgstr "Android가 게임을 종료했습니다"
+
+msgid "The phone ran out of memory"
+msgstr "휴대폰의 메모리가 부족했습니다"
+
+msgid "The game crashed (Java)"
+msgstr "게임이 비정상 종료되었습니다 (Java)"
+
+msgid "The game crashed"
+msgstr "게임이 비정상 종료되었습니다"
+
+msgid "The game did not answer for too long"
+msgstr "게임이 너무 오래 응답하지 않았습니다"
+
+msgid "Android found that the game took too much"
+msgstr "Android가 게임이 너무 많은 자원을 쓴다고 판단했습니다"
+
+msgid "The game ended without a reason given"
+msgstr "이유 없이 게임이 종료되었습니다"
+
+msgid "Automatic"
+msgstr "자동"
+
+msgid "High"
+msgstr "높음"
+
+msgid "Medium"
+msgstr "보통"
+
+msgid "Low"
+msgstr "낮음"
+
+msgid "Single Player"
+msgstr "싱글 플레이어"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Picture"
+msgstr "화면"
+
+msgid "Game"
+msgstr "게임"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Quality"
+msgstr "화질"
+
+msgid "Gamma"
+msgstr "감마"
+
+msgid "Bard class"
+msgstr "바드 직업"
+
+msgid "Barbarian class"
+msgstr "바바리안 직업"
+
+msgid "Warlock class"
+msgstr "흑마법사 직업"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "바드를 새 영웅으로 고를 수 있습니다. 끄면 이 직업의 영웅은 목록에 나오지 않지만 보관됩니다."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "바바리안을 새 영웅으로 고를 수 있습니다. 끄면 이 직업의 영웅은 목록에 나오지 않지만 보관됩니다."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "흑마법사를 새 영웅으로 고를 수 있습니다. 끄면 가진 영웅은 목록에 그대로 남습니다."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "중무장 근접 챔피언"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "칸두라스의 왕자 아이던은 동쪽 전쟁에서 돌아와 트리스트람 아래에서 깨어나는 어둠에 맞섭니다. 견줄 데 없는 체력과 끈기를 지녔습니다."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "특수 기술: 그리스월드의 대장간 없이도 현장에서 장비를 수리합니다."
+
+msgid "Stealth Marksman & Scout"
+msgstr "은밀한 사수이자 정찰병"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "보이지 않는 눈의 자매회에서 손꼽히는 궁수. 눈부신 속도와 정확한 사격으로 멀리서 악마 무리를 쓸어버립니다."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "특수 기술: 보물 상자, 통, 석관의 함정을 해제합니다."
+
+msgid "Master of Destructive Elements"
+msgstr "파괴 원소의 대가"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "고대 비즈예리 마법사 일족의 학자. 근접 전투에는 약하지만 파멸적인 화염, 번개, 비전의 힘을 부립니다."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "특수 기술: 내부 마나로 지팡이를 직접 충전합니다."
+
+msgid "Disciplined Martial Artist"
+msgstr "절제된 무술가"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "지팡이 방어와 맨손 전투에 단련된 금욕적인 여행자. 가볍게 무장하고 치명적인 무술 정확도로 싸웁니다."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "특수 기술: 지팡이 휘두르기로 주변 악마 여럿을 한 번에 베어 넘깁니다."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "쌍수를 쓰는 날렵한 마검사"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "쌍검과 비전 지식에 능한 만능 방랑자. 검 두 자루를 쥐고 보조 마법도 시전할 수 있습니다."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "특수 기술: 검 쌍수 사용, 데커드 케인 없이 마법 유물을 감별합니다."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "아레아트 산의 맹렬한 돌격자"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "북쪽 황무지의 강력한 전사. 야만적인 분노와 거대한 힘으로 양손 무기를 한 손으로 휘두릅니다."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "특수 기술: 광전사의 분노와 한손 대형 무기 숙련."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "목숨으로 대가를 치르는 악마의 주인"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "금지된 계약을 맺은 사람. 싸우기 위해서가 아니라 하수인을 찾아 깊은 곳에 왔습니다. 그가 하는 모든 일은 생명을 깎고, 그는 그 생명을 적에게서 되빼앗습니다."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "무기: 지팡이와 양손 고유 무기만 가능, 방패와 활은 불가. 활력의 절반은 방어구가 아닌 무기 요구치로 계산됩니다."
+
+msgid "Town portal"
+msgstr "마을 차원문"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "피해"
+
+msgid "ARMOR"
+msgstr "갑옷"
+
+msgid "str"
+msgstr "힘"
+
+msgid "dex"
+msgstr "민첩"
+
+msgid "mag"
+msgstr "마력"
+
+msgid "[Right Click] Use"
+msgstr "[우클릭] 사용"
+
+msgid "Restores all life"
+msgstr "생명력 모두 회복"
+
+msgid "Restores part of your life"
+msgstr "생명력 일부 회복"
+
+msgid "Restores part of your mana"
+msgstr "마나 일부 회복"
+
+msgid "Restores all mana"
+msgstr "마나 모두 회복"
+
+msgid "Restores part of life and mana"
+msgstr "생명력과 마나 일부 회복"
+
+msgid "Restores all life and mana"
+msgstr "생명력과 마나 모두 회복"
+
+msgid "%s Gold"
+msgstr "%s 금화"
+
+msgid "Your gold: %s"
+msgstr "보유 금화: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "싱글 플레이어"
+
+msgid "SETTINGS"
+msgstr "설정"
+
+msgid "CREDITS"
+msgstr "크레딧"
+
+msgid "EXIT"
+msgstr "나가기"
+
+msgid "NEW HERO"
+msgstr "새 영웅"
+
+msgid "CREATE"
+msgstr "만들기"
+
+msgid "CANCEL"
+msgstr "취소"
+
+msgid "SELECT HERO"
+msgstr "영웅 선택"
+
+msgid "PLAY"
+msgstr "플레이"
+
+msgid "DELETE"
+msgstr "삭제"
+
+msgid "OFF"
+msgstr "끄기"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "%s을(를) 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+
+msgid "Game Mode Settings"
+msgstr "게임 모드 설정"
+
+msgid "Frame Rate Control"
+msgstr "프레임 속도 제어"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "성능의 균형을 맞추고, 화면 찢김을 줄이거나, 전력을 아끼도록 프레임 속도를 관리합니다."
+
+msgid "Limit FPS"
+msgstr "FPS 제한"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "수직 동기화 (디스플레이 동기)를 켜서 프레임 간격을 고르게 맞춥니다. 프레임 속도 제어를 대신합니다."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: 빛, 안개, 색과 효과"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "던전에서 영웅 주위를 감싸는 따뜻한 촛불 빛."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "던전을 감싸는 입체 안개 분위기."
+
+msgid "Color grading preset for the playfield."
+msgstr "플레이 화면의 색 보정 프리셋."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "끄기 (1996 클래식 - UI 그대로)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "플레이 화면의 빛 번짐 강도."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "플레이 화면의 업스케일 방식."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "플레이 화면에 범프 매핑으로 입히는 표면 굴곡."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "젖어서 반짝이는 자갈길 (윤기 나는 물웅덩이)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "전투의 유혈과 주문 효과 (피 튀김, 뼛조각, 화염구 폭발)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "켜면 가마솥, 흥미로운 신단, 염소 신단, 화려한 신단, 신성한 신단, 머피의 신단을 클릭할 수 없고 '비활성화'로 표시됩니다."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "지하묘지 안개 (은은한 던전 아지랑이)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "짙은 흐름 (Hellfire 연기)"
+
+msgid "OFF (0.0x)"
+msgstr "끄기 (0.0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1.0x (은은한 자연광)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2.0x (따뜻하고 빛나는 번짐)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3.0x (강렬하게 타오르는 번짐)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x 벡터 부드럽게)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "SDF 윤곽 부드럽게"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / 양방향 디더 필터"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS 전체 화면)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "기본 1:1 레트로 픽셀 아트"
+
+msgid "OFF (Flat 2D)"
+msgstr "끄기 (평면 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "1단계 (은은한 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "2단계 (균형 잡힌 3D 엠보스)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "3단계 (깊은 3D 엠보스)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "4단계 (극단적인 조각 3D 굴곡)"
+
+msgid "Save Game"
+msgstr "게임 저장하기"
+
+msgid "New Game"
+msgstr "새로운 게임"
+
+msgid "Load Game"
+msgstr "게임 불러오기"
+
+msgid "Quit Game"
+msgstr "게임 종료"
+
+msgid "Restart In Town"
+msgstr "마을에서 재시작"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "전사"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "도적"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "원소술사"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "수도사"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "음유시인"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "야만용사"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "흑마법사"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "모험가"

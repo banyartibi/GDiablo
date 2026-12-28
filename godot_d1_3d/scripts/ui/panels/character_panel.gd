@@ -5,10 +5,13 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 # All nodes are built once in _init(); apply() only swaps properties.
 
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
+const UiScale = preload("res://scripts/ui/ui_scale.gd")
 
 const CLASS_NAMES := {0: "Warrior", 1: "Rogue", 2: "Sorcerer", 3: "Monk", 4: "Bard", 5: "Barbarian", 6: "Warlock"}
 const STAT_NAMES := ["Strength", "Magic", "Dexterity", "Vitality"]
 const STAT_KEYS := ["str", "mag", "dex", "vit"]
+const LETTERS := 13
+const SMALLEST := 9
 
 var model = null
 var bridge = null
@@ -36,6 +39,7 @@ var demon_state: Label
 var demon_numbers: GridContainer
 var demon_labels := {}           # life, damage, to_hit, armor -> Label
 var bound_grid: GridContainer
+var tight_rows: Array[Container] = []   # with words beside each other, which are longer in some languages
 
 var apply_count := 0
 
@@ -129,9 +133,12 @@ func _init() -> void:
 	xp_label.add_theme_color_override("font_color", UiTheme.COUNT_TEXT)
 	content.add_child(xp_label)
 
+	tight_rows = [info, resist]
 	_build_demons()
 	visibility_changed.connect(_on_visibility_changed)
-	minimum_size_changed.connect(func(): size = Vector2(custom_minimum_size.x, 0))   # it ends where its content ends, also when that gets less
+	minimum_size_changed.connect(func():
+		_fit_words()               # another screen, another size of letters
+		size = Vector2(custom_minimum_size.x, 0))   # it ends where its content ends, also when that gets less
 
 func _build_demons() -> void:
 	demon_box = VBoxContainer.new()
@@ -162,6 +169,7 @@ func _build_demons() -> void:
 	demon_labels["bound"] = _add_pair(bound, "Bound demons")
 	_add_gap(bound)
 	demon_labels["held"] = _add_pair(bound, "Life they hold")
+	tight_rows.append_array([demon_numbers, bound])
 	bound_grid = _demon_grid(2)
 	for n in 3:                    # made here, so that they grow with the panel
 		_add_pair(bound_grid, "").size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -196,6 +204,7 @@ func apply_demons(pact: Dictionary) -> void:
 		label.visible = i < rows.size() * 2
 		if label.visible:
 			label.text = rows[i / 2][i % 2]
+	_fit_words()
 
 ## Where it is, when it is not beside him; the phone's sheet says the same.
 static func demon_words(pact: Dictionary) -> String:
@@ -221,6 +230,22 @@ func _add_pair(parent: Container, caption: String) -> Label:
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	parent.add_child(value)
 	return value
+
+## The panel keeps its width: a row that asks for more gets smaller letters, as the phone's do.
+func _fit_words() -> void:
+	var room := custom_minimum_size.x - get_theme_stylebox("panel").get_minimum_size().x
+	for row in tight_rows:
+		var labels := row.get_children().filter(func(c): return c is Label)
+		var now := [GameLanguage.code(), room] + labels.map(func(l): return l.text.length())
+		if row.get_meta(&"fitted", []) == now:
+			continue
+		row.set_meta(&"fitted", now)
+		for letters in range(LETTERS, SMALLEST - 1, -1):
+			for l: Label in labels:
+				UiScale.put(l, &"font_size", letters)
+				l.update_minimum_size()
+			if row.get_combined_minimum_size().x <= room:
+				break
 
 ## Takes the room that is left, so that the second column stands at the right edge.
 func _add_gap(parent: Container) -> void:
@@ -294,6 +319,7 @@ func apply(info: Dictionary) -> void:
 	var max_mana: int = int(info.get("max_mana", info.get("mana_max", 0)))
 	life_label.text = "%d / %d" % [hp, max_hp]
 	mana_label.text = "%d / %d" % [mana, max_mana]
+	_fit_words()
 
 func _on_plus(i: int) -> void:
 	# No refresh here: the model's character hash changes and calls apply().

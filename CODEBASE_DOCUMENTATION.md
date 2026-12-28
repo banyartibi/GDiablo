@@ -119,10 +119,13 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
 
 **Indie after the original (item 92, first round, 2026-12-22).** The measure is the 1996 picture: `scripts/look_pairs.sh` shoots the same place in Legacy and Indie and `tools/look_colors.py` compares hue, saturation and brightness of floor, wall, liquid and plants.
 * **Light:** the hero carries a shadow-casting lantern; a dungeon wall reads the engine's light map in front of its face and a part of its own cell's.
-* **Languages:** the game's language is the engine's ([Language] Code in `diablo.ini`). `scripts/ui/game_language.gd` gives Godot the project's own
-  Hungarian texts (`scripts/ui/hungarian_texts.gd`, English → Hungarian) and follows the engine (`follow()`); controls translate themselves, drawn text
-  goes through `tr()` or `GameLanguage.say()`. A new text needs its Hungarian there: `test_game_language.gd` finds what is missing. The engine's own
-  options are translated in `DevilutionX/Translations/hu.po` (then `msgfmt -o assets/hu.gmo DevilutionX/Translations/hu.po`).
+* **Languages:** the game's language is the engine's ([Language] Code in `diablo.ini`). The project's own texts are written in English in the code and
+  translated in `godot_d1_3d/texts/<code>.po`, one for each of the engine's 21 other languages (gettext; class names with `msgctxt "class"`).
+  `scripts/ui/game_language.gd` loads the one the engine uses and follows it (`follow()`); controls translate themselves, drawn text goes through `tr()` or
+  `GameLanguage.say()`. The names and descriptions on the settings pages are translated there as well, and the rows of the engine's game menu, which it hands over in
+  English. A new text needs its line in every file: `test_game_language.gd` finds what is missing, `test_words_fit.gd` and `test_touch_menu.gd` tell whether the words fit,
+  `test_letters.gd` whether the letters come from one font. The engine's own texts are in `DevilutionX/Translations/<code>.po`
+  (then `msgfmt -o assets/<code>.gmo DevilutionX/Translations/<code>.po`).
 * **What an item's powers add** is blue: item dictionaries have `powers` (those lines of `stats` that a prefix, a suffix or a unique item adds), rows of
   `get_current_menu_items()` have `power`. `get_settings_categories()` rows have `key`, the name in `diablo.ini`, the same in every language.
 * **Item Labels:** Esc → Options, the engine's "Show Item Labels" (`scripts/ui/engine_setting.gd` finds an engine option by its name). A phone switches it on once (`touch_hud.gd` `show_labels_once()`, `touch_labels_given` in `user://d1de_view.cfg`).

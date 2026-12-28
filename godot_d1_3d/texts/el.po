@@ -1,0 +1,1632 @@
+# Greek: what this project writes itself. The engine's own texts are in DevilutionX/Translations/el.po.
+# %s and %d stay, in the same order. Labels stand on buttons: keep them short.
+msgid ""
+msgstr ""
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Life"
+msgstr "Ζωή"
+
+msgid "Mana"
+msgstr "Μάνα"
+
+msgid "Experience"
+msgstr "Εμπειρία"
+
+msgid "Level"
+msgstr "Επίπεδο"
+
+msgid "Life %d / %d"
+msgstr "Ζωή %d / %d"
+
+msgid "Mana %d / %d"
+msgstr "Μάνα %d / %d"
+
+msgid "Experience %d / %d"
+msgstr "Εμπειρία %d / %d"
+
+msgid "Level %d"
+msgstr "Επίπεδο %d"
+
+msgid "+ Level up (%d)"
+msgstr "+ Ανέβηκες επίπεδο (%d)"
+
+msgid "Healing"
+msgstr "Θεραπεία"
+
+msgid "Rejuvenation"
+msgstr "Ανάζωση"
+
+msgid "Town Portal"
+msgstr "Πύλη Πόλης"
+
+msgid "Empty"
+msgstr "Κενό"
+
+msgid "Empty: press %s to bind"
+msgstr "Κενό: πάτα %s για δέσμευση"
+
+msgid "[%s] Hotkey"
+msgstr "[%s] Συντόμευση"
+
+msgid "[LMB] Read Scroll\n[RMB] Read Scroll"
+msgstr "[ΑΚ] Διάβασε πάπυρο\n[ΔΚ] Διάβασε πάπυρο"
+
+msgid "[LMB] Apply Oil\n[RMB] Apply Oil"
+msgstr "[ΑΚ] Χρήση λαδιού\n[ΔΚ] Χρήση λαδιού"
+
+msgid "[LMB] Inscribe Rune\n[RMB] Inscribe Rune"
+msgstr "[ΑΚ] Χάραξε ρούνο\n[ΔΚ] Χάραξε ρούνο"
+
+msgid "[LMB] Drink / Move\n[RMB] Drink"
+msgstr "[ΑΚ] Πιες / Κινήσου\n[ΔΚ] Πιες"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Messages"
+msgstr "Μηνύματα"
+
+msgid "No messages yet"
+msgstr "Δεν υπάρχουν μηνύματα ακόμα"
+
+msgid "Loading..."
+msgstr "Φόρτωση..."
+
+msgid "Healing potion"
+msgstr "Φίλτρο θεραπείας"
+
+msgid "Mana potion"
+msgstr "Φίλτρο μάνας"
+
+msgid "Rejuvenation potion"
+msgstr "Φίλτρο αναζωογόνησης"
+
+msgid "Quick skill %d"
+msgstr "Γρήγορη ικανότητα %d"
+
+msgid "Belt %d"
+msgstr "Ζώνη %d"
+
+msgid "Speedbook"
+msgstr "Γρήγορο βιβλίο"
+
+msgid "Character"
+msgstr "Ήρωας"
+
+msgid "Inventory"
+msgstr "Αντικείμενα"
+
+msgid "Spellbook"
+msgstr "Ξόρκια"
+
+msgid "Quest Log"
+msgstr "Ιστορία"
+
+msgid "Automap"
+msgstr "Χάρτης"
+
+msgid "Item labels while held"
+msgstr "Ετικέτες αντικειμένων όσο τα κρατάς"
+
+msgid "Item labels on and off"
+msgstr "Ετικέτες αντικειμένων ενεργές και ανενεργές"
+
+msgid "Close everything"
+msgstr "Κλείσε όλα"
+
+msgid "Quick save"
+msgstr "Άμεση αποθήκευση"
+
+msgid "Quick load"
+msgstr "Άμεση φόρτωση"
+
+msgid "Stop the hero"
+msgstr "Σταμάτα τον ήρωα"
+
+msgid "Game version"
+msgstr "Έκδοση παιχνιδιού"
+
+msgid "Space"
+msgstr "Διάστημα"
+
+msgid "Click a key, then press the new one. Esc leaves it as it was, Delete leaves it without a key."
+msgstr "Πάτα ένα πλήκτρο και μετά το νέο. Το Esc το αφήνει όπως ήταν, το Delete το αφήνει χωρίς πλήκτρο."
+
+msgid "All keys"
+msgstr "Όλα τα πλήκτρα"
+
+msgid "Gives every action the key it had at first."
+msgstr "Δίνει σε κάθε ενέργεια το πλήκτρο που είχε στην αρχή."
+
+msgid "As they were at first"
+msgstr "Όπως ήταν στην αρχή"
+
+msgid "All keys are as they were at first."
+msgstr "Όλα τα πλήκτρα είναι όπως ήταν στην αρχή."
+
+msgid "Press a key..."
+msgstr "Πάτα ένα πλήκτρο..."
+
+msgid "%s has no key now."
+msgstr "Το %s δεν έχει πια πλήκτρο."
+
+msgid "%s has a job of its own; choose another key."
+msgstr "Το %s έχει δική του δουλειά· διάλεξε άλλο πλήκτρο."
+
+msgid "taken from: %s"
+msgstr "πάρθηκε από: %s"
+
+msgid "Strength"
+msgstr "Δύναμη"
+
+msgid "Magic"
+msgstr "Μαγεία"
+
+msgid "Dexterity"
+msgstr "Επιδεξιότητα"
+
+msgid "Vitality"
+msgstr "Ζωτικότητα"
+
+msgid "Level %d %s"
+msgstr "Επίπεδο %d %s"
+
+msgid "Gold"
+msgstr "Χρυσός"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Points to spend: %d"
+msgstr "Πόντοι προς διάθεση: %d"
+
+msgid "Damage"
+msgstr "Ζημιά"
+
+msgid "To hit"
+msgstr "Ευστοχία"
+
+msgid "Armor"
+msgstr "Θώρακας"
+
+msgid "Resist magic"
+msgstr "Αντοχή στη μαγεία"
+
+msgid "Resist fire"
+msgstr "Αντοχή στη φωτιά"
+
+msgid "Resist lightning"
+msgstr "Αντοχή στον κεραυνό"
+
+msgid "Bound demons"
+msgstr "Δεμένοι"
+
+msgid "Life they hold"
+msgstr "Κρατημένη ζωή"
+
+msgid "Resist"
+msgstr "Αντοχή"
+
+msgid "magic"
+msgstr "μαγεία"
+
+msgid "fire"
+msgstr "φωτιά"
+
+msgid "lightning"
+msgstr "κεραυνό"
+
+msgid "It is dead. Bind on empty ground calls it back."
+msgstr "Είναι νεκρός. Η δέσμευση σε άδειο έδαφος τον καλεί πίσω."
+
+msgid "It waits for you outside of Town."
+msgstr "Σε περιμένει έξω από την Πόλη."
+
+msgid "%d points to give"
+msgstr "%d πόντοι προς διάθεση"
+
+msgid "One point to give"
+msgstr "Ένας πόντος προς διάθεση"
+
+msgid "Head"
+msgstr "Κεφάλι"
+
+msgid "Left ring"
+msgstr "Αριστερό δαχτυλίδι"
+
+msgid "Right ring"
+msgstr "Δεξί δαχτυλίδι"
+
+msgid "Amulet"
+msgstr "Φυλαχτό"
+
+msgid "Left hand"
+msgstr "Αριστερό χέρι"
+
+msgid "Right hand"
+msgstr "Δεξί χέρι"
+
+msgid "Chest"
+msgstr "Στήθος"
+
+msgid "Helm"
+msgstr "Κράνος"
+
+msgid "Weapon"
+msgstr "Όπλο"
+
+msgid "Shield"
+msgstr "Ασπίδα"
+
+msgid "Ring"
+msgstr "Δαχτυλίδι"
+
+msgid "Item"
+msgstr "Αντικείμενο"
+
+msgid "Sword"
+msgstr "Σπαθί"
+
+msgid "Axe"
+msgstr "Τσεκούρι"
+
+msgid "Bow"
+msgstr "Τόξο"
+
+msgid "Mace"
+msgstr "Κεφαλοθραύστης"
+
+msgid "Staff"
+msgstr "Ράβδος"
+
+msgid "Heavy Armor"
+msgstr "Βαρύς θώρακας"
+
+msgid "Light Armor"
+msgstr "Ελαφρύς θώρακας"
+
+msgid "Consumable"
+msgstr "Αναλώσιμο"
+
+msgid "Equipment"
+msgstr "Εξοπλισμός"
+
+msgid "%s durability %d / %d"
+msgstr "%s αντοχή %d / %d"
+
+msgid "Durability"
+msgstr "Αντοχή"
+
+msgid "Dur"
+msgstr "Αντ"
+
+msgid "Charges"
+msgstr "Φορτία"
+
+msgid "Indestructible"
+msgstr "Άφθαρτο"
+
+msgid "Unique Item"
+msgstr "Μοναδικό αντικείμενο"
+
+msgid "Not Identified"
+msgstr "Μη ταυτοποιημένο"
+
+msgid "Requires: "
+msgstr "Απαιτεί: "
+
+msgid "Required"
+msgstr "Απαιτείται"
+
+msgid "Required Strength"
+msgstr "Απαιτούμενη δύναμη"
+
+msgid "Required Magic"
+msgstr "Απαιτούμενη μαγεία"
+
+msgid "Required Dexterity"
+msgstr "Απαιτούμενη επιδεξιότητα"
+
+msgid "Str"
+msgstr "Δύν"
+
+msgid "Dex"
+msgstr "Επί"
+
+msgid "Mag"
+msgstr "Μαγ"
+
+msgid "Sell Value: %d Gold"
+msgstr "Τιμή πώλησης: %d χρυσά"
+
+msgid "[ Left Click to Pick Up ]"
+msgstr "[ Αριστερό κλικ για να το πάρεις ]"
+
+msgid "[Right Click] Drink"
+msgstr "[Δεξί κλικ] Πιες"
+
+msgid "[Right Click] Cast"
+msgstr "[Δεξί κλικ] Ξόρκι"
+
+msgid "[Right Click] Apply"
+msgstr "[Δεξί κλικ] Χρήση"
+
+msgid "[Right Click] Read"
+msgstr "[Δεξί κλικ] Διάβασε"
+
+msgid "Restores partial Life"
+msgstr "Επαναφέρει μέρος της ζωής"
+
+msgid "Restores all Life"
+msgstr "Επαναφέρει όλη τη ζωή"
+
+msgid "Restores partial Mana"
+msgstr "Επαναφέρει μέρος της μάνας"
+
+msgid "Restores all Mana"
+msgstr "Επαναφέρει όλη τη μάνα"
+
+msgid "Restores partial Life & Mana"
+msgstr "Επαναφέρει μέρος της ζωής και μάνας"
+
+msgid "Restores all Life & Mana"
+msgstr "Επαναφέρει όλη τη ζωή και μάνα"
+
+msgid "Single use spell scroll"
+msgstr "Πάπυρος ξόρκι μίας χρήσης"
+
+msgid "Oil"
+msgstr "Λάδι"
+
+msgid "Rune"
+msgstr "Ρούνος"
+
+msgid "Restores Life"
+msgstr "Επαναφέρει ζωή"
+
+msgid "Restores Mana"
+msgstr "Επαναφέρει μάνα"
+
+msgid "Restores Life & Mana"
+msgstr "Επαναφέρει ζωή και μάνα"
+
+msgid "Spell scroll"
+msgstr "Πάπυρος ξόρκι"
+
+msgid "Raises strength for good"
+msgstr "Αυξάνει τη δύναμη μόνιμα"
+
+msgid "Raises magic for good"
+msgstr "Αυξάνει τη μαγεία μόνιμα"
+
+msgid "Raises dexterity for good"
+msgstr "Αυξάνει την επιδεξιότητα μόνιμα"
+
+msgid "Raises vitality for good"
+msgstr "Αυξάνει τη ζωτικότητα μόνιμα"
+
+msgid "Casts its spell once"
+msgstr "Ρίχνει το ξόρκι του μία φορά"
+
+msgid "Teaches its spell"
+msgstr "Μαθαίνει το ξόρκι του"
+
+msgid "Raises a weapon's chance to hit"
+msgstr "Αυξάνει την ευστοχία του όπλου"
+
+msgid "Greatly raises a weapon's chance to hit"
+msgstr "Αυξάνει πολύ την ευστοχία του όπλου"
+
+msgid "Raises a weapon's damage"
+msgstr "Αυξάνει τη ζημιά του όπλου"
+
+msgid "Greatly raises a weapon's damage, not a bow's"
+msgstr "Αυξάνει πολύ τη ζημιά του όπλου, όχι του τόξου"
+
+msgid "Lowers what an item asks for"
+msgstr "Μειώνει ό,τι ζητά ένα αντικείμενο"
+
+msgid "Restores part of an item's durability"
+msgstr "Επαναφέρει μέρος της αντοχής ενός αντικειμένου"
+
+msgid "Raises an item's durability"
+msgstr "Αυξάνει την αντοχή ενός αντικειμένου"
+
+msgid "Makes an item indestructible"
+msgstr "Κάνει ένα αντικείμενο άφθαρτο"
+
+msgid "Raises armor"
+msgstr "Αυξάνει τον θώρακα"
+
+msgid "Greatly raises armor"
+msgstr "Αυξάνει πολύ τον θώρακα"
+
+msgid "Raises all attributes for good"
+msgstr "Αυξάνει όλα τα χαρακτηριστικά μόνιμα"
+
+msgid "A trap of fire"
+msgstr "Παγίδα φωτιάς"
+
+msgid "A trap of lightning"
+msgstr "Παγίδα κεραυνού"
+
+msgid "A trap of much lightning"
+msgstr "Παγίδα πολύ κεραυνού"
+
+msgid "A trap of much fire"
+msgstr "Παγίδα πολλής φωτιάς"
+
+msgid "A trap that turns to stone"
+msgstr "Παγίδα που μετατρέπει σε πέτρα"
+
+msgid "worn %d-%d"
+msgstr "φοράς %d-%d"
+
+msgid "worn %d"
+msgstr "φοράς %d"
+
+msgid "Worn: %s"
+msgstr "Φοράς: %s"
+
+msgid "%s (worn)"
+msgstr "%s (φοράς)"
+
+msgid "%s gold"
+msgstr "%s χρυσά"
+
+msgid "Enter confirms - Esc cancels"
+msgstr "Enter επιβεβαιώνει - Esc ακυρώνει"
+
+msgid "Confirm [Enter]"
+msgstr "Επιβεβαίωση [Enter]"
+
+msgid "Cancel [Esc]"
+msgstr "Ακύρωση [Esc]"
+
+msgid "How many gold pieces do you want to withdraw?"
+msgstr "Πόσα χρυσά νομίσματα θέλεις να πάρεις;"
+
+msgid "You have 1 gold piece. How many do you want to remove?"
+msgstr "Έχεις 1 χρυσό νόμισμα. Πόσα θέλεις να αφαιρέσεις;"
+
+msgid "You have %s gold pieces. How many do you want to remove?"
+msgstr "Έχεις %s χρυσά νομίσματα. Πόσα θέλεις να αφαιρέσεις;"
+
+msgid "Stash"
+msgstr "Κρυψώνα"
+
+msgid "Withdraw gold"
+msgstr "Ανάληψη χρυσού"
+
+msgid "Page %d / %d"
+msgstr "Σελίδα %d / %d"
+
+msgid "No active quests yet."
+msgstr "Δεν υπάρχουν ακόμα ενεργές αποστολές."
+
+msgid "Unknown Quest"
+msgstr "Άγνωστη αποστολή"
+
+msgid "Completed"
+msgstr "Ολοκληρώθηκε"
+
+msgid "Active"
+msgstr "Ενεργή"
+
+msgid "Cathedral"
+msgstr "Καθεδρικός"
+
+msgid "Catacombs"
+msgstr "Κατακόμβες"
+
+msgid "Caves"
+msgstr "Σπήλαια"
+
+msgid "Hell"
+msgstr "Κόλαση"
+
+msgid "Hell / Sanctum"
+msgstr "Κόλαση / Ιερό"
+
+msgid "King's Tomb"
+msgstr "Τάφος του Βασιλιά"
+
+msgid "Water Cavern"
+msgstr "Υδάτινο σπήλαιο"
+
+msgid "Unholy Altar"
+msgstr "Ανίερος βωμός"
+
+msgid "Find the Magic Rock fallen from the heavens on Dungeon Level 5."
+msgstr "Βρες τον Μαγικό βράχο που έπεσε από τον ουρανό στο Επίπεδο 5 του Υπογείου."
+
+msgid "Deliver the Black Mushroom from Level 9 to Adria the Witch."
+msgstr "Φέρε το Μαύρο μανιτάρι από το Επίπεδο 9 στη μάγισσα Άντρια."
+
+msgid "Confront the deceitful goatman Gharbad on Dungeon Level 4."
+msgstr "Αντιμετώπισε τον ύπουλο ανθρωπόμορφο κατσίκι Γκάρμπαντ στο Επίπεδο 4."
+
+msgid "Confront the deranged sorcerer Zhar on Dungeon Level 8."
+msgstr "Αντιμετώπισε τον τρελό μάγο Ζαρ στο Επίπεδο 8."
+
+msgid "Find the Golden Elixir to restore the noble captain Lachdanan."
+msgstr "Βρες το Χρυσό ελιξίριο για να θεραπεύσεις τον ευγενή καπετάνιο Λακντάναν."
+
+msgid "Venture into the heart of Hell on Level 16 and destroy the Lord of Terror."
+msgstr "Μπες στην καρδιά της Κόλασης στο Επίπεδο 16 και νίκησε τον Άρχοντα του Τρόμου."
+
+msgid "Slay the demonic Butcher lurking in his slaughterhouse on Level 2."
+msgstr "Σκότωσε τον δαιμονικό Χασάπη που καραδοκεί στο σφαγείο του, στο Επίπεδο 2."
+
+msgid "Recover the stolen tavern sign for Ogden on Dungeon Level 4."
+msgstr "Ανάκτησε για τον Όγκντεν την κλεμμένη ταβερνόπινακα στο Επίπεδο 4."
+
+msgid "Navigate the labyrinthine Halls of the Blind on Level 7."
+msgstr "Πέρασε τους λαβυρινθώδεις Διαδρόμους των Τυφλών στο Επίπεδο 7."
+
+msgid "Retrieve the legendary Armor of Arkaine's Valor on Level 5."
+msgstr "Βρες τη θρυλική Πανοπλία της Ανδρείας του Αρκέιν στο Επίπεδο 5."
+
+msgid "Recover the lost Anvil of Fury for Griswold on Level 10."
+msgstr "Ανάκτησε για τον Γκρίσουαλντ τον χαμένο Αμόνι της Οργής στο Επίπεδο 10."
+
+msgid "Defeat the bloodthirsty Warlord of Blood on Dungeon Level 13."
+msgstr "Νίκησε τον διψασμένο για αίμα Πολέμαρχο του Αίματος στο Επίπεδο 13."
+
+msgid "Descend into the Royal Crypt on Level 3 and banish the Skeleton King."
+msgstr "Κατέβα στη Βασιλική Κρύπτη στο Επίπεδο 3 και εξόρισε τον Βασιλιά των Σκελετών."
+
+msgid "Cleanse the tainted underground water cavern to save Tristram."
+msgstr "Καθάρισε το μολυσμένο υπόγειο υδάτινο σπήλαιο για να σώσεις το Τρίστραμ."
+
+msgid "Uncover the mythical Chamber of Bone on Dungeon Level 6."
+msgstr "Ανακάλυψε τη μυθική Αίθουσα των Οστών στο Επίπεδο 6."
+
+msgid "Confront the treacherous Archbishop Lazarus in the Unholy Altar."
+msgstr "Αντιμετώπισε τον προδότη Αρχιεπίσκοπο Λάζαρο στον Ανίερο βωμό."
+
+msgid "Continue [Space / Esc]"
+msgstr "Συνέχεια [Κενό / Esc]"
+
+msgid "Dialogue"
+msgstr "Διάλογος"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "%d - %d of %d"
+msgstr "%d - %d από %d"
+
+msgid "Your Gold: %s"
+msgstr "Ο χρυσός σου: %s"
+
+msgid "Game Menu"
+msgstr "Μενού παιχνιδιού"
+
+msgid "%s  (level %d)"
+msgstr "%s  (επίπεδο %d)"
+
+msgid "%d life"
+msgstr "%d ζωή"
+
+msgid "%d mana"
+msgstr "%d μάνα"
+
+msgid "Monster"
+msgstr "Τέρας"
+
+msgid "Animal"
+msgstr "Ζώο"
+
+msgid "Animal, Demon"
+msgstr "Ζώο, δαίμονας"
+
+msgid "Demon"
+msgstr "Δαίμονας"
+
+msgid "Undead"
+msgstr "Νεκρός-ζωντανός"
+
+msgid "Immune: "
+msgstr "Ανοσία: "
+
+msgid "Fire"
+msgstr "Φωτιά"
+
+msgid "Lightning"
+msgstr "Κεραυνός"
+
+msgid "Options"
+msgstr "Επιλογές"
+
+msgid "Changes apply immediately - Close with Esc"
+msgstr "Οι αλλαγές ισχύουν αμέσως - Κλείσιμο με Esc"
+
+msgid "Close [Esc]"
+msgstr "Κλείσιμο [Esc]"
+
+msgid "Music"
+msgstr "Μουσική"
+
+msgid "Sound"
+msgstr "Ήχος"
+
+msgid "Brightness"
+msgstr "Φωτεινότητα"
+
+msgid "Speed"
+msgstr "Ταχύτητα"
+
+msgid "Visuals"
+msgstr "Εικόνα"
+
+msgid "Floor Mist"
+msgstr "Ομίχλη δαπέδου"
+
+msgid "Item Labels"
+msgstr "Ετικέτες αντικειμένων"
+
+msgid "Soft Torchlight"
+msgstr "Απαλό φως δαδιού"
+
+msgid "Atmospheric Fog"
+msgstr "Ατμοσφαιρική ομίχλη"
+
+msgid "Color Profile"
+msgstr "Προφίλ χρωμάτων"
+
+msgid "Engine HDR Glow"
+msgstr "Λάμψη HDR μηχανής"
+
+msgid "Upscaler"
+msgstr "Κλιμάκωση"
+
+msgid "3D Surface Relief"
+msgstr "Ανάγλυφο επιφάνειας 3D"
+
+msgid "Wet Floor"
+msgstr "Υγρό δάπεδο"
+
+msgid "Definitive Effects"
+msgstr "Τελικά εφέ"
+
+msgid "V-Sync"
+msgstr "V-Sync"
+
+msgid "Show FPS"
+msgstr "Εμφάνιση FPS"
+
+msgid "On"
+msgstr "ΝΑΙ"
+
+msgid "Off"
+msgstr "ΟΧΙ"
+
+msgid "Short"
+msgstr "Σύντομες"
+
+msgid "Long"
+msgstr "Μακριές"
+
+msgid "Cycle"
+msgstr "Αλλαγή"
+
+msgid "%d - Fastest"
+msgstr "%d - Η ταχύτερη"
+
+msgid "%d - Faster"
+msgstr "%d - Ταχύτερη"
+
+msgid "%d - Fast"
+msgstr "%d - Γρήγορη"
+
+msgid "%d - Normal"
+msgstr "%d - Κανονική"
+
+msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
+msgstr "Diablo: Definitive Edition - στο παιχνίδι, το %s εναλλάσσει το νέο στιλ και το Legacy"
+
+msgid "V-Sync: ENABLED (144Hz Smooth)"
+msgstr "V-Sync: ΕΝΕΡΓΟ (144Hz ομαλό)"
+
+msgid "V-Sync: DISABLED (Uncapped FPS)"
+msgstr "V-Sync: ΑΝΕΝΕΡΓΟ (απεριόριστα FPS)"
+
+msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
+msgstr "Απαλό φως δαδιού στα μπουντρούμια: ΕΝΕΡΓΟ (ζεστό κερί)"
+
+msgid "Dungeon Soft Torchlight: DISABLED"
+msgstr "Απαλό φως δαδιού στα μπουντρούμια: ΑΝΕΝΕΡΓΟ"
+
+msgid "Atmospheric Fog: OFF (Default)"
+msgstr "Ατμοσφαιρική ομίχλη: ΑΝΕΝΕΡΓΗ (προεπιλογή)"
+
+msgid "Atmospheric Fog: Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Ατμοσφαιρική ομίχλη: Ομίχλη κρύπτης (διακριτική θολούρα μπουντρουμιού)"
+
+msgid "Atmospheric Fog: Dense Drift (Hellfire Smoke)"
+msgstr "Ατμοσφαιρική ομίχλη: Πυκνή κίνηση (καπνός Hellfire)"
+
+msgid "Color Profile: %s"
+msgstr "Προφίλ χρωμάτων: %s"
+
+msgid "Vanilla (1996 Classic 32-bit - UI Untouched - Default)"
+msgstr "Κλασικό (1996, 32 bit - η διεπαφή αμετάβλητη - προεπιλογή)"
+
+msgid "Dark Gothic (Deep OLED Slate Contrast)"
+msgstr "Σκοτεινό γοτθικό (βαθύ αντίθεση σχιστόλιθου OLED)"
+
+msgid "Hellish Crimson (Warm Blood-Amber)"
+msgstr "Κολασμένο καρμίνι (ζεστό αίμα και κεχριμπάρι)"
+
+msgid "Crypt Cyan (Gothic Cold Chill)"
+msgstr "Κυανό κρύπτης (γοτθικό κρύο ρίγος)"
+
+msgid "Desaturated Noir (Grimdark Film)"
+msgstr "Αποχρωματισμένο νουάρ (σκοτεινή ταινία)"
+
+msgid "Engine HDR Glow: OFF (0.0x)"
+msgstr "Λάμψη HDR μηχανής: ΑΝΕΝΕΡΓΗ (0,0x)"
+
+msgid "Engine HDR Glow: 1.0x (Subtle Natural Glow - Default)"
+msgstr "Λάμψη HDR μηχανής: 1,0x (διακριτική φυσική λάμψη - προεπιλογή)"
+
+msgid "Engine HDR Glow: 2.0x (Warm Radiant Bloom)"
+msgstr "Λάμψη HDR μηχανής: 2,0x (ζεστή λαμπερή άνθηση)"
+
+msgid "Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
+msgstr "Λάμψη HDR μηχανής: 3,0x (έντονη φλογερή άνθηση)"
+
+msgid "Upscaler: xBRZ (4x/5x Vector Smoothing)"
+msgstr "Κλιμάκωση: xBRZ (4x/5x διανυσματική εξομάλυνση)"
+
+msgid "Upscaler: SDF Silhouette Smoothing"
+msgstr "Κλιμάκωση: εξομάλυνση σιλουέτας SDF"
+
+msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
+msgstr "Κλιμάκωση: Kuwahara / φίλτρο διπλής διάστασης"
+
+msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "Κλιμάκωση: AMD FSR 1.0 (EASU + RCAS πλήρους οθόνης)"
+
+msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+msgstr "Κλιμάκωση: εγγενής 1:1, άμεσο retro pixel art"
+
+msgid "3D Surface Relief: OFF (Flat 2D)"
+msgstr "Ανάγλυφο επιφάνειας 3D: ΑΝΕΝΕΡΓΟ (επίπεδο 2D)"
+
+msgid "3D Surface Relief: Mode 1 (Subtle 3D)"
+msgstr "Ανάγλυφο επιφάνειας 3D: Λειτουργία 1 (διακριτικό 3D)"
+
+msgid "3D Surface Relief: Mode 2 (Balanced 3D Emboss)"
+msgstr "Ανάγλυφο επιφάνειας 3D: Λειτουργία 2 (ισορροπημένο 3D ανάγλυφο)"
+
+msgid "3D Surface Relief: Mode 3 (Deep 3D Embossed Relief - Default)"
+msgstr "Ανάγλυφο επιφάνειας 3D: Λειτουργία 3 (βαθύ 3D ανάγλυφο - προεπιλογή)"
+
+msgid "3D Surface Relief: Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Ανάγλυφο επιφάνειας 3D: Λειτουργία 4 (ακραίο γλυπτό 3D ανάγλυφο)"
+
+msgid "No room in the bag"
+msgstr "Δεν χωράει στην τσάντα"
+
+msgid "No room on the floor"
+msgstr "Δεν χωράει στο δάπεδο"
+
+msgid "You cannot use this yet"
+msgstr "Δεν μπορείς ακόμα να το χρησιμοποιήσεις"
+
+msgid "Not in the middle of a fight move"
+msgstr "Όχι στη μέση μιας μάχης"
+
+msgid "That does not go there"
+msgstr "Εκεί δεν πάει"
+
+msgid "Choose an item to identify"
+msgstr "Διάλεξε αντικείμενο για ταυτοποίηση"
+
+msgid "Choose an item to repair"
+msgstr "Διάλεξε αντικείμενο για επισκευή"
+
+msgid "Choose a staff to recharge"
+msgstr "Διάλεξε ράβδο για επαναφόρτιση"
+
+msgid "Choose an item for the oil"
+msgstr "Διάλεξε αντικείμενο για το λάδι"
+
+msgid "There is nothing to identify on it"
+msgstr "Δεν υπάρχει τίποτα να ταυτοποιηθεί πάνω του"
+
+msgid "It needs no repair"
+msgstr "Δεν χρειάζεται επισκευή"
+
+msgid "That is no staff"
+msgstr "Αυτό δεν είναι ράβδος"
+
+msgid "It does nothing for that item"
+msgstr "Δεν κάνει τίποτα σε αυτό το αντικείμενο"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Take off"
+msgstr "Βγάλε"
+
+msgid "Split"
+msgstr "Χώρισε"
+
+msgid "Equip"
+msgstr "Εξόπλισε"
+
+msgid "Read"
+msgstr "Διάβασε"
+
+msgid "Use"
+msgstr "Χρήση"
+
+msgid "Drop"
+msgstr "Πέτα"
+
+msgid "Tap the ring it takes the place of"
+msgstr "Πάτα το δαχτυλίδι που αντικαθιστά"
+
+msgid "Belt"
+msgstr "Ζώνη"
+
+msgid "Armor %d"
+msgstr "Θώρακας %d"
+
+msgid "Damage %d-%d"
+msgstr "Ζημιά %d-%d"
+
+msgid "Tap an item"
+msgstr "Πάτα ένα αντικείμενο"
+
+msgid "Tap an item, or pull it over"
+msgstr "Πάτα ένα αντικείμενο ή σύρε το"
+
+msgid "To the bag"
+msgstr "Στην τσάντα"
+
+msgid "To the stash"
+msgstr "Στην κρυψώνα"
+
+msgid "Take gold"
+msgstr "Πάρε χρυσό"
+
+msgid "Store gold"
+msgstr "Κατάθεσε χρυσό"
+
+msgid "Take out"
+msgstr "Βγάλε"
+
+msgid "How much of %s gold?"
+msgstr "Πόσο από τα %s χρυσά;"
+
+msgid "Buy"
+msgstr "Αγόρασε"
+
+msgid "Sell for"
+msgstr "Πούλα για"
+
+msgid "Repair"
+msgstr "Επισκεύασε"
+
+msgid "Recharge"
+msgstr "Επαναφόρτισε"
+
+msgid "Identify"
+msgstr "Ταυτοποίησε"
+
+msgid "Not enough gold"
+msgstr "Δεν έχεις αρκετό χρυσό"
+
+msgid "Hear it again"
+msgstr "Άκου ξανά"
+
+msgid "Done"
+msgstr "Τέλος"
+
+msgid "Open"
+msgstr "Άνοιξε"
+
+msgid "No quests yet"
+msgstr "Δεν υπάρχουν αποστολές ακόμα"
+
+msgid "Tap a quest"
+msgstr "Πάτα μια αποστολή"
+
+msgid "Choose skill %d"
+msgstr "Διάλεξε ικανότητα %d"
+
+msgid "Not here and now"
+msgstr "Όχι εδώ και τώρα"
+
+msgid "Skills"
+msgstr "Ικανότητες"
+
+msgid "Tap a spell,"
+msgstr "Πάτα ένα ξόρκι,"
+
+msgid "He knows no spells yet"
+msgstr "Δεν ξέρει ακόμα κανένα ξόρκι"
+
+msgid "then one of the four places"
+msgstr "μετά μία από τις τέσσερις θέσεις"
+
+msgid "%s - %d life"
+msgstr "%s - %d ζωή"
+
+msgid "%s - %d mana"
+msgstr "%s - %d μάνα"
+
+msgid "Tap what to disarm"
+msgstr "Πάτα αυτό που θα απενεργοποιήσεις"
+
+msgid "Tap an item, a door or a monster"
+msgstr "Πάτα ένα αντικείμενο, μια πόρτα ή ένα τέρας"
+
+msgid "Tap another hero"
+msgstr "Πάτα έναν άλλο ήρωα"
+
+msgid "%s: tap where"
+msgstr "%s: πάτα πού"
+
+msgid "Tap to go on"
+msgstr "Πάτα για να συνεχίσεις"
+
+msgid "Down to Diablo"
+msgstr "Κάτω στον Diablo"
+
+msgid "Down to Crypt level %d"
+msgstr "Κάτω στο Επίπεδο %d της Κρύπτης"
+
+msgid "Down to level %d"
+msgstr "Κάτω στο Επίπεδο %d"
+
+msgid "Up to town"
+msgstr "Πάνω στην Πόλη"
+
+msgid "Up to Crypt level %d"
+msgstr "Πάνω στο Επίπεδο %d της Κρύπτης"
+
+msgid "Up to Nest level %d"
+msgstr "Πάνω στο Επίπεδο %d της Φωλιάς"
+
+msgid "Up to level %d"
+msgstr "Πάνω στο Επίπεδο %d"
+
+msgid "Exit"
+msgstr "Έξοδος"
+
+msgid "Leave the game?"
+msgstr "Να φύγεις από το παιχνίδι;"
+
+msgid "Yes"
+msgstr "Ναι"
+
+msgid "MULTIPLAYER"
+msgstr "ΠΟΛΛΟΙ ΠΑΙΚΤΕΣ"
+
+msgid "Credits"
+msgstr "Συντελεστές"
+
+msgid "STARTING ATTRIBUTES"
+msgstr "ΑΡΧΙΚΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ"
+
+msgid "NAME"
+msgstr "ΟΝΟΜΑ"
+
+msgid "Hero name"
+msgstr "Όνομα ήρωα"
+
+msgid "RANDOM"
+msgstr "ΤΥΧΑΙΟ"
+
+msgid "Hero"
+msgstr "Ήρωας"
+
+msgid "Please enter a name for your hero."
+msgstr "Γράψε ένα όνομα για τον ήρωά σου."
+
+msgid "The name cannot exceed 15 characters."
+msgstr "Το όνομα δεν μπορεί να ξεπερνά τους 15 χαρακτήρες."
+
+msgid "Failed to create the hero."
+msgstr "Ο ήρωας δεν μπόρεσε να δημιουργηθεί."
+
+msgid "ATTRIBUTES"
+msgstr "ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ"
+
+msgid "DIFFICULTY"
+msgstr "ΔΥΣΚΟΛΙΑ"
+
+msgid "BACK"
+msgstr "ΠΙΣΩ"
+
+msgid "Delete Hero"
+msgstr "Διέγραψε ήρωα"
+
+msgid "Yes, delete"
+msgstr "Ναι, διέγραψε"
+
+msgid "No hero yet"
+msgstr "Δεν υπάρχει ακόμα ήρωας"
+
+msgid "Create a new hero to begin"
+msgstr "Φτιάξε νέο ήρωα για να ξεκινήσεις"
+
+msgid "GAME SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "SAVE & CLOSE"
+msgstr "ΑΠΟΘΗΚΕΥΣΗ & ΚΛΕΙΣΙΜΟ"
+
+msgid "Select a category on the left to customize options."
+msgstr "Διάλεξε κατηγορία αριστερά για να προσαρμόσεις τις επιλογές."
+
+msgid "Settings are automatically saved to diablo.ini."
+msgstr "Οι ρυθμίσεις αποθηκεύονται αυτόματα στο diablo.ini."
+
+msgid "ON"
+msgstr "ΝΑΙ"
+
+msgid "Changed: %s -> %s"
+msgstr "Άλλαξε: %s -> %s"
+
+msgid "The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."
+msgstr "Η όψη του παιχνιδιού: Legacy (τα αρχικά pixel του 1996) ή Definitive Edition (η δική μας τέχνη)· το πλήκτρο της την αλλάζει και μέσα στο παιχνίδι."
+
+msgid "The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."
+msgstr "Η ομίχλη πάνω στα δάπεδα του Καθεδρικού και των Κατακομβών στην όψη Definitive Edition."
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "Picture Test"
+msgstr "Δοκιμή εικόνας"
+
+msgid "The Game Stopped Last Time"
+msgstr "Το παιχνίδι σταμάτησε την προηγούμενη φορά"
+
+msgid "Send this to whoever gave you the game: a photo of the screen, or Copy and paste it into a message."
+msgstr "Στείλε αυτό σε όποιον σου έδωσε το παιχνίδι: φωτογραφία της οθόνης ή Αντιγραφή και επικόλληση σε μήνυμα."
+
+msgid "Your Diablo files"
+msgstr "Τα αρχεία σου του Diablo"
+
+msgid "The file chooser does not open. Copy the files into the folder yourself."
+msgstr "Ο επιλογέας αρχείων δεν ανοίγει. Αντίγραψε τα αρχεία μόνος σου στον φάκελο."
+
+msgid "The file chooser does not open. Copy the files by cable."
+msgstr "Ο επιλογέας αρχείων δεν ανοίγει. Αντίγραψε τα αρχεία με καλώδιο."
+
+msgid "The chosen file"
+msgstr "Το επιλεγμένο αρχείο"
+
+msgid "%s is none of the game's files."
+msgstr "Το %s δεν είναι κανένα από τα αρχεία του παιχνιδιού."
+
+msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
+msgstr "Το %s είναι η δωρεάν δοκιμή. Το παιχνίδι θέλει το DIABDAT.MPQ της πλήρους έκδοσης."
+
+msgid "%s is cut short. Copy it to the phone once more."
+msgstr "Το %s είναι κομμένο. Αντίγραψέ το ξανά στο τηλέφωνο."
+
+msgid "%s is cut short. Copy it once more."
+msgstr "Το %s είναι κομμένο. Αντίγραψέ το ξανά."
+
+msgid "%s cannot be read."
+msgstr "Το %s δεν μπορεί να διαβαστεί."
+
+msgid "No room for %s:"
+msgstr "Δεν χωράει το %s:"
+
+msgid "%d MB more are needed."
+msgstr "Χρειάζονται ακόμα %d MB."
+
+msgid "%s could not be written. Is the phone full?"
+msgstr "Το %s δεν μπόρεσε να γραφτεί. Είναι γεμάτο το τηλέφωνο;"
+
+msgid "%s could not be written. Is the disk full?"
+msgstr "Το %s δεν μπόρεσε να γραφτεί. Είναι γεμάτος ο δίσκος;"
+
+msgid "Choose Files"
+msgstr "Διάλεξε αρχεία"
+
+msgid "Exit the Game"
+msgstr "Έξοδος από το παιχνίδι"
+
+msgid "Play"
+msgstr "Παίξε"
+
+msgid "The new files are used from the next start of the game."
+msgstr "Τα νέα αρχεία χρησιμοποιούνται από την επόμενη εκκίνηση του παιχνιδιού."
+
+msgid "The game needs the files of your own copy of Diablo."
+msgstr "Το παιχνίδι χρειάζεται τα αρχεία του δικού σου αντιγράφου του Diablo."
+
+msgid "DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."
+msgstr "Το DIABDAT.MPQ είναι στο CD και στον φάκελο της εγκατεστημένης εφαρμογής. Τα τέσσερα αρχεία του Hellfire δεν είναι υποχρεωτικά."
+
+msgid "Diablo is ready. Hellfire's four files add two dungeons and three classes."
+msgstr "Το Diablo είναι έτοιμο. Τα τέσσερα αρχεία του Hellfire προσθέτουν δύο μπουντρούμια και τρεις κλάσεις."
+
+msgid "Everything is in its place."
+msgstr "Όλα είναι στη θέση τους."
+
+msgid "Heroes made without Hellfire are not in Hellfire's list."
+msgstr "Οι ήρωες που φτιάχτηκαν χωρίς Hellfire δεν είναι στη λίστα του Hellfire."
+
+msgid "Found in %s"
+msgstr "Βρέθηκε στο %s"
+
+msgid "They go into %s"
+msgstr "Πάνε στο %s"
+
+msgid "By cable they go into %s"
+msgstr "Με καλώδιο πάνε στο %s"
+
+msgid "Game Files"
+msgstr "Αρχεία παιχνιδιού"
+
+msgid "missing"
+msgstr "λείπει"
+
+msgid "in place"
+msgstr "στη θέση του"
+
+msgid "Select Hero"
+msgstr "Διάλεξε ήρωα"
+
+msgid "New Hero"
+msgstr "Νέος ήρωας"
+
+msgid "Delete"
+msgstr "Διέγραψε"
+
+msgid "Back to My Save"
+msgstr "Πίσω στην αποθήκευσή μου"
+
+msgid "Looking for your heroes..."
+msgstr "Ψάχνω τους ήρωές σου..."
+
+msgid "The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost."
+msgstr "Το παιχνίδι αποθήκευσε μόνο του το %s όταν έφυγες από την εφαρμογή.\nΝα γυρίσεις στην τελευταία δική σου αποθήκευση; Ό,τι έγινε μετά χάνεται."
+
+msgid "Yes, go back"
+msgstr "Ναι, γύρνα πίσω"
+
+msgid "Delete %s?\nThis cannot be undone."
+msgstr "Να διαγραφεί το %s;\nΑυτό δεν αναιρείται."
+
+msgid "Another"
+msgstr "Άλλο"
+
+msgid "Create"
+msgstr "Δημιούργησε"
+
+msgid "Only in the main menu"
+msgstr "Μόνο στο κεντρικό μενού"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "Only in Definitive Edition"
+msgstr "Μόνο στο Definitive Edition"
+
+msgid "Not at Low quality"
+msgstr "Όχι στη χαμηλή ποιότητα"
+
+msgid "If the game stops here, start it again: the test goes on by itself."
+msgstr "Αν το παιχνίδι σταματήσει εδώ, ξεκίνα το ξανά: η δοκιμή συνεχίζει μόνη της."
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Speed Test"
+msgstr "Δοκιμή ταχύτητας"
+
+msgid "Hold to skip"
+msgstr "Κράτα για παράλειψη"
+
+msgid "Nightmare"
+msgstr "Εφιάλτης"
+
+msgid "Normal"
+msgstr "Κανονική"
+
+msgid "Vit"
+msgstr "Ζωτ"
+
+msgid "Developer: %s"
+msgstr "Προγραμματιστής: %s"
+
+msgid "Engine: %s"
+msgstr "Μηχανή: %s"
+
+msgid "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+msgstr "Ιδιαίτερες ευχαριστίες στην ομάδα του DevilutionX\nγια την ανοιχτού κώδικα επανεγγραφή\nτης αρχικής μηχανής του Diablo."
+
+msgid "Android ended the game"
+msgstr "Το Android τερμάτισε το παιχνίδι"
+
+msgid "The phone ran out of memory"
+msgstr "Το τηλέφωνο έμεινε χωρίς μνήμη"
+
+msgid "The game crashed (Java)"
+msgstr "Το παιχνίδι κράσαρε (Java)"
+
+msgid "The game crashed"
+msgstr "Το παιχνίδι κράσαρε"
+
+msgid "The game did not answer for too long"
+msgstr "Το παιχνίδι δεν απάντησε για πολλή ώρα"
+
+msgid "Android found that the game took too much"
+msgstr "Το Android διαπίστωσε ότι το παιχνίδι πήρε υπερβολικά"
+
+msgid "The game ended without a reason given"
+msgstr "Το παιχνίδι τερματίστηκε χωρίς αιτία"
+
+msgid "Automatic"
+msgstr "Αυτόματη"
+
+msgid "High"
+msgstr "Υψηλή"
+
+msgid "Medium"
+msgstr "Μέτρια"
+
+msgid "Low"
+msgstr "Χαμηλή"
+
+msgid "Single Player"
+msgstr "Ένας παίκτης"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Picture"
+msgstr "Εικόνα"
+
+msgid "Game"
+msgstr "Παιχνίδι"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Quality"
+msgstr "Ποιότητα"
+
+msgid "Gamma"
+msgstr "Γάμα"
+
+msgid "Bard class"
+msgstr "Κλάση Βάρδος"
+
+msgid "Barbarian class"
+msgstr "Κλάση Βάρβαρος"
+
+msgid "Warlock class"
+msgstr "Κλάση Δαιμονολόγος"
+
+msgid "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Ο Βάρδος μπορεί να επιλεγεί για νέο ήρωα. Όταν είναι απενεργοποιημένος, οι ήρωες αυτής της κλάσης δεν εμφανίζονται· διατηρούνται."
+
+msgid "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."
+msgstr "Ο Βάρβαρος μπορεί να επιλεγεί για νέο ήρωα. Όταν είναι απενεργοποιημένος, οι ήρωες αυτής της κλάσης δεν εμφανίζονται· διατηρούνται."
+
+msgid "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."
+msgstr "Ο Δαιμονολόγος μπορεί να επιλεγεί για νέο ήρωα. Όταν είναι απενεργοποιημένος, όσοι έχεις μένουν στη λίστα."
+
+msgid "Heavy-armored Melee Champion"
+msgstr "Βαρύθωρακας πρωταθλητής σώμα με σώμα"
+
+msgid "Aidan, Prince of Khanduras, returns from eastern wars to confront the rising darkness beneath Tristram. Boasts peerless physical strength and resilience."
+msgstr "Ο Aidan, πρίγκιπας του Khanduras, επιστρέφει από τους πολέμους της ανατολής για να αντιμετωπίσει το σκοτάδι που ανεβαίνει κάτω από το Τρίστραμ. Διαθέτει ασυναγώνιστη σωματική δύναμη και αντοχή."
+
+msgid "Unique Skill: Item Repair in the field without needing Griswold's forge."
+msgstr "Μοναδική ικανότητα: επισκευή αντικειμένων στο πεδίο χωρίς τη σφυρηλάτηση του Γκρίσουαλντ."
+
+msgid "Stealth Marksman & Scout"
+msgstr "Κρυφός σκοπευτής και ανιχνευτής"
+
+msgid "A master archer of the Sisterhood of the Sightless Eye. Her blinding speed and pinpoint precision eradicate demonic hordes from afar."
+msgstr "Μεγάλη τοξότης της Αδελφότητας του Τυφλού Ματιού. Η εκθαμβωτική ταχύτητά της και η ακριβής σκοπευτική της ικανότητα εξοντώνουν από μακριά τις δαιμονικές ορδές."
+
+msgid "Unique Skill: Disarm Traps on treasure chests, barrels, and sarcophagi."
+msgstr "Μοναδική ικανότητα: αφοπλισμός παγίδων σε θησαυροφύλακες, βαρέλια και σαρκοφάγους."
+
+msgid "Master of Destructive Elements"
+msgstr "Κύριος των καταστροφικών στοιχείων"
+
+msgid "A scholar of the ancient Vizjerei mage clan. Fragile in close combat, but commands cataclysmic fire, lightning, and arcane devastation."
+msgstr "Μελετητής της αρχαίας σχολής μάγων Vizjerei. Εύθραυστος στη μάχη σώμα με σώμα, αλλά διατάζει καταστροφική φωτιά, κεραυνό και αρκάνια ερήμωση."
+
+msgid "Unique Skill: Recharge Staffs directly from internal mana."
+msgstr "Μοναδική ικανότητα: επαναφορτίζει ράβδους απευθείας από την εσωτερική μάνα."
+
+msgid "Disciplined Martial Artist"
+msgstr "Πειθαρχημένος πολεμιστής των πολεμικών τεχνών"
+
+msgid "An ascetic traveler disciplined in staff defense and barehand combat. Fights lightly armored with lethal martial precision."
+msgstr "Ασκητής ταξιδιώτης, πειθαρχημένος στην άμυνα με ράβδο και στη μάχη με γυμνά χέρια. Πολεμά με ελαφρύ θώρακα και θανατηφόρα ακρίβεια."
+
+msgid "Unique Skill: Staff Sweep cleaves multiple surrounding demons in one blow."
+msgstr "Μοναδική ικανότητα: το σάρωμα με ράβδο κόβει πολλούς γύρω δαίμονες με ένα χτύπημα."
+
+msgid "Dual-Wielding Agile Spellsword"
+msgstr "Επιδέξιος ευέλικτος ξορκιστής με δύο όπλα"
+
+msgid "A versatile rover skilled with twin blades and arcane lore. Capable of dual-wielding swords and casting utility enchantments."
+msgstr "Ένας ευέλικτος περιπλανώμενος, ικανός με δύο λεπίδες και αρκάνια γνώση. Μπορεί να χρησιμοποιεί δύο σπαθιά και να ρίχνει βοηθητικά ξόρκια."
+
+msgid "Unique Skill: Dual-Wield Swords & Identify magical relics without Deckard Cain."
+msgstr "Μοναδική ικανότητα: χρήση δύο σπαθιών και ταυτοποίηση μαγικών κειμηλίων χωρίς τον Deckard Cain."
+
+msgid "Fierce Juggernaut of Mount Arreat"
+msgstr "Άγριος Juggernaut του όρους Arreat"
+
+msgid "A mighty warrior from the northern wastes. Savage fury and colossal strength grant him the power to swing two-handed weapons in one hand."
+msgstr "Ένας δυνατός πολεμιστής από τις βόρειες ερημιές. Η άγρια οργή και η τεράστια δύναμη του δίνουν την ικανότητα να κραδαίνει δίχειρα όπλα με ένα χέρι."
+
+msgid "Unique Skill: Berserk Rage & One-Handed Greatweapon Mastery."
+msgstr "Μοναδική ικανότητα: μανία μπερσέρκερ και μαεστρία στα μεγάλα όπλα του ενός χεριού."
+
+msgid "Master of Demons who pays with his Life"
+msgstr "Κύριος των δαιμόνων που πληρώνει με τη ζωή του"
+
+msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
+msgstr "Άνθρωπος των απαγορευμένων συμφωνιών, που ήρθε στα βάθη όχι για να πολεμήσει αλλά για να βρει υπηρέτες. Ό,τι κάνει του στοιχίζει ζωή, και την παίρνει πίσω από τους εχθρούς του."
+
+msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Όπλα: ράβδοι και δίχειρα μοναδικά όπλα, χωρίς ασπίδα και χωρίς τόξο. Η μισή του ζωτικότητα μετράει για τις απαιτήσεις των όπλων, όχι του θώρακα."
+
+msgid "Town portal"
+msgstr "Πύλη Πόλης"
+
+msgid "Legacy / Definitive Edition"
+msgstr "Legacy / Definitive Edition"
+
+msgid "DAMAGE"
+msgstr "ΖΗΜΙΑ"
+
+msgid "ARMOR"
+msgstr "ΘΩΡΑΚΑΣ"
+
+msgid "str"
+msgstr "δύν"
+
+msgid "dex"
+msgstr "επί"
+
+msgid "mag"
+msgstr "μαγ"
+
+msgid "[Right Click] Use"
+msgstr "[Δεξί κλικ] Χρήση"
+
+msgid "Restores all life"
+msgstr "Επαναφέρει όλη τη ζωή"
+
+msgid "Restores part of your life"
+msgstr "Επαναφέρει μέρος της ζωής"
+
+msgid "Restores part of your mana"
+msgstr "Επαναφέρει μέρος της μάνας"
+
+msgid "Restores all mana"
+msgstr "Επαναφέρει όλη τη μάνα"
+
+msgid "Restores part of life and mana"
+msgstr "Επαναφέρει μέρος της ζωής και μάνας"
+
+msgid "Restores all life and mana"
+msgstr "Επαναφέρει όλη τη ζωή και μάνα"
+
+msgid "%s Gold"
+msgstr "%s χρυσά"
+
+msgid "Your gold: %s"
+msgstr "Ο χρυσός σου: %s"
+
+msgid "SINGLE PLAYER"
+msgstr "ΕΝΑΣ ΠΑΙΚΤΗΣ"
+
+msgid "SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ"
+
+msgid "CREDITS"
+msgstr "ΣΥΝΤΕΛΕΣΤΕΣ"
+
+msgid "EXIT"
+msgstr "ΕΞΟΔΟΣ"
+
+msgid "NEW HERO"
+msgstr "ΝΕΟΣ ΗΡΩΑΣ"
+
+msgid "CREATE"
+msgstr "ΔΗΜΙΟΥΡΓΗΣΕ"
+
+msgid "CANCEL"
+msgstr "ΑΚΥΡΩΣΗ"
+
+msgid "SELECT HERO"
+msgstr "ΔΙΑΛΕΞΕ ΗΡΩΑ"
+
+msgid "PLAY"
+msgstr "ΠΑΙΞΕ"
+
+msgid "DELETE"
+msgstr "ΔΙΕΓΡΑΨΕ"
+
+msgid "OFF"
+msgstr "ΟΧΙ"
+
+msgid "Delete %s? This cannot be undone."
+msgstr "Να διαγραφεί το %s; Αυτό δεν αναιρείται."
+
+msgid "Game Mode Settings"
+msgstr "Ρυθμίσεις λειτουργίας παιχνιδιού"
+
+msgid "Frame Rate Control"
+msgstr "Έλεγχος ρυθμού καρέ"
+
+msgid "Manages frame rate to balance performance, reduce tearing, or save power."
+msgstr "Ρυθμίζει τα καρέ ανά δευτερόλεπτο: ισορροπία απόδοσης, λιγότερο σκίσιμο ή λιγότερη κατανάλωση."
+
+msgid "Limit FPS"
+msgstr "Όριο FPS"
+
+msgid "Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."
+msgstr "Ενεργοποιεί την κάθετη συγχρονισμό για ομαλά καρέ. Αντικαθιστά τον έλεγχο ρυθμού καρέ."
+
+msgid "Diablo: Definitive Edition: light, fog, colours and effects"
+msgstr "Diablo: Definitive Edition: φως, ομίχλη, χρώματα και εφέ"
+
+msgid "Warm candlelight around the hero in dungeons."
+msgstr "Ζεστό κερί γύρω από τον ήρωα στα μπουντρούμια."
+
+msgid "Volumetric fog atmosphere for dungeons."
+msgstr "Ατμοσφαιρική ομίχλη για τα μπουντρούμια."
+
+msgid "Color grading preset for the playfield."
+msgstr "Προφίλ χρωματικής διόρθωσης για το πεδίο παιχνιδιού."
+
+msgid "OFF (1996 Classic - UI Untouched)"
+msgstr "ΑΝΕΝΕΡΓΟ (κλασικό 1996 - η διεπαφή αμετάβλητη)"
+
+msgid "Bloom / glow strength for the playfield."
+msgstr "Ένταση λάμψης για το πεδίο παιχνιδιού."
+
+msgid "Upsampler implementation for the playfield."
+msgstr "Κλιμάκωση για το πεδίο παιχνιδιού: πώς μεγαλώνει και εξομαλύνεται η εικόνα."
+
+msgid "Bump-mapped surface relief for the playfield."
+msgstr "Ανάγλυφο επιφάνειας 3D για το πεδίο παιχνιδιού."
+
+msgid "Wet & reflective cobblestone (glossy puddles)."
+msgstr "Υγρά και αντανακλαστικά ψηφιδωτά (γυαλιστερές λακκούβες)."
+
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
+msgstr "Αίμα και εφέ ξορκιών (πιτσιλιές αίματος, θραύσματα οστών, εκρήξεις μπάλας φωτιάς)."
+
+msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
+msgstr "Όταν είναι ενεργό, δεν μπορεί να πατηθεί κανένα από τα Καζάνια, τους Γοητευτικούς, Ιερούς, Καλλωπισμένους και Μερφικούς Βωμούς ή τον Βωμό της Κατσίκας, και σημαίνονται ως απενεργοποιημένα."
+
+msgid "Crypt Mist (Subtle Dungeon Haze)"
+msgstr "Ομίχλη κρύπτης (διακριτική θολούρα μπουντρουμιού)"
+
+msgid "Dense Drift (Hellfire Smoke)"
+msgstr "Πυκνή κίνηση (καπνός Hellfire)"
+
+msgid "OFF (0.0x)"
+msgstr "ΑΝΕΝΕΡΓΗ (0,0x)"
+
+msgid "1.0x (Subtle Natural Glow)"
+msgstr "1,0x (διακριτική φυσική λάμψη)"
+
+msgid "2.0x (Warm Radiant Bloom)"
+msgstr "2,0x (ζεστή λαμπερή άνθηση)"
+
+msgid "3.0x (Intense Blazing Bloom)"
+msgstr "3,0x (έντονη φλογερή άνθηση)"
+
+msgid "xBRZ (4x/5x Vector Smoothing)"
+msgstr "xBRZ (4x/5x διανυσματική εξομάλυνση)"
+
+msgid "SDF Silhouette Smoothing"
+msgstr "εξομάλυνση σιλουέτας SDF"
+
+msgid "Kuwahara / Bilateral Dither Filter"
+msgstr "Kuwahara / φίλτρο διπλής διάστασης"
+
+msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
+msgstr "AMD FSR 1.0 (EASU + RCAS πλήρους οθόνης)"
+
+msgid "Native 1:1 Direct Retro Pixel-Art"
+msgstr "εγγενής 1:1, άμεσο retro pixel art"
+
+msgid "OFF (Flat 2D)"
+msgstr "ΑΝΕΝΕΡΓΟ (επίπεδο 2D)"
+
+msgid "Mode 1 (Subtle 3D)"
+msgstr "Λειτουργία 1 (διακριτικό 3D)"
+
+msgid "Mode 2 (Balanced 3D Emboss)"
+msgstr "Λειτουργία 2 (ισορροπημένο 3D ανάγλυφο)"
+
+msgid "Mode 3 (Deep 3D Embossed Relief)"
+msgstr "Λειτουργία 3 (βαθύ 3D ανάγλυφο)"
+
+msgid "Mode 4 (Extreme Sculpted 3D Relief)"
+msgstr "Λειτουργία 4 (ακραίο γλυπτό 3D ανάγλυφο)"
+
+msgid "Save Game"
+msgstr "Σώσιμο Παιχνιδιού"
+
+msgid "New Game"
+msgstr "Νέο Παιχνίδι"
+
+msgid "Load Game"
+msgstr "Φόρτωση Παιχνιδιού"
+
+msgid "Quit Game"
+msgstr "Έξοδος Παιχνιδιού"
+
+msgid "Restart In Town"
+msgstr "Ανάσταση στην Πόλη"
+
+# inside "Level 5 Warrior"
+msgctxt "class"
+msgid "Warrior"
+msgstr "Πολεμιστής"
+
+# inside "Level 5 Rogue"
+msgctxt "class"
+msgid "Rogue"
+msgstr "Κλέφτης"
+
+# inside "Level 5 Sorcerer"
+msgctxt "class"
+msgid "Sorcerer"
+msgstr "Μάγος"
+
+# inside "Level 5 Monk"
+msgctxt "class"
+msgid "Monk"
+msgstr "Μοναχός"
+
+# inside "Level 5 Bard"
+msgctxt "class"
+msgid "Bard"
+msgstr "Βάρδος"
+
+# inside "Level 5 Barbarian"
+msgctxt "class"
+msgid "Barbarian"
+msgstr "Βάρβαρος"
+
+# inside "Level 5 Warlock"
+msgctxt "class"
+msgid "Warlock"
+msgstr "Δαιμονολόγος"
+
+# inside "Level 5 Adventurer"
+msgctxt "class"
+msgid "Adventurer"
+msgstr "Περιπετειώδης"

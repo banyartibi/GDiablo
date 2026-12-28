@@ -19,7 +19,6 @@ const GROUND := Color(0.02, 0.018, 0.024)
 var test: PictureTest = null
 var part_s := 0.8                  # each part at least so long: a phone makes its programs for it while it is on
 var part_frames := 20
-var hungarian := GameLanguage.hungarian()
 var stage: SubViewport = null
 var copy := Button_.new()
 var go_on := Button_.new()
@@ -43,12 +42,12 @@ func _init() -> void:
 	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_picture)
-	copy.text = word("Copy", "Másolás")
+	copy.text = tr("Copy")
 	copy.lit = true
 	copy.pressed.connect(func():
 		put_on_clipboard.call(LastRun.phone_text() + "\n" + test.text())
-		copy.text = word("Copied", "Kimásolva"))
-	go_on.text = word("Continue", "Tovább")
+		copy.text = tr("Copied"))
+	go_on.text = tr("Continue")
 	go_on.pressed.connect(func():
 		test.close()
 		done.emit())
@@ -56,10 +55,6 @@ func _init() -> void:
 		b.text_mm = 2.8
 		b.visible = false
 		add_child(b)
-
-
-func word(english: String, in_hungarian: String) -> String:
-	return in_hungarian if hungarian else english
 
 
 func _process(delta: float) -> void:
@@ -121,7 +116,7 @@ func _draw() -> void:
 	if test == null:
 		return
 	var x := _box.position.x
-	write(word("Picture Test", "Képpróba"), Vector2(x, _box.position.y + HEADER / 2.0 * mm), 3.4, UiTheme.GOLD_ACTIVE)
+	write(tr("Picture Test"), Vector2(x, _box.position.y + HEADER / 2.0 * mm), 3.4, UiTheme.GOLD_ACTIVE)
 	letters = _plain
 	var y := _box.position.y + (HEADER + 0.8 + LINE_MM / 2.0) * mm
 	var lines := PackedStringArray()
@@ -129,7 +124,7 @@ func _draw() -> void:
 		lines = test.text().split("\n")
 	else:
 		var all := test.parts()
-		lines = PackedStringArray([word("If the game stops here, start it again: the test goes on by itself.", "Ha itt leáll a játék, indítsd el újra: a próba magától folytatódik."),
+		lines = PackedStringArray([tr("If the game stops here, start it again: the test goes on by itself."),
 			"%d / %d: %s" % [all.find(_part) + 1, all.size(), _part]])
 	var step := minf(LINE_MM * mm, (_box.end.y - (BUTTON + 0.8) * mm - y) / maxi(lines.size(), 1))
 	for line in lines:

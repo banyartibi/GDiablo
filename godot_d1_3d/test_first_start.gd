@@ -3,6 +3,7 @@ extends SceneTree
 # Plan item 88, stage 4, task 6: a phone without the game's files asks for them. Small made-up archives stand for the
 # player's files; the real ones are read in test_plain_diablo_engine.gd.
 
+const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const Import = preload("res://scripts/platform/game_file_import.gd")
 const Archive = preload("res://scripts/platform/game_archive.gd")
 const GamePaths = preload("res://scripts/platform/game_paths.gd")
@@ -245,7 +246,6 @@ func _screen(in_options: bool, shape := "phone") -> Control:
 	s.data_dir = _data
 	s.in_options = in_options
 	s.import.free_bytes = _import.free_bytes
-	s.hungarian = false
 	_glass(s, shape)
 	root.add_child(s)
 	s.refresh()
@@ -347,11 +347,11 @@ func _test_sizes() -> void:
 	_clear()
 	for shape in SHAPES:
 		for in_options in [false, true]:
-			for hu in [false, true]:
+			for language: String in ["en"] + GameLanguage.CODES:
+				GameLanguage.use(language)
 				var s = await _screen(in_options, shape)
-				s.hungarian = hu
 				s.changed = in_options
-				s.message = "x" if hu else ""
+				s.message = "x" if language != "en" else ""
 				s.refresh()
 				await _frames()
 				var glass := Rect2(Vector2.ZERO, SHAPES[shape][0])
@@ -362,5 +362,6 @@ func _test_sizes() -> void:
 						ok = ok and not buttons[i].get_global_rect().intersects(buttons[j].get_global_rect())
 				var last: float = s.text_end()
 				ok = ok and last <= s.choose.get_global_rect().position.y
-				_check(ok, "%s, %s, %s: everything has its place" % [shape, "options" if in_options else "first start", "hu" if hu else "en"])
+				_check(ok, "%s, %s, %s: everything has its place" % [shape, "options" if in_options else "first start", language])
 				s.free()
+	GameLanguage.use("en")

@@ -25,7 +25,6 @@ enum MenuState { MAIN_MENU, CHARACTER_SELECT, CHARACTER_CREATE }
 var current_state: int = MenuState.MAIN_MENU
 
 var diablo_bridge: Node = null
-var is_hungarian: bool = false
 var is_hellfire_mode: bool = true
 
 var backdrop: Node = null
@@ -163,8 +162,8 @@ func back() -> void:
 	elif current_state == MenuState.CHARACTER_SELECT:
 		_on_select_back_pressed()
 	else:
-		_touch.question.ask("Kilépés" if is_hungarian else "Exit", "Kilépsz a játékból?" if is_hungarian else "Leave the game?",
-			"Igen" if is_hungarian else "Yes", "Mégsem" if is_hungarian else "Cancel", _on_exit_pressed)
+		_touch.question.ask(tr("Exit"), tr("Leave the game?"),
+			tr("Yes"), tr("Cancel"), _on_exit_pressed)
 
 
 ## The main-menu entries in order (tests use it).
@@ -179,23 +178,22 @@ func _update_logo() -> void:
 		_touch.main.hellfire = is_hellfire_mode
 
 
-func apply_localization(is_hu: bool) -> void:
-	is_hungarian = is_hu
-	btn_single_player.text = "EGYJÁTÉKOS" if is_hu else "SINGLE PLAYER"
-	btn_multiplayer.text = "TÖBBJÁTÉKOS" if is_hu else "MULTIPLAYER"
-	btn_settings.text = "BEÁLLÍTÁSOK" if is_hu else "SETTINGS"
-	btn_credits.text = "KÉSZÍTŐK" if is_hu else "CREDITS"
-	btn_exit.text = "KILÉPÉS" if is_hu else "EXIT"
+func apply_localization() -> void:
+	btn_single_player.text = tr("SINGLE PLAYER")
+	btn_multiplayer.text = tr("MULTIPLAYER")
+	btn_settings.text = tr("SETTINGS")
+	btn_credits.text = tr("CREDITS")
+	btn_exit.text = tr("EXIT")
 	footer_label.text = "Godot 4.8  ·  DevilutionX"
 	_update_logo()
 	if _touch != null:
-		_touch.main.apply_localization(is_hu)
+		_touch.main.apply_localization()
 	if character_select and character_select.has_method("apply_localization"):
-		character_select.apply_localization(is_hu)
+		character_select.apply_localization()
 	if character_create and character_create.has_method("apply_localization"):
-		character_create.apply_localization(is_hu)
+		character_create.apply_localization()
 	if settings_dialog and settings_dialog.has_method("apply_localization"):
-		settings_dialog.apply_localization(is_hu)
+		settings_dialog.apply_localization()
 
 
 func _read_bridge_flags() -> void:
@@ -204,7 +202,7 @@ func _read_bridge_flags() -> void:
 	_update_logo()
 	if diablo_bridge and diablo_bridge.has_method("get_language_code"):
 		GameLanguage.follow(diablo_bridge)
-		apply_localization(GameLanguage.hungarian())
+		apply_localization()
 
 
 func _available_classes() -> Array:
@@ -247,7 +245,7 @@ func _ready() -> void:
 	character_create.cancelled.connect(_on_create_cancelled)
 	if settings_dialog.has_signal("settings_saved"):
 		settings_dialog.connect("settings_saved", _on_settings_saved)
-	apply_localization(is_hungarian)
+	apply_localization()
 	_apply_state(MenuState.MAIN_MENU)
 
 
@@ -340,22 +338,19 @@ func _on_create_cancelled() -> void:
 
 
 func credits_text() -> String:
-	if is_hungarian:
-		return "DIABLO: DEFINITIVE EDITION\n\nFejlesztő: biti\nMotor: Godot 4.8 + DevilutionX\n\n" \
-			+ "Köszönet a DevilutionX csapatnak\naz eredeti Diablo motor\nnyílt forráskódú újraírásáért."
-	return "DIABLO: DEFINITIVE EDITION\n\nDeveloper: biti\nEngine: Godot 4.8 + DevilutionX\n\n" \
-		+ "Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine."
+	return "DIABLO: DEFINITIVE EDITION\n\n" + tr("Developer: %s") % "biti" + "\n" + tr("Engine: %s") % "Godot 4.8 + DevilutionX" + "\n\n" \
+		+ tr("Special thanks to the DevilutionX team\nfor the open-source reimplementation\nof the original Diablo engine.")
 
 
 func _on_credits_pressed() -> void:
 	if diablo_bridge and diablo_bridge.has_method("menu_show_credits"):
 		diablo_bridge.menu_show_credits()
 	if _touch != null:
-		_touch.question.ask("Készítők" if is_hungarian else "Credits", credits_text().get_slice("\n\n", 1) + "\n \n" + credits_text().get_slice("\n\n", 2), "OK")
+		_touch.question.ask(tr("Credits"), credits_text().get_slice("\n\n", 1) + "\n \n" + credits_text().get_slice("\n\n", 2), "OK")
 		return
 	var dlg := AcceptDialog.new()
 	dlg.theme = Style.make_theme()
-	dlg.title = "Készítők" if is_hungarian else "Credits"
+	dlg.title = tr("Credits")
 	dlg.dialog_text = credits_text()
 	dlg.confirmed.connect(dlg.queue_free)
 	dlg.canceled.connect(dlg.queue_free)

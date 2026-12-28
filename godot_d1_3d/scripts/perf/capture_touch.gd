@@ -239,7 +239,7 @@ func _options(options) -> void:
 		await _wait(0.3)
 		await _shot("options%d" % i)
 	await _tap(options.tabs[0].get_global_rect().get_center())
-	await _tap(options.list.row_rect(4).get_center())
+	await _tap(options.list.row_rect(1).get_center())          # the quality: a list of choices
 	await _wait(0.3)
 	await _shot("options_choice")
 	options.back()

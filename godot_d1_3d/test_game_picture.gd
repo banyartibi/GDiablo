@@ -63,7 +63,7 @@ func _test_picture() -> void:
 		Level.forced = c[0]
 		look.layer = layer if c[1] else null
 		receiver._size_game_view(SCREEN)
-		var what := "%s, %s" % [Level.NAMES[c[0] + 1][0], "the new look" if c[1] else "Legacy"]
+		var what := "%s, %s" % [Level.NAMES[c[0] + 1], "the new look" if c[1] else "Legacy"]
 		_check(view.size == c[2] and view.get_visible_rect().size == Vector2(SCREEN), "%s: the game view has %s pixels, counted as %s" % [what, view.size, view.get_visible_rect().size])
 		var on_screen: TextureRect = receiver.composite_rect
 		var small := receiver.find_children("*", "SubViewport", true, false).filter(func(v): return v != view and not v.is_queued_for_deletion())
