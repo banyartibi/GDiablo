@@ -625,6 +625,27 @@ static func _hides(r: Rect2i, c: Vector2i) -> bool:
 				return true
 	return false
 
+## The cells of what may hide somebody: the solid ones of the houses, the church, the dungeons' stone entrances and the dry-stone
+## walls. No trees, boulders or fences (plan item 142): who stands behind those is seen well enough.
+static func hiding_cells(layout: Dictionary, solid: PackedByteArray) -> Array[Vector2i]:
+	var rects: Array = layout.get("houses", []) + layout.get("stone_walls", []) + [layout.get("church", Rect2i())]
+	for kind in layout.get("buildings", []):
+		rects.append(RemakeCottageGenerator.SPOTS[kind])
+	for kind in ["catacombs", "caves", "crypt"]:
+		if layout.get("entrances", {}).has(kind):
+			rects.append((layout["entrances"][kind]["zone"] as Rect2i).grow(1))
+	var out: Array[Vector2i] = []
+	var seen := {}
+	for r: Rect2i in rects:
+		r = r.intersection(Rect2i(0, 0, SIZE, SIZE))
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				var c := Vector2i(x, y)
+				if not seen.has(c) and solid[y * SIZE + x] == 2:
+					seen[c] = true
+					out.append(c)
+	return out
+
 static func place_landmarks(layout: Dictionary, solid: PackedByteArray, towners: Array) -> Dictionary:
 	var out: Dictionary = layout.duplicate(true)
 	var forecourts := _carve_forecourts(out, towners)
@@ -680,6 +701,7 @@ static func place_landmarks(layout: Dictionary, solid: PackedByteArray, towners:
 			out[key] = kept_r
 	out["fountain"] = fountain
 	out["house_info"] = _house_info(out.get("houses", []), towners, out.get("forecourts", []))
+	out["hides"] = hiding_cells(out, solid)
 	return out
 
 # ---- R-10 / R-7: the cathedral, its churchyard and the dungeon entrances (design note

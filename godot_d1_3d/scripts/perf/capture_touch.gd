@@ -115,6 +115,20 @@ func _sheets(which: PackedStringArray) -> void:
 		touch.back()
 		await _wait(0.6)
 
+	if "quest" in which:                # a speech without anybody by name: they have other names in other languages
+		bridge.select_quest(1)
+		await _wait(1.0)
+		await _shot("quest")
+		bridge.dismiss_qtext()
+		await _wait(0.5)
+	if "map" in which:
+		bridge.send_key_event(Minimap.TAB, true)
+		bridge.send_key_event(Minimap.TAB, false)
+		await _wait(1.0)
+		await _shot("map")
+		bridge.send_key_event(Minimap.TAB, true)
+		bridge.send_key_event(Minimap.TAB, false)
+		await _wait(0.5)
 	if "talk" in which:
 		await _talk_to(0, "")
 		await _shot("talk")
@@ -200,6 +214,7 @@ func _read_scroll(name: String) -> void:
 	await _wait(1.5)
 
 
+const Minimap = preload("res://scripts/ui/touch/touch_minimap.gd")
 const TALK := 8
 const GILLIAN := 4
 

@@ -345,7 +345,7 @@ func _initialize() -> void:
 	var seen := RemakeCharacter.new(0)
 	layer.set_hero_node(seen)
 	var over := seen._skin.next_pass as ShaderMaterial
-	if over == null or over.shader != RemakeSilhouette.SHADER or over.get_shader_parameter("xray_color") != RemakeSilhouette.OWN or over.get_shader_parameter("walls_only") != true:
+	if over == null or over.shader != RemakeSilhouette.SHADER or over.get_shader_parameter("xray_color") != RemakeSilhouette.OWN or over != RemakeSilhouette.of(RemakeSilhouette.OWN):
 		_fail("a caller's hero has no blue shape behind a wall")
 	# the shape reads the picture's depth, which costs a phone something: no pass where no wall may hide him
 	layer.set_hero_covered(false)

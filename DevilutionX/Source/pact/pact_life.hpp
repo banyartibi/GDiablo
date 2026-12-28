@@ -22,6 +22,10 @@ bool PayLife(Player &player, int cost);
 /** Up to the part that is not locked. */
 void GiveLife(Player &player, int amount);
 
+/** For the life that a spell of his brings back: a single cast gives no more than MostFromOneCast(). StartCast() begins the next one. */
+void StartCast(const Player &player);
+void GiveLifeOfCast(Player &player, int amount);
+
 /** For CalcPlrItemVals(): what is locked of this much life. */
 int LockLife(const Player &player, int fullMaxLife);
 

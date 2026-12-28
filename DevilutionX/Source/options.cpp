@@ -346,6 +346,8 @@ string_view OptionEntryListBase::GetValueDescription() const
 void OptionEntryEnumBase::LoadFromIni(string_view category)
 {
 	value = GetIniInt(category.data(), key.data(), defaultValue);
+	if (std::find(entryValues.begin(), entryValues.end(), value) == entryValues.end())
+		value = defaultValue; // a choice that is no longer in the list
 }
 void OptionEntryEnumBase::SaveToIni(string_view category) const
 {
@@ -617,7 +619,6 @@ ResurrectedOptions::ResurrectedOptions()
               { UpscalerMode::XBRZ, N_("xBRZ (4x/5x Vector Smoothing)") },
               { UpscalerMode::SDF_Silhouette, N_("SDF Silhouette Smoothing") },
               { UpscalerMode::Kuwahara_Bilateral, N_("Kuwahara / Bilateral Dither Filter") },
-              { UpscalerMode::FSR_FullScreen, N_("AMD FSR 1.0 (EASU + RCAS Full-Screen)") },
               { UpscalerMode::NativePixelArt, N_("Native 1:1 Direct Retro Pixel-Art") },
           })
     , reliefMode("Surface Relief Mode", OptionEntryFlags::None, N_("3D Surface Relief"), N_("Bump-mapped surface relief for the playfield."), ReliefMode::Flat_2D,
@@ -629,7 +630,7 @@ ResurrectedOptions::ResurrectedOptions()
               { ReliefMode::Extreme_Sculpted, N_("Mode 4 (Extreme Sculpted 3D Relief)") },
           })
     , wetFloor("Wet Floor", OptionEntryFlags::None, N_("Wet Floor"), N_("Wet & reflective cobblestone (glossy puddles)."), true)
-    , resurrectedEffects("Definitive Effects", OptionEntryFlags::None, N_("Definitive Effects"), N_("Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."), true)
+    , resurrectedEffects("Definitive Effects", OptionEntryFlags::None, N_("Definitive Effects"), N_("Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."), true)
 {
 }
 std::vector<OptionEntryBase *> ResurrectedOptions::GetEntries()
@@ -839,11 +840,9 @@ void OptionEntryLanguageCode::CheckLanguagesAreInitialized() const
 	languages.emplace_back("hu", "Magyar");
 	languages.emplace_back("it", "Italiano");
 
-	if (HaveExtraFonts()) {
-		languages.emplace_back("ja", "日本語");
-		languages.emplace_back("ko", "한국어");
-	}
-
+	// Not only with fonts.mpq: the host writes the game's texts, with the system's own fonts (plan item 137).
+	languages.emplace_back("ja", "日本語");
+	languages.emplace_back("ko", "한국어");
 	languages.emplace_back("pl", "Polski");
 	languages.emplace_back("pt_BR", "Português do Brasil");
 	languages.emplace_back("ro", "Română");
@@ -851,11 +850,8 @@ void OptionEntryLanguageCode::CheckLanguagesAreInitialized() const
 	languages.emplace_back("sv", "Svenska");
 	languages.emplace_back("tr", "Türkçe");
 	languages.emplace_back("uk", "Українська");
-
-	if (HaveExtraFonts()) {
-		languages.emplace_back("zh_CN", "汉语");
-		languages.emplace_back("zh_TW", "漢語");
-	}
+	languages.emplace_back("zh_CN", "汉语");
+	languages.emplace_back("zh_TW", "漢語");
 
 	// Ensures that the ini specified language is present in languages list even if unknown (for example if someone starts to translate a new language)
 	if (std::find_if(languages.begin(), languages.end(), [this](const auto &x) { return x.first == this->szCode; }) == languages.end()) {

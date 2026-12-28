@@ -793,9 +793,6 @@ msgstr "Poboljšanje slike: SDF glačanje silueta"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Poboljšanje slike: Kuwahara / bilateralni filtar s raspršivanjem"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Poboljšanje slike: AMD FSR 1.0 (EASU + RCAS preko cijelog zaslona)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Poboljšanje slike: izvorno 1:1, izravna retro pixel-art"
 
@@ -1522,8 +1519,8 @@ msgstr "3D reljef površine za igralište."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Mokri i reflektirajući kaldrm (sjajne lokve)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Krv i efekti čarolija (prskanje krvi, odlomci kostiju, eksplozije vatrene kugle)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Krv i efekti čarolija (prskanje krvi, odlomci kostiju, eksplozije vatrene kugle). U izgledu Legacy i: Meko svjetlo baklje, 3D reljef površine, Mokar pod."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Kad je uključeno, kotlovi, Očaravajuća, Kozja, Ukrašena, Sveta i Murphyjeva svetišta ne mogu se kliknuti i označena su kao isključena."
@@ -1554,9 +1551,6 @@ msgstr "SDF glačanje silueta"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / bilateralni filtar s raspršivanjem"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS preko cijelog zaslona)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "izvorno 1:1, izravna retro pixel-art"
@@ -1590,6 +1584,78 @@ msgstr "Izlaz iz igre"
 
 msgid "Restart In Town"
 msgstr "Ponovno pokreni u gradu"
+
+msgid "Export Hero"
+msgstr "Izvezi heroja"
+
+msgid "Import Hero"
+msgstr "Uvezi heroja"
+
+msgid "%s is in the file now."
+msgstr "%s je sada u datoteci."
+
+msgid "The file could not be written."
+msgstr "Datoteka se nije mogla zapisati."
+
+msgid "The file could not be read."
+msgstr "Datoteka se nije mogla pročitati."
+
+msgid "%s is in the list now."
+msgstr "%s je sada na popisu."
+
+msgid "There is no room for another hero."
+msgstr "Nema mjesta za još jednog heroja."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s je već ovdje, razina %d.\nU datoteci: razina %d."
+
+msgid "Replace"
+msgstr "Zamijeni"
+
+msgid "Keep Both"
+msgstr "Zadrži oba"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Ovo nije heroj iz ove igre ili nedostaje dio datoteke."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Ovaj je heroj iz Hellfirea, kojeg ovdje nema."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Klasa ovog heroja isključena je u postavkama."
+
+msgid "EXPORT HERO"
+msgstr "IZVEZI HEROJA"
+
+msgid "IMPORT HERO"
+msgstr "UVEZI HEROJA"
+
+msgid "The file chooser does not open."
+msgstr "Birač datoteka se ne otvara."
+
+msgid "Native"
+msgstr "Izvorno"
+
+msgid "Supersampling (150%)"
+msgstr "Superuzorkovanje (150%)"
+
+msgid "Quality (67%)"
+msgstr "Kvaliteta (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Uravnoteženo (59%)"
+
+msgid "Performance (50%)"
+msgstr "Performanse (50%)"
+
+msgid "3D Quality"
+msgstr "3D kvaliteta"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Kako se crta 3D slika. Izvorno: svaki piksel zaslona. AMD FSR 2: manje piksela, uvećanih; lakše za grafičku karticu. Superuzorkovanje: više piksela nego što ih zaslon ima; najoštrije i najzahtjevnije."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "Od koliko piksela AMD FSR 2 polazi. Manje je brže i mekše."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Vještac"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Avanturist"
+
+msgid "Required Vitality"
+msgstr "Potrebna vitalnost"

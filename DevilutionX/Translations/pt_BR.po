@@ -12414,23 +12414,14 @@ msgstr "O demônio próprio do Bruxo não tolera um golem ao seu lado"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Subjuga um demônio enfraquecido. Em chão vazio: chama seu próprio demônio. Em um subjugado: liberta-o. Você pode ter 1 subjugado, 2 a partir do nível 15 e 3 a partir do nível 30. Enquanto vivem, seu próprio demônio bloqueia {:d}% da sua vida e cada subjugado {:d}%. Você recupera como vida {:d}% do dano dos seus golpes e {:d}% do dano dos seus demônios. Você só empunha cajados e armas únicas de duas mãos; metade da sua vitalidade (agora +{:d}) conta para os requisitos das armas, mas não para os das armaduras."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Nunca erra. Você recebe {:d}% da vida que tira."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Serpentes: {:d}, mais uma nos níveis de feitiço 3, 7, 15 e 20. Cada uma atinge um inimigo. Você recupera {:d}% do dano delas como vida. Com mais serpentes o preço é maior e esta parte, menor."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Por {:d} segundos seus demônios ficam mais rápidos e causam {:d}% a mais de dano, e em vez de {:d}% você recupera {:d}% dele como vida."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Você e seu próprio demônio trocam de lugar. Não devolve vida."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Mata um demônio subjugado e atinge todos os inimigos ao redor. Você recebe {:d}% da vida que restava a ele."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Você recupera {:d}% do dano como vida."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Dano por segundo: {:d} - {:d}. Queima por {:d} segundos."
 
 msgid "Warlock class"
 msgstr "Classe Bruxo"
@@ -12565,3 +12556,24 @@ msgstr ","
 
 #~ msgid "Right click to read"
 #~ msgstr "Clique direito para ler"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Nunca erra. Você recebe {:d}% da vida que tira; esta parte diminui conforme o nível do feitiço sobe."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Você recupera {:d}% do dano como vida; esta parte diminui conforme o nível do feitiço sobe."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Um lançamento dá no máximo {:d}% da vida que seus demônios deixam para você."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Serpentes em círculo: {:d} (16 a partir do nível de feitiço 6, 24 do 11, 32 do 16). Elas atravessam todos os inimigos que atingem. Você recupera {:d}% do dano delas como vida."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Mata um demônio subjugado. Todos os inimigos a até {:d} casas dele perdem um terço da vida (3 casas a partir do nível de feitiço 7, 4 do 15). Você recebe {:d}% da vida que restava ao demônio."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Você paga com vida em vez de mana. O dano, a chance de acertar e a exigência do livro dependem da sua vitalidade em vez da magia. Não devolve vida."

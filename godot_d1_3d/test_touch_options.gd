@@ -173,9 +173,13 @@ func _test_every_row() -> void:
 	_check(not host.indie and options.list.rows[_row("Visuals")]["value"] == "Legacy", "Visuals: Legacy")
 	await _tap_row("Visuals")
 	_check(host.indie, "and back")
+	var titles_now := func() -> Array: return options.list.rows.map(func(r): return r["text"])
+	_check("Floor Mist" in titles_now.call() and not "Wet Floor" in titles_now.call(), "Definitive Edition: the mist, no wet floor: %s" % [titles_now.call()])
 	await _tap_row("Floor Mist")
 	_check(not host.mist and options.list.rows[_row("Floor Mist")]["value"] == false, "the mist goes off")
 	_check(_changed() == [], "the engine knows nothing of those two")
+	await _tap_row("Visuals")
+	_check("Wet Floor" in titles_now.call() and not "Floor Mist" in titles_now.call(), "Legacy: the wet floor, no mist: %s" % [titles_now.call()])
 	for t in [["Picture", "Wet Floor", "Wet Floor", false], ["Picture", "Definitive Effects", "Definitive Effects", false], ["Sound", "Walking Sound", "Walking Sound", false],
 			["Game", "Bard class", "Test Bard", true], ["Game", "Barbarian class", "Test Barbarian", true], ["Game", "Warlock class", "Warlock Class", true], ["Game", "Item Labels", "Show Item Labels", false], ["Game", "Run in Town", "Run in Town", true], ["Game", "Auto Gold Pickup", "Auto Gold Pickup", true]]:
 		await _press(options, t[0])
@@ -183,6 +187,13 @@ func _test_every_row() -> void:
 		await _tap_row(t[1])
 		_check(_changed() == [["setting", t[2], t[3]]] and bridge.saves == 1, "%s: changed and kept once" % t[1])
 		_check(options.list.rows[_row(t[1])]["value"] == t[3], "%s: the row shows it" % t[1])
+	await _press(options, "Picture")
+	_check(not "Wet Floor" in titles_now.call(), "the wet floor goes with the Definitive Effects: %s" % [titles_now.call()])
+	await _tap_row("Definitive Effects")
+	_check("Wet Floor" in titles_now.call(), "and comes back with them")
+	await _tap_row("Visuals")
+	bridge.take()
+	await _press(options, "Game")
 	var titles: Array = options.list.rows.map(func(r): return r["text"])
 	_check(titles.slice(0, 5) == ["Bard class", "Barbarian class", "Warlock class", "Item Labels", "Speed"], "the ones that matter come first: %s" % [titles])
 
@@ -261,7 +272,7 @@ func _test_no_pc_rows() -> void:
 	for tab in ["Picture", "Sound", "Game"]:
 		await _press(options, tab)
 		all.append_array(options.list.rows.map(func(r): return r["text"]))
-	for title in ["V-Sync", "Upscaler", "Zoom", "Quick Cast", "Friendly Fire", "Grab Input", "Inventory"]:
+	for title in ["V-Sync", "Upscaler", "3D Quality", "Zoom", "Quick Cast", "Friendly Fire", "Grab Input", "Inventory"]:
 		_check(not title in all, "no %s on a phone" % title)
 
 
@@ -323,8 +334,8 @@ func _test_language() -> void:
 	await _tap_row("Tárgyak nevei")
 	_check(_changed().map(func(c): return c[1]) == ["Run in Town", "Show Item Labels"], "in Hungarian they still change what they say")
 	await _press(options, "Kép")
-	await _tap_row("Nedves padló")
-	_check(_changed().map(func(c): return c[1]) == ["Wet Floor"], "the picture's too")
+	await _tap_row("Látványeffektek")
+	_check(_changed().map(func(c): return c[1]) == ["Definitive Effects"], "the picture's too")
 	await _press(options, "Nyelv")
 	await _tap(options.list.row_rect(1).get_center())
 

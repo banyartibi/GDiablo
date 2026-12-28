@@ -375,7 +375,7 @@ func _pillar(graphic: int, wide: float, drops: int) -> void:
 		_ball(Vector3(cos(a) * wide * 0.5, 0.1, sin(a) * wide * 0.5), 0.026, EMBER, 3.6, 0.7, 0.3, Kind.SPARK, float(i), Vector4(cos(a) * 0.4, _rng.randf_range(2.0, 3.4), sin(a) * 0.4, b[0]))
 
 
-# A demon bursts: as far as it hurts (2 cells, pact_spells.cpp RitualReach) runs a ring over the floor.
+# A demon bursts: as far as it hurts (2 cells; fx_host.gd widens it for 3 and 4, pact_rules.cpp RitualReach) runs a ring over the floor.
 func _ritual(graphic: int) -> void:
 	var seconds: float = Fx.BURST[graphic][0]
 	_gore(graphic, 1.7, 1.1, 34, Vector3(0, 0.8, 0))

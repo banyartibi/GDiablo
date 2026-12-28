@@ -8,6 +8,7 @@
 #include "host/frame_beat.hpp"
 #include "host/image.hpp"
 #include "host/pcm_ring.hpp"
+#include "hero_file.h"
 #include "engine/point.hpp"
 #include "engine/direction.hpp"
 
@@ -671,6 +672,10 @@ int BridgeSaveOnLeave();
 D1ItemAnswer GetLeaveSave();
 /** Only in the hero choice. */
 bool BridgeTakeBackLeaveCopy(uint32_t saveNumber);
+/** The same for these (hero_file.h): a hero out as a file, one looked at, and he taken in. */
+std::string BridgeReadHeroFile(uint32_t saveNumber);
+HeroFile BridgeLookAtHeroFile(const std::string &bytes);
+int BridgeTakeHeroFile(int over);
 D1InvItemData GetPlayerHoldItemData();
 bool HasHeldItem();
 bool DropHeldItem();
@@ -954,6 +959,8 @@ struct D1AutomapRgba {
 	std::vector<uint8_t> rgba;
 };
 D1AutomapRgba GetAutomapRgba();
+/** What the picture lacks in Chinese, Japanese and Korean: the level's name and the difficulty (plan item 137). */
+std::vector<std::string> GetAutomapWords();
 /** The automap round the hero, `width` x `height` of the engine's pixels, also while the big map is closed. */
 D1AutomapRgba GetMinimapRgba(int width, int height);
 
@@ -988,6 +995,7 @@ struct D1ItemInfo {
 	int reqStr = 0;
 	int reqDex = 0;
 	int reqMag = 0;
+	int reqVit = 0; // instead of reqMag: a book of Blood Star for a Warlock
 	int value = 0;
 	char itemTypeDesc[32] = { 0 };
 	char magicDesc[128] = { 0 };
@@ -1043,6 +1051,7 @@ struct D1MissileInfo {
 	bool lightFlag;
 	bool preFlag;
 	int pact; // PactLook (pact/pact_spells.hpp): the Warlock's spell it belongs to, 0 for all others
+	int reach; // cells round it that a Blood Ritual reaches, 0 for all others
 	// MissileSpriteData cel name for _miAnimType (e.g. "acidbf1"); used by the
 	// Godot HD sprite provider to locate assets/missiles/<cel>/.
 	char cel[16] = { 0 };
@@ -1213,6 +1222,7 @@ int GetResurrectedHdrLevel();
 int GetResurrectedUpscalerMode();
 int GetResurrectedReliefMode();
 bool GetResurrectedWetFloor();
+bool GetResurrectedEffects();
 
 } // namespace devilution
 

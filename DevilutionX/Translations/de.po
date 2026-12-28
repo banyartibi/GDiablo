@@ -12154,23 +12154,14 @@ msgstr "Der eigene Dämon des Hexenmeisters duldet keinen Golem neben sich"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Bindet einen geschwächten Dämon. Auf leerem Boden: ruft deinen eigenen Dämon. Auf einem gebundenen: lässt ihn frei. Du kannst 1 gebundenen haben, ab Level 15 zwei, ab Level 30 drei. Solange sie leben, sperrt dein eigener Dämon {:d}% deines Lebens und jeder gebundene {:d}%. Du erhältst {:d}% des Schadens deiner Schläge als Leben zurück und {:d}% des Schadens deiner Dämonen. Du trägst nur Stäbe und einzigartige Zweihandwaffen; die Hälfte deiner Vitalität (jetzt +{:d}) zählt für die Anforderungen von Waffen, nicht aber für die von Rüstungen."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Verfehlt nie. Du erhältst {:d}% des entzogenen Lebens."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Schlangen: {:d}, eine mehr auf Zauberlevel 3, 7, 15 und 20. Jede trifft einen Feind. Du erhältst {:d}% ihres Schadens als Leben zurück. Mit mehr Schlangen ist der Preis höher und dieser Anteil kleiner."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} Sekunden lang sind deine Dämonen schneller und richten {:d}% mehr Schaden an, und statt {:d}% erhältst du {:d}% davon als Leben zurück."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Du und dein eigener Dämon tauscht die Plätze. Gibt kein Leben zurück."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Tötet einen gebundenen Dämon und trifft alle Feinde um ihn herum. Du erhältst {:d}% des Lebens, das er noch hatte."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Du erhältst {:d}% des Schadens als Leben zurück."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Schaden pro Sekunde: {:d} - {:d}. Brennt {:d} Sekunden lang."
 
 msgid "Warlock class"
 msgstr "Klasse Hexenmeister"
@@ -12234,3 +12225,24 @@ msgstr "Zerbrochen: {:s}"
 
 msgid "Nearly worn out: {:s}"
 msgstr "Fast verschlissen: {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Verfehlt nie. Du erhältst {:d}% des entzogenen Lebens; dieser Anteil sinkt mit steigendem Zauberlevel."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Du erhältst {:d}% des Schadens als Leben zurück; dieser Anteil sinkt mit steigendem Zauberlevel."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Ein Zauber gibt höchstens {:d}% des Lebens, das dir deine Dämonen lassen."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Schlangen im Kreis: {:d} (16 ab Zauberlevel 6, 24 ab 11, 32 ab 16). Sie fliegen durch alle Feinde, die sie treffen. Du erhältst {:d}% ihres Schadens als Leben zurück."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Tötet einen gebundenen Dämon. Alle Feinde im Umkreis von {:d} Feldern verlieren ein Drittel ihres Lebens (3 Felder ab Zauberlevel 7, 4 ab 15). Du erhältst {:d}% des Lebens, das der Dämon noch hatte."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Du zahlst mit Leben statt mit Mana. Schaden, Trefferchance und die Anforderung des Buches richten sich nach deiner Vitalität statt nach Magie. Gibt kein Leben zurück."

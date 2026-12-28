@@ -793,9 +793,6 @@ msgstr "Scalare: netezire SDF a siluetelor"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Scalare: Kuwahara / filtru bilateral cu tramă"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Scalare: AMD FSR 1.0 (EASU + RCAS pe tot ecranul)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Scalare: nativ 1:1, pixel-art retro direct"
 
@@ -1522,8 +1519,8 @@ msgstr "Relief 3D al suprafeței pentru câmpul de joc."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Pietre de pavaj ude și reflectorizante (bălți lucioase)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Violență și efecte de vrăji (stropi de sânge, așchii de os, explozii de foc)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Violență și efecte de vrăji (stropi de sânge, așchii de os, explozii de foc). În aspectul Legacy și: Lumină moale de torță, Relief 3D al suprafeței, Podea umedă."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Când e activată, Cazanele, Sanctuarele Fascinante, Sanctuarele Caprei, Sanctuarele Ornate, Sanctuarele Sacre și Sanctuarele lui Murphy nu pot fi apăsate și sunt marcate ca dezactivate."
@@ -1554,9 +1551,6 @@ msgstr "netezire SDF a siluetelor"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / filtru bilateral cu tramă"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS pe tot ecranul)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "nativ 1:1, pixel-art retro direct"
@@ -1590,6 +1584,78 @@ msgstr "Ieșire joc"
 
 msgid "Restart In Town"
 msgstr "Restart în oraș"
+
+msgid "Export Hero"
+msgstr "Exportă eroul"
+
+msgid "Import Hero"
+msgstr "Importă un erou"
+
+msgid "%s is in the file now."
+msgstr "%s este acum în fișier."
+
+msgid "The file could not be written."
+msgstr "Fișierul nu a putut fi scris."
+
+msgid "The file could not be read."
+msgstr "Fișierul nu a putut fi citit."
+
+msgid "%s is in the list now."
+msgstr "%s este acum în listă."
+
+msgid "There is no room for another hero."
+msgstr "Nu mai este loc pentru încă un erou."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s este deja aici, nivel %d.\nÎn fișier: nivel %d."
+
+msgid "Replace"
+msgstr "Înlocuiește"
+
+msgid "Keep Both"
+msgstr "Păstrează ambii"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Acesta nu este un erou din acest joc sau lipsește o parte din fișier."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Acest erou este din Hellfire, care lipsește aici."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Clasa acestui erou este dezactivată în setări."
+
+msgid "EXPORT HERO"
+msgstr "EXPORTĂ EROUL"
+
+msgid "IMPORT HERO"
+msgstr "IMPORTĂ UN EROU"
+
+msgid "The file chooser does not open."
+msgstr "Alegerea fișierelor nu se deschide."
+
+msgid "Native"
+msgstr "Nativ"
+
+msgid "Supersampling (150%)"
+msgstr "Supraeșantionare (150%)"
+
+msgid "Quality (67%)"
+msgstr "Calitate (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Echilibrat (59%)"
+
+msgid "Performance (50%)"
+msgstr "Performanță (50%)"
+
+msgid "3D Quality"
+msgstr "Calitate 3D"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Cum este desenată imaginea 3D. Nativ: fiecare pixel al ecranului. AMD FSR 2: mai puțini pixeli, măriți; mai ușor pentru placa grafică. Supraeșantionare: mai mulți pixeli decât are ecranul; cel mai clar și cel mai greu."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "De la câți pixeli pornește AMD FSR 2. Mai puțini înseamnă mai rapid și mai moale."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Ocultist"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Aventurier"
+
+msgid "Required Vitality"
+msgstr "Vitalitate necesară"

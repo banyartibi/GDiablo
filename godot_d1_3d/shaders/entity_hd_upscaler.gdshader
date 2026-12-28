@@ -5,7 +5,6 @@ render_mode unshaded;
 // Mode 0: xBRZ (4x/5x Rule-Based Vector Contour Reconstruction)
 // Mode 1: SDF Silhouette Smoothing (Signed Distance Field Subpixel Alpha)
 // Mode 2: Kuwahara / Fast Bilateral Filter (Edge-Preserving Dither Remover)
-// Mode 3: AMD FSR 1.0 (EASU + RCAS Full-Screen Pass)
 // Mode 4: Native 1:1 Direct Retro Pixel-Art (Authentic 1996)
 
 #include "res://shaders/entity_color_step.gdshaderinc"

@@ -21,22 +21,26 @@ namespace {
 constexpr int OwnDemonHolds = 20;
 constexpr int BoundDemonHolds = 10;
 constexpr int HeroSteals = 5;
-constexpr int BloodArrowSteals = 15;
 constexpr int DemonSteals = 10;
 constexpr int FurySteals = 5; // more, while Demonic Fury lasts
-constexpr int Costs[] = { 2, 3, 8, 5, 3, 0, 10 }; // in the order of PactSpell; Doom Serpents below
+constexpr int SerpentSteals = 10;
+constexpr int OneCastGives = 50;
+constexpr int Costs[] = { 0, 0, 8, 5, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
 
-/**
- * Doom Serpents from a spell level on: how many, their price and what they give back. The more there are the less comes back
- * (owner, 2026-12-28); the prices are chosen so that a cast pays as Blood Arrow does: a loss at first, about even at level 20.
- */
-struct SerpentStep {
+/** The share for spell levels 1 to 20 (owner, 2026-12-28: about 15 to 5 and 30 to 10 up to level 16). Damage grows by an eighth a level. */
+constexpr int MostLevels = 20;
+constexpr int BloodArrowSteals[MostLevels] = { 15, 14, 13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4 };
+constexpr int DrainSteals[MostLevels] = { 30, 28, 26, 24, 22, 21, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6 };
+
+/** From a spell level on: the prices of the three, and how many serpents. */
+struct LevelStep {
 	int fromLevel;
-	int count;
-	int costs;
-	int steals;
+	int arrowCosts;
+	int drainCosts;
+	int serpentCosts;
+	int serpents;
 };
-constexpr SerpentStep SerpentSteps[] = { { 1, 1, 4, 20 }, { 3, 2, 7, 18 }, { 7, 3, 9, 15 }, { 15, 4, 10, 12 }, { 20, 5, 11, 10 } };
+constexpr LevelStep LevelSteps[] = { { 1, 2, 3, 4, 8 }, { 6, 2, 4, 6, 16 }, { 11, 3, 4, 8, 24 }, { 16, 3, 5, 10, 32 } };
 
 constexpr int PactBookLevels[PactBookCount] = { 2, 4, 7, 8, 13 };
 constexpr uint32_t OneBookIn = 3;
@@ -52,14 +56,42 @@ uint32_t Mixed(uint32_t seed)
 	return seed ^ seed >> 16;
 }
 
-const SerpentStep &SerpentsAt(int spellLevel)
+const LevelStep &StepAt(int spellLevel)
 {
-	const SerpentStep *at = &SerpentSteps[0];
-	for (const SerpentStep &step : SerpentSteps) {
+	const LevelStep *at = &LevelSteps[0];
+	for (const LevelStep &step : LevelSteps) {
 		if (spellLevel >= step.fromLevel)
 			at = &step;
 	}
 	return *at;
+}
+
+int ShareAt(const int (&shares)[MostLevels], int spellLevel)
+{
+	return shares[std::clamp(spellLevel, 1, MostLevels) - 1];
+}
+
+int Share(int damage, int percent)
+{
+	return std::max(damage, 0) * percent / 100;
+}
+
+/** An eighth more for each level, as ScaleSpellEffect() has it for the spells of 1996. */
+int Scaled(int base, int spellLevel)
+{
+	for (int i = 0; i < spellLevel; i++)
+		base += base / 8;
+	return base;
+}
+
+int CostPercent(PactSpell spell, int spellLevel)
+{
+	switch (spell) {
+	case PactSpell::BloodArrow: return StepAt(spellLevel).arrowCosts;
+	case PactSpell::DrainLife: return StepAt(spellLevel).drainCosts;
+	case PactSpell::DoomSerpents: return StepAt(spellLevel).serpentCosts;
+	default: return Costs[static_cast<int>(spell)];
+	}
 }
 
 } // namespace
@@ -71,8 +103,7 @@ int HeldLife(int fullMaxLife, bool ownDemon, int boundCount)
 
 int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel)
 {
-	const int percent = spell == PactSpell::DoomSerpents ? SerpentsAt(spellLevel).costs : Costs[static_cast<int>(spell)];
-	return std::max(fullMaxLife * percent / 100, OnePoint);
+	return std::max(fullMaxLife * CostPercent(spell, spellLevel) / 100, OnePoint);
 }
 
 bool CanPay(int life, int cost)
@@ -82,39 +113,50 @@ bool CanPay(int life, int cost)
 
 int StolenByHero(int damage)
 {
-	return std::max(damage, 0) * HeroSteals / 100;
+	return Share(damage, HeroSteals);
 }
 
-int StolenByBloodArrow(int damage)
+int StolenByBloodArrow(int damage, int spellLevel)
 {
-	return std::max(damage, 0) * BloodArrowSteals / 100;
+	return Share(damage, ShareAt(BloodArrowSteals, spellLevel));
 }
 
-int StolenBySerpent(int damage, int spellLevel)
+int StolenBySerpent(int damage)
 {
-	return std::max(damage, 0) * SerpentsAt(spellLevel).steals / 100;
+	return Share(damage, SerpentSteals);
 }
 
 int StolenByDemon(int damage, bool furious)
 {
-	return std::max(damage, 0) * (DemonSteals + (furious ? FurySteals : 0)) / 100;
+	return Share(damage, DemonSteals + (furious ? FurySteals : 0));
+}
+
+int DrainedByHero(int damage, int spellLevel)
+{
+	return Share(damage, ShareAt(DrainSteals, spellLevel));
+}
+
+int MostFromOneCast(int maxLife)
+{
+	return Share(maxLife, OneCastGives);
 }
 
 std::pair<int, int> BloodArrowDamage(int vitality, int heroLevel, int spellLevel)
 {
-	const int least = vitality / 8 + heroLevel / 2 + spellLevel + 1;
-	return { least, least + 5 };
+	const int his = vitality / 8;
+	return { his + Scaled(2 * heroLevel / 3 + 1, spellLevel), his + Scaled(4 * heroLevel / 3 + 5, spellLevel) };
 }
 
 std::pair<int, int> DrainLifeDamage(int vitality, int heroLevel, int spellLevel)
 {
-	const int least = vitality / 10 + heroLevel / 2 + 2 * spellLevel + 1;
-	return { least, least + 4 };
+	const int his = vitality / 10;
+	const int flash = Scaled(heroLevel, spellLevel) * 3 / 2;
+	return { his + flash, his + 2 * flash };
 }
 
-int DrainedByHero(int damage)
+int BloodStarDamage(int attribute, int spellLevel)
 {
-	return std::max(damage, 0) / 2;
+	return attribute / 2 + 3 * spellLevel - attribute / 8;
 }
 
 int FuryTicks(int spellLevel)
@@ -127,9 +169,14 @@ int FuriousDamage(int damage)
 	return damage * 3 / 2;
 }
 
-int RitualDamage(int demonLife, int heroLevel, int spellLevel)
+int RitualDamage(int enemyLife)
 {
-	return demonLife / 2 + (heroLevel + 4 * spellLevel) * OnePoint;
+	return enemyLife / 3;
+}
+
+int RitualReach(int spellLevel)
+{
+	return spellLevel >= 15 ? 4 : spellLevel >= 7 ? 3 : 2;
 }
 
 int RitualLife(int demonLife)
@@ -139,13 +186,20 @@ int RitualLife(int demonLife)
 
 int SerpentCount(int spellLevel)
 {
-	return SerpentsAt(spellLevel).count;
+	return StepAt(spellLevel).serpents;
 }
 
 std::pair<int, int> SerpentDamage(int vitality, int heroLevel, int spellLevel)
 {
-	const int least = vitality / 8 + heroLevel + 2 * spellLevel;
-	return { least, least + 10 };
+	const auto each = [&](int nova) { return Scaled(nova, spellLevel) * 23 / 20 + vitality / 8; };
+	return { each((heroLevel + 5) / 2), each((heroLevel + 30) / 2) };
+}
+
+std::pair<int, int> SerpentCardDamage(int vitality, int heroLevel, int spellLevel)
+{
+	const auto [least, most] = SerpentDamage(vitality, heroLevel, spellLevel);
+	const int count = SerpentCount(spellLevel);
+	return { least * count * 5 / 36, most * count * 5 / 36 }; // Nova has 36 bolts, and its card counts five of them
 }
 
 int BindLimit(int heroLevel)

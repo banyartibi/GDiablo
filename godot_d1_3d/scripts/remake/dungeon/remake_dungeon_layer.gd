@@ -191,9 +191,9 @@ func build(level: Dictionary, size_px: Vector2i) -> void:
 	viewport.own_world_3d = true
 	_view_px = size_px
 	viewport.size = RenderQuality.picture_px(size_px)
-	RenderQuality.fit(viewport)
 	viewport.msaa_3d = Viewport.MSAA_2X
 	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+	RenderQuality.fit(viewport)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(viewport)
 	world = Node3D.new()
@@ -1290,11 +1290,11 @@ func set_hero_covered(on: bool) -> void:
 		return
 	_hero_covered = on
 	if hero != null and hero.has_method("set_xray_pass"):
-		hero.call("set_xray_pass", Silhouette.of(Silhouette.OWN, true) if on else null)
+		hero.call("set_xray_pass", Silhouette.of(Silhouette.OWN) if on else null)
 
 
 func _apply_xray(body: Node) -> void:
-	var xr := Silhouette.of(Silhouette.OWN, true)
+	var xr := Silhouette.of(Silhouette.OWN)
 	if body.has_method("set_xray_pass"):
 		body.call("set_xray_pass", xr)         # also covers parts built later (gear changes)
 		return

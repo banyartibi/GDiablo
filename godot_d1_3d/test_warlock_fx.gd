@@ -33,6 +33,7 @@ func _initialize() -> void:
 	_numbers()
 	_effects()
 	_strand()
+	_reach()
 	_serpents()
 	await _nothing_left()
 	_rage()
@@ -73,6 +74,20 @@ func _effects() -> void:
 	_check(seen.size() == LOOKS.size(), "no two are the same")
 	_check(Fx.graphic_of({"type": BLOOD_STAR_RED, "pact": 0}) == Fx.GFX_BLOOD_STAR_RED and Fx.graphic_of({"type": 3}) == 3, "a Hell Spawn's star stays a star")
 	_check(Parts.count(Parts.mesh_of(Fx.GFX_PACT_RITUAL), Parts.Kind.RING) > 0, "the ritual leaves a ring on the floor")
+
+
+## Blood Ritual: the ring runs as far as it hurts, 2 cells at first, 4 at spell level 15.
+func _reach() -> void:
+	var h := Host.new()
+	root.add_child(h)
+	h.focus = HERO
+	for reach in [2, 3, 4]:
+		var m := _missile(6, reach, HERO + Vector3(reach, 0, 0))
+		m["reach"] = reach
+		h.update(0.016, [m])
+		var fx: Fx = h.effect_for(reach)
+		_check(is_equal_approx(fx.scale.x, reach / 2.0) and is_equal_approx(fx.scale.z, reach / 2.0) and is_equal_approx(fx.scale.y, 1.0), "%d cells: %s" % [reach, fx.scale])
+	h.free()
 
 
 ## Drain Life: from the monster to him, wherever he goes meanwhile.

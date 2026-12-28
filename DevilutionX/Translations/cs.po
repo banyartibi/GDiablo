@@ -11489,23 +11489,14 @@ msgstr "Vlastní démon černokněžníka vedle sebe golema nesnese"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Spoutá oslabeného démona. Na prázdné zemi: přivolá tvého vlastního démona. Na spoutaném: propustí ho. Můžeš mít 1 spoutaného, od úrovně 15 dva, od úrovně 30 tři. Dokud žijí, tvůj vlastní démon uzamyká {:d}% tvých životů a každý spoutaný {:d}%. Jako životy se ti vrací {:d}% poškození tvých úderů a {:d}% poškození tvých démonů. Držíš jen hole a obouruční unikátní zbraně; polovina tvé vitality (nyní +{:d}) se počítá do požadavků zbraní, ale ne do požadavků zbroje."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Nikdy nemine. Získáš {:d}% odebraných životů."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Počet hadů: {:d}, o jednoho víc na úrovni kouzla 3, 7, 15 a 20. Každý zasáhne jednoho nepřítele. {:d}% jejich poškození se ti vrátí jako životy. S více hady je cena vyšší a tento podíl nižší."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Po {:d} sekund jsou tvoji démoni rychlejší a působí o {:d}% větší poškození a místo {:d}% se ti z něj vrací {:d}% jako životy."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Ty a tvůj vlastní démon si vyměníte místa. Žádné životy nevrací."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Zabije spoutaného démona a zasáhne všechny nepřátele kolem něj. Získáš {:d}% životů, které mu zbývaly."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "{:d}% poškození se ti vrátí jako životy."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Poškození za sekundu: {:d} - {:d}. Hoří {:d} sekund."
 
 msgid "Warlock class"
 msgstr "Povolání černokněžník"
@@ -11569,3 +11560,24 @@ msgstr "Rozbito: {:s}"
 
 msgid "Nearly worn out: {:s}"
 msgstr "Téměř zničeno: {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Nikdy nemine. Získáš {:d}% odebraných životů; tento podíl s úrovní kouzla klesá."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "{:d}% poškození se ti vrátí jako životy; tento podíl s úrovní kouzla klesá."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Jedno seslání vrátí nejvýš {:d}% životů, které ti démoni nechávají."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Počet hadů v kruhu: {:d} (16 od úrovně kouzla 6, 24 od 11, 32 od 16). Proletí všemi nepřáteli, které zasáhnou. {:d}% jejich poškození se ti vrátí jako životy."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Zabije spoutaného démona. Všichni nepřátelé do {:d} polí od něj ztratí třetinu životů (3 pole od úrovně kouzla 7, 4 od 15). Získáš {:d}% životů, které mu zbývaly."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Platíš životy místo many. Poškození, šance na zásah a požadavek knihy závisí na tvé vitalitě místo magie. Žádné životy nevrací."

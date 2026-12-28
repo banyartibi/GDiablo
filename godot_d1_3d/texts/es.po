@@ -793,9 +793,6 @@ msgstr "Escalador: suavizado de siluetas SDF"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Escalador: filtro Kuwahara / tramado bilateral"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Escalador: AMD FSR 1.0 (EASU + RCAS pantalla completa)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Escalador: 1:1 nativo, pixel art retro directo"
 
@@ -1522,8 +1519,8 @@ msgstr "Relieve de superficie con mapa de relieve para el área de juego."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Adoquines mojados y reflectantes (charcos brillantes)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Sangre y efectos visuales de hechizos (salpicaduras de sangre, fragmentos de hueso, estallidos de bola de fuego)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Sangre y efectos visuales de hechizos (salpicaduras de sangre, fragmentos de hueso, estallidos de bola de fuego). En el aspecto Legacy también: Luz de antorcha suave, Relieve 3D de superficie, Suelo mojado."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Si está activado, los Calderos, los Santuarios fascinantes, los Santuarios de las Cabras, los Santuarios decorados, los Santuarios sagrados y el Santuario de Murphy no se pueden pulsar y aparecen como desactivados."
@@ -1554,9 +1551,6 @@ msgstr "suavizado de siluetas SDF"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "filtro Kuwahara / tramado bilateral"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS pantalla completa)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "1:1 nativo, pixel art retro directo"
@@ -1590,6 +1584,78 @@ msgstr "Salir"
 
 msgid "Restart In Town"
 msgstr "Reiniciar en el pueblo"
+
+msgid "Export Hero"
+msgstr "Exportar héroe"
+
+msgid "Import Hero"
+msgstr "Importar héroe"
+
+msgid "%s is in the file now."
+msgstr "%s ya está en el archivo."
+
+msgid "The file could not be written."
+msgstr "No se pudo escribir el archivo."
+
+msgid "The file could not be read."
+msgstr "No se pudo leer el archivo."
+
+msgid "%s is in the list now."
+msgstr "%s ya está en la lista."
+
+msgid "There is no room for another hero."
+msgstr "No hay sitio para otro héroe."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s ya está aquí, nivel %d.\nEn el archivo: nivel %d."
+
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Keep Both"
+msgstr "Conservar ambos"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Esto no es un héroe de este juego, o falta una parte del archivo."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Este héroe es de Hellfire, que falta aquí."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "La clase de este héroe está desactivada en los ajustes."
+
+msgid "EXPORT HERO"
+msgstr "EXPORTAR HÉROE"
+
+msgid "IMPORT HERO"
+msgstr "IMPORTAR HÉROE"
+
+msgid "The file chooser does not open."
+msgstr "No se abre el selector de archivos."
+
+msgid "Native"
+msgstr "Nativo"
+
+msgid "Supersampling (150%)"
+msgstr "Supermuestreo (150%)"
+
+msgid "Quality (67%)"
+msgstr "Calidad (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Equilibrado (59%)"
+
+msgid "Performance (50%)"
+msgstr "Rendimiento (50%)"
+
+msgid "3D Quality"
+msgstr "Calidad 3D"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Cómo se dibuja la imagen 3D. Nativo: cada píxel de la pantalla. AMD FSR 2: menos píxeles, ampliados; más ligero para la tarjeta gráfica. Supermuestreo: más píxeles de los que tiene la pantalla; lo más nítido y lo más pesado."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "De cuántos píxeles parte AMD FSR 2. Menos es más rápido y más suave."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Brujo"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Aventurero"
+
+msgid "Required Vitality"
+msgstr "Vitalidad requerida"

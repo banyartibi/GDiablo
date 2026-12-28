@@ -11572,23 +11572,14 @@ msgstr "Häxmästarens egen demon tål ingen golem vid sin sida"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Binder en försvagad demon. På tom mark: kallar på din egen demon. På en bunden: släpper den fri. Du kan ha 1 bunden, 2 från nivå 15, 3 från nivå 30. Medan de lever låser din egen demon {:d}% av ditt liv och varje bunden {:d}%. Du får tillbaka {:d}% av dina slags skada som liv och {:d}% av dina demoners. Du bär bara stavar och unika tvåhandsvapen; hälften av din kropp (nu +{:d}) räknas in i vapnens krav, men inte i rustningars."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Missar aldrig. Du får {:d}% av livet den tar."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Ormar: {:d}, en till på trollformelsnivå 3, 7, 15 och 20. Var och en träffar en fiende. Du får tillbaka {:d}% av deras skada som liv. Med fler ormar är priset högre och denna andel mindre."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder är dina demoner snabbare och gör {:d}% mer skada, och i stället för {:d}% får du tillbaka {:d}% av den som liv."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Du och din egen demon byter plats. Det ger inget liv tillbaka."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Dödar en bunden demon och träffar alla fiender runt den. Du får {:d}% av livet den hade kvar."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Du får tillbaka {:d}% av skadan som liv."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Skada per sekund: {:d} - {:d}. Brinner i {:d} sekunder."
 
 msgid "Warlock class"
 msgstr "Klassen häxmästare"
@@ -11663,3 +11654,24 @@ msgstr "Tillbaka till nivå {:d}"
 
 #~ msgid "Right click to read"
 #~ msgstr "Högerklicka för att läsa"
+
+msgid " {:d} Vit"
+msgstr " {:d} Kro"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Missar aldrig. Du får {:d}% av livet den tar; andelen sjunker när trollformelsnivån stiger."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Du får tillbaka {:d}% av skadan som liv; andelen sjunker när trollformelsnivån stiger."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "En trollformel ger högst {:d}% av livet som dina demoner lämnar dig."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Ormar i en cirkel: {:d} (16 från trollformelsnivå 6, 24 från 11, 32 från 16). De flyger genom alla fiender de träffar. Du får tillbaka {:d}% av deras skada som liv."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Dödar en bunden demon. Alla fiender inom {:d} rutor från den förlorar en tredjedel av sitt liv (3 rutor från trollformelsnivå 7, 4 från 15). Du får {:d}% av livet demonen hade kvar."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Du betalar med liv i stället för mana. Skadan, chansen att träffa och bokens krav beror på din kropp i stället för magi. Den ger inget liv tillbaka."

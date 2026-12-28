@@ -793,9 +793,6 @@ msgstr "放大器：SDF 轮廓平滑"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "放大器：Kuwahara / 双边抖动滤镜"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "放大器：AMD FSR 1.0（EASU + RCAS 全屏）"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "放大器：原生 1:1 复古像素画"
 
@@ -1522,8 +1519,8 @@ msgstr "游戏画面的凹凸贴图表面浮雕。"
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "湿润反光的鹅卵石路面（光亮的水洼）。"
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "战斗血腥与法术特效（血溅、骨片、火球爆发）。"
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "战斗血腥与法术特效（血溅、骨片、火球爆发）。在 Legacy 外观中还包括：柔和火把光、3D 表面浮雕、湿润地面。"
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "开启后，坩埚、炫目圣坛、山羊圣坛、华丽圣坛、圣洁圣坛和浑浊圣坛无法点击，并标示为已禁用。"
@@ -1554,9 +1551,6 @@ msgstr "SDF 轮廓平滑"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / 双边抖动滤镜"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0（EASU + RCAS 全屏）"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "原生 1:1 复古像素画"
@@ -1590,6 +1584,78 @@ msgstr "退出游戏"
 
 msgid "Restart In Town"
 msgstr "在城里重新开始"
+
+msgid "Export Hero"
+msgstr "导出英雄"
+
+msgid "Import Hero"
+msgstr "导入英雄"
+
+msgid "%s is in the file now."
+msgstr "%s 已保存到文件。"
+
+msgid "The file could not be written."
+msgstr "无法写入文件。"
+
+msgid "The file could not be read."
+msgstr "无法读取文件。"
+
+msgid "%s is in the list now."
+msgstr "%s 已加入列表。"
+
+msgid "There is no room for another hero."
+msgstr "没有空位容纳更多英雄。"
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s 已经在这里，等级 %d。\n文件中：等级 %d。"
+
+msgid "Replace"
+msgstr "替换"
+
+msgid "Keep Both"
+msgstr "两个都保留"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "这不是本游戏的英雄，或者文件不完整。"
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "这个英雄来自 Hellfire，而这里没有它。"
+
+msgid "This hero's class is switched off in the settings."
+msgstr "这个英雄的职业已在设置中关闭。"
+
+msgid "EXPORT HERO"
+msgstr "导出英雄"
+
+msgid "IMPORT HERO"
+msgstr "导入英雄"
+
+msgid "The file chooser does not open."
+msgstr "无法打开文件选择器。"
+
+msgid "Native"
+msgstr "原生"
+
+msgid "Supersampling (150%)"
+msgstr "超采样 (150%)"
+
+msgid "Quality (67%)"
+msgstr "质量 (67%)"
+
+msgid "Balanced (59%)"
+msgstr "平衡 (59%)"
+
+msgid "Performance (50%)"
+msgstr "性能 (50%)"
+
+msgid "3D Quality"
+msgstr "3D 画质"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "3D 画面的绘制方式。原生：绘制屏幕的每个像素。AMD FSR 2：绘制较少像素再放大，显卡负担更轻。超采样：绘制的像素多于屏幕，最清晰也最耗性能。"
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "AMD FSR 2 从多少像素开始放大。越少越快，画面也越柔和。"
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "术士"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "冒险者"
+
+msgid "Required Vitality"
+msgstr "需要活力"

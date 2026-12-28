@@ -5,7 +5,7 @@ extends RefCounted
 #  - Catacombs: a low brick tomb under a tiled roof, writhing bodies carved on its walls; bars while closed;
 #  - Caves: a heap of the same blue boulders that lie all round it, with a black mouth on its right;
 #  - Hell: plain grass while closed, then a ravine across the meadow, broken rock down to the lava;
-#  - Hive: a ring of worms' ends sticking out of the grass, then a torn hole of flesh and slime in its middle;
+#  - Hive: a ring of worms' ends sticking out of the grass, then a torn hole of flesh and slime in its middle (hive_mouth.gd);
 #  - Crypt: a carved lid between four stone cones, a winged statue behind it; then the open grave.
 # build() returns a root at the entrance zone's corner (x = cells east, z = cells south). Walkability and the warp trigger
 # stay the engine's (Rule #8). Lights that should flicker are named "HeatLight" (the layer animates them).
@@ -36,9 +36,6 @@ const BLACK := Color(0.015, 0.013, 0.02)
 const EMBER := Color(0.95, 0.10, 0.03)
 const SCORCH := Color(0.24, 0.17, 0.17)
 const DIRT := Color(0.215, 0.155, 0.145)
-const WORM := Color(0.28, 0.225, 0.125)
-const FLESH := Color(0.33, 0.165, 0.16)
-const SLIME := Color(0.46, 0.41, 0.17)
 
 static func _new_st() -> SurfaceTool:
 	var st := SurfaceTool.new()
@@ -165,7 +162,7 @@ static func build(kind: String, open: bool, _zone_size: Vector2i, trigger: Vecto
 		"catacombs": _catacombs(root, open, seed)
 		"caves": _caves(root, open, seed)
 		"hell": _hell(root, open, seed)
-		"hive": _hive(root, open, Vector3(trigger.x, 0, trigger.y), seed)
+		"hive": load("res://scripts/remake/procgen/hive_mouth.gd").build(root, open, Vector3(trigger.x, 0, trigger.y), seed)   # load(): it uses this file's tools
 		"crypt": _crypt(root, open, seed)
 	root.name = "RemakeEntrance_%s_%s" % [kind, "open" if open else "closed"]
 	return root
@@ -431,126 +428,6 @@ static func _hell(root: Node3D, open: bool, seed: int) -> void:
 	_part(root, "Shards", shards, _carved({"grain": 10.0, "spread": 0.7}))
 	for x in [2.9, 5.0, 7.2]:
 		_heat_light(root, Vector3(x, 0.45, 1.25), Color(1.0, 0.34, 0.13), 0.8, 2.6)
-
-# ---- Hive: places relative to the trigger's cell (Town 80, 62), measured off the original. The river and the plank bridge
-# west of the ring stay free.
-const WORMS := [   # points x, height, z; thickness at the foot
-	[[[0.16, 0.0, 0.84], [0.13, 0.22, 0.84], [0.20, 0.44, 0.74], [0.17, 0.60, 0.80]], 0.085],
-	[[[0.40, 0.0, 1.62], [0.30, 0.17, 1.75], [0.45, 0.24, 1.90], [0.66, 0.15, 1.88], [0.70, 0.0, 1.80]], 0.105],
-	[[[1.72, 0.0, 1.70], [1.62, 0.28, 1.72], [1.70, 0.56, 1.66], [1.62, 0.90, 1.70]], 0.085],
-	[[[1.95, 0.0, 1.92], [1.86, 0.10, 1.80], [1.70, 0.05, 1.86]], 0.07],
-	[[[2.60, 0.0, 2.62], [2.64, 0.30, 2.50], [2.86, 0.50, 2.30], [3.12, 0.46, 2.10], [3.28, 0.24, 1.98], [3.34, 0.0, 1.94]], 0.125],
-	[[[3.60, 0.0, 0.62], [3.50, 0.34, 0.62], [3.56, 0.62, 0.52], [3.78, 0.74, 0.36], [3.98, 0.62, 0.26]], 0.10],
-	[[[2.80, 0.0, -0.26], [2.90, 0.20, -0.34], [2.84, 0.46, -0.30], [2.74, 0.70, -0.30]], 0.065],
-	[[[1.62, 0.0, -0.68], [1.64, 0.26, -0.70], [1.56, 0.52, -0.66], [1.60, 0.66, -0.76]], 0.095],
-	[[[1.68, 0.18, -0.72], [1.86, 0.40, -0.86], [1.98, 0.70, -0.98]], 0.055],
-	[[[0.90, 0.0, -0.10], [0.66, 0.16, -0.22], [0.46, 0.40, -0.36], [0.40, 0.72, -0.44], [0.50, 0.98, -0.52]], 0.105],
-]
-const HIVE_MIDDLE := Vector2(1.15, 0.35)
-
-static func _worm(st: SurfaceTool, at: Vector3, w: Array, keep: float, c: Color, rng: RandomNumberGenerator) -> Vector3:
-	var pts: Array = []
-	for p in w[0]:
-		pts.append(at + Vector3(p[0], p[1], p[2]))
-	var path: Array = []
-	var radii: Array = []
-	var steps := 7
-	var total := (pts.size() - 1) * steps
-	var arch: bool = float(w[0][-1][1]) < 0.1
-	for i in total + 1:
-		var f := float(i) / float(total)
-		if f > keep:
-			break
-		var k := mini(i / steps, pts.size() - 2)
-		var p0: Vector3 = pts[maxi(k - 1, 0)]
-		var p3: Vector3 = pts[mini(k + 2, pts.size() - 1)]
-		path.append((pts[k] as Vector3).cubic_interpolate(pts[k + 1], p0, p3, float(i - k * steps) / float(steps)))
-		var thin := 1.0 if arch else lerpf(1.0, 0.45, f)
-		radii.append(float(w[1]) * thin * (0.86 + 0.22 * absf(sin(float(i) * 1.45))))   # ringed like an earthworm
-	path.append((path[-1] as Vector3) + ((path[-1] as Vector3) - (path[-2] as Vector3)) * 0.5)
-	radii.append(float(radii[-1]) * 0.35)
-	_limb(st, path, radii, c * rng.randf_range(0.85, 1.15), 9)
-	return path[-2]
-
-static func _hive(root: Node3D, open: bool, at: Vector3, seed: int) -> void:
-	var rng := _rng(seed, 47)
-	var st := _new_st()
-	var gore := _new_st()
-	for k in WORMS.size():
-		var tip := _worm(st, at, WORMS[k], rng.randf_range(0.45, 0.7) if open else 1.0, WORM, rng)
-		if open:   # torn off, and bleeding
-			for j in 3:
-				var out := Vector3(rng.randf_range(-1, 1), rng.randf_range(0.3, 1.2), rng.randf_range(-1, 1)).normalized() * float(WORMS[k][1])
-				_limb(gore, [tip - out * 0.3, tip + out * 0.5, tip + out * 1.3], [float(WORMS[k][1]) * 0.55, float(WORMS[k][1]) * 0.4, 0.004], FLESH * rng.randf_range(0.7, 1.1), 6)
-	for k in 9:   # thorns round the thick clump in front
-		var a := rng.randf_range(0.0, TAU)
-		var foot := at + Vector3(1.62 + cos(a) * 0.32, 0.0, 2.12 + sin(a) * 0.30)
-		_limb(st, [foot, foot + Vector3(cos(a) * 0.07, 0.12, sin(a) * 0.07), foot + Vector3(cos(a) * 0.05, rng.randf_range(0.2, 0.34), sin(a) * 0.05)], [0.04, 0.03, 0.006], WORM * 0.8, 6)
-	_part(root, "Worms", st, _carved({"rough": 0.45, "grain": 16.0, "spread": 0.7}))
-	var mid := Vector2(at.x, at.z) + HIVE_MIDDLE
-	var cracks := _new_st()
-	if not open:   # the ground over the nest is sore: red cracks running out from the middle
-		_dirt_rim(root, _blot(mid, 0.35, 9, rng), 0.5, Color(0.33, 0.17, 0.13), rng)
-		for k in 7:
-			var a := TAU * float(k) / 7.0 + rng.randf_range(-0.25, 0.25)
-			var p := Vector3(mid.x, 0.0, mid.y)
-			var path: Array = [p]
-			for j in 4:
-				a += rng.randf_range(-0.5, 0.5)
-				path.append((path[-1] as Vector3) + Vector3(cos(a), 0, sin(a)) * 0.17)
-			_limb(cracks, path, [0.035, 0.032, 0.026, 0.02, 0.004], Color(0.30, 0.13, 0.10), 6)
-		_part(root, "Cracks", cracks, _carved())
-		return
-	# the hole: torn earth, black inside, flaps of flesh over its edge and slime across it
-	var rim := _blot(mid, 0.92, 15, rng)
-	_dirt_rim(root, rim, 1.25, Color(0.20, 0.19, 0.18), rng)
-	var pit := _new_st()
-	var n := rim.size()
-	for i in n:
-		var a := rim[i]
-		var b := rim[(i + 1) % n]
-		var a2 := mid + (a - mid) * 0.72
-		var b2 := mid + (b - mid) * 0.72
-		var inward := mid - (a + b) * 0.5
-		_press(pit, rim, [Vector3(a.x, 0, a.y), Vector3(b.x, 0, b.y), Vector3(b2.x, -0.55, b2.y), Vector3(a2.x, -0.55, a2.y)], Vector3(inward.x, 0.4, inward.y), Color(0.13, 0.08, 0.075).lerp(FLESH * 0.5, rng.randf_range(0.0, 0.5)))
-		_press(pit, rim, [Vector3(a2.x, -0.55, a2.y), Vector3(b2.x, -0.55, b2.y), Vector3(b2.x, -1.6, b2.y), Vector3(a2.x, -1.6, a2.y)], Vector3(inward.x, 0.2, inward.y), Color(0.035, 0.02, 0.025))
-	_press(pit, rim, [Vector3(mid.x - 2, -1.6, mid.y - 2), Vector3(mid.x + 2, -1.6, mid.y - 2), Vector3(mid.x + 2, -1.6, mid.y + 2), Vector3(mid.x - 2, -1.6, mid.y + 2)], Vector3.UP, BLACK)
-	_part(root, "Pit", pit, _carved({"rough": 0.6})).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# flaps of flesh, folded back over the edge: a big lobe in the west, one in the south, a small one in the east
-	for f in [[2.55, 0.75, 8], [1.05, 0.40, 4], [-0.80, 0.30, 3]]:
-		for k in int(f[2]):
-			var a := float(f[0]) + (float(k) / float(int(f[2]) - 1) - 0.5) * 2.0 * float(f[1]) + rng.randf_range(-0.08, 0.08)
-			var way := Vector3(cos(a), 0, sin(a))
-			var from := Vector3(mid.x, 0.03, mid.y) + way * rng.randf_range(0.45, 0.62)
-			var reach := rng.randf_range(0.45, 0.75)
-			_limb(gore, [from, from + way * reach * 0.35 + Vector3(0, 0.12, 0), from + way * reach * 0.75 + Vector3(0, 0.10, 0), from + way * reach], [0.09, rng.randf_range(0.12, 0.19), rng.randf_range(0.09, 0.15), 0.03],
-				FLESH * rng.randf_range(0.65, 1.25), 8)
-	_part(root, "Flesh", gore, _carved({"rough": 0.3, "grain": 15.0, "spread": 1.25}))
-	var slime := _new_st()
-	for k in 5:
-		var a := 2.0 + 0.55 * float(k) + rng.randf_range(-0.2, 0.2)
-		var p0 := Vector3(mid.x + cos(a) * 0.95, 0.13, mid.y + sin(a) * 0.95)
-		var p1 := Vector3(mid.x + cos(a + 2.6) * 0.9, 0.13, mid.y + sin(a + 2.6) * 0.9)
-		var path: Array = []
-		for j in 7:
-			var t := float(j) / 6.0
-			path.append(p0.lerp(p1, t) + Vector3(0.13, 0.0, 0.13) * sin(t * PI))   # it sags
-		_limb(slime, path, [0.034, 0.018, 0.012, 0.010, 0.011, 0.016, 0.03], SLIME, 6)
-	for k in 26:   # drops thrown over the grass
-		var a := rng.randf_range(0.0, TAU)
-		var d := rng.randf_range(1.2, 2.6)
-		var p := Vector3(mid.x + cos(a) * d, 0.0, mid.y + sin(a) * d)
-		var along := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.05, 0.16)
-		_limb(slime, [p - along, p + Vector3(0, 0.015, 0), p + along], [0.008, 0.024, 0.006], SLIME * 0.9, 5)
-	_part(root, "Slime", slime, _carved({"rough": 0.12, "spread": 0.3}))
-	_heat_light(root, Vector3(mid.x, 0.5, mid.y), Color(0.95, 0.55, 0.30), 0.5, 2.0)
-
-static func _blot(c: Vector2, r: float, n: int, rng: RandomNumberGenerator) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for k in n:
-		var a := TAU * float(k) / float(n)
-		out.append(c + Vector2(cos(a), sin(a)) * r * rng.randf_range(0.82, 1.18))
-	return out
 
 # ---- Crypt: the grave lies over x 2..4, z 0..4 of the zone (Town 36..38, 21..25), its head in the north.
 

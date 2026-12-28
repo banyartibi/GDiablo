@@ -31,6 +31,8 @@ func give(menu: Control) -> void:
 	menu.use_panes(self)
 	heroes.delete_asked.connect(_ask_delete)
 	heroes.own_save_asked.connect(_ask_own_save)
+	heroes.files.said.connect(func(title: String, text: String): question.ask(title, text, heroes.tr("OK")))
+	heroes.files.twin_found.connect(_ask_twin)
 	if not _glass.is_empty():
 		place(_glass[0], _glass[1], _glass[2])
 
@@ -62,6 +64,11 @@ func _ask_own_save(hero: Dictionary) -> void:
 	question.ask(heroes.tr("Back to My Save"),
 		heroes.tr("The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost.") % str(hero.get("name", "?")),
 		heroes.tr("Yes, go back"), heroes.tr("Cancel"), heroes.take_back.bind(hero))
+
+
+func _ask_twin(who: Dictionary, twin: Dictionary) -> void:
+	question.ask(heroes.tr("Import Hero"), heroes.files.twin_text(who, twin), heroes.tr("Replace"), heroes.tr("Keep Both"),
+		heroes.files.settle.bind(int(twin.get("save_num", -1))), heroes.files.settle.bind(-1))
 
 
 func _ask_delete(hero: Dictionary) -> void:

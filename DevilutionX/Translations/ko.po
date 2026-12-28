@@ -11690,23 +11690,14 @@ msgstr "흑마법사의 악마는 곁에 골렘을 두지 않습니다"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "약해진 악마를 속박합니다. 빈 땅에 쓰면 자신의 악마를 부르고, 속박한 악마에게 쓰면 놓아줍니다. 속박은 1마리, 레벨 15부터 2마리, 레벨 30부터 3마리까지 가능합니다. 살아 있는 동안 자신의 악마는 생명력의 {:d}%를, 속박한 악마는 마리당 {:d}%를 묶어 둡니다. 자신의 공격 피해의 {:d}%와 악마가 준 피해의 {:d}%를 생명력으로 돌려받습니다. 지팡이와 양손 고유 무기만 들 수 있으며, 활력의 절반(현재 +{:d})이 무기 요구치에는 더해지지만 방어구에는 더해지지 않습니다."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "절대 빗나가지 않습니다. 빼앗은 생명력의 {:d}%를 얻습니다."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "뱀의 수: {:d}, 주문 레벨 3, 7, 15, 20에서 하나씩 늘어납니다. 각각 적 하나를 공격합니다. 피해의 {:d}%를 생명력으로 돌려받습니다. 뱀이 많을수록 대가는 커지고 이 비율은 낮아집니다."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}초 동안 악마가 더 빨라지고 피해를 {:d}% 더 주며, 그 피해의 {:d}% 대신 {:d}%를 생명력으로 돌려받습니다."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "자신의 악마와 자리를 바꿉니다. 생명력은 돌아오지 않습니다."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "속박한 악마를 죽여 주위의 모든 적을 공격합니다. 남아 있던 생명력의 {:d}%를 얻습니다."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "피해의 {:d}%를 생명력으로 돌려받습니다."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "초당 피해: {:d} - {:d}. {:d}초 동안 타오릅니다."
 
 msgid "Warlock class"
 msgstr "흑마법사 직업"
@@ -11843,3 +11834,24 @@ msgstr ","
 
 #~ msgid "Right click to read"
 #~ msgstr "우클릭으로 읽기"
+
+msgid " {:d} Vit"
+msgstr " {:d} 활력"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "절대 빗나가지 않습니다. 빼앗은 생명력의 {:d}%를 얻습니다. 이 비율은 주문 레벨이 오를수록 낮아집니다."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "피해의 {:d}%를 생명력으로 돌려받습니다. 이 비율은 주문 레벨이 오를수록 낮아집니다."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "한 번의 시전으로 얻는 생명력은 악마들이 남겨 준 생명력의 {:d}%까지입니다."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "원형으로 퍼지는 뱀의 수: {:d} (주문 레벨 6부터 16, 11부터 24, 16부터 32). 맞힌 적을 모두 꿰뚫고 지나갑니다. 피해의 {:d}%를 생명력으로 돌려받습니다."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "속박한 악마를 죽입니다. 그로부터 {:d}칸 안의 모든 적이 생명력의 3분의 1을 잃습니다 (주문 레벨 7부터 3칸, 15부터 4칸). 악마에게 남아 있던 생명력의 {:d}%를 얻습니다."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "마나 대신 생명력으로 대가를 치릅니다. 피해, 명중률, 책의 요구 조건이 마력 대신 활력을 따릅니다. 생명력을 돌려주지 않습니다."

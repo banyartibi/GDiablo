@@ -176,6 +176,9 @@ void LoadSmallSelectionSpinner();
  */
 int GetLineWidth(string_view text, GameFontTables size = GameFont12, int spacing = 1, int *charactersInLine = nullptr);
 
+/** @brief Whether the engine has a picture of every letter of the text (not those of Chinese, Japanese and Korean without fonts.mpq). */
+bool HasLettersFor(string_view text, GameFontTables size = GameFont12);
+
 /**
  * @brief Calculate pixel width of first line of text, respecting kerning
  * @param fmt An fmt::format string.

@@ -64,6 +64,7 @@ jobs:
           python3 tools/check_apk.py --self-test
           python3 tools/check_desktop.py --self-test
           python3 tools/check_public.py --self-test
+          bash scripts/lib/fresh.sh --self-test
 
       - name: No game data, no key, no font without a licence
         if: ${{ !github.event.repository.private }}

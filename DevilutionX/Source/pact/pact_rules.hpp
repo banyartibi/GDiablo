@@ -26,36 +26,51 @@ enum class PactSpell {
 /** The part of his full life that his demons hold while they live. */
 int HeldLife(int fullMaxLife, bool ownDemon, int boundCount);
 
-/** What a spell costs; at least one point. Only the price of Doom Serpents grows with the spell's level. */
+/** What a spell costs; at least one point. The prices of Blood Arrow, Drain Life and Doom Serpents grow with the spell's level. */
 int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel = 1);
 
 /** One point is always left to him: no spell kills him. */
 bool CanPay(int life, int cost);
 
-/** What his blows and common spells give back to him, what Blood Arrow and Doom Serpents, which he pays with life, and what the hits of his demons, more in their fury. */
+/**
+ * What his blows give back to him, what Blood Arrow and Doom Serpents, which he pays with life, and what the hits of his
+ * demons, more in their fury. A common spell gives nothing. The share of Blood Arrow and of Drain Life falls with the
+ * spell's level as its damage grows, so what comes back stays about the same.
+ */
 int StolenByHero(int damage);
-int StolenByBloodArrow(int damage);
-int StolenBySerpent(int damage, int spellLevel);
+int StolenByBloodArrow(int damage, int spellLevel);
+int StolenBySerpent(int damage);
 int StolenByDemon(int damage, bool furious);
+int DrainedByHero(int damage, int spellLevel);
+
+/** The most that a single cast gives him: half of the life his demons leave him (owner, 2026-12-28). */
+int MostFromOneCast(int maxLife);
 
 /** Least and most damage of a Blood Arrow, in whole points. */
 std::pair<int, int> BloodArrowDamage(int vitality, int heroLevel, int spellLevel);
 
-/** Least and most damage of Drain Life, in whole points; and what of the damage really done is his. */
+/** Least and most damage of Drain Life, in whole points: as strong as Flash. */
 std::pair<int, int> DrainLifeDamage(int vitality, int heroLevel, int spellLevel);
-int DrainedByHero(int damage);
+
+/** Damage of a Blood Star in whole points, as the 1996 rules have it; what they take is Magic, for him Vitality. */
+int BloodStarDamage(int attribute, int spellLevel);
 
 /** How long Demonic Fury lasts, in ticks of the game, and what it makes of a blow. */
 int FuryTicks(int spellLevel);
 int FuriousDamage(int damage);
 
-/** Blood Ritual: what the end of a demon with so much life does to those around it, and what of it is his. */
-int RitualDamage(int demonLife, int heroLevel, int spellLevel);
+/** Blood Ritual: what it takes from an enemy with so much life left, how many cells from the demon, and what of the demon's own life is his. */
+int RitualDamage(int enemyLife);
+int RitualReach(int spellLevel);
 int RitualLife(int demonLife);
 
-/** Doom Serpents: how many (the card says the levels too, SpellCard()), and least and most damage of each, in whole points. */
+/**
+ * Doom Serpents go out in a full circle as the bolts of Nova do: how many (the card says the levels too, SpellCard()), least and
+ * most damage of each in whole points, and of all that strike one who stands beside him, which is what the card of Nova says too.
+ */
 int SerpentCount(int spellLevel);
 std::pair<int, int> SerpentDamage(int vitality, int heroLevel, int spellLevel);
+std::pair<int, int> SerpentCardDamage(int vitality, int heroLevel, int spellLevel);
 
 /** How many demons he can have bound at once; the card of Bind says the levels too (SpellCard()). */
 int BindLimit(int heroLevel);
@@ -91,7 +106,7 @@ int PactBookInstead(uint32_t seed, int level);
 /** What his Vitality adds to his Strength, Magic and Dexterity when a weapon asks for them. */
 int WeaponNeedBonus(int vitality);
 
-/** What his Vitality adds to the chance to hit of Blood Arrow and Doom Serpents, in percent points. */
+/** What his Vitality adds to the chance to hit of Blood Arrow, Doom Serpents and Blood Star, in percent points. */
 int SpellHitBonus(int vitality);
 
 } // namespace devilution

@@ -5,7 +5,10 @@
  */
 #include "automap.h"
 
+#include <algorithm>
 #include <cstdint>
+#include <string>
+#include <vector>
 
 #include <fmt/format.h>
 
@@ -14,6 +17,7 @@
 #include "engine/palette.h"
 #include "engine/render/automap_render.hpp"
 #include "engine/render/primitive_render.hpp"
+#include "engine/render/text_render.hpp"
 #include "levels/gendung.h"
 #include "levels/setmaps.h"
 #include "player.h"
@@ -713,18 +717,17 @@ void DrawAutomapPlr(const Surface &out, const Displacement &myPlayerOffset, int 
 }
 
 /**
- * @brief Renders game info, such as the name of the current level, and in multi player the name of the game and the game password.
+ * @brief The lines of game info, such as the name of the current level, and in multi player the name of the game and the game password.
  */
-void DrawAutomapText(const Surface &out)
+std::vector<std::string> AutomapLines()
 {
-	Point linePosition { 8, 8 };
+	std::vector<std::string> lines;
 
 	if (gbIsMultiplayer) {
 		if (GameName != "0.0.0.0" && !IsLoopback) {
 			std::string description = std::string(_("Game: "));
 			description.append(GameName);
-			DrawString(out, description, linePosition);
-			linePosition.y += 15;
+			lines.push_back(description);
 		}
 
 		std::string description;
@@ -736,13 +739,12 @@ void DrawAutomapText(const Surface &out)
 		} else {
 			description = std::string(_("Public Game"));
 		}
-		DrawString(out, description, linePosition);
-		linePosition.y += 15;
+		lines.push_back(description);
 	}
 
 	if (setlevel) {
-		DrawString(out, _(QuestLevelNames[setlvlnum]), linePosition);
-		return;
+		lines.emplace_back(_(QuestLevelNames[setlvlnum]));
+		return lines;
 	}
 
 	std::string description;
@@ -761,8 +763,7 @@ void DrawAutomapText(const Surface &out)
 		break;
 	}
 
-	DrawString(out, description, linePosition);
-	linePosition.y += 15;
+	lines.push_back(description);
 	string_view difficulty;
 	switch (sgGameInitInfo.nDifficulty) {
 	case DIFF_NORMAL:
@@ -776,8 +777,26 @@ void DrawAutomapText(const Surface &out)
 		break;
 	}
 
-	std::string difficultyString = fmt::format(fmt::runtime(_(/* TRANSLATORS: {:s} means: Game Difficulty. */ "Difficulty: {:s}")), difficulty);
-	DrawString(out, difficultyString, linePosition);
+	lines.push_back(fmt::format(fmt::runtime(_(/* TRANSLATORS: {:s} means: Game Difficulty. */ "Difficulty: {:s}")), difficulty));
+	return lines;
+}
+
+/** @brief Whether the engine has a picture of every letter in them. If not, all of them are the host's to write. */
+bool CanDrawLines(const std::vector<std::string> &lines)
+{
+	return std::all_of(lines.begin(), lines.end(), [](const std::string &line) { return HasLettersFor(line); });
+}
+
+void DrawAutomapText(const Surface &out)
+{
+	const std::vector<std::string> lines = AutomapLines();
+	if (!CanDrawLines(lines))
+		return;
+	Point linePosition { 8, 8 };
+	for (const std::string &line : lines) {
+		DrawString(out, line, linePosition);
+		linePosition.y += 15;
+	}
 }
 
 std::unique_ptr<AutomapTile[]> LoadAutomapData(size_t &tileCount)
@@ -969,6 +988,14 @@ void DrawAutomap(const Surface &out)
 #endif
 
 	DrawAutomapText(out);
+}
+
+std::vector<std::string> GetUndrawnAutomapLines()
+{
+	std::vector<std::string> lines = AutomapLines();
+	if (CanDrawLines(lines))
+		lines.clear();
+	return lines;
 }
 
 void UpdateAutomapExplorer(Point map, MapExplorationType explorer)

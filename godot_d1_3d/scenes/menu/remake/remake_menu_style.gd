@@ -175,6 +175,17 @@ static func button(t: String, primary: bool = false) -> Button:
 	return b
 
 
+## Buttons side by side in `width`: where a language's words are longer, all of them in the same smaller letters.
+static func fit_row(buttons: Array, width: float, gap: float) -> void:
+	for letters in range(17, 11, -1):
+		var need := gap * (buttons.size() - 1)
+		for b: Button in buttons:
+			b.add_theme_font_size_override("font_size", letters)
+			need += b.get_combined_minimum_size().x
+		if need <= width:
+			return
+
+
 ## A selectable list row (hero, class): highlight = the HUD's lit slot.
 static func row_style(selected: bool) -> StyleBoxFlat:
 	var sb := UiTheme.slot_style(selected)

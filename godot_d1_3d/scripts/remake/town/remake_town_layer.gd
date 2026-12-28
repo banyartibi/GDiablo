@@ -92,9 +92,9 @@ func build(layout: Dictionary, size_px: Vector2i) -> void:
 	viewport.own_world_3d = true
 	_view_px = size_px
 	viewport.size = RenderQuality.picture_px(size_px)
-	RenderQuality.fit(viewport)
-	viewport.msaa_3d = Viewport.MSAA_2X   # 4x cost ~1 ms at 1440p (p99 over the 144 fps budget); FXAA covers the rest
+	viewport.msaa_3d = Viewport.MSAA_2X
 	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+	RenderQuality.fit(viewport)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(viewport)
 	world = Node3D.new()
@@ -106,6 +106,7 @@ func build(layout: Dictionary, size_px: Vector2i) -> void:
 	world.add_child(item_host)
 
 	layout = layout.duplicate()
+	Silhouette.town_is(Array(layout.get("hides", []), TYPE_VECTOR2I, &"", null))
 	layout["ground"] = RemakeGround.without_puddles(layout.get("ground", PackedByteArray()), MAP)
 	world.add_child(RemakeGround.make_ground(layout["ground"], MAP))
 	if not external_hero:
@@ -418,7 +419,7 @@ func set_hero_node(c: Node3D) -> void:
 	if hero.get_parent() != world:
 		world.add_child(hero)
 	if hero.has_method("set_xray_pass"):
-		hero.call("set_xray_pass", Silhouette.of(Silhouette.OWN))   # also covers parts built later (gear changes)
+		hero.call("set_xray_pass", Silhouette.of(Silhouette.OWN, true))   # also covers parts built later (gear changes)
 	else:
 		apply_xray(hero, Silhouette.OWN)
 	if old != null and is_instance_valid(old):
@@ -472,7 +473,7 @@ func update(delta: float, cam2d_pos: Vector2, zoom: float, view_px: Vector2i, he
 
 # Silhouettes through walls: the x-ray pass on every material of a character (hero, townsfolk).
 func apply_xray(body: Node, color: Color) -> void:
-	var xr := Silhouette.of(color)
+	var xr := Silhouette.of(color, true)
 	for mi in body.find_children("*", "MeshInstance3D", true, false):
 		var m: Material = (mi as MeshInstance3D).material_override
 		if m != null and m.next_pass == null:

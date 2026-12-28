@@ -1,0 +1,187 @@
+# The Warlock
+
+*As of version 0.2.11. Every number here is the game's own. When something about the class changes, this page changes with it: see
+[Changes by version](#changes-by-version).*
+
+The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
+demons and pays with life.** In every fight he chooses: kill the demon in front of him, or bind it and give up a part of his own life for it.
+
+- He plays in Diablo and in Hellfire, single player only, in both looks, on the PC and on the phone.
+- *Warlock Class* in the settings takes him out of the list of new heroes. Heroes that exist stay playable.
+
+## Attributes
+
+| | Strength | Magic | Dexterity | Vitality |
+|---|---|---|---|---|
+| Start | 20 | 10 | 20 | 35 |
+| Most | 120 | 50 | 90 | **200** |
+
+**Vitality is his main attribute.** It gives
+
+- life: 2 points each, and 2 more with every hero level (90 at the start, 398 at level 50 with 140 Vitality);
+- damage for *Blood Arrow*, *Drain Life*, *Doom Serpents* and *Blood Star*;
+- chance to hit with *Blood Arrow*, *Doom Serpents* and *Blood Star*: half of it in percent points;
+- half of it towards what a **weapon** needs;
+- stronger demons to bind: see *Bind*.
+
+**Mana** hardly matters: half a point for each point of Magic and for each level. Only the common spells use it.
+
+**Other things of his:** +10% chance to hit in close combat; a staff as fast as the Monk's; healing potions work as for the Warrior, mana potions as
+for the Barbarian; blows gain damage from Strength as usual, not from Vitality.
+
+**He starts with** a short staff, two healing potions, the skill *Bind* and the spell *Blood Arrow*.
+
+## What he may hold
+
+| | |
+|---|---|
+| Staves | all of them |
+| Unique two-handed swords | The Grizzly, The Grandfather, Shirotachi, Eater of Souls |
+| Unique axes | The Butcher's Cleaver, The Mangler, Sharp Beak, BloodSlayer, The Celestial Axe, Wicked Axe, Stonecleaver, Aguinara's Hatchet, Hellslayer, Messerschmidt's Reaver |
+| Unique mauls | Hammer of Jholm, The Cranium Basher |
+| Not | shields, bows, one-handed weapons, common and magic two-handed weapons |
+
+Armor, helms, rings and amulets are as for everybody.
+
+**Half of his Vitality counts towards the Strength, Magic and Dexterity that a weapon needs.** With 100 Vitality and 20 Strength he may hold what
+needs 70. It does not count for armor, books and scrolls, and it adds no damage.
+
+## His demons
+
+### His own demon
+
+A blood-red demon that goes with him to every level but Town. It gets stronger with each hero level and a new shape at levels 15 and 30.
+
+| Hero level | Life | Damage | Chance to hit | Armor |
+|---|---|---|---|---|
+| 1 | 20 | 2-6 | 51% | 6 |
+| 10 | 82 | 6-17 | 65% | 15 |
+| 20 | 170 | 11-29 | 80% | 25 |
+| 30 | 278 | 16-42 | 95% | 35 |
+| 40 | 406 | 21-54 | 95% | 45 |
+| 50 | 554 | 26-67 | 95% | 55 |
+
+If it dies, *Bind* on empty ground calls it back for 10% of his life. He cannot use *Golem*: his own demon bears none beside it.
+
+### Bound demons
+
+With *Bind* he takes a weakened demon of the level into his service. It keeps its own attacks, never harms him, and its kills give him full
+experience. The bond ends when it dies, when he lets it go, or when he leaves the level.
+
+- **How many:** 1, from hero level 15 on 2, from level 30 on 3.
+- **Weak enough:** a third of its life left, or a quarter of his Vitality if that is more. It wears a red ring then, and his own demons
+  leave it alone for three seconds.
+- **What can be bound:** demons. In a Warlock's game that includes the Fallen, the Horned Demon, the Mud Runner, the Frost Charger, the Obsidian Lord
+  and, in Hellfire, the Necromorb and the Firebat.
+- **What cannot:** animals, undead, the Butcher, Diablo, Na-Krul, and any monster that has a name or talks.
+- Every random level has something to bind. Where the dice gave none, a pack of 4 to 6 is there. Quest maps stay as they are.
+
+### How they fight
+
+They hunt by themselves over the whole screen and take the enemy they reach with the fewest steps. With nobody to fight they roam near him. Left far
+behind, they come to his side. The demon's head on the screen counts the bound ones; the ring round it is the life of his own.
+
+## Life is the resource
+
+**Demons lock life.** While they live, his own demon locks **20%** of his full life and each bound one **10%**: 50% with all four. The locked part of
+the orb is dark. It comes free when the demon goes, but is not filled.
+
+**His spells cost life**, a share of his full life. No spell kills him: he needs one point more than the price.
+
+**He gets life back:**
+
+| From | Share of the damage |
+|---|---|
+| Blows with his weapon, and the fire or lightning on it | 5% |
+| Hits of his demons | 10%, under *Demonic Fury* 15% |
+| *Blood Arrow* | 15% at spell level 1, falling to 4% at level 20 |
+| *Drain Life* | 30% at spell level 1, falling to 6% at level 20 |
+| *Doom Serpents* | 10% |
+| *Blood Ritual* | a quarter of the life the demon had left |
+| *Blood Star*, *Trade Places*, common spells, staves, scrolls | nothing |
+
+**The limit:** one cast gives back at most **half of the life his demons leave him**, however many enemies it strikes.
+
+## What he casts with
+
+| | Pays with | Grows with |
+|---|---|---|
+| His own spells | life | Vitality, hero level, spell level |
+| *Blood Star* | life, as much as others pay in mana | Vitality, spell level |
+| Common spells from books | mana | as for everybody; at most 50 Magic of his own limits what he can learn |
+| Staves and scrolls | charges, the scroll | as for everybody |
+
+The weapon in his hands does not change the damage of a spell, unless it raises Vitality or spell levels.
+
+**Spell levels.** Books raise a spell up to level 15, items that add spell levels go beyond. *Blood Arrow* has no book: enchanted shrines and items
+raise it.
+
+**Resistance and immunity.** His own attack spells hurt everybody. An enemy that resists magic **or is immune to it** takes half of the damage of
+*Blood Arrow*, *Drain Life* and *Doom Serpents*, so he gets half back too. *Blood Ritual* ignores both. *Blood Star* is a common spell in this: resistant
+enemies take a quarter, immune ones nothing.
+
+## His spells
+
+His five books drop only in a Warlock's game, where one book in three is one of his, and Adria sells them. They need no Magic.
+
+| Spell | From | Price in life | What it does |
+|---|---|---|---|
+| **Bind** (skill) | start | nothing; 10% to call back a dead demon | On a weakened demon: binds it. On empty ground: calls his own demon. On a bound one: lets it go. |
+| **Blood Arrow** | start | 2%, from spell level 11 on 3% | A shot at one enemy. |
+| **Drain Life** | book, dungeon level 2 | 3%, from spell level 6 on 4%, from 16 on 5% | Strikes one enemy in sight and never misses. As strong as *Flash*. |
+| **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. |
+| **Trade Places** | book, dungeon level 7 | 5% | He and his own demon change places. |
+| **Blood Ritual** | book, dungeon level 8 | 3% | Kills a bound demon. Every enemy around it loses a third of the life it has: within 2 cells, from spell level 7 on 3, from 15 on 4. |
+| **Doom Serpents** | book, dungeon level 13 | 4%, from spell level 6 on 6%, 11 on 8%, 16 on 10% | Serpents rush out in a circle through all enemies up to the next wall: 8, from spell level 6 on 16, 11 on 24, 16 on 32. |
+| **Blood Star** | common book, needs **70 Vitality** instead of 70 Magic | 25 points, 2 less with each spell level, at least 14 | The spell everybody knows, paid with life. |
+
+### Damage at hero level 50 with 140 Vitality (398 life)
+
+The price is in points of life, "back" is the share of the damage.
+
+| Spell level | Blood Arrow | price | back | Drain Life | price | back | Doom Serpents, each | price | on the card | Blood Star |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 55-96 | 7 | 15% | 98-182 | 11 | 30% | 8 x 51-68 | 15 | 56-75 | 56 |
+| 5 | 75-141 | 7 | 11% | 144-274 | 11 | 22% | 8 x 69-97 | 15 | 76-107 | 68 |
+| 10 | 120-237 | 7 | 8% | 245-476 | 15 | 16% | 16 x 110-157 | 23 | 244-348 | 83 |
+| 15 | 200-409 | 11 | 6% | 426-838 | 15 | 11% | 24 x 182-267 | 31 | 606-890 | 98 |
+| 16 | 222-458 | 11 | 5% | 477-940 | 19 | 10% | 32 x 203-298 | 39 | 902-1324 | 101 |
+| 20 | 343-722 | 11 | 4% | 752-1490 | 19 | 6% | 32 x 312-465 | 39 | 1386-2066 | 113 |
+
+*On the card* is what all serpents together do to one enemy beside him, counted as on the card of *Nova*. At spell level 16 that is about 10% more than
+*Nova* (810-1225); *Drain Life* there compares with *Flash* (463-926).
+
+### The formulas
+
+`up(x)` is x raised by an eighth for each spell level, as in the spells of 1996; divisions drop the rest.
+
+| | Least | Most |
+|---|---|---|
+| Blood Arrow | Vitality / 8 + up(2 x level / 3 + 1) | Vitality / 8 + up(4 x level / 3 + 5) |
+| Drain Life | Vitality / 10 + 1.5 x up(level) | Vitality / 10 + 3 x up(level) |
+| Doom Serpents, each | Vitality / 8 + 1.15 x up((level + 5) / 2) | Vitality / 8 + 1.15 x up((level + 30) / 2) |
+| Blood Star | Vitality / 2 - Vitality / 8 + 3 x spell level | the same |
+
+## What this means for the other heroes
+
+Nothing changes for them.
+
+- Their attributes, damage, prices, needs and drops are as they were. *Blood Star* costs them mana and needs 70 Magic.
+- They can read none of his five books. They see one only in the shared stash.
+- The Fallen and the other monsters named above are demons only in a Warlock's game; for everybody else they stay animals.
+- The extra packs of demons and his books come only in a Warlock's game.
+- Weapon rules, life back and paying with life are his alone.
+
+## Changes by version
+
+| Version | What changed for him |
+|---|---|
+| **0.2.11** | *Doom Serpents* go out in a circle, 8 to 32 of them, and fly through their enemies (before: 1 to 5 that sought one each); they always give back 10%. *Drain Life* is as strong as *Flash*, *Blood Arrow* about half as strong; what they give back falls with the spell level. *Blood Ritual* takes a third of each enemy's life and reaches farther with its level. *Blood Star* is paid with life and grows with Vitality. One cast gives back at most half of his life. Common spells give no life back any more (before: 5%). |
+| **0.2.9** | *Doom Serpents* in steps: 1 to 5 serpents, 4 to 11% of his life, 20 to 10% back. |
+| **0.2.8** | Each spell's card says what it does and gives back. His own demon locks 20% (before: 10%), a bound one 10% (before: 15%). *Blood Arrow* and *Doom Serpents* give back 15% (before: 5%), demons under *Demonic Fury* 15% (before: 10%). All his texts in 21 languages. |
+| **0.2.7** | The demon counter on the PC too. |
+| **0.2.6** | His demons hunt over the whole screen. The demon counter on the phone. |
+| **0.2.5** | Bound at once: 1, 2 from level 15, 3 from level 30 (before: 2 from 12, 3 from 24). |
+| **0.2.4** | The staff is as fast as the Monk's. His demons' numbers are on the character sheet. |
+| **0.2.3** | The Horned Demon, the Mud Runner, the Frost Charger and the Obsidian Lord can be bound. |
+| **0.1.0** | The class is new. |

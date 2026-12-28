@@ -3,7 +3,7 @@ extends RefCounted
 ## How finely the Indie look's 3D picture is drawn, as a part of the screen's own resolution (plan item 88). The
 ## interface, the labels and the 2D sprites always have the full one. A phone has as many pixels as a PC and a tenth of its
 ## power. It starts at 0.7, half of the pixels, which on a hand-sized screen is hard to tell from 1.0, and then follows the
-## time its graphics chip needs, so a weaker or a warm phone keeps its 60 frames. The PC draws every pixel, always.
+## time its graphics chip needs, so a weaker or a warm phone keeps its 60 frames. On the PC the player chooses (upscaler_3d.gd).
 
 const STEPS: Array[float] = [0.5, 0.6, 0.7, 0.85, 1.0]
 const PHONE_SCALE := 0.7
@@ -24,6 +24,7 @@ const BOTTOM_WINDOWS := 3    # not even 30 at the coarsest picture, so many in a
 
 const FrameClock = preload("res://scripts/platform/frame_clock.gd")
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
+const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
 
 ## The one the layers share, so that the next level starts where this one was.
 static var _shared: RefCounted = null
@@ -85,8 +86,16 @@ static func picture_px(view_px: Vector2i) -> Vector2i:
 	return Vector2i((Vector2(view_px) * float(QualityLevel.value(&"picture"))).ceil())
 
 
+## The part of the screen's resolution the 3D picture has now.
+static func part_now() -> float:
+	return float(shared().scale) if is_mobile() or shared()._held else Upscaler3D.part()
+
+
 ## Draws the picture at `part` of the screen's resolution, by itself the one that is kept here.
 static func fit(viewport: SubViewport, part := -1.0) -> void:
+	if not is_mobile():
+		Upscaler3D.dress(viewport, part if part > 0.0 else float(shared().scale) if shared()._held else -1.0)
+		return
 	var s := minf((part if part > 0.0 else float(shared().scale)) / float(QualityLevel.value(&"picture")), 1.0)
 	if viewport.scaling_3d_scale != s:
 		viewport.scaling_3d_scale = s

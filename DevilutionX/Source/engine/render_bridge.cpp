@@ -967,7 +967,8 @@ void PollGodotBridgeInput()
 			else if (job.a == 34 && MyPlayer != nullptr) { // the light radius his items give him, 10 without any
 				MyPlayer->_pLightRad = job.b;
 				ShowSight(*MyPlayer);
-			}
+			} else if (job.a == 35 && MyPlayer != nullptr) // the hero's mana, and the most he can have
+				MyPlayer->_pMana = MyPlayer->_pMaxMana = MyPlayer->_pManaBase = MyPlayer->_pMaxManaBase = job.b << 6;
 #endif
 			break;
 		}
@@ -1197,7 +1198,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 34)
+	if (command < 1 || command > 35)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;
@@ -1678,7 +1679,7 @@ std::vector<AvailableSpellItem> GetAvailableSpells()
 			std::strncpy(item.name, name.data(), std::min(sizeof(item.name) - 1, name.size()));
 			item.name[std::min(sizeof(item.name) - 1, name.size())] = '\0';
 			if (static_cast<SpellType>(i) == SpellType::Spell) {
-				item.manaCost = GetManaAmount(myPlayer, splId) >> 6;
+				item.manaCost = PaysWithLife(myPlayer, splId) ? 0 : GetManaAmount(myPlayer, splId) >> 6;
 				item.lifeCost = LifePriceOf(myPlayer, splId);
 			} else {
 				item.manaCost = 0;
@@ -2659,7 +2660,7 @@ static std::string FormatItemStats(const Item &item, std::vector<std::string> &p
 	}
 
 	if (item._iMinStr > 0) addLine(fmt::format("Required Strength: {:d}", item._iMinStr));
-	if (item._iMinMag > 0) addLine(fmt::format("Required Magic: {:d}", item._iMinMag));
+	if (item._iMinMag > 0) addLine(fmt::format(fmt::runtime(NeedsVitality(*MyPlayer, item) ? "Required Vitality: {:d}" : "Required Magic: {:d}"), item._iMinMag));
 	if (item._iMinDex > 0) addLine(fmt::format("Required Dexterity: {:d}", item._iMinDex));
 
 	return SanitizeUtf8(res);
@@ -3480,6 +3481,19 @@ D1TownPortalSummary GetTownPortalSummary()
 	return s;
 }
 
+namespace {
+
+/** Casts the portal beside the hero, wherever the mouse is: the aiming cursor of the scroll and the thing under the mouse are not asked. */
+void OpenTownPortalBeside(const Player &player, SpellType type, int spellFrom)
+{
+	const Point here = player.position.future;
+	const Point ahead = here + Displacement(player._pdir);
+	const Point target = InDungeonBounds(ahead) && !IsTileSolid(ahead) ? ahead : here;
+	NetSendCmdLocParam3(true, CMD_SPELLXY, target, static_cast<int8_t>(SpellID::TownPortal), static_cast<uint8_t>(type), static_cast<uint16_t>(spellFrom));
+}
+
+} // namespace
+
 void UseSmartTownPortal()
 {
 	ScopedBridgeStateLock lock;
@@ -3487,57 +3501,43 @@ void UseSmartTownPortal()
 		return;
 
 	Player &myPlayer = *MyPlayer;
-	uint64_t tpMask = GetSpellBitmask(SpellID::TownPortal);
-
-	// Case 1: Player knows spell and has enough mana
-	if ((myPlayer._pMemSpells & tpMask) != 0) {
-		int manaCost = GetManaAmount(myPlayer, SpellID::TownPortal) >> 6;
-		int curMana = myPlayer._pMana >> 6;
-		if (curMana >= manaCost) {
-			myPlayer._pRSpell = SpellID::TownPortal;
-			myPlayer._pRSplType = SpellType::Spell;
-			CheckPlrSpell(false, SpellID::TownPortal, SpellType::Spell);
-			RedrawEverything();
-			return;
-		}
+	if (pcurs != CURSOR_HAND || stextflag != TalkID::None || myPlayer._pHitPoints >> 6 <= 0)
+		return;
+	if (leveltype == DTYPE_TOWN) {
+		myPlayer.Say(HeroSpeech::ICantCastThatHere);
+		return;
 	}
+	const uint64_t tpMask = GetSpellBitmask(SpellID::TownPortal);
+	const bool knows = (myPlayer._pMemSpells & tpMask) != 0;
 
-	// Case 2: Use scroll (from belt or inventory)
-	for (int i = 0; i < 8; ++i) {
-		if (!myPlayer.SpdList[i].isEmpty() && myPlayer.SpdList[i].isScrollOf(SpellID::TownPortal)) {
-			UseInvItem(INVITEM_BELT_FIRST + i);
+	// The spell if he has the mana for it, then a scroll from the belt or the bag, then a staff
+	if (knows && CheckSpell(myPlayer, SpellID::TownPortal, SpellType::Spell, false) == SpellCheckResult::Success) {
+		OpenTownPortalBeside(myPlayer, SpellType::Spell, 0);
+		return;
+	}
+	if (CanUseScroll(myPlayer, SpellID::TownPortal)) {
+		const auto isPortal = [](const Item &item) { return !item.isEmpty() && item.isScrollOf(SpellID::TownPortal); };
+		int from = -1;
+		for (int i = 0; i < MaxBeltItems && from < 0; ++i) {
+			if (isPortal(myPlayer.SpdList[i]))
+				from = INVITEM_BELT_FIRST + i;
+		}
+		for (int i = 0; i < myPlayer._pNumInv && from < 0; ++i) {
+			if (isPortal(myPlayer.InvList[i]))
+				from = INVITEM_INV_FIRST + i;
+		}
+		if (from >= 0) {
+			OpenTownPortalBeside(myPlayer, SpellType::Scroll, from);
 			g_InventoryVersion.fetch_add(1);
 			return;
 		}
 	}
-	for (int i = 0; i < myPlayer._pNumInv; ++i) {
-		if (!myPlayer.InvList[i].isEmpty() && myPlayer.InvList[i].isScrollOf(SpellID::TownPortal)) {
-			int prevCurs = pcurs;
-			pcurs = CURSOR_HAND;
-			UseInvItem(INVITEM_INV_FIRST + i);
-			pcurs = prevCurs;
-			g_InventoryVersion.fetch_add(1);
-			return;
-		}
-	}
-
-	// Case 3: Use charges if available
-	if ((myPlayer._pISpells & tpMask) != 0) {
-		myPlayer._pRSpell = SpellID::TownPortal;
-		myPlayer._pRSplType = SpellType::Charges;
-		CheckPlrSpell(false, SpellID::TownPortal, SpellType::Charges);
-		RedrawEverything();
+	if (CanUseStaff(myPlayer, SpellID::TownPortal)) {
+		OpenTownPortalBeside(myPlayer, SpellType::Charges, 0);
 		return;
 	}
-
-	// Case 4: Fallback to spell if learned (to trigger "Not enough mana" sound)
-	if ((myPlayer._pMemSpells & tpMask) != 0) {
-		myPlayer._pRSpell = SpellID::TownPortal;
-		myPlayer._pRSplType = SpellType::Spell;
-		CheckPlrSpell(false, SpellID::TownPortal, SpellType::Spell);
-		RedrawEverything();
-		return;
-	}
+	if (knows)
+		CheckPlrSpell(false, SpellID::TownPortal, SpellType::Spell); // says what is missing
 }
 
 D1TargetMonsterSummary GetTargetMonsterSummary(int targetId)
@@ -4422,7 +4422,7 @@ std::vector<D1ItemInfo> GetActiveItemsList()
 			info.maxDur = item._iMaxDur;
 			info.reqStr = item._iMinStr;
 			info.reqDex = item._iMinDex;
-			info.reqMag = item._iMinMag;
+			(NeedsVitality(*MyPlayer, item) ? info.reqVit : info.reqMag) = item._iMinMag;
 			info.value = (item._iIdentified ? item._iIvalue : item._ivalue);
 
 			const char *typeDesc = "Item";
@@ -4634,6 +4634,7 @@ std::vector<D1MissileInfo> GetActiveMissilesList()
 		info.lightFlag = missile._miLightFlag;
 		info.preFlag = missile._miPreFlag;
 		info.pact = static_cast<int>(LookOf(missile));
+		info.reach = ReachOf(missile);
 		// HD sprite lookup key: MissileSpriteData cel name for _miAnimType
 		// (same table the engine and RemasterExporter use for missiles\<name>.cl2).
 		{
@@ -4897,6 +4898,14 @@ D1AutomapRgba GetAutomapRgba()
 		}
 	}
 	return result;
+}
+
+std::vector<std::string> GetAutomapWords()
+{
+	ScopedBridgeStateLock lock;
+	if (!IsBridgeSafeToRead())
+		return {};
+	return GetUndrawnAutomapLines();
 }
 
 D1AutomapRgba GetMinimapRgba(int width, int height)
@@ -5258,6 +5267,8 @@ static std::string SpellEffectText(SpellID sn)
 {
 	if (sn == SpellID::BoneSpirit)
 		return std::string(_("Dmg: 1/3 target hp"));
+	if (const std::optional<BurningDamage> fire = GetBurningDamage(*MyPlayer, sn))
+		return fmt::format(fmt::runtime(_("Damage per second: {:d} - {:d}. It burns for {:d} seconds.")), fire->least, fire->most, fire->seconds);
 	int minDmg = 0;
 	int maxDmg = 0;
 	GetDamageAmt(sn, &minDmg, &maxDmg);
@@ -5282,7 +5293,7 @@ D1SpellBookEntry GetSpellInfo(int spellId, int spellType)
 	entry.name = pgettext("spell", GetSpellData(sn).sNameText);
 	entry.isEquipped = sn == player._pRSpell && type == player._pRSplType;
 	entry.level = player.GetSpellLevel(sn);
-	entry.mana = type == SpellType::Spell ? GetManaAmount(player, sn) >> 6 : 0;
+	entry.mana = type == SpellType::Spell && !PaysWithLife(player, sn) ? GetManaAmount(player, sn) >> 6 : 0;
 	entry.life = type == SpellType::Spell ? LifePriceOf(player, sn) : 0;
 	entry.canCast = CheckSpell(player, sn, type, true) == SpellCheckResult::Success
 	    && (leveltype != DTYPE_TOWN || GetSpellData(sn).isAllowedInTown());
@@ -5329,7 +5340,7 @@ std::vector<D1SpellBookEntry> GetSpellBookEntries()
 			entry.name = pgettext("spell", GetSpellData(sn).sNameText);
 			entry.isEquipped = (sn == player._pRSpell && st == player._pRSplType);
 			entry.level = player.GetSpellLevel(sn);
-			entry.mana = GetManaAmount(player, sn) >> 6;
+			entry.mana = PaysWithLife(player, sn) ? 0 : GetManaAmount(player, sn) >> 6;
 			entry.life = LifePriceOf(player, sn);
 			entry.canCast = (st != SpellType::Invalid);
 
@@ -5544,6 +5555,24 @@ bool BridgeTakeBackLeaveCopy(uint32_t saveNumber)
 {
 	std::lock_guard<std::mutex> lock(g_MenuMutex);
 	return g_CurrentMenuMode == D1MenuMode::CharacterSelect && TakeBackLeaveCopy(saveNumber);
+}
+
+std::string BridgeReadHeroFile(uint32_t saveNumber)
+{
+	std::lock_guard<std::mutex> lock(g_MenuMutex);
+	return g_CurrentMenuMode == D1MenuMode::CharacterSelect ? ReadHeroFile(saveNumber) : std::string();
+}
+
+HeroFile BridgeLookAtHeroFile(const std::string &bytes)
+{
+	std::lock_guard<std::mutex> lock(g_MenuMutex);
+	return g_CurrentMenuMode == D1MenuMode::CharacterSelect ? LookAtHeroFile(bytes) : HeroFile();
+}
+
+int BridgeTakeHeroFile(int over)
+{
+	std::lock_guard<std::mutex> lock(g_MenuMutex);
+	return g_CurrentMenuMode == D1MenuMode::CharacterSelect ? TakeHeroFile(over) : -1;
 }
 
 // Godot's menu is up before the engine waits in its own (start-up, coming back from a game), so a choice made early is
@@ -5828,6 +5857,11 @@ int GetResurrectedReliefMode()
 bool GetResurrectedWetFloor()
 {
 	return static_cast<bool>(*sgOptions.Resurrected.wetFloor);
+}
+
+bool GetResurrectedEffects()
+{
+	return static_cast<bool>(*sgOptions.Resurrected.resurrectedEffects);
 }
 
 bool IsHellfireMode()

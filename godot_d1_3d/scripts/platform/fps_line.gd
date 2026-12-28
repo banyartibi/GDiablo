@@ -36,5 +36,5 @@ static func choose(line: int) -> void:
 static func text(fps: int, sum: RefCounted) -> String:
 	if not long:
 		return "%d FPS" % fps
-	return "%d FPS | %s | 3D %d%%\nlongest %d ms, %d Hz" % [fps, sum.text(), roundi(RenderQuality.shared().scale * 100.0), roundi(sum.longest),
+	return "%d FPS | %s | 3D %d%%\nlongest %d ms, %d Hz" % [fps, sum.text(), roundi(RenderQuality.part_now() * 100.0), roundi(sum.longest),
 		roundi(DisplayServer.screen_get_refresh_rate())]

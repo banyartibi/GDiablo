@@ -11677,23 +11677,14 @@ msgstr "ウォーロック自身の悪魔はゴーレムと並び立たない"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "弱った悪魔を束縛する。何もない地面では自分の悪魔を呼び、束縛した悪魔に使うと解放する。束縛できるのは1体、レベル15から2体、レベル30から3体。生きている間、自分の悪魔はライフの{:d}%、束縛した悪魔は1体につき{:d}%を封じる。自分の攻撃ダメージの{:d}%、悪魔のダメージの{:d}%がライフとして戻る。持てるのはスタッフと両手持ちのユニーク武器のみ。VITの半分（現在+{:d}）が武器の必要能力に加算されるが、防具には加算されない。"
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "必ず命中する。奪ったライフの{:d}%を得る。"
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "蛇の数：{:d}。スペルレベル3、7、15、20で1匹ずつ増える。それぞれが敵1体を襲う。ダメージの{:d}%がライフとして戻る。蛇が増えるほど代償は高く、この割合は低くなる。"
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒間、悪魔が速くなり、ダメージが{:d}%増える。その{:d}%ではなく{:d}%がライフとして戻る。"
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "自分の悪魔と場所を入れ替わる。ライフは戻らない。"
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "束縛した悪魔を殺し、周囲のすべての敵を攻撃する。残っていたライフの{:d}%を得る。"
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "ダメージの{:d}%がライフとして戻る。"
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "毎秒ダメージ: {:d} - {:d}。{:d}秒間燃え続ける。"
 
 msgid "Warlock class"
 msgstr "ウォーロックのクラス"
@@ -11835,3 +11826,24 @@ msgstr ","
 
 #~ msgid "Right click to read"
 #~ msgstr "右​クリック​で​読む"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "必ず命中する。奪ったライフの{:d}%を得る。この割合はスペルレベルが上がるほど下がる。"
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "ダメージの{:d}%がライフとして戻る。この割合はスペルレベルが上がるほど下がる。"
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "1回の詠唱で得られるのは、悪魔が残してくれるライフの{:d}%まで。"
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "円状に放つ蛇の数：{:d}（スペルレベル6から16、11から24、16から32）。当たった敵をすべて貫いて進む。ダメージの{:d}%がライフとして戻る。"
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "束縛した悪魔を殺す。そこから{:d}マス以内のすべての敵がライフの3分の1を失う（スペルレベル7から3マス、15から4マス）。悪魔に残っていたライフの{:d}%を得る。"
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "マナの代わりにライフで支払う。ダメージ、命中率、本の必要条件はマジックではなくバイタリティで決まる。ライフは戻らない。"

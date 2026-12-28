@@ -11747,23 +11747,14 @@ msgstr "Le démon personnel du Démoniste ne tolère aucun golem à ses côtés"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Asservit un démon affaibli. Sur un sol vide : appelle votre propre démon. Sur un démon asservi : le libère. Vous pouvez en avoir 1, 2 dès le niveau 15, 3 dès le niveau 30. Tant qu'ils vivent, votre propre démon verrouille {:d}% de votre vie et chaque démon asservi {:d}%. Vous récupérez en vie {:d}% des dégâts de vos coups et {:d}% de ceux de vos démons. Vous ne maniez que des bâtons et des armes uniques à deux mains ; la moitié de votre vitalité (actuellement +{:d}) compte pour les prérequis des armes, mais pas pour ceux des armures."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Ne rate jamais. Vous recevez {:d}% de la vie prise."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Serpents : {:d}, un de plus aux niveaux de sort 3, 7, 15 et 20. Chacun frappe un ennemi. Vous récupérez {:d}% de leurs dégâts en vie. Avec plus de serpents, le prix est plus élevé et cette part plus faible."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Pendant {:d} secondes, vos démons sont plus rapides et infligent {:d}% de dégâts en plus, et au lieu de {:d}% vous en récupérez {:d}% en vie."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Vous et votre propre démon échangez vos places. Ne rend pas de vie."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Tue un démon asservi et frappe tous les ennemis autour de lui. Vous recevez {:d}% de la vie qui lui restait."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Vous récupérez {:d}% de ses dégâts en vie."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Dégâts par seconde : {:d} - {:d}. Brûle pendant {:d} secondes."
 
 msgid "Warlock class"
 msgstr "Classe Démoniste"
@@ -11827,3 +11818,24 @@ msgstr "Brisé : {:s}"
 
 msgid "Nearly worn out: {:s}"
 msgstr "Presque usé : {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Ne rate jamais. Vous recevez {:d}% de la vie prise ; cette part baisse quand le niveau du sort monte."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Vous récupérez {:d}% de ses dégâts en vie ; cette part baisse quand le niveau du sort monte."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Un sort rend au plus {:d}% de la vie que vos démons vous laissent."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Serpents en cercle : {:d} (16 dès le niveau de sort 6, 24 dès le 11, 32 dès le 16). Ils traversent tous les ennemis qu'ils frappent. Vous récupérez {:d}% de leurs dégâts en vie."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Tue un démon asservi. Tous les ennemis à {:d} cases ou moins perdent un tiers de leur vie (3 cases dès le niveau de sort 7, 4 dès le 15). Vous recevez {:d}% de la vie qui restait au démon."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Vous le payez en vie et non en mana. Ses dégâts, ses chances de toucher et l'exigence de son livre dépendent de votre vitalité et non de la magie. Il ne rend pas de vie."

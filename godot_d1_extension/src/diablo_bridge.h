@@ -161,6 +161,7 @@ public:
 	void dismiss_qtext();
 	bool is_automap_active() const;
 	Ref<ImageTexture> get_automap_texture() const;
+	Array get_automap_words() const;
 	/** The automap round the hero, `size` of the engine's pixels, also while the big map is closed; null between levels. */
 	Ref<ImageTexture> get_minimap_texture(const Vector2i &size) const;
 	Ref<ImageTexture> get_spell_icon_texture(int spell_id, int spell_type);
@@ -305,6 +306,7 @@ public:
 	int get_d1de_upscaler_mode() const;
 	int get_d1de_relief_mode() const;
 	bool get_d1de_wet_floor() const;
+	bool get_d1de_effects() const;
 
 	// Backward-compatibility aliases
 	bool get_resurrected_torchlight() const;
@@ -414,6 +416,9 @@ public:
 	Dictionary get_leave_save() const;
 	bool has_leave_copy(int save_num) const;
 	bool take_back_leave_copy(int save_num);
+	PackedByteArray read_hero_file(int save_num);
+	Dictionary look_at_hero_file(const PackedByteArray &bytes);
+	int take_hero_file(int over);
 	bool dev_warp_to_level(int level);
 	bool dev_save_hero_copy(int target_slot, int suffix);
 	int get_dev_save_hero_status();

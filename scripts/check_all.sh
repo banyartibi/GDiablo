@@ -51,9 +51,9 @@ echo "== D1DE check gate ($ROOT_DIR)"
 if [ -n "$GODOT_BIN" ]; then
   # A class_name merged into this checkout stays unknown until the import refreshes
   # .godot/global_script_class_cache.cfg. Run it when the cache is missing or older than any script.
-  CACHE="$ROOT_DIR/godot_d1_3d/.godot/global_script_class_cache.cfg"
-  if [ ! -f "$CACHE" ] || [ -n "$(find "$ROOT_DIR/godot_d1_3d" -path '*/.godot' -prune -o -name '*.gd' -newer "$CACHE" -print -quit)" ]; then
-    "$GODOT_BIN" --headless --path godot_d1_3d --import >"$LOG_DIR/d1de_import.log" 2>&1
+  . "$ROOT_DIR/scripts/lib/fresh.sh"
+  if classes_are_old "$ROOT_DIR"; then
+    refresh_classes "$ROOT_DIR" "$GODOT_BIN" "$LOG_DIR/d1de_import.log"
     report "godot --import (class cache)" $?
   fi
 

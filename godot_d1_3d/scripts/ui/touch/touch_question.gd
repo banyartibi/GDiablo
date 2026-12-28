@@ -13,25 +13,27 @@ var yes := Button_.new()
 var no := Button_.new()
 
 var _on_yes := Callable()
+var _on_no := Callable()
 
 
 func _init() -> void:
 	super()
 	for b in [no, yes]:
 		add_child(b)
-	no.pressed.connect(hide)
+	no.pressed.connect(_say_no)
 	yes.pressed.connect(_say_yes)
 	leave_requested.connect(hide)
 
 
-## `text`: its lines. Without `no_text` there is only one button.
-func ask(p_title: String, text: String, yes_text: String, no_text := "", on_yes := Callable()) -> void:
+## `text`: its lines. Without `no_text` there is only one button. With `on_no` both do something, and only the X does nothing.
+func ask(p_title: String, text: String, yes_text: String, no_text := "", on_yes := Callable(), on_no := Callable()) -> void:
 	title = p_title
 	lines = Array(text.split("\n"))
 	yes.text = yes_text
 	no.text = no_text
 	no.visible = no_text != ""
 	_on_yes = on_yes
+	_on_no = on_no
 	if area.has_area():
 		_arrange()
 	visible = true
@@ -42,6 +44,12 @@ func _say_yes() -> void:
 	hide()
 	if _on_yes.is_valid():
 		_on_yes.call()
+
+
+func _say_no() -> void:
+	hide()
+	if _on_no.is_valid():
+		_on_no.call()
 
 
 # No is on the right, where the menus have Play: a second tap in the same place harms nobody.

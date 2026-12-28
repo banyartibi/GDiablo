@@ -11,9 +11,8 @@ uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable
 uniform vec4 xray_color : source_color = vec4(0.90, 0.80, 0.55, 0.42);
 // in cells: thicker than a body, thinner than a house
 uniform float thickness = 0.6;
-// in a dungeon only a wall counts, not another figure in front: 112 x 112, one texel for each cell (silhouette.gd)
-uniform bool walls_only = false;
-uniform sampler2D walls_map : filter_nearest, repeat_disable, hint_default_black;
+// only a wall counts, not another figure in front, a weapon or leaves: the 112 x 112 cells of the level (silhouette.gd), in Town finer
+uniform sampler2D walls_map : filter_nearest, repeat_disable, hint_default_white;
 
 void fragment() {
 	float scene = texture(depth_tex, SCREEN_UV).r;
@@ -22,13 +21,12 @@ void fragment() {
 	if ((scene - FRAGCOORD.z) * abs(INV_PROJECTION_MATRIX[2][2]) <= thickness) {
 		discard;
 	}
-	if (walls_only) {
-		vec4 front = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, scene, 1.0);
-		// a wall's face lies on the edge of its cell: look a little into it, away from the camera
-		vec3 at = (INV_VIEW_MATRIX * vec4(front.xyz / front.w, 1.0)).xyz - INV_VIEW_MATRIX[2].xyz * 0.2;
-		if (texelFetch(walls_map, clamp(ivec2(floor(at.xz)), ivec2(0), ivec2(111)), 0).r < 0.5) {
-			discard;
-		}
+	vec4 front = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, scene, 1.0);
+	// a wall's face lies on the edge of its cell: look a little into it, away from the camera
+	vec3 at = (INV_VIEW_MATRIX * vec4(front.xyz / front.w, 1.0)).xyz - INV_VIEW_MATRIX[2].xyz * 0.2;
+	ivec2 size = textureSize(walls_map, 0);
+	if (texelFetch(walls_map, clamp(ivec2(floor(at.xz * float(size.x) / 112.0)), ivec2(0), size - 1), 0).r < 0.5) {
+		discard;
 	}
 	ALBEDO = xray_color.rgb;
 	ALPHA = xray_color.a;

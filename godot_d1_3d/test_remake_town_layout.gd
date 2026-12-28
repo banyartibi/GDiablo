@@ -768,6 +768,23 @@ func _test_engine_town() -> void:
 		_fail("trees go by their numbers; the witch's kettle is none: %s" % str(out.trees))
 	if out.boulders != [Rect2i(5, 5, 3, 3), Rect2i(32, 12, 2, 2)]:
 		_fail("a block of boulder pieces is one boulder: %s" % str(out.boulders))
+	# plan item 142: who may hide somebody is a building or a wall, on its solid cells; no tree, no boulder, no open yard
+	var walled := out.duplicate(true)
+	walled["stone_walls"] = [Rect2i(90, 40, 3, 1)] as Array[Rect2i]
+	walled["entrances"] = {"crypt": {"zone": Rect2i(34, 21, 4, 4)}, "hell": {"zone": Rect2i(36, 78, 10, 3)}}
+	var s2 := s.duplicate()
+	for c in [[90, 40], [91, 40], [35, 22], [40, 79]]:
+		s2[c[1] * N + c[0]] = 2
+	s2[57 * N + 50] = 1        # a yard inside the tavern's place
+	var hides: Array[Vector2i] = RemakeTownLayout.hiding_cells(walled, s2)
+	for c in [Vector2i(48, 56), Vector2i(90, 40), Vector2i(35, 22)]:
+		if not hides.has(c):
+			_fail("a wall at %s hides who is behind it" % str(c))
+	for c in [Vector2i(20, 50), Vector2i(32, 12), Vector2i(50, 57), Vector2i(92, 40), Vector2i(40, 79)]:
+		if hides.has(c):
+			_fail("%s is a tree, a boulder, a yard, a gap or a crack: it hides nobody" % str(c))
+	if RemakeTownLayout.place_landmarks(walled, s2, []).get("hides", []) != hides:
+		_fail("the layer is told which cells hide somebody")
 	for y in range(54, 62):   # half the tavern away: some other town
 		for x in range(46, 57):
 			s[y * N + x] = 1

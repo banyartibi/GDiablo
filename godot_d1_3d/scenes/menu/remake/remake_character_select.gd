@@ -14,6 +14,7 @@ signal back_requested()
 const Style = preload("res://scenes/menu/remake/remake_menu_style.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const HeroSaves = preload("res://scenes/menu/remake/hero_saves.gd")
+const HeroFiles = preload("res://scripts/platform/hero_files.gd")
 
 const CLASS_NAMES = ["Warrior", "Rogue", "Sorcerer", "Monk", "Bard", "Barbarian", "Warlock"]
 const STAT_KEYS = ["strength", "magic", "dexterity", "vitality"]
@@ -39,7 +40,14 @@ var play_button: Button
 var create_button: Button
 var delete_button: Button
 var back_button: Button
+var export_button: Button
+var import_button: Button
 var delete_confirm_dialog: ConfirmationDialog
+var files := HeroFiles.new()           # a hero out as a file and in again (plan item 143)
+var note_dialog := AcceptDialog.new()
+var twin_dialog := ConfirmationDialog.new()
+var _both_button: Button
+var _twin := -1                        # the save number of the one like him
 var panel: PanelContainer
 
 
@@ -158,6 +166,30 @@ func _build() -> void:
 	delete_button.pressed.connect(_on_delete_pressed)
 	back_button.pressed.connect(_on_back_pressed)
 
+	var file_row := HBoxContainer.new()
+	file_row.add_theme_constant_override("separation", 6)
+	v.add_child(file_row)
+	export_button = Style.button("")
+	import_button = Style.button("")
+	for b in [export_button, import_button]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		file_row.add_child(b)
+	export_button.pressed.connect(func() -> void:
+		if selected_index >= 0:
+			files.take_out(hero_list[selected_index]))
+	import_button.pressed.connect(func() -> void: files.take_in(hero_list))
+	add_child(files)
+	files.said.connect(_on_files_said)
+	files.twin_found.connect(_on_twin_found)
+	files.came_in.connect(_on_came_in)
+	add_child(note_dialog)
+	_both_button = twin_dialog.add_button("", false, "both")
+	twin_dialog.confirmed.connect(func() -> void: files.settle(_twin))
+	twin_dialog.custom_action.connect(func(_action: StringName) -> void:
+		twin_dialog.hide()
+		files.settle(-1))
+	add_child(twin_dialog)
+
 	delete_confirm_dialog = ConfirmationDialog.new()
 	delete_confirm_dialog.name = "DeleteConfirmDialog"
 	delete_confirm_dialog.confirmed.connect(_on_delete_confirmed)
@@ -171,6 +203,7 @@ func _ready() -> void:
 
 func set_bridge(bridge: Node) -> void:
 	diablo_bridge = bridge
+	files.bridge = bridge
 	GameLanguage.follow(diablo_bridge)
 	apply_localization()
 
@@ -202,6 +235,13 @@ func apply_localization() -> void:
 	delete_confirm_dialog.title = tr("Delete Hero")
 	delete_confirm_dialog.ok_button_text = tr("Yes, delete")
 	delete_confirm_dialog.cancel_button_text = tr("Cancel")
+	export_button.text = tr("EXPORT HERO")
+	import_button.text = tr("IMPORT HERO")
+	Style.fit_row([export_button, import_button], PANEL_W - 54.0, 6.0)
+	twin_dialog.title = tr("Import Hero")
+	twin_dialog.ok_button_text = tr("Replace")
+	twin_dialog.cancel_button_text = tr("Cancel")
+	_both_button.text = tr("Keep Both")
 	if not hero_list.is_empty():
 		_rebuild_rows()
 		select_hero(clampi(selected_index, 0, hero_list.size() - 1))
@@ -210,10 +250,11 @@ func apply_localization() -> void:
 
 
 ## Reads the saves from the bridge (the engine is in hero select, menu mode 2) and lists the allowed ones.
-func refresh_hero_list() -> void:
+func refresh_hero_list(chosen := -1) -> void:
 	var raw_heroes: Array = await HeroSaves.fetch(diablo_bridge, self)
 	if is_inside_tree():
 		set_heroes(raw_heroes)
+		select_hero(hero_list.map(func(h): return int(h.get("save_num", -1))).find(chosen))
 
 
 ## The list from save dictionaries (name, class_id, level, strength.., save_num, has_saved).
@@ -258,6 +299,7 @@ func _paint_rows() -> void:
 func _show_empty() -> void:
 	play_button.disabled = true
 	delete_button.disabled = true
+	export_button.disabled = true
 	caption_name.text = tr("No hero yet")
 	caption_class.text = tr("Create a new hero to begin")
 	for val in stat_values:
@@ -275,6 +317,7 @@ func select_hero(idx: int) -> void:
 		stat_values[i].text = str(int(h.get(STAT_KEYS[i], 0)))
 	play_button.disabled = false
 	delete_button.disabled = false
+	export_button.disabled = false
 	_paint_rows()
 	var row := hero_vbox.get_child(idx) as Control
 	if row and scroll.is_inside_tree():
@@ -289,7 +332,7 @@ func _set_difficulty(diff: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or delete_confirm_dialog.visible:
+	if not is_visible_in_tree() or delete_confirm_dialog.visible or note_dialog.visible or twin_dialog.visible:
 		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
@@ -334,6 +377,23 @@ func _on_delete_confirmed() -> void:
 	if diablo_bridge and diablo_bridge.has_method("delete_hero"):
 		diablo_bridge.delete_hero(int(hero_list[selected_index].get("save_num", 0)))
 	refresh_hero_list()
+
+
+func _on_files_said(title: String, text: String) -> void:
+	if is_visible_in_tree():
+		note_dialog.title = title
+		note_dialog.dialog_text = text
+		note_dialog.popup_centered()
+
+
+func _on_twin_found(who: Dictionary, twin: Dictionary) -> void:
+	_twin = int(twin.get("save_num", -1))
+	twin_dialog.dialog_text = files.twin_text(who, twin)
+	twin_dialog.popup_centered()
+
+
+func _on_came_in(save_num: int) -> void:
+	refresh_hero_list(save_num)
 
 
 func _on_back_pressed() -> void:

@@ -126,10 +126,17 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
   English. A new text needs its line in every file: `test_game_language.gd` finds what is missing, `test_words_fit.gd` and `test_touch_menu.gd` tell whether the words fit,
   `test_letters.gd` whether the letters come from one font. The engine's own texts are in `DevilutionX/Translations/<code>.po`
   (then `msgfmt -o assets/<code>.gmo DevilutionX/Translations/<code>.po`).
+  Japanese, Korean and Chinese are written with a font of the system, which `scripts/ui_font_fallbacks.gd` puts before the signs' fonts (`write_in()`, called by
+  `GameLanguage`). The engine has no pictures of their letters and counts them one em wide; what it would write into a picture itself, the two lines on the big map, comes
+  from `get_automap_words()` (empty in all other languages) and is written by `scripts/ui/map_words.gd`.
+* **A hero as a file:** `read_hero_file(save)`, `look_at_hero_file(bytes)` and `take_hero_file(over)` (`DevilutionX/Source/hero_file.cpp`; only in the choice of heroes), used by
+  `scripts/platform/hero_files.gd` for *Export Hero* and *Import Hero* on the PC and the phone.
 * **What an item's powers add** is blue: item dictionaries have `powers` (those lines of `stats` that a prefix, a suffix or a unique item adds), rows of
   `get_current_menu_items()` have `power`. `get_settings_categories()` rows have `key`, the name in `diablo.ini`, the same in every language.
 * **Item Labels:** Esc → Options, the engine's "Show Item Labels" (`scripts/ui/engine_setting.gd` finds an engine option by its name). A phone switches it on once (`touch_hud.gd` `show_labels_once()`, `touch_labels_given` in `user://d1de_view.cfg`).
 * **Floor Mist:** Esc → Options and main menu → Settings → Definitive Edition; `floor_mist` beside `look` in `user://d1de_view.cfg`, on by default, applied to the level on screen (`remake_dungeon_layer.gd`).
+* **Rows of the picture's settings:** `scripts/ui/visual_rows.gd` says which are there in which look and in what order; Esc → Options, the main menu's Settings and the phone's options all ask it. Relief, wet floor and soft torchlight belong to the Definitive Effects (`picture_settings()` in `bridge_receiver.gd`).
+* **Upscaler of the 3D picture** (PC, Definitive Edition): `scripts/platform/upscaler_3d.gd`, `upscaler_3d` and `quality_3d` in `user://d1de_view.cfg`; Native, FSR 2 (67, 59, 50%) or 150%. `RenderQuality.fit()` puts it on the two layers' viewports; a measurement's own size (`hold()`) comes first. A phone follows `quality_level.gd` instead.
 * **Walls** (`cathedral_kit.gd`): Cathedral blind arches over two cells (`arcade_half()` in the builder pairs the cells), Hell's flesh in a frame of bone, faceted rock in the Caves whose shape comes from the world position, so it runs on over the cells. `RemakeMeshKit.flat_uv` marks dressed stone for `remake_crypt_stone.gdshader`; set it back after use.
 * **Rock mass:** solid cells show rock instead of black near the walls (all themes but Hell; `MASS_REACH` 0 switches it off).
 * **Stairs** (`dungeon/stairs_kit.gd`): every way up and down of the seven themes, the town warps included, on the original's side and in its shape. **Caves and Hive** stand in one sloping rock terrain whose height comes from the world position; timber (Caves) and tube coils (Hive) stand on it.
@@ -240,8 +247,9 @@ paid twice, SSAO's normal pass runs the whole fragment code. Never compare the l
   until its room opens (`_buried`).
 - **Solid walls, and who stands behind them** (item 118): in the Indie look no wall turns see-through; Legacy keeps the rule of 1996. `silhouette.gd`
   has the shapes that show through a wall: the hero, his demons and a Golem blue, enemies red, townsfolk gold. A monster gets its shape
-  (`monster_figure.gd` `set_shape()`) only where a wall may stand before it (`may_hide()`) and the engine says that the hero sees it. In a dungeon only
-  a wall counts, not another figure in front: the shader looks up the cell of what covers it (`walls_map`, `cover_of()`). A fence of the Caves hides nobody.
+  (`monster_figure.gd` `set_shape()`) only where a wall may stand before it (`may_hide()`) and the engine says that the hero sees it. Only
+  a wall counts, not another figure in front, his own weapon or a tree: the shader looks up the cell of what covers it (`walls_map`, `cover_of()`; in Town
+  houses and walls with their eaves, `RemakeTownLayout.hiding_cells()`, `town_is()`, item 142). A fence of the Caves hides nobody.
 - **The Catacombs' arches, columns and falls** (item 118): `piece_structure.gd` `ARCADES` (three pieces make one arch from column to column),
   `cathedral_kit.gd` `build_arcade()`, `build_bones()`, `build_inlay()`, `_fallen_face()` (neighbouring fallen cells are one hole). A quest
   room the engine changes has two `.dun` files: `cathedral_set_pieces.gd` `two_states()`. Test: `test_remake_catacombs_rooms`.
@@ -258,7 +266,7 @@ The class is the engine's (Rule #8); Godot only shows what it says.
 | File | What |
 |---|---|
 | `classtraits.{hpp,cpp}` (in `Source/`) | what a class is in numbers, for all seven, instead of `if`s |
-| `pact/pact_rules` | every number of his, plain arithmetic without the engine (host tests). **Tuning happens here only** |
+| `pact/pact_rules` | every number of his, plain arithmetic without the engine (host tests). **Tuning happens here only**, and every change goes into `WARLOCK.md`, the players' page |
 | `pact/pact_life` | the life his demons lock, paying, stealing |
 | `pact/pact_spells` | *Bind* and his six spells; `PactLook`: which of them a missile belongs to, for the picture |
 | `pact/pact_demons` | his own demon (monster place 0, the Golem's), binding (`MFLAG_BOUND`), who can be bound, the pack for a level without a demon; `FindPrey()` and `Ways` (steps over free cells within his screen): how they hunt, roam and come home |
@@ -304,7 +312,7 @@ GDiablo/
 │       └── register_types.cpp      # GDExtension entry point (diablo_library_init)
 │
 ├── godot_d1_3d/                    # The Godot 4.8 project root
-│   ├── project.godot               # Project settings (2560x1440 borderless, Forward+, MSAA 3D 2x, scaling_3d/mode=0 = FSR off)
+│   ├── project.godot               # Project settings (2560x1440 borderless, Forward+, MSAA 3D 2x; the layers' own viewports: upscaler_3d.gd)
 │   ├── assets -> ../assets         # Symlink: res://assets/ is the repo-root assets/ folder
 │   ├── bin/
 │   │   ├── diablo.gdextension      # GDExtension manifest (linux.debug → template_debug, linux.release → template_release)

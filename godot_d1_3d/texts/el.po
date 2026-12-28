@@ -793,9 +793,6 @@ msgstr "Κλιμάκωση: εξομάλυνση σιλουέτας SDF"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Κλιμάκωση: Kuwahara / φίλτρο διπλής διάστασης"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Κλιμάκωση: AMD FSR 1.0 (EASU + RCAS πλήρους οθόνης)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Κλιμάκωση: εγγενής 1:1, άμεσο retro pixel art"
 
@@ -1522,8 +1519,8 @@ msgstr "Ανάγλυφο επιφάνειας 3D για το πεδίο παιχ
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Υγρά και αντανακλαστικά ψηφιδωτά (γυαλιστερές λακκούβες)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Αίμα και εφέ ξορκιών (πιτσιλιές αίματος, θραύσματα οστών, εκρήξεις μπάλας φωτιάς)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Αίμα και εφέ ξορκιών (πιτσιλιές αίματος, θραύσματα οστών, εκρήξεις μπάλας φωτιάς). Στην εμφάνιση Legacy επίσης: Απαλό φως δαδιού, Ανάγλυφο επιφάνειας 3D, Υγρό δάπεδο."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Όταν είναι ενεργό, δεν μπορεί να πατηθεί κανένα από τα Καζάνια, τους Γοητευτικούς, Ιερούς, Καλλωπισμένους και Μερφικούς Βωμούς ή τον Βωμό της Κατσίκας, και σημαίνονται ως απενεργοποιημένα."
@@ -1554,9 +1551,6 @@ msgstr "εξομάλυνση σιλουέτας SDF"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / φίλτρο διπλής διάστασης"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS πλήρους οθόνης)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "εγγενής 1:1, άμεσο retro pixel art"
@@ -1590,6 +1584,78 @@ msgstr "Έξοδος Παιχνιδιού"
 
 msgid "Restart In Town"
 msgstr "Ανάσταση στην Πόλη"
+
+msgid "Export Hero"
+msgstr "Εξαγωγή ήρωα"
+
+msgid "Import Hero"
+msgstr "Εισαγωγή ήρωα"
+
+msgid "%s is in the file now."
+msgstr "Τώρα στο αρχείο: %s."
+
+msgid "The file could not be written."
+msgstr "Η εγγραφή του αρχείου δεν έγινε."
+
+msgid "The file could not be read."
+msgstr "Η ανάγνωση του αρχείου δεν έγινε."
+
+msgid "%s is in the list now."
+msgstr "Τώρα στη λίστα: %s."
+
+msgid "There is no room for another hero."
+msgstr "Δεν υπάρχει χώρος για άλλον ήρωα."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s: υπάρχει ήδη, επίπεδο %d.\nΣτο αρχείο: επίπεδο %d."
+
+msgid "Replace"
+msgstr "Αντικατάσταση"
+
+msgid "Keep Both"
+msgstr "Και οι δύο"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Αυτός δεν είναι ήρωας αυτού του παιχνιδιού ή λείπει μέρος του αρχείου."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Αυτός ο ήρωας είναι από το Hellfire, που λείπει εδώ."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Η κλάση αυτού του ήρωα είναι απενεργοποιημένη στις ρυθμίσεις."
+
+msgid "EXPORT HERO"
+msgstr "ΕΞΑΓΩΓΗ ΗΡΩΑ"
+
+msgid "IMPORT HERO"
+msgstr "ΕΙΣΑΓΩΓΗ ΗΡΩΑ"
+
+msgid "The file chooser does not open."
+msgstr "Ο επιλογέας αρχείων δεν ανοίγει."
+
+msgid "Native"
+msgstr "Εγγενής"
+
+msgid "Supersampling (150%)"
+msgstr "Υπερδειγματοληψία (150%)"
+
+msgid "Quality (67%)"
+msgstr "Ποιότητα (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Ισορροπία (59%)"
+
+msgid "Performance (50%)"
+msgstr "Επιδόσεις (50%)"
+
+msgid "3D Quality"
+msgstr "Ποιότητα 3D"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Πώς σχεδιάζεται η εικόνα 3D. Εγγενής: κάθε εικονοστοιχείο της οθόνης. AMD FSR 2: λιγότερα εικονοστοιχεία, μεγεθυμένα· ελαφρύτερο για την κάρτα γραφικών. Υπερδειγματοληψία: περισσότερα εικονοστοιχεία από όσα έχει η οθόνη· το πιο ευκρινές και το πιο βαρύ."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "Από πόσα εικονοστοιχεία ξεκινά το AMD FSR 2. Λιγότερα σημαίνει πιο γρήγορα και πιο απαλά."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Δαιμονολόγος"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Περιπετειώδης"
+
+msgid "Required Vitality"
+msgstr "Απαιτούμενη ζωτικότητα"

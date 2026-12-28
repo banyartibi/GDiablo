@@ -166,9 +166,9 @@ void ConsumeSpell(Player &player, SpellID sn)
 		if (DebugGodMode)
 			break;
 #endif
-		if (IsPactSpell(sn)) {
+		if (PaysWithLife(player, sn)) {
 			PayLife(player, LifeCostOf(player, sn));
-			break;
+			return;
 		}
 		int ma = GetManaAmount(player, sn);
 		player._pMana -= ma;
@@ -227,7 +227,7 @@ SpellCheckResult CheckSpell(const Player &player, SpellID sn, SpellType st, bool
 		return SpellCheckResult::Fail_Level0;
 	}
 
-	if (IsPactSpell(sn))
+	if (PaysWithLife(player, sn))
 		return CanPay(player._pHitPoints, LifeCostOf(player, sn)) ? SpellCheckResult::Success : SpellCheckResult::Fail_NoLife;
 
 	if (player._pMana < GetManaAmount(player, sn)) {

@@ -30,9 +30,17 @@ enum class PactLook : uint8_t {
 	Ritual,
 };
 PactLook LookOf(const Missile &missile);
+/** How many cells round it the ritual of this burst reaches; 0 for all others. */
+int ReachOf(const Missile &missile);
 
 /** His skill and his six spells. */
 bool IsPactSpell(SpellID spell);
+
+/** Does this hero pay the spell with life instead of mana? A Warlock his own ones, and Blood Star. */
+bool PaysWithLife(const Player &player, SpellID spell);
+
+/** The attribute that the damage of a Blood Star and the need of its book come from: Vitality for a Warlock, Magic for all others. */
+int BloodStarAttribute(const Player &player);
 
 /** What a cast costs him now, in 1/64 points of life; 0 for what is not paid with life. */
 int LifeCostOf(const Player &player, SpellID spell);
@@ -52,13 +60,13 @@ std::string SpellCard(const Player &player, SpellID spell);
 /** He knows Blood Arrow from the start, and always. */
 void KnowFirstSpell(Player &player);
 
-/** What of the damage of a missile of his comes back to him as life. */
-int StolenByMissile(const Player &player, MissileID missile, int damage);
+/** The hit of a missile of his has done this damage: gives him what of it is his as life. */
+void StealByMissile(Player &player, MissileID missile, int damage);
 
 /** A pact spell hurts what is immune or resistant to magic too, but only half as much. */
 bool PiercesImmunity(MissileID missile);
 
-/** The hero's chance to hit with a missile that is no arrow, before the monster's level and the distance: a pact spell of the Warlock counts his Vitality too. */
+/** The hero's chance to hit with a missile that is no arrow, before the monster's level and the distance: what a Warlock pays with life counts his Vitality too. */
 int SpellToHit(const Player &player, MissileID missile);
 
 void AddBind(Missile &missile, AddMissileParameter &parameter);
@@ -73,12 +81,9 @@ void ProcessGainedLife(Missile &missile);
 void AddDemonicFury(Missile &missile, AddMissileParameter &parameter);
 void AddTradePlaces(Missile &missile, AddMissileParameter &parameter);
 
-/** The first of them brings the others. Each has an enemy of its own as long as there are enough. */
+/** They go out in a circle and through all they strike, as the bolts of Nova do; the first of them brings the others. */
 void AddDoomSerpents(Missile &missile, AddMissileParameter &parameter);
-void TurnSerpent(Missile &serpent, Point towards);
-/** The enemy this serpent seeks now: its own, or the nearest it sees when that one is dead. nullptr if there is none. */
-Monster *SerpentPrey(Missile &serpent);
-/** It has struck, or its time is over. */
-void EndSerpent(Missile &serpent);
+/** A serpent has struck somebody: blood where it did. */
+void SerpentStruck(Missile &serpent);
 
 } // namespace devilution

@@ -12165,23 +12165,14 @@ msgstr "Собственный демон чернокнижника не тер
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Подчиняет ослабленного демона. На пустой земле: призывает вашего собственного демона. На подчинённом: отпускает его. Можно подчинить 1, с 15 уровня 2, с 30 уровня 3. Пока они живы, собственный демон блокирует {:d}% вашего здоровья, а каждый подчинённый {:d}%. Вам возвращается в виде здоровья {:d}% урона ваших ударов и {:d}% урона ваших демонов. Вы держите только посохи и уникальное двуручное оружие; половина вашей живучести (сейчас +{:d}) идёт в счёт требований оружия, но не доспехов."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Никогда не промахивается. Вы получаете {:d}% отнятого здоровья."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Змей: {:d}, ещё по одной на уровнях заклинания 3, 7, 15 и 20. Каждая поражает одного врага. {:d}% их урона возвращается в виде здоровья. Чем больше змей, тем выше цена и тем меньше эта доля."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} сек. ваши демоны быстрее и наносят на {:d}% больше урона, и вместо {:d}% вам возвращается {:d}% его в виде здоровья."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Вы и ваш собственный демон меняетесь местами. Здоровье не возвращается."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Убивает подчинённого демона и поражает всех врагов вокруг него. Вы получаете {:d}% оставшегося у него здоровья."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "{:d}% урона возвращается в виде здоровья."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Урон в секунду: {:d} - {:d}. Горит {:d} с."
 
 msgid "Warlock class"
 msgstr "Класс чернокнижник"
@@ -12437,3 +12428,24 @@ msgstr "Почти изношено: {:s}"
 #~ "изуродованные тела тысяч людей. Ангелы и люди были вырезаны для "
 #~ "исполнения его бесконечных жертвоприношений Тёмным, требующим одного: "
 #~ "крови."
+
+msgid " {:d} Vit"
+msgstr " {:d} Жив"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Никогда не промахивается. Вы получаете {:d}% отнятого здоровья; эта доля падает с ростом уровня заклинания."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "{:d}% урона возвращается в виде здоровья; эта доля падает с ростом уровня заклинания."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Одно заклинание даёт не больше {:d}% здоровья, которое оставляют вам демоны."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Змей в круге: {:d} (16 с уровня заклинания 6, 24 с 11, 32 с 16). Они пролетают сквозь всех поражённых врагов. {:d}% их урона возвращается в виде здоровья."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Убивает подчинённого демона. Все враги не дальше {:d} клеток от него теряют треть здоровья (3 клетки с уровня заклинания 7, 4 с 15). Вы получаете {:d}% здоровья, оставшегося у демона."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Вы платите здоровьем вместо маны. Урон, шанс попасть и требование книги зависят от живучести, а не от магии. Здоровья не возвращает."

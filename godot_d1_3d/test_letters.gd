@@ -27,6 +27,35 @@ func _fonts(font: Font, text: String) -> Dictionary:
 	return found
 
 
+## Chinese, Japanese and Korean come from a font of the system, and each from its own: one sign is written differently there.
+func _test_wide(ui: Font, cinzel: RID) -> void:
+	var server := TextServerManager.get_primary_interface()
+	var seen := {}
+	for code: String in FontFallbacks.LETTERS:
+		FontFallbacks.write_in(code)
+		if FontFallbacks.lacks(code):
+			print("  no font for %s on this system: not tested" % code)
+			continue
+		var text := "".join(load(GameLanguage.file_of(code)).get_translated_message_list())
+		var used := {}
+		for m in RegEx.create_from_string("[\\x{1100}-\\x{11ff}\\x{3000}-\\x{ffef}]").search_all(text):
+			used[m.get_string()] = true
+		var from := _fonts(ui, "".join(used.keys()))
+		var font_name := server.font_get_name(from.keys()[0])
+		_check(from.size() == 1 and not from.has(cinzel), "%s: its %d letters are of one font: %s" % [code, used.size(), font_name])
+		seen[font_name] = code
+		var half := _fonts(ui, "Diablo 50")
+		_check(half.size() == 1 and half.has(cinzel), "%s: Latin letters and numbers stay the project's font's" % code)
+		var by_path: Font = FontFallbacks.by_text(code)
+		_check(by_path != null and Array(FontFallbacks.SAMPLES[code].split("")).all(func(c): return by_path.has_char(c.unicode_at(0))), "%s: found by its letters too, as on a phone: %s" % [code, by_path.get_font_name() if by_path != null else "none"])
+		if by_path != null and "CJK" in by_path.get_font_name():
+			_check(by_path.get_font_name().ends_with(FontFallbacks.FACES[code]), "%s: and the right one of the file's fonts" % code)
+	_check(seen.size() == FontFallbacks.LETTERS.size() or seen.size() == 0 or not "Noto Sans CJK JP" in seen, "each has a font of its own: %s" % [seen])
+	FontFallbacks.write_in("de")
+	_check(ui.fallbacks.size() == FontFallbacks.FALLBACK_FAMILIES.size(), "another language: only the signs' fonts again")
+	_check(not FontFallbacks.lacks("de"), "which needs none of the system's")
+
+
 func _initialize() -> void:
 	FontFallbacks.install()
 	var ui: Font = load(FontFallbacks.FONT_PATH)
@@ -44,6 +73,7 @@ func _initialize() -> void:
 			used[m.get_string()] = true
 		var from := _fonts(ui, "".join(used.keys()))
 		_check(from.size() == 1 and from.has(latin.keys()[0]), "%s: all its %d letters are in the project's font" % [code, used.size()])
+	_test_wide(ui, latin.keys()[0])
 	var signs := _fonts(ui, "100% + 5-7 (3/4)")
 	_check(signs.size() == 1 and signs.has(latin.keys()[0]), "numbers and signs stay the project's font's")
 	print("ALL PASS" if _fails == 0 else "FAILED: %d" % _fails)

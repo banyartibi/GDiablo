@@ -793,9 +793,6 @@ msgstr "Opskalering: SDF-silhuetglatning"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Opskalering: Kuwahara / bilateralt dither-filter"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Opskalering: AMD FSR 1.0 (EASU + RCAS fuld skærm)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Opskalering: Native 1:1 direkte retro-pixelkunst"
 
@@ -1522,8 +1519,8 @@ msgstr "Bump-mappet overfladerelief for spilfeltet."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Vådt, blankt brosten (blanke pytter)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Kampblod og tryllevisuelle effekter (blodstænk, knoglesplinter, ildkugle-eksplosioner)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Kampblod og tryllevisuelle effekter (blodstænk, knoglesplinter, ildkugle-eksplosioner). I Legacy-udseendet også: Blødt fakkellys, 3D-overfladerelief, Vådt gulv."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Når den er slået til, kan Kedler, Fascinerende Helligdomme, Gedehelligdomme, Udsmykkede Helligdomme, Hellige Helligdomme og Murphys Helligdomme ikke klikkes på og vises som deaktiverede."
@@ -1554,9 +1551,6 @@ msgstr "SDF-silhuetglatning"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / bilateralt dither-filter"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS fuld skærm)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "Native 1:1 direkte retro-pixelkunst"
@@ -1590,6 +1584,78 @@ msgstr "Afslut spil"
 
 msgid "Restart In Town"
 msgstr "Genstart i byen"
+
+msgid "Export Hero"
+msgstr "Eksportér helt"
+
+msgid "Import Hero"
+msgstr "Importér helt"
+
+msgid "%s is in the file now."
+msgstr "%s er nu i filen."
+
+msgid "The file could not be written."
+msgstr "Filen kunne ikke skrives."
+
+msgid "The file could not be read."
+msgstr "Filen kunne ikke læses."
+
+msgid "%s is in the list now."
+msgstr "%s er nu på listen."
+
+msgid "There is no room for another hero."
+msgstr "Der er ikke plads til flere helte."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s er her allerede, niveau %d.\nI filen: niveau %d."
+
+msgid "Replace"
+msgstr "Erstat"
+
+msgid "Keep Both"
+msgstr "Behold begge"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Dette er ikke en helt fra dette spil, eller en del af filen mangler."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Denne helt er fra Hellfire, som mangler her."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Denne helts klasse er slået fra i indstillingerne."
+
+msgid "EXPORT HERO"
+msgstr "EKSPORTÉR HELT"
+
+msgid "IMPORT HERO"
+msgstr "IMPORTÉR HELT"
+
+msgid "The file chooser does not open."
+msgstr "Filvælgeren åbner ikke."
+
+msgid "Native"
+msgstr "Oprindelig"
+
+msgid "Supersampling (150%)"
+msgstr "Supersampling (150%)"
+
+msgid "Quality (67%)"
+msgstr "Kvalitet (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Balanceret (59%)"
+
+msgid "Performance (50%)"
+msgstr "Ydelse (50%)"
+
+msgid "3D Quality"
+msgstr "3D-kvalitet"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Hvordan 3D-billedet tegnes. Oprindelig: hver pixel på skærmen. AMD FSR 2: færre pixels, forstørret; lettere for grafikkortet. Supersampling: flere pixels end skærmen har; det skarpeste og tungeste."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "Hvor mange pixels AMD FSR 2 begynder med. Færre er hurtigere og blødere."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Heksemester"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Eventyrer"
+
+msgid "Required Vitality"
+msgstr "Kræver vitalitet"

@@ -46,6 +46,14 @@ class MockBridge extends Node:
 		if makes:
 			heroes.append(hero(n, c, 1, 90 + heroes.size()))
 		return makes
+	func read_hero_file(s: int) -> PackedByteArray: return ("hero %d" % s).to_utf8_buffer()
+	func look_at_hero_file(b: PackedByteArray) -> Dictionary:
+		return {"problem": "" if not b.is_empty() else "no_hero", "name": "Brann", "level": 12, "class_id": 5}
+	func take_hero_file(over: int) -> int:
+		calls.append(["take", over])
+		if over < 0:
+			heroes.append(hero("Brann", 5, 12, 11))
+		return 11 if over < 0 else over
 	func delete_hero(s: int) -> bool:
 		calls.append(["delete", s])
 		heroes = heroes.filter(func(h): return h["save_num"] != s)
@@ -153,6 +161,7 @@ func _run() -> void:
 	await test_entries()
 	await test_choose_and_play()
 	await test_own_save()
+	await test_files()
 	await test_delete_asks()
 	await test_twenty_heroes()
 	await test_no_hero()
@@ -224,6 +233,46 @@ func test_own_save() -> void:
 	await _tap(menus.question.yes.get_global_rect().get_center())
 	_check(_took() == [["back", 7]] and _button("Back to My Save") == null, "put back, and used up")
 	_check(heroes.selected_index == 1, "he is still the chosen one")
+
+
+# Plan item 143; what happens to the file is test_hero_files.gd's.
+func test_files() -> void:
+	print("-- a hero out as a file and in again")
+	var heroes = menu.character_select
+	var path := OS.get_cache_dir().path_join("d1de_touch_hero_%d.hsv" % OS.get_process_id())
+	heroes.files.choose = func(_save: bool, _title: String, _file: String, done: Callable) -> int:
+		done.call(true, PackedStringArray([path]), 0)
+		return OK
+	await _tap(heroes.list.row_rect(1).get_center())
+	await _press("Export Hero")
+	await _frames()
+	_check(FileAccess.get_file_as_string(path) == "hero 7", "Export writes the chosen one")
+	_check(menus.question.visible and " ".join(menus.question.lines).contains("Brann") and not menus.question.no.visible, "and says so: %s" % [menus.question.lines])
+	await _tap(menus.question.yes.get_global_rect().get_center())
+	await _press("Import Hero")
+	await _frames()
+	_check(menus.question.visible and menus.question.no.visible and _took() == [], "Import asks when there is one like him: %s" % [menus.question.lines])
+	menus.back()
+	await _frames()
+	_check(not menus.question.visible and _took() == [] and heroes.list.rows.size() == 3, "Back: nothing happens")
+	await _press("Import Hero")
+	await _frames()
+	await _tap(menus.question.no.get_global_rect().get_center())
+	await _frames()
+	_check(_took() == [["take", -1]] and heroes.list.rows.size() == 4 and heroes.hero_list[heroes.selected_index]["save_num"] == 11, "Keep Both: he is in the list, and chosen")
+	await _tap(menus.question.yes.get_global_rect().get_center())
+	bridge.heroes.pop_back()
+	heroes.refresh_hero_list()
+	await _frames()
+	heroes.select_hero(0)
+	await _press("Import Hero")
+	await _frames()
+	await _tap(menus.question.yes.get_global_rect().get_center())
+	await _frames()
+	_check(_took() == [["take", 7]] and heroes.list.rows.size() == 3 and heroes.selected_index == 1, "Replace: in his place, and chosen")
+	await _tap(menus.question.yes.get_global_rect().get_center())
+	_check(not menus.question.visible, "the last word is said")
+	DirAccess.remove_absolute(path)
 
 
 func test_delete_asks() -> void:

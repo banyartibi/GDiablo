@@ -1928,7 +1928,7 @@ void PrintItemInfo(const Item &item)
 		if (str != 0)
 			text.append(fmt::format(fmt::runtime(_(" {:d} Str")), str));
 		if (mag != 0)
-			text.append(fmt::format(fmt::runtime(_(" {:d} Mag")), mag));
+			text.append(fmt::format(fmt::runtime(NeedsVitality(*MyPlayer, item) ? _(" {:d} Vit") : _(" {:d} Mag")), mag));
 		if (dex != 0)
 			text.append(fmt::format(fmt::runtime(_(" {:d} Dex")), dex));
 		AddPanelString(text);

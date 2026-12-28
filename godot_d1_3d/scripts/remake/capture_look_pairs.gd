@@ -73,8 +73,7 @@ func _pair(place: String) -> void:
 # A way down in Town: the hero stands before it, never on it, and the camera looks at it.
 func _door(place: String) -> void:
 	var at: Vector2i = DOORS[place]
-	if bridge.get_current_level() != 0:
-		print("[CAPTURE] FAIL: %s is in Town" % place)
+	if bridge.get_current_level() != 0 and await _warp(0) < 0.0:   # a hero saved in a dungeon goes to Town first
 		return
 	view.camera_look_offset = Vector2.ZERO
 	view.set_art_style(view.ArtStyle.INDIE)
@@ -87,6 +86,14 @@ func _door(place: String) -> void:
 			var d := Vector2(x, y).distance_to(Vector2(at))
 			if d > 3.0 and d < 6.0 and solid[y * GRID + x] == 1 and (stand.x < 0 or x + y > stand.x + stand.y):
 				stand = Vector2i(x, y)
+	if OS.get_environment("DOORS_NEAR") == "1":   # an open way down: on the hero's own side of it, or he falls in on his way
+		var best := INF
+		for y in range(at.y - 6, at.y + 7):
+			for x in range(at.x - 6, at.x + 7):
+				var c := Vector2i(x, y)
+				if Vector2(c).distance_to(Vector2(at)) > 4.0 and solid[y * GRID + x] == 1 and _hero_cell().distance_to(Vector2(c)) < best:
+					best = _hero_cell().distance_to(Vector2(c))
+					stand = c
 	if OS.get_environment("DOORS_INDIE") != "1":   # Legacy draws only what is near the hero; Indie draws the whole Town
 		await _hop_to(stand, 1.0, 40)
 	await _look_at_cell(at)

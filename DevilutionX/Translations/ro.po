@@ -10530,23 +10530,14 @@ msgstr "Demonul propriu al Ocultistului nu suportă un golem lângă el"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Leagă un demon slăbit. Pe pământ gol: îți cheamă propriul demon. Pe unul legat: îl eliberează. Poți avea 1 legat, 2 de la nivelul 15, 3 de la nivelul 30. Cât trăiesc, propriul tău demon îți blochează {:d}% din viață, iar fiecare demon legat {:d}%. Primești înapoi ca viață {:d}% din daunele loviturilor tale și {:d}% din cele ale demonilor tăi. Ții doar toiege și arme unice de două mâini; jumătate din vitalitatea ta (acum +{:d}) contează la cerințele armelor, dar nu și la cele ale armurilor."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Nu ratează niciodată. Primești {:d}% din viața luată."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Șerpi: {:d}, încă unul la nivelurile de vrajă 3, 7, 15 și 20. Fiecare lovește un dușman. Primești înapoi ca viață {:d}% din daunele lor. Cu mai mulți șerpi prețul e mai mare, iar această parte mai mică."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Timp de {:d} secunde demonii tăi sunt mai rapizi și fac cu {:d}% mai multe daune, iar în loc de {:d}% primești înapoi {:d}% din ele ca viață."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Tu și propriul tău demon faceți schimb de locuri. Nu dă viață înapoi."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Ucide un demon legat și lovește toți dușmanii din jurul lui. Primești {:d}% din viața care îi rămăsese."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Primești înapoi ca viață {:d}% din daune."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Daune pe secundă: {:d} - {:d}. Arde {:d} secunde."
 
 msgid "Warlock class"
 msgstr "Clasa Ocultist"
@@ -10621,3 +10612,24 @@ msgstr "Înapoi la Nivelul {:d}"
 
 #~ msgid "Right click to read"
 #~ msgstr "Clic dreapta citire"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Nu ratează niciodată. Primești {:d}% din viața luată; această parte scade când crește nivelul vrăjii."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Primești înapoi ca viață {:d}% din daune; această parte scade când crește nivelul vrăjii."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "O vrajă dă cel mult {:d}% din viața pe care ți-o lasă demonii."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Șerpi în cerc: {:d} (16 de la nivelul de vrajă 6, 24 de la 11, 32 de la 16). Trec prin toți dușmanii pe care îi lovesc. Primești înapoi ca viață {:d}% din daunele lor."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Ucide un demon legat. Toți dușmanii aflați la cel mult {:d} pătrate de el pierd o treime din viață (3 pătrate de la nivelul de vrajă 7, 4 de la 15). Primești {:d}% din viața care îi rămăsese demonului."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "O plătești cu viață în loc de mană. Daunele, șansa de a lovi și cerința cărții depind de vitalitatea ta în loc de magie. Nu dă viață înapoi."

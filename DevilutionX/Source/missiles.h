@@ -178,6 +178,16 @@ extern bool MissilePreFlag;
 
 void GetDamageAmt(SpellID i, int *mind, int *maxd);
 
+/** What stands in a flame loses in a second, in whole points, and for how many seconds the flame burns. */
+struct BurningDamage {
+	int least;
+	int most;
+	int seconds;
+};
+
+/** For the spells that burn on. GetDamageAmt() has 16 ticks of it, which reads like one hit (owner, 2026-12-28). */
+std::optional<BurningDamage> GetBurningDamage(const Player &player, SpellID spell);
+
 /**
  * @brief Returns the direction a vector from p1(x1, y1) to p2(x2, y2) is pointing to.
  *

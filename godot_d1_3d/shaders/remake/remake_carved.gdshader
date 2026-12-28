@@ -12,6 +12,7 @@ uniform float brick = 2.1;     // how long a brick is, of its height
 uniform float shift = 0.5;    // how far every other course is moved along
 uniform float joint = 0.42;    // how dark the joints are
 uniform float grain = 9.0;
+uniform float bump = 0.0;      // how rough the skin is to the light: flesh, slime, worms
 uniform float spread = 0.55;   // how far the grain takes the colour up and down
 
 varying vec3 lpos;
@@ -42,5 +43,11 @@ void fragment() {
 		ALBEDO = c;
 	}
 	ROUGHNESS = rough;
+	if (bump > 0.0) {
+		vec2 e = vec2(0.012, 0.0);
+		vec2 slope = vec2(fbm((p + e.xy) * grain * 1.6) - fbm((p - e.xy) * grain * 1.6), fbm((p + e.yx) * grain * 1.6) - fbm((p - e.yx) * grain * 1.6));
+		NORMAL = normalize(NORMAL - (VIEW_MATRIX * vec4(slope.x, 0.0, slope.y, 0.0)).xyz * bump * 2.2);
+		ROUGHNESS = clamp(rough + (n - 0.5) * 0.7, 0.12, 1.0);   // wet in places, so the light breaks into glints
+	}
 	SPECULAR = 0.35;
 }

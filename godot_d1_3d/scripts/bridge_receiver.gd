@@ -3,6 +3,7 @@ const Native25DView = preload("res://scripts/native_25d_view.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const UiFontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 
+const MapWords = preload("res://scripts/ui/map_words.gd")
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
 const ScreenNames = preload("res://scripts/ui/touch/screen_names.gd")
@@ -22,10 +23,11 @@ var vsync_enabled: bool = true          # Default: ON (Smooth 144Hz Monitor Sync
 var show_fps: bool = false              # Default: OFF - Settings / Graphics / Show FPS drives this (no F8)
 var current_fog_mode: int = 0           # Default: 0 = OFF (pause-menu driven)
 var current_color_profile: int = 0      # Default: 0 = Vanilla / OFF (pause-menu driven)
-var current_upscaler_mode: int = 0      # Default: 0 = AMD FidelityFX CAS Super-Resolution (FSR) (pause-menu driven)
+var current_upscaler_mode: int = 0      # Default: 0 = xBRZ (pause-menu driven)
 var current_relief_mode: int = 0        # Default: 0 = OFF (pause-menu driven)
 var current_hdr_level: int = 1          # Default: 1 = Balanced Gothic Glow (1.0x) (pause-menu driven)
 var hero_light_enabled: bool = true     # Default: ENABLED (pause-menu driven)
+var _effects_on := true                 # Definitive Effects
 
 @onready var game_view: SubViewport = $GameView
 
@@ -92,6 +94,7 @@ var modal_root: Control = null
 # Automap Overlay (for Tab map in Native 2.5D / 3D)
 var automap_layer: CanvasLayer = null
 var automap_rect: TextureRect = null
+var automap_words: MapWords = null     # in the languages whose letters the engine lacks
 
 # Authentic Diablo 1 / Hellfire Red Death Screen Post-Process
 var death_screen_layer: CanvasLayer = null
@@ -111,13 +114,12 @@ var hdr_names = [
 	"Engine HDR Glow: 3.0x (Intense Blazing Bloom)"
 ]
 
-var upscaler_names = [
-	"Upscaler: xBRZ (4x/5x Vector Smoothing)",
-	"Upscaler: SDF Silhouette Smoothing",
-	"Upscaler: Kuwahara / Bilateral Dither Filter",
-	"Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)",
-	"Upscaler: Native 1:1 Direct Retro Pixel-Art"
-]
+var upscaler_names = {   # by UpscalerMode (options.h), the Legacy look's
+	0: "Upscaler: xBRZ (4x/5x Vector Smoothing)",
+	1: "Upscaler: SDF Silhouette Smoothing",
+	2: "Upscaler: Kuwahara / Bilateral Dither Filter",
+	4: "Upscaler: Native 1:1 Direct Retro Pixel-Art"
+}
 
 var color_names = [
 	"Vanilla (1996 Classic 32-bit - UI Untouched - Default)",
@@ -165,6 +167,7 @@ const FpsLine = preload("res://scripts/platform/fps_line.gd")
 const EngineSetting = preload("res://scripts/ui/engine_setting.gd")
 const LeaveSaver = preload("res://scripts/platform/leave_saver.gd")
 const RenderQuality = preload("res://scripts/platform/render_quality.gd")
+const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
 var audio_mgr: Node = null
 ## The thumb control, only on a phone (plan item 88) or with D1DE_TOUCH=1.
 var video_screen: CanvasLayer = null
@@ -296,41 +299,7 @@ func _ready():
 
 	# Query initial D1DE & Resurrected settings from diablo.ini via bridge
 	if diablo_bridge:
-		if diablo_bridge.has_method("get_d1de_torchlight"):
-			hero_light_enabled = bool(diablo_bridge.get_d1de_torchlight())
-		elif diablo_bridge.has_method("get_resurrected_torchlight"):
-			hero_light_enabled = bool(diablo_bridge.get_resurrected_torchlight())
-
-		if diablo_bridge.has_method("get_d1de_fog_level"):
-			current_fog_mode = int(diablo_bridge.get_d1de_fog_level())
-		elif diablo_bridge.has_method("get_resurrected_fog_level"):
-			current_fog_mode = int(diablo_bridge.get_resurrected_fog_level())
-
-		if diablo_bridge.has_method("get_d1de_color_profile"):
-			current_color_profile = int(diablo_bridge.get_d1de_color_profile())
-		elif diablo_bridge.has_method("get_resurrected_color_profile"):
-			current_color_profile = int(diablo_bridge.get_resurrected_color_profile())
-
-		if diablo_bridge.has_method("get_d1de_hdr_level"):
-			current_hdr_level = int(diablo_bridge.get_d1de_hdr_level())
-		elif diablo_bridge.has_method("get_resurrected_hdr_level"):
-			current_hdr_level = int(diablo_bridge.get_resurrected_hdr_level())
-
-		if diablo_bridge.has_method("get_d1de_upscaler_mode"):
-			current_upscaler_mode = int(diablo_bridge.get_d1de_upscaler_mode())
-		elif diablo_bridge.has_method("get_resurrected_upscaler_mode"):
-			current_upscaler_mode = int(diablo_bridge.get_resurrected_upscaler_mode())
-
-		if diablo_bridge.has_method("get_d1de_relief_mode"):
-			current_relief_mode = int(diablo_bridge.get_d1de_relief_mode())
-		elif diablo_bridge.has_method("get_resurrected_relief_mode"):
-			current_relief_mode = int(diablo_bridge.get_resurrected_relief_mode())
-
-		if diablo_bridge.has_method("get_d1de_wet_floor"):
-			wet_floor = bool(diablo_bridge.get_d1de_wet_floor())
-		elif diablo_bridge.has_method("get_resurrected_wet_floor"):
-			wet_floor = bool(diablo_bridge.get_resurrected_wet_floor())
-
+		_take_picture_settings(picture_settings())
 
 	# The game view
 	native_25d_instance = native_25d_scene.instantiate()
@@ -346,6 +315,7 @@ func _ready():
 		native_25d_instance.set_floor_mist(ArtStylePref.load_mist())
 		QualityLevel.load_choice(LastRun.build_id())
 		FpsLine.load_choice()
+		Upscaler3D.load_choice()
 	if native_25d_instance.has_method("apply_all_d1de_settings"):
 		native_25d_instance.apply_all_d1de_settings(
 			hero_light_enabled,
@@ -448,6 +418,8 @@ func setup_modal_overlay():
 	automap_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	automap_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	automap_layer.add_child(automap_rect)
+	automap_words = MapWords.new()
+	automap_layer.add_child(automap_words)
 
 	# Authentic Red Death Screen Layer (Layer 118: Above world & automap, below modal layer)
 	death_screen_layer = CanvasLayer.new()
@@ -570,6 +542,69 @@ func _update_loading_screen(delta: float) -> void:
 		loading_label.modulate = Color(1.0, 1.0, 1.0, 0.82 + 0.18 * sin(time_accum * 4.5))
 		_ld_fade += delta
 		loading_image.modulate.a = clampf(_ld_fade / LOADING_FADE_S, 0.0, 1.0)
+
+## What the engine's settings say of the picture. Relief, wet floor and soft torchlight belong to the Definitive Effects and go off
+## with them (plan item 144, owner 2026-12-28).
+func picture_settings() -> Dictionary:
+	var effects := bool(_engine_setting("effects", true))
+	return {
+		"effects": effects,
+		"torch": effects and bool(_engine_setting("torchlight", hero_light_enabled)),
+		"relief": int(_engine_setting("relief_mode", current_relief_mode)) if effects else 0,
+		"wet": effects and bool(_engine_setting("wet_floor", wet_floor)),
+		"fog": int(_engine_setting("fog_level", current_fog_mode)),
+		"color": int(_engine_setting("color_profile", current_color_profile)),
+		"hdr": int(_engine_setting("hdr_level", current_hdr_level)),
+		"upscaler": int(_engine_setting("upscaler_mode", current_upscaler_mode)),
+	}
+
+func _engine_setting(what: String, otherwise: Variant) -> Variant:
+	return diablo_bridge.call("get_d1de_" + what) if diablo_bridge.has_method("get_d1de_" + what) else otherwise
+
+func _take_picture_settings(now: Dictionary) -> void:
+	_effects_on = now["effects"]
+	hero_light_enabled = now["torch"]
+	current_relief_mode = now["relief"]
+	wet_floor = now["wet"]
+	current_fog_mode = now["fog"]
+	current_color_profile = now["color"]
+	current_hdr_level = now["hdr"]
+	current_upscaler_mode = now["upscaler"]
+
+# A change in Esc, Options shows at once, and its line in the corner says what it is now.
+func _follow_picture_settings() -> void:
+	var now := picture_settings()
+	var by_themselves: bool = now["effects"] == _effects_on     # else three go with the one switch, which the menu shows
+	_effects_on = now["effects"]
+	if now["torch"] != hero_light_enabled:
+		hero_light_enabled = now["torch"]
+		update_torch_light()
+		if by_themselves:
+			show_osd("Dungeon Soft Torchlight: ENABLED (Warm Candlelight)" if hero_light_enabled else "Dungeon Soft Torchlight: DISABLED", 2.5)
+	if now["fog"] != current_fog_mode and now["fog"] in range(fog_names.size()):
+		current_fog_mode = now["fog"]
+		update_fog_mode()
+		show_osd(fog_names[current_fog_mode], 2.5)
+	if now["color"] != current_color_profile and now["color"] in range(color_names.size()):
+		current_color_profile = now["color"]
+		update_shader_params()
+		show_osd(tr("Color Profile: %s") % tr(color_names[current_color_profile]), 2.5)
+	if now["hdr"] != current_hdr_level and now["hdr"] in range(hdr_names.size()):
+		current_hdr_level = now["hdr"]
+		update_shader_params()
+		show_osd(hdr_names[current_hdr_level], 2.5)
+	if now["upscaler"] != current_upscaler_mode and upscaler_names.has(now["upscaler"]):
+		current_upscaler_mode = now["upscaler"]
+		apply_upscaler_mode()
+		show_osd(upscaler_names[current_upscaler_mode], 2.5)
+	if now["relief"] != current_relief_mode and now["relief"] in range(relief_names.size()):
+		current_relief_mode = now["relief"]
+		update_shader_params()
+		if by_themselves:
+			show_osd(relief_names[current_relief_mode], 2.5)
+	if now["wet"] != wet_floor:
+		wet_floor = now["wet"]
+		update_shader_params()
 
 func update_torch_light():
 	if native_25d_instance and native_25d_instance.has_method("set_soft_torchlight"):
@@ -734,6 +769,7 @@ func apply_art_style_pref() -> void:
 	if native_25d_instance == null or not ArtStylePref.enabled():
 		return
 	native_25d_instance.set_floor_mist(ArtStylePref.load_mist())
+	native_25d_instance.show_upscaler_3d()
 	var style := ArtStylePref.load_style()
 	if style != int(native_25d_instance.get_art_style()):
 		native_25d_instance.set_art_style(style)
@@ -802,6 +838,15 @@ func toggle_floor_mist() -> bool:
 	ArtStylePref.save_mist(on)
 	return on
 
+## Options -> Upscaler and 3D Quality in the Definitive Edition (upscaler_3d.gd): (the choice, FSR 2's level); (-2, -2) on a phone.
+func get_upscaler_3d() -> Vector2i:
+	return Upscaler3D.state()
+
+func set_upscaler_3d(kind: int, level: int) -> void:
+	Upscaler3D.choose(kind, level)
+	if native_25d_instance:
+		native_25d_instance.show_upscaler_3d()
+
 func get_graphics_style_label() -> String:
 	if native_25d_instance == null:
 		return ""
@@ -830,7 +875,6 @@ func _apply_environment_glow():
 func update_shader_params():
 	if brightness_material:
 		brightness_material.set_shader_parameter("color_profile", current_color_profile)
-		brightness_material.set_shader_parameter("upscaler_mode", current_upscaler_mode)
 		var is_town = (last_level_idx == 0) if last_level_idx != -999 else (diablo_bridge != null and diablo_bridge.has_method("get_current_level") and diablo_bridge.get_current_level() == 0)
 		brightness_material.set_shader_parameter("is_town", is_town)
 		_apply_brightness()
@@ -940,74 +984,7 @@ func _process_body(delta: float):
 				show_fps = new_fps
 				_update_fps_label()
 
-			var new_torch = hero_light_enabled
-			if diablo_bridge.has_method("get_d1de_torchlight"):
-				new_torch = bool(diablo_bridge.get_d1de_torchlight())
-			elif diablo_bridge.has_method("get_resurrected_torchlight"):
-				new_torch = bool(diablo_bridge.get_resurrected_torchlight())
-			if new_torch != hero_light_enabled:
-				hero_light_enabled = new_torch
-				update_torch_light()
-				show_osd("Dungeon Soft Torchlight: ENABLED (Warm Candlelight)" if new_torch else "Dungeon Soft Torchlight: DISABLED", 2.5)
-
-			var new_fog = current_fog_mode
-			if diablo_bridge.has_method("get_d1de_fog_level"):
-				new_fog = int(diablo_bridge.get_d1de_fog_level())
-			elif diablo_bridge.has_method("get_resurrected_fog_level"):
-				new_fog = int(diablo_bridge.get_resurrected_fog_level())
-			if new_fog != current_fog_mode and new_fog >= 0 and new_fog < fog_names.size():
-				current_fog_mode = new_fog
-				update_fog_mode()
-				show_osd(fog_names[current_fog_mode], 2.5)
-
-			var new_color = current_color_profile
-			if diablo_bridge.has_method("get_d1de_color_profile"):
-				new_color = int(diablo_bridge.get_d1de_color_profile())
-			elif diablo_bridge.has_method("get_resurrected_color_profile"):
-				new_color = int(diablo_bridge.get_resurrected_color_profile())
-			if new_color != current_color_profile and new_color >= 0 and new_color < color_names.size():
-				current_color_profile = new_color
-				update_shader_params()
-				show_osd(tr("Color Profile: %s") % tr(color_names[current_color_profile]), 2.5)
-
-			var new_hdr = current_hdr_level
-			if diablo_bridge.has_method("get_d1de_hdr_level"):
-				new_hdr = int(diablo_bridge.get_d1de_hdr_level())
-			elif diablo_bridge.has_method("get_resurrected_hdr_level"):
-				new_hdr = int(diablo_bridge.get_resurrected_hdr_level())
-			if new_hdr != current_hdr_level and new_hdr >= 0 and new_hdr < hdr_names.size():
-				current_hdr_level = new_hdr
-				update_shader_params()
-				show_osd(hdr_names[current_hdr_level], 2.5)
-
-			var new_ups = current_upscaler_mode
-			if diablo_bridge.has_method("get_d1de_upscaler_mode"):
-				new_ups = int(diablo_bridge.get_d1de_upscaler_mode())
-			elif diablo_bridge.has_method("get_resurrected_upscaler_mode"):
-				new_ups = int(diablo_bridge.get_resurrected_upscaler_mode())
-			if new_ups != current_upscaler_mode and new_ups >= 0 and new_ups < upscaler_names.size():
-				current_upscaler_mode = new_ups
-				apply_upscaler_mode()
-				show_osd(upscaler_names[current_upscaler_mode], 2.5)
-
-			var new_relief = current_relief_mode
-			if diablo_bridge.has_method("get_d1de_relief_mode"):
-				new_relief = int(diablo_bridge.get_d1de_relief_mode())
-			elif diablo_bridge.has_method("get_resurrected_relief_mode"):
-				new_relief = int(diablo_bridge.get_resurrected_relief_mode())
-			if new_relief != current_relief_mode and new_relief >= 0 and new_relief < relief_names.size():
-				current_relief_mode = new_relief
-				update_shader_params()
-				show_osd(relief_names[current_relief_mode], 2.5)
-
-			var new_wet = wet_floor
-			if diablo_bridge.has_method("get_d1de_wet_floor"):
-				new_wet = bool(diablo_bridge.get_d1de_wet_floor())
-			elif diablo_bridge.has_method("get_resurrected_wet_floor"):
-				new_wet = bool(diablo_bridge.get_resurrected_wet_floor())
-			if new_wet != wet_floor:
-				wet_floor = new_wet
-				update_shader_params()
+			_follow_picture_settings()
 	if osd_timer > 0.0:
 		osd_timer -= delta
 		if osd_timer <= 0.0 and osd_label:
@@ -1116,6 +1093,7 @@ func _process_body(delta: float):
 						var map_tex = diablo_bridge.get_automap_texture()
 						if map_tex:
 							automap_rect.texture = map_tex
+							automap_words.put(diablo_bridge.get_automap_words() if GameLanguage.of_wide_letters() else [], map_tex.get_size(), automap_rect.size)
 				else:
 					automap_layer.visible = false
 
@@ -1272,42 +1250,7 @@ func send_input_to_d1(msg_type: int, code: int, state: int, x: int, y: int):
 
 func _on_main_menu_settings_saved() -> void:
 	if diablo_bridge:
-		if diablo_bridge.has_method("get_d1de_torchlight"):
-			hero_light_enabled = bool(diablo_bridge.get_d1de_torchlight())
-		elif diablo_bridge.has_method("get_resurrected_torchlight"):
-			hero_light_enabled = bool(diablo_bridge.get_resurrected_torchlight())
-
-		if diablo_bridge.has_method("get_d1de_fog_level"):
-			current_fog_mode = int(diablo_bridge.get_d1de_fog_level())
-		elif diablo_bridge.has_method("get_resurrected_fog_level"):
-			current_fog_mode = int(diablo_bridge.get_resurrected_fog_level())
-
-		if diablo_bridge.has_method("get_d1de_color_profile"):
-			current_color_profile = int(diablo_bridge.get_d1de_color_profile())
-		elif diablo_bridge.has_method("get_resurrected_color_profile"):
-			current_color_profile = int(diablo_bridge.get_resurrected_color_profile())
-
-		if diablo_bridge.has_method("get_d1de_hdr_level"):
-			current_hdr_level = int(diablo_bridge.get_d1de_hdr_level())
-		elif diablo_bridge.has_method("get_resurrected_hdr_level"):
-			current_hdr_level = int(diablo_bridge.get_resurrected_hdr_level())
-
-		if diablo_bridge.has_method("get_d1de_upscaler_mode"):
-			current_upscaler_mode = int(diablo_bridge.get_d1de_upscaler_mode())
-		elif diablo_bridge.has_method("get_resurrected_upscaler_mode"):
-			current_upscaler_mode = int(diablo_bridge.get_resurrected_upscaler_mode())
-
-		if diablo_bridge.has_method("get_d1de_relief_mode"):
-			current_relief_mode = int(diablo_bridge.get_d1de_relief_mode())
-		elif diablo_bridge.has_method("get_resurrected_relief_mode"):
-			current_relief_mode = int(diablo_bridge.get_resurrected_relief_mode())
-
-		if diablo_bridge.has_method("get_d1de_wet_floor"):
-			wet_floor = bool(diablo_bridge.get_d1de_wet_floor())
-		elif diablo_bridge.has_method("get_resurrected_wet_floor"):
-			wet_floor = bool(diablo_bridge.get_resurrected_wet_floor())
-
-
+		_take_picture_settings(picture_settings())
 		if native_25d_instance and native_25d_instance.has_method("apply_all_d1de_settings"):
 			native_25d_instance.apply_all_d1de_settings(
 				hero_light_enabled,

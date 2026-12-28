@@ -1,6 +1,7 @@
 // pact/pact_rules.hpp (plan item 105): the Warlock's numbers.
 #include "host_test.hpp"
 
+#include <algorithm>
 #include <utility>
 
 #include "pact/pact_rules.hpp"
@@ -63,6 +64,8 @@ HOST_TEST(pact_spells_cost_a_share_of_the_life)
 		{ PactSpell::TradePlaces, 5 }, { PactSpell::BloodRitual, 3 }, { PactSpell::CallDemon, 10 } };
 	for (const auto &[spell, cost] : percent)
 		CHECK(LifeCost(spell, 100 * 64) == cost * 64);
+	CHECK(LifeCost(PactSpell::BloodArrow, 100 * 64, 10) == 2 * 64 && LifeCost(PactSpell::BloodArrow, 100 * 64, 11) == 3 * 64);
+	CHECK(LifeCost(PactSpell::DrainLife, 100 * 64, 6) == 4 * 64 && LifeCost(PactSpell::DrainLife, 100 * 64, 16) == 5 * 64);
 	CHECK(LifeCost(PactSpell::BloodArrow, 10 * 64) == 64);    // never less than one point
 	CHECK(!CanPay(5 * 64, 5 * 64) && CanPay(6 * 64, 5 * 64)); // one point is always left
 	CHECK(!CanPay(6 * 64 - 1, 5 * 64));
@@ -71,8 +74,14 @@ HOST_TEST(pact_spells_cost_a_share_of_the_life)
 HOST_TEST(pact_life_that_is_stolen)
 {
 	CHECK(StolenByHero(100 * 64) == 5 * 64 && StolenByDemon(100 * 64, false) == 10 * 64);
-	CHECK(StolenByBloodArrow(100 * 64) == 15 * 64 && StolenByDemon(100 * 64, true) == 15 * 64); // owner, 2026-12-27
-	CHECK(StolenByHero(0) == 0 && StolenByHero(-64) == 0 && StolenByDemon(-64, false) == 0 && StolenByDemon(-64, true) == 0 && StolenByBloodArrow(-64) == 0 && StolenBySerpent(-64, 1) == 0);
+	CHECK(StolenByDemon(100 * 64, true) == 15 * 64 && StolenBySerpent(100 * 64) == 10 * 64); // owner, 2026-12-27 and 28
+	// Blood Arrow and Drain Life: the more they do the smaller his share, 15 to 5 and 30 to 10 percent at spell level 16
+	CHECK(StolenByBloodArrow(100 * 64, 1) == 15 * 64 && StolenByBloodArrow(100 * 64, 6) == 11 * 64 && StolenByBloodArrow(100 * 64, 16) == 5 * 64);
+	CHECK(DrainedByHero(100 * 64, 1) == 30 * 64 && DrainedByHero(100 * 64, 6) == 21 * 64 && DrainedByHero(100 * 64, 16) == 10 * 64);
+	CHECK(StolenByBloodArrow(100 * 64, 0) == 15 * 64 && StolenByBloodArrow(100 * 64, 99) == StolenByBloodArrow(100 * 64, 20));
+	CHECK(DrainedByHero(100 * 64, 0) == 30 * 64 && DrainedByHero(100 * 64, 99) == DrainedByHero(100 * 64, 20));
+	CHECK(StolenByHero(-64) == 0 && StolenByDemon(-64, true) == 0 && StolenByBloodArrow(-64, 1) == 0 && StolenBySerpent(-64) == 0 && DrainedByHero(-64, 1) == 0);
+	CHECK(MostFromOneCast(259 * 64) == 259 * 32); // half of what his demons leave him
 }
 
 HOST_TEST(pact_a_weak_demon)
@@ -83,9 +92,10 @@ HOST_TEST(pact_a_weak_demon)
 
 HOST_TEST(pact_blood_arrow_grows)
 {
-	CHECK(BloodArrowDamage(35, 1, 1) == std::make_pair(6, 11)); // Vitality, hero level, spell level
-	CHECK(BloodArrowDamage(120, 30, 6) == std::make_pair(37, 42));
-	CHECK(BloodArrowDamage(35, 1, 2).first > BloodArrowDamage(35, 1, 1).first);
+	CHECK(BloodArrowDamage(35, 1, 1) == std::make_pair(5, 10)); // Vitality, hero level, spell level
+	CHECK(BloodArrowDamage(140, 50, 16) == std::make_pair(222, 458)); // about half a Flash of the same level, 463 to 926
+	for (int level = 2; level <= 20; level++)
+		CHECK(BloodArrowDamage(140, 50, level).first > BloodArrowDamage(140, 50, level - 1).first);
 }
 
 HOST_TEST(pact_his_own_demon_grows_with_him)
@@ -104,10 +114,29 @@ HOST_TEST(pact_his_own_demon_grows_with_him)
 
 HOST_TEST(pact_drain_life_grows)
 {
-	CHECK(DrainLifeDamage(35, 1, 1) == std::make_pair(6, 10)); // Vitality, hero level, spell level
-	CHECK(DrainLifeDamage(120, 30, 6) == std::make_pair(40, 44));
-	CHECK(DrainLifeDamage(35, 1, 2).first > DrainLifeDamage(35, 1, 1).first);
-	CHECK(DrainedByHero(9 * 64) == 9 * 32 && DrainedByHero(1) == 0 && DrainedByHero(-64) == 0);
+	CHECK(DrainLifeDamage(35, 1, 1) == std::make_pair(4, 5)); // Vitality, hero level, spell level
+	CHECK(DrainLifeDamage(140, 50, 16) == std::make_pair(477, 940)); // a Flash
+}
+
+/** No spell level makes him poorer, and none makes him immortal. */
+HOST_TEST(pact_what_a_cast_brings)
+{
+	constexpr int Heroes[][3] = { { 8, 70, 174 }, { 20, 110, 278 }, { 32, 150, 382 }, { 50, 200, 518 } }; // level, Vitality, life
+	for (const auto &[heroLevel, vitality, life] : Heroes) {
+		double arrowBefore = 0;
+		double drainBefore = 0;
+		for (int level = 1; level <= 20; level++) {
+			const auto [arrowLeast, arrowMost] = BloodArrowDamage(vitality, heroLevel, level);
+			const double arrow = StolenByBloodArrow((arrowLeast + arrowMost) * 32, level) / 64.0;
+			const auto [drainLeast, drainMost] = DrainLifeDamage(vitality, heroLevel, level);
+			const double drain = DrainedByHero((drainLeast + drainMost) * 32, level) / 64.0;
+			CHECK(arrow >= arrowBefore - std::max(1.0, arrowBefore * 0.12) && drain >= drainBefore - std::max(1.0, drainBefore * 0.12)); // whole percents round
+			arrowBefore = arrow;
+			drainBefore = drain;
+			CHECK(arrow - LifeCost(PactSpell::BloodArrow, life * 64, level) / 64.0 < life * 0.04);
+			CHECK(drain - LifeCost(PactSpell::DrainLife, life * 64, level) / 64.0 < life * 0.1);
+		}
+	}
 }
 
 HOST_TEST(pact_demonic_fury)
@@ -118,14 +147,15 @@ HOST_TEST(pact_demonic_fury)
 
 HOST_TEST(pact_blood_ritual)
 {
-	CHECK(RitualDamage(40 * 64, 8, 1) == (20 + 8 + 4) * 64); // life of the demon, hero level, spell level
+	CHECK(RitualDamage(300 * 64) == 100 * 64 && RitualDamage(0) == 0); // of each enemy its third, as Bone Spirit
+	CHECK(RitualReach(1) == 2 && RitualReach(6) == 2 && RitualReach(7) == 3 && RitualReach(14) == 3 && RitualReach(15) == 4 && RitualReach(30) == 4);
 	CHECK(RitualLife(40 * 64) == 10 * 64 && RitualLife(3) == 0);
 }
 
 HOST_TEST(pact_doom_serpents)
 {
-	// from which spell level, how many, their price and what they give back in percent (owner, 2026-12-28)
-	constexpr int Steps[][4] = { { 1, 1, 4, 20 }, { 3, 2, 7, 18 }, { 7, 3, 9, 15 }, { 15, 4, 10, 12 }, { 20, 5, 11, 10 } };
+	// a full circle has eight ways; from which spell level, how many and their price in percent (owner, 2026-12-28)
+	constexpr int Steps[][3] = { { 1, 8, 4 }, { 6, 16, 6 }, { 11, 24, 8 }, { 16, 32, 10 } };
 	for (int level = 0; level <= 25; level++) {
 		const int *step = Steps[0];
 		for (const auto &next : Steps) {
@@ -134,22 +164,14 @@ HOST_TEST(pact_doom_serpents)
 		}
 		CHECK(SerpentCount(level) == step[1]);
 		CHECK(LifeCost(PactSpell::DoomSerpents, 100 * 64, level) == step[2] * 64);
-		CHECK(StolenBySerpent(100 * 64, level) == step[3] * 64);
 	}
-	CHECK(SerpentDamage(80, 13, 1) == std::make_pair(25, 35)); // Vitality, hero level, spell level
+	CHECK(SerpentDamage(140, 50, 16) == std::make_pair(203, 298)); // each; Vitality, hero level, spell level
+	// what the card says, as Nova's does: those that strike one who stands beside him. Nova there: 810 to 1225
+	CHECK(SerpentCardDamage(140, 50, 16) == std::make_pair(902, 1324));
+	CHECK(SerpentCardDamage(70, 8, 1).first >= SerpentDamage(70, 8, 1).first);
 }
 
-/** What all of them give back for the life they cost follows Blood Arrow: a loss at first, about even at the highest level. */
-HOST_TEST(pact_doom_serpents_pay_like_blood_arrow)
+HOST_TEST(pact_blood_star)
 {
-	constexpr int Heroes[][3] = { { 22, 120, 330 }, { 30, 160, 438 }, { 40, 200, 558 }, { 50, 200, 598 } }; // level, Vitality, life
-	for (const auto &[heroLevel, vitality, life] : Heroes) {
-		for (int level = 1; level <= 20; level++) {
-			const auto [arrowLeast, arrowMost] = BloodArrowDamage(vitality, heroLevel, level);
-			const auto [least, most] = SerpentDamage(vitality, heroLevel, level);
-			const double arrow = StolenByBloodArrow((arrowLeast + arrowMost) * 32) / static_cast<double>(LifeCost(PactSpell::BloodArrow, life * 64));
-			const double serpents = SerpentCount(level) * StolenBySerpent((least + most) * 32, level) / static_cast<double>(LifeCost(PactSpell::DoomSerpents, life * 64, level));
-			CHECK(serpents > arrow - 0.1 && serpents < arrow + 0.12);
-		}
-	}
+	CHECK(BloodStarDamage(140, 16) == 70 + 48 - 17); // as the others' with Magic
 }

@@ -101,7 +101,7 @@ func update(delta: float, monsters: Array) -> void:
 static func _shape_of(m: Dictionary) -> ShaderMaterial:
 	if not bool(m.get("covered", false)) or bool(m.get("dark", false)) or not bool(m.get("is_visible", true)):
 		return null
-	return Silhouette.of(Silhouette.OWN if bool(m.get("own", false)) else Silhouette.ENEMY, true)
+	return Silhouette.of(Silhouette.OWN if bool(m.get("own", false)) else Silhouette.ENEMY)
 
 ## On the screen (plus SCREEN_MARGIN) when the layer gave a camera, else within VIEW_RADIUS of the hero.
 func in_view(w: Vector3, dist: float) -> bool:

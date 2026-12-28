@@ -95,6 +95,7 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("dismiss_qtext"), &DiabloBridge::dismiss_qtext);
 	ClassDB::bind_method(D_METHOD("is_automap_active"), &DiabloBridge::is_automap_active);
 	ClassDB::bind_method(D_METHOD("get_automap_texture"), &DiabloBridge::get_automap_texture);
+	ClassDB::bind_method(D_METHOD("get_automap_words"), &DiabloBridge::get_automap_words);
 	ClassDB::bind_method(D_METHOD("get_minimap_texture", "size"), &DiabloBridge::get_minimap_texture);
 	ClassDB::bind_method(D_METHOD("get_spell_icon_texture", "spell_id", "spell_type"), &DiabloBridge::get_spell_icon_texture);
 	ClassDB::bind_method(D_METHOD("get_belt_item_texture", "slot_index"), &DiabloBridge::get_belt_item_texture);
@@ -222,6 +223,7 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_d1de_upscaler_mode"), &DiabloBridge::get_d1de_upscaler_mode);
 	ClassDB::bind_method(D_METHOD("get_d1de_relief_mode"), &DiabloBridge::get_d1de_relief_mode);
 	ClassDB::bind_method(D_METHOD("get_d1de_wet_floor"), &DiabloBridge::get_d1de_wet_floor);
+	ClassDB::bind_method(D_METHOD("get_d1de_effects"), &DiabloBridge::get_d1de_effects);
 
 	ClassDB::bind_method(D_METHOD("get_resurrected_torchlight"), &DiabloBridge::get_resurrected_torchlight);
 	ClassDB::bind_method(D_METHOD("get_resurrected_fog_level"), &DiabloBridge::get_resurrected_fog_level);
@@ -309,6 +311,9 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_leave_save"), &DiabloBridge::get_leave_save);
 	ClassDB::bind_method(D_METHOD("has_leave_copy", "save_num"), &DiabloBridge::has_leave_copy);
 	ClassDB::bind_method(D_METHOD("take_back_leave_copy", "save_num"), &DiabloBridge::take_back_leave_copy);
+	ClassDB::bind_method(D_METHOD("read_hero_file", "save_num"), &DiabloBridge::read_hero_file);
+	ClassDB::bind_method(D_METHOD("look_at_hero_file", "bytes"), &DiabloBridge::look_at_hero_file);
+	ClassDB::bind_method(D_METHOD("take_hero_file", "over"), &DiabloBridge::take_hero_file);
 	ClassDB::bind_method(D_METHOD("get_store_goods"), &DiabloBridge::get_store_goods);
 	ClassDB::bind_method(D_METHOD("get_store_rev"), &DiabloBridge::get_store_rev);
 	ClassDB::bind_method(D_METHOD("store_deal", "index"), &DiabloBridge::store_deal);
@@ -808,6 +813,13 @@ Array DiabloBridge::get_qtext_lines() const {
 	for (const auto &s : lines) {
 		arr.push_back(String::utf8(s.c_str()));
 	}
+	return arr;
+}
+
+Array DiabloBridge::get_automap_words() const {
+	Array arr;
+	for (const auto &s : devilution::GetAutomapWords())
+		arr.push_back(String::utf8(s.c_str()));
 	return arr;
 }
 
@@ -1618,6 +1630,31 @@ bool DiabloBridge::take_back_leave_copy(int save_num) {
 	return devilution::BridgeTakeBackLeaveCopy(static_cast<uint32_t>(save_num));
 }
 
+// A hero out of the game as a file and into it (hero_file.h, plan item 143), only in the hero choice.
+PackedByteArray DiabloBridge::read_hero_file(int save_num) {
+	const std::string bytes = devilution::BridgeReadHeroFile(static_cast<uint32_t>(save_num));
+	PackedByteArray out;
+	out.resize(static_cast<int64_t>(bytes.size()));
+	std::copy(bytes.begin(), bytes.end(), out.ptrw());
+	return out;
+}
+
+// `problem`: "", "no_hero", "hellfire" or "class".
+Dictionary DiabloBridge::look_at_hero_file(const PackedByteArray &bytes) {
+	const auto hero = devilution::BridgeLookAtHeroFile(std::string(reinterpret_cast<const char *>(bytes.ptr()), static_cast<size_t>(bytes.size())));
+	static const char *const problems[] = { "", "no_hero", "hellfire", "class" };
+	Dictionary d;
+	d["problem"] = String(problems[static_cast<size_t>(hero.problem)]);
+	d["name"] = String::utf8(hero.name.c_str());
+	d["level"] = hero.level;
+	d["class_id"] = hero.heroClass;
+	return d;
+}
+
+int DiabloBridge::take_hero_file(int over) {
+	return devilution::BridgeTakeHeroFile(over);
+}
+
 Dictionary DiabloBridge::get_item_answer() const {
 	const auto last = devilution::GetItemAnswer();
 	Dictionary d;
@@ -2419,6 +2456,7 @@ Array DiabloBridge::get_active_items() const {
 		d["req_str"] = item.reqStr;
 		d["req_dex"] = item.reqDex;
 		d["req_mag"] = item.reqMag;
+		d["req_vit"] = item.reqVit;
 		d["value"] = item.value;
 		d["type_desc"] = String::utf8(item.itemTypeDesc);
 		d["magic_desc"] = String::utf8(item.magicDesc);
@@ -2501,6 +2539,8 @@ Array DiabloBridge::get_active_missiles() const {
 		d[keys_.light_flag] = m.lightFlag;
 		d[keys_.pre_flag] = m.preFlag;
 		d[keys_.pact] = m.pact;
+		if (m.reach > 0)
+			d["reach"] = m.reach;
 		d[keys_.cel] = String::utf8(m.cel);
 		arr.push_back(d);
 	}
@@ -2853,6 +2893,10 @@ int DiabloBridge::get_d1de_relief_mode() const {
 
 bool DiabloBridge::get_d1de_wet_floor() const {
 	return get_resurrected_wet_floor();
+}
+
+bool DiabloBridge::get_d1de_effects() const {
+	return devilution::GetResurrectedEffects();
 }
 
 bool DiabloBridge::get_resurrected_wet_floor() const {

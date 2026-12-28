@@ -511,8 +511,8 @@ func _test_behind() -> void:
 		_check(not Silhouette.may_hide(at, Silhouette.cover_of(s, {})), "one at %s does not" % d)
 	_check(not Silhouette.may_hide(Vector2i(111, 111), open), "at the map's edge nothing is asked beyond it")
 	Silhouette.walls_are(Silhouette.cover_of(floor_, {at: []}))
-	var map := Silhouette.of(Silhouette.ENEMY, true).get_shader_parameter("walls_map") as Texture2D
-	_check(map != null and map.get_size() == Vector2(GRID, GRID) and map == Silhouette.of(Silhouette.OWN, true).get_shader_parameter("walls_map"), "the shapes share one map of the walls")
+	var map := Silhouette.of(Silhouette.ENEMY).get_shader_parameter("walls_map") as Texture2D
+	_check(map != null and map.get_size() == Vector2(GRID, GRID) and map == Silhouette.of(Silhouette.OWN).get_shader_parameter("walls_map"), "the shapes share one map of the walls")
 	# a fence of the Caves is rails with air between them: it hides nobody
 	var fence := floor_.duplicate()
 	fence[(at.y + 1) * GRID + at.x] = 2
@@ -529,4 +529,11 @@ func _test_behind() -> void:
 	layer._level_theme = &"catacombs"
 	_check(layer.see_through() == [Vector2i(4, 5)], "a door of wood hides who is behind it")
 	layer.free()
-	_check(Silhouette.of(Silhouette.ENEMY).get_shader_parameter("walls_only") != true, "in Town a house has no cell: anything in front counts")
+	# plan item 142 (owner: in Town his own axe lay on him in blue; leaves and twigs should not count either): houses and walls only
+	var town := Silhouette.of(Silhouette.OWN, true).get_shader_parameter("walls_map") as Texture2D
+	_check(town != null and town != map, "the Town has a map of its own")
+	var img := Silhouette.town_image([Vector2i(20, 30)] as Array[Vector2i])
+	_check(img.get_size() == Vector2i(town.get_size()), "and it is drawn in its size")
+	var lit := func(x: float, y: float) -> bool: return img.get_pixel(int(x * img.get_width() / GRID), int(y * img.get_width() / GRID)).r > 0.5
+	_check(lit.call(20.5, 30.5) and lit.call(19.7, 30.5) and lit.call(21.3, 31.3), "a house hides, its eaves too")
+	_check(not lit.call(19.2, 30.5) and not lit.call(20.5, 31.8), "a step beside it nothing does")

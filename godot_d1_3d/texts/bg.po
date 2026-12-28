@@ -793,9 +793,6 @@ msgstr "Мащабиране: изглаждане на силуети SDF"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Мащабиране: филтър Kuwahara / двустранен дитер"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Мащабиране: AMD FSR 1.0 (EASU + RCAS на цял екран)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Мащабиране: нативно 1:1, директен ретро пиксел арт"
 
@@ -1522,8 +1519,8 @@ msgstr "Релеф на повърхността с bump mapping за играл
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Мокър и блестящ калдъръм (лъскави локви)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Кръв в боя и ефекти на заклинания (пръски кръв, костни отломки, огнени взривове)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Кръв в боя и ефекти на заклинания (пръски кръв, костни отломки, огнени взривове). В изгледа Legacy и: Мека светлина от факли, 3D релеф на повърхността, Мокър под."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Когато е включено, котелът, очарователните светилища, козьото светилище, инкрустираните светилища, неприкосновените светилища и Мърфовото светилище не могат да бъдат щраквани и са означени като изключени."
@@ -1554,9 +1551,6 @@ msgstr "изглаждане на силуети SDF"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "филтър Kuwahara / двустранен дитер"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS на цял екран)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "нативно 1:1, директен ретро пиксел арт"
@@ -1590,6 +1584,78 @@ msgstr "Изход от играта"
 
 msgid "Restart In Town"
 msgstr "Презареждане в града"
+
+msgid "Export Hero"
+msgstr "Изнеси герой"
+
+msgid "Import Hero"
+msgstr "Внеси герой"
+
+msgid "%s is in the file now."
+msgstr "%s вече е във файла."
+
+msgid "The file could not be written."
+msgstr "Файлът не можа да бъде записан."
+
+msgid "The file could not be read."
+msgstr "Файлът не можа да бъде прочетен."
+
+msgid "%s is in the list now."
+msgstr "%s вече е в списъка."
+
+msgid "There is no room for another hero."
+msgstr "Няма място за още един герой."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s вече е тук, ниво %d.\nВъв файла: ниво %d."
+
+msgid "Replace"
+msgstr "Замени"
+
+msgid "Keep Both"
+msgstr "Запази двамата"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Това не е герой от тази игра или част от файла липсва."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Този герой е от Hellfire, който липсва тук."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Класът на този герой е изключен в настройките."
+
+msgid "EXPORT HERO"
+msgstr "ИЗНЕСИ ГЕРОЙ"
+
+msgid "IMPORT HERO"
+msgstr "ВНЕСИ ГЕРОЙ"
+
+msgid "The file chooser does not open."
+msgstr "Прозорецът за избор на файлове не се отваря."
+
+msgid "Native"
+msgstr "Естествено"
+
+msgid "Supersampling (150%)"
+msgstr "Свръхдискретизация (150%)"
+
+msgid "Quality (67%)"
+msgstr "Качество (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Баланс (59%)"
+
+msgid "Performance (50%)"
+msgstr "Скорост (50%)"
+
+msgid "3D Quality"
+msgstr "3D качество"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Как се рисува 3D картината. Естествено: всеки пиксел на екрана. AMD FSR 2: по-малко пиксели, увеличени; по-леко за видеокартата. Свръхдискретизация: повече пиксели, отколкото има екранът; най-рязко и най-тежко."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "От колко пиксела тръгва AMD FSR 2. По-малко означава по-бързо и по-меко."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Чернокнижник"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Авантюрист"
+
+msgid "Required Vitality"
+msgstr "Необходима жизненост"

@@ -62,7 +62,7 @@ const MissileData MissilesData[] = {
 /*BloodStarExplosion*/   { &AddMissileExplosion,    &ProcessMissileExplosion,     SFX_NONE,    SFX_NONE,    MissileGraphicID::BloodStarExplosion,   Magic,                 MissileMovementDistribution::Disabled    },
 /*Teleport*/             { &AddTeleport,            &ProcessTeleport,             LS_ELEMENTL, SFX_NONE,    MissileGraphicID::None,                 Physical | Invisible,  MissileMovementDistribution::Disabled    },
 /*FireArrow*/            { &AddElementalArrow,      &ProcessElementalArrow,       SFX_NONE,    SFX_NONE,    MissileGraphicID::FireArrow,            Fire | Arrow,          MissileMovementDistribution::Blockable   },
-/*DoomSerpents*/         { &AddDoomSerpents,        &ProcessDoomSerpents,         LS_DSERP,    SFX_NONE,    MissileGraphicID::DoomSerpents,         Magic,                 MissileMovementDistribution::Blockable   },
+/*DoomSerpents*/         { &AddDoomSerpents,        &ProcessDoomSerpents,         LS_DSERP,    SFX_NONE,    MissileGraphicID::DoomSerpents,         Magic,                 MissileMovementDistribution::Unblockable },
 /*FireOnly*/             { nullptr,                 nullptr,                      SFX_NONE,    SFX_NONE,    MissileGraphicID::FireWall,             Fire,                  MissileMovementDistribution::Disabled    },
 /*StoneCurse*/           { &AddStoneCurse,          &ProcessStoneCurse,           LS_SCURIMP,  SFX_NONE,    MissileGraphicID::None,                 Magic | Invisible,     MissileMovementDistribution::Disabled    },
 /*BloodRitual*/          { &AddBloodRitual,         &ProcessGainedLife,           LS_BSIMPCT,  SFX_NONE,    MissileGraphicID::None,                 Physical | Invisible,  MissileMovementDistribution::Disabled    },
@@ -232,7 +232,7 @@ MissileFileData MissileSpriteData[] = {
 /*BoneHit*/                  { {},              128,          32, {},                 3, MissileGraphicsFlags::None,                     2, AnimLen_8       },
 /*MetalHit*/                 { {},               96,          16, {},                 3, MissileGraphicsFlags::None,                     2, AnimLen_10      },
 /*FireArrow*/                { {},               96,          16, "farrow",          16, MissileGraphicsFlags::None,                     0, AnimLen_4       },
-/*DoomSerpents*/             { {},               96,          16, "doom",             9, MissileGraphicsFlags::MonsterOwned,             1, AnimLen_15      },
+/*DoomSerpents*/             { {},               96,          16, "lghning",          1, MissileGraphicsFlags::MonsterOwned,             0, AnimLen_8       },
 /*Golem*/                    { {},                0,           0, {},                 1, MissileGraphicsFlags::MonsterOwned,             0, AnimLen_0       },
 /*Spurt*/                    { {},              128,          32, {},                 2, MissileGraphicsFlags::None,                     2, AnimLen_8       },
 /*ApocalypseBoom*/           { {},               96,          16, "newexp",           1, MissileGraphicsFlags::None,                     1, AnimLen_15      },
@@ -328,7 +328,7 @@ void InitMissileGFX(bool loadHellfireGraphics)
 			continue;
 		MissileSpriteData[mi].LoadGFX();
 	}
-	if (MyPlayer != nullptr && MyPlayer->_pClass == HeroClass::Warlock) { // otherwise only where a Hell Spawn lives, and the serpents nowhere
+	if (MyPlayer != nullptr && MyPlayer->_pClass == HeroClass::Warlock) { // otherwise only where a Hell Spawn lives. His serpents are Nova's ring in red (owner, 2026-12-28)
 		MissileFileData &serpents = GetMissileSpriteData(MissileGraphicID::DoomSerpents);
 		if (!serpents.sprites) {
 			serpents.LoadGFX();

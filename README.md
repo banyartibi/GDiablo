@@ -27,7 +27,8 @@ class to play, the **Warlock**.
 * **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
 * **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
-  (`godot_d1_3d/texts/<language>.po`). Japanese, Korean and Chinese need DevilutionX's `fonts.mpq` beside your game files.
+  (`godot_d1_3d/texts/<language>.po`). Japanese, Korean and Chinese are written with a font of your system; a Linux without one needs a
+  package such as `fonts-noto-cjk`.
 
 ### The Warlock
 
@@ -35,7 +36,8 @@ class to play, the **Warlock**.
   levels 15 and 30). With *Bind* he takes weakened demons of the level into his service. They hunt
   over your whole screen by themselves; a demon's head counts the bound ones (beside the life orb, on a phone at the top left). His own demon locks 20% of his life while it lives, every bound one 10%.
 * **His spells cost life, not mana:** Blood Arrow from the start; Drain Life, Demonic Fury, Trade Places, Blood Ritual and Doom Serpents from
-  his own five books. He gets life back from his blows and from those of his demons.
+  his own five books. He pays for Blood Star with life too. He gets life back from his blows, from his own spells and from the hits of his demons.
+* **Everything about him**, with all numbers and what changed in which version: [WARLOCK.md](WARLOCK.md).
 * **He holds** staves and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs, but not towards what armor needs.
 * **He cannot bind** animals and undead, the Butcher, Diablo, Na-Krul, or any monster that has a name or talks. A monster weak enough wears a
   red ring that beats. On leaving the level the bound ones stay behind. He can have one bound, two from level 15 and three from level 30.
@@ -56,7 +58,8 @@ downloads, and copies what it finds; otherwise it asks. On a phone it opens the 
 `hfmonk.mpq`, `hfmusic.mpq`, `hfvoice.mpq`) can be added later.
 
 **Your heroes** are in `%APPDATA%\DiabloDefinitiveEdition` on Windows, in `~/.local/share/diasurgical/devilution` on Linux, and in the app's own
-folder on Android. Leaving the app on a phone saves the game.
+folder on Android. Leaving the app on a phone saves the game. *Export Hero* and *Import Hero* in the choice of heroes write one hero to a file
+and take one in, from a phone to a PC or back. A hero that is replaced is kept in the folder `before_import`; the stash is not part of a hero.
 
 This is a fan project in the making. The Windows package has so far been tested under Wine only; reports from real PCs are welcome under
 [Issues](../../issues).

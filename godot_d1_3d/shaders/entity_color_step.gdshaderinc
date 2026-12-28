@@ -1,4 +1,4 @@
-// Shared entity colour step (the Upscaler option's modes 0-4, gamma, brightness). Included by
+// Shared entity colour step (the Upscaler option's modes 0, 1, 2 and 4, gamma, brightness). Included by
 // entity_hd_upscaler.gdshader and entity_lit.gdshader.
 // entity_color_step() returns what the upscaler's fragment() writes to COLOR. A result with
 // alpha 0 (vec4(0.0)) means "no pixel"; callers discard on it as they need.
@@ -156,23 +156,6 @@ vec4 entity_color_step(sampler2D tex, vec2 uv, vec4 modulate) {
         vec3 smoothed = sum_rgb / total_weight;
         vec3 sharp = c.rgb + (c.rgb - smoothed) * (sharpness * 0.4);
         sampled = vec4(clamp(mix(smoothed, sharp, 0.25), 0.0, 1.0), c.a);
-
-        float min_dist = 1.0;
-        if (up.a < 0.5) min_dist = min(min_dist, f.y);
-        if (dn.a < 0.5) min_dist = min(min_dist, 1.0 - f.y);
-        if (lf.a < 0.5) min_dist = min(min_dist, f.x);
-        if (rt.a < 0.5) min_dist = min(min_dist, 1.0 - f.x);
-        edge_alpha = smoothstep(0.04, 0.35, min_dist);
-
-    } else if (upscaler_mode == 3) {
-        // --- Mode 3: AMD FSR 1.0 (Entity RCAS Local Contrast-Adaptive Sharpening) ---
-        vec3 min_c = min(c.rgb, min(min(up.rgb, dn.rgb), min(lf.rgb, rt.rgb)));
-        vec3 max_c = max(c.rgb, max(max(up.rgb, dn.rgb), max(lf.rgb, rt.rgb)));
-
-        vec3 amp = clamp(min(min_c, 2.0 - max_c) / max(max_c, vec3(0.001)), 0.0, 1.0);
-        vec3 w = -sqrt(amp) * (sharpness * 0.20);
-        vec3 sharp_rgb = (up.rgb * w + dn.rgb * w + c.rgb + lf.rgb * w + rt.rgb * w) / (1.0 + 4.0 * w);
-        sampled = vec4(clamp(sharp_rgb, min_c, max_c), c.a);
 
         float min_dist = 1.0;
         if (up.a < 0.5) min_dist = min(min_dist, f.y);

@@ -12026,23 +12026,14 @@ msgstr "Власний демон чорнокнижника не терпить
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Підкорює ослабленого демона. На порожній землі: викликає вашого власного демона. На підкореному: відпускає його. Можна підкорити 1, з 15 рівня 2, з 30 рівня 3. Доки вони живі, власний демон блокує {:d}% вашого життя, а кожен підкорений {:d}%. Вам повертається як життя {:d}% шкоди ваших ударів і {:d}% шкоди ваших демонів. Ви тримаєте лише посохи та унікальну дворучну зброю; половина вашої живучості (зараз +{:d}) зараховується до вимог зброї, але не обладунків."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Ніколи не схибить. Ви отримуєте {:d}% відібраного життя."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Змій: {:d}, ще по одній на рівнях чар 3, 7, 15 і 20. Кожна вражає одного ворога. {:d}% їхньої шкоди повертається як життя. Що більше змій, то вища ціна й менша ця частка."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} с ваші демони швидші й завдають на {:d}% більше шкоди, а замість {:d}% вам повертається {:d}% її як життя."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Ви і ваш власний демон міняєтеся місцями. Життя не повертається."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Вбиває підкореного демона і вражає всіх ворогів навколо нього. Ви отримуєте {:d}% життя, що в нього лишалося."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "{:d}% шкоди повертається як життя."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Шкода за секунду: {:d} - {:d}. Горить {:d} с."
 
 msgid "Warlock class"
 msgstr "Клас чорнокнижник"
@@ -12106,3 +12097,24 @@ msgstr "Зламано: {:s}"
 
 msgid "Nearly worn out: {:s}"
 msgstr "Майже зношено: {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Жив"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Ніколи не схибить. Ви отримуєте {:d}% відібраного життя; ця частка меншає з рівнем чар."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "{:d}% шкоди повертається як життя; ця частка меншає з рівнем чар."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Одне закляття дає щонайбільше {:d}% життя, яке лишають вам демони."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Змій у колі: {:d} (16 з рівня чар 6, 24 з 11, 32 з 16). Вони пролітають крізь усіх уражених ворогів. {:d}% їхньої шкоди повертається як життя."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Вбиває підкореного демона. Усі вороги не далі {:d} клітинок від нього втрачають третину життя (3 клітинки з рівня чар 7, 4 з 15). Ви отримуєте {:d}% життя, що лишалося в демона."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Ви платите життям замість мани. Шкода, шанс влучити й вимога книги залежать від вашої живучості, а не від магії. Життя не повертає."

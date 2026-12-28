@@ -793,9 +793,6 @@ msgstr "Апскейлер: згладжування силуетів SDF"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Апскейлер: фільтр Kuwahara / білатеральний дизеринг"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Апскейлер: AMD FSR 1.0 (EASU + RCAS на весь екран)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Апскейлер: рідний 1:1, прямий ретро піксель-арт"
 
@@ -1522,8 +1519,8 @@ msgstr "Рельєф поверхні з картою нормалей для і
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Мокра й відблискуюча бруківка (блискучі калюжі)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Кров у бою та ефекти заклять (бризки крові, уламки кісток, вибухи вогняних куль)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Кров у бою та ефекти заклять (бризки крові, уламки кісток, вибухи вогняних куль). У вигляді Legacy також: М'яке світло смолоскипів, 3D-рельєф поверхні, Мокра підлога."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Якщо увімкнено, Казан, Чарівливий вівтар, Вівтар Кози, Барвистий вівтар, Святий вівтар і Вівтар Мерфі не можна буде натиснути, і вони позначатимуться як вимкнені."
@@ -1554,9 +1551,6 @@ msgstr "згладжування силуетів SDF"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "фільтр Kuwahara / білатеральний дизеринг"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS на весь екран)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "рідний 1:1, прямий ретро піксель-арт"
@@ -1590,6 +1584,78 @@ msgstr "Вийти з Гри"
 
 msgid "Restart In Town"
 msgstr "Почати в Місті"
+
+msgid "Export Hero"
+msgstr "Зберегти у файл"
+
+msgid "Import Hero"
+msgstr "Завантажити з файлу"
+
+msgid "%s is in the file now."
+msgstr "%s тепер у файлі."
+
+msgid "The file could not be written."
+msgstr "Не вдалося записати файл."
+
+msgid "The file could not be read."
+msgstr "Не вдалося прочитати файл."
+
+msgid "%s is in the list now."
+msgstr "%s тепер у списку."
+
+msgid "There is no room for another hero."
+msgstr "Для ще одного героя немає місця."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s уже тут, рівень %d.\nУ файлі: рівень %d."
+
+msgid "Replace"
+msgstr "Замінити"
+
+msgid "Keep Both"
+msgstr "Залишити обох"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Це не герой цієї гри, або частини файлу бракує."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Цей герой із Hellfire, а тут його немає."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Клас цього героя вимкнено в налаштуваннях."
+
+msgid "EXPORT HERO"
+msgstr "ЗБЕРЕГТИ У ФАЙЛ"
+
+msgid "IMPORT HERO"
+msgstr "ЗАВАНТАЖИТИ З ФАЙЛУ"
+
+msgid "The file chooser does not open."
+msgstr "Вікно вибору файлів не відкривається."
+
+msgid "Native"
+msgstr "Початкове"
+
+msgid "Supersampling (150%)"
+msgstr "Суперсемплінг (150%)"
+
+msgid "Quality (67%)"
+msgstr "Якість (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Баланс (59%)"
+
+msgid "Performance (50%)"
+msgstr "Швидкість (50%)"
+
+msgid "3D Quality"
+msgstr "Якість 3D"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Як малюється 3D-зображення. Початкове: кожен піксель екрана. AMD FSR 2: менше пікселів зі збільшенням; легше для відеокарти. Суперсемплінг: пікселів більше, ніж на екрані; найчіткіше й найважче."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "З якої кількості пікселів починає AMD FSR 2. Менше: швидше й м'якше."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Чорнокнижник"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Шукач пригод"
+
+msgid "Required Vitality"
+msgstr "Потрібна живучість"

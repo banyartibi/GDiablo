@@ -12131,23 +12131,14 @@ msgstr "Karabüyücünün kendi iblisi yanında Golem istemez"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Zayıflamış bir iblisi bağlar. Boş zeminde: kendi iblisini çağırır. Bağlı birinde: onu serbest bırakır. 1 bağlı iblisin olabilir, 15. seviyeden itibaren 2, 30. seviyeden itibaren 3. Yaşadıkları sürece kendi iblisin canının %{:d} kadarını, bağlı her iblis %{:d} kadarını kilitler. Kendi vuruşlarının hasarının %{:d} kadarı, iblislerinin hasarının %{:d} kadarı can olarak geri döner. Yalnızca asa ve çift elli eşsiz silah taşırsın; yaşamının yarısı (şu an +{:d}) silahların gereksinimlerine sayılır, zırhlarınkine sayılmaz."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Asla ıskalamaz. Aldığı canın %{:d} kadarını kazanırsın."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Yılan sayısı: {:d}; 3, 7, 15 ve 20. büyü seviyelerinde bir tane daha. Her biri bir düşmana vurur. Hasarlarının %{:d} kadarı can olarak geri döner. Yılan sayısı arttıkça bedel yükselir, bu oran düşer."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} saniye boyunca iblislerin daha hızlıdır ve %{:d} daha fazla hasar verir; bu hasarın %{:d} yerine %{:d} kadarı can olarak geri döner."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Sen ve kendi iblisin yer değiştirirsiniz. Can geri vermez."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Bağlı bir iblisi öldürür ve çevresindeki tüm düşmanlara vurur. Kalan canının %{:d} kadarını kazanırsın."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Hasarının %{:d} kadarı can olarak geri döner."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Saniyede hasar: {:d} - {:d}. {:d} saniye yanar."
 
 msgid "Warlock class"
 msgstr "Karabüyücü sınıfı"
@@ -12211,3 +12202,24 @@ msgstr "Kırıldı: {:s}"
 
 msgid "Nearly worn out: {:s}"
 msgstr "Neredeyse yıprandı: {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Yaş."
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Asla ıskalamaz. Aldığı canın %{:d} kadarını kazanırsın; bu oran büyü seviyesi yükseldikçe düşer."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Hasarının %{:d} kadarı can olarak geri döner; bu oran büyü seviyesi yükseldikçe düşer."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Tek bir büyü, iblislerinin sana bıraktığı canın en çok %{:d} kadarını verir."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Çember halinde yılan sayısı: {:d} (6. büyü seviyesinden 16, 11. seviyeden 24, 16. seviyeden 32). Vurdukları tüm düşmanların içinden geçerler. Hasarlarının %{:d} kadarı can olarak geri döner."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Bağlı bir iblisi öldürür. Ona en çok {:d} kare uzaktaki tüm düşmanlar canlarının üçte birini yitirir (7. büyü seviyesinden 3 kare, 15. seviyeden 4 kare). İblisin kalan canının %{:d} kadarını kazanırsın."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Bedelini mana yerine canla ödersin. Hasarı, isabet şansı ve kitabının gereksinimi büyü yerine yaşam değerine bağlıdır. Can geri vermez."

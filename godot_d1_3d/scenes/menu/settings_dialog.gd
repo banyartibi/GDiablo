@@ -3,8 +3,11 @@ class_name D1SettingsDialog
 
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
+const FontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 const KeyMap = preload("res://scripts/platform/key_map.gd")
 const UiScale = preload("res://scripts/ui/ui_scale.gd")
+const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
+const VisualRows = preload("res://scripts/ui/visual_rows.gd")
 
 signal closed()
 signal settings_saved()
@@ -14,6 +17,8 @@ signal settings_saved()
 const EXTRA_CLASSES := {"Test Bard": ["Bard class", "The Bard can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."],
 	"Test Barbarian": ["Barbarian class", "The Barbarian can be chosen for a new hero. Switched off, heroes of this class are not listed; they are kept."],
 	"Warlock Class": ["Warlock class", "The Warlock can be chosen for a new hero. Switched off, the ones you have stay in the list."]}
+## In English, as the language itself cannot be written then. It happens on a Linux without such fonts.
+const NO_LETTERS := "This system has no font for this language. Install one, such as the package fonts-noto-cjk."
 ## The language and the game itself: after a change of these all the names here are others.
 const REBUILDS := ["Code", "Game", "Shareware"]
 
@@ -21,6 +26,8 @@ var diablo_bridge: Node = null
 var current_category_id: int = 0
 var categories: Array = []
 var active_cat_btn: Button = null
+var rows := {}                     # the shown page's settings: the engine's key or our own name -> its row
+var _look := ArtStylePref.DEFAULT_STYLE
 var _k := 1.0                      # how large it is on this screen
 var _waiting := ""                 # the action whose new key is awaited
 var _key_buttons := {}             # action -> Button, while the keys are shown
@@ -107,6 +114,7 @@ func refresh_categories(stay := -1) -> void:
 	if not category_vbox:
 		return
 	_clear(category_vbox)
+	_look = ArtStylePref.load_style()
 
 	if not diablo_bridge or not diablo_bridge.has_method("get_settings_categories"):
 		return
@@ -157,6 +165,7 @@ func _populate_entries(cat_id: int) -> void:
 	_clear(entries_vbox)
 	_stop_waiting()
 	_key_buttons = {}
+	rows = {}
 
 	if not diablo_bridge or not diablo_bridge.has_method("get_settings_entries"):
 		return
@@ -168,7 +177,13 @@ func _populate_entries(cat_id: int) -> void:
 		return
 	var entries: Array = diablo_bridge.get_settings_entries(cat_id)
 	var is_extra := func(entry): return EXTRA_CLASSES.has(str(entry.get("key", "")))
-	for entry in entries.filter(is_extra) + entries.filter(func(entry): return not is_extra.call(entry)):
+	entries = entries.filter(is_extra) + entries.filter(func(entry): return not is_extra.call(entry))
+	if category in ["Definitive Edition", "Resurrected"]:
+		entries = _picture_entries(entries)
+	for entry in entries:
+		if entry.has("ours"):
+			entry["ours"].call()
+			continue
 		var entry_id = int(entry.get("id", 0))
 		var name_str = tr(str(entry.get("name", "")))
 		var desc_str = tr(str(entry.get("description", "")))
@@ -182,6 +197,7 @@ func _populate_entries(cat_id: int) -> void:
 		var list_idx = int(entry.get("list_index", 0))
 
 		var row := _new_row(name_str, desc_str)
+		rows[str(entry.get("key", ""))] = row.get_parent()
 		if entry_type == 0: # Boolean
 			var chk = CheckBox.new()
 			chk.text = " " + tr("ON" if bool_val else "OFF")
@@ -194,6 +210,8 @@ func _populate_entries(cat_id: int) -> void:
 					var state_label = tr("ON" if pressed else "OFF")
 					var fmt = tr("Changed: %s -> %s")
 					status_label.text = fmt % [name_str, state_label]
+				if entry.get("key", "") == "Definitive Effects":
+					_show_other_rows("Definitive Effects")
 			)
 			chk.mouse_entered.connect(func():
 				if desc_label: desc_label.text = desc_str
@@ -216,6 +234,8 @@ func _populate_entries(cat_id: int) -> void:
 				if str(entry.get("key", "")) in REBUILDS:
 					_follow_language()
 					refresh_categories(cat_id)
+					if status_label and FontFallbacks.lacks(GameLanguage.code()):
+						status_label.text = NO_LETTERS
 			)
 			opt_btn.mouse_entered.connect(func():
 				if desc_label: desc_label.text = desc_str
@@ -228,10 +248,31 @@ func _populate_entries(cat_id: int) -> void:
 			val_lbl.add_theme_font_size_override("font_size", 14)
 			row.add_child(val_lbl)
 
-	if category in ["Definitive Edition", "Resurrected"]:
-		_add_visuals_row()
-		_add_mist_row()
 	UiScale.fit(entries_vbox, _k)
+
+# The engine's settings of the picture and our own, in one order, and only what does something in the chosen look.
+func _picture_entries(entries: Array) -> Array:
+	var ours := {"look": _add_visuals_row, "upscaler": _add_upscaler_row, "quality_3d": _add_quality_row, "mist": _add_mist_row}
+	var by_key := {}
+	for entry in entries:
+		by_key[str(entry.get("key", entry.get("name", "")))] = entry
+	var effects := bool(by_key.get("Definitive Effects", {}).get("bool_val", true))
+	var out := []
+	for id in VisualRows.ORDER:
+		if not VisualRows.shows(id, _look == ArtStylePref.INDIE, effects, Upscaler3D.state().x):
+			continue
+		if ours.has(id):
+			out.append({"ours": ours[id]})
+		elif by_key.has(id):
+			out.append(by_key[id])
+	return out + by_key.keys().filter(func(key): return not key in VisualRows.ORDER).map(func(key): return by_key[key])
+
+# A choice that brings or takes other rows; the one it was made in keeps the keyboard.
+func _show_other_rows(chosen: String) -> void:
+	_populate_entries(current_category_id)
+	if rows.has(chosen) and is_visible_in_tree():
+		for control: Control in rows[chosen].find_children("*", "BaseButton", true, false):
+			control.grab_focus()
 
 ## Its name in diablo.ini, the same in every language.
 func _category_key(cat_id: int) -> String:
@@ -347,19 +388,43 @@ func _input(event: InputEvent) -> void:
 ## Visuals: the look G switches (Legacy or Indie; owner, 2026-12-15: the main menu's Definitive Edition settings
 ## lacked it). Godot-side like G itself: stored by ArtStylePref, applied live by the GROUP's nodes.
 func _add_visuals_row() -> void:
-	_add_godot_row("Visuals", tr("Visuals") + KeyMap.behind("look"), ArtStylePref.CHOICE_NAMES,
+	_add_godot_row("look", "Visuals", tr("Visuals") + KeyMap.behind("look"), ArtStylePref.CHOICE_NAMES,
 		ArtStylePref.CHOICES.find(ArtStylePref.load_style()), _on_visuals_selected,
 		tr("The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."))
 
 ## Floor Mist (plan item 92): the damp mist over the Indie look's Cathedral and Catacombs floors.
 func _add_mist_row() -> void:
-	_add_godot_row("FloorMist", tr("Floor Mist"), [tr("Off"), tr("On")],
+	_add_godot_row("mist", "FloorMist", tr("Floor Mist"), [tr("Off"), tr("On")],
 		1 if ArtStylePref.load_mist() else 0, _on_mist_selected,
 		tr("The mist over the Cathedral's and the Catacombs' floors in the Definitive Edition look."))
 
-# One row of a setting the engine does not know: `<id>Row` with the choices in `<id>Option`.
-func _add_godot_row(id: String, title: String, choices: Array, current: int, on_selected: Callable, desc: String) -> void:
+## The Definitive Edition's 3D picture (upscaler_3d.gd), on a PC.
+func _add_upscaler_row() -> void:
+	_add_godot_row("upscaler", "Upscaler", tr("Upscaler"), Upscaler3D.NAMES.map(func(n): return tr(n)), Upscaler3D.chosen, _on_upscaler_selected,
+		tr("How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."))
+
+func _add_quality_row() -> void:
+	_add_godot_row("quality_3d", "Quality3D", tr("3D Quality"), Upscaler3D.QUALITY_NAMES.map(func(n): return tr(n)), Upscaler3D.quality, _on_quality_selected,
+		tr("How many pixels AMD FSR 2 starts from. Fewer are faster and softer."))
+
+func _on_upscaler_selected(idx: int) -> void:
+	_draw_3d_as(idx, Upscaler3D.quality, "Upscaler", Upscaler3D.NAMES[idx])
+	_show_other_rows("upscaler")
+
+func _on_quality_selected(idx: int) -> void:
+	_draw_3d_as(Upscaler3D.chosen, idx, "3D Quality", Upscaler3D.QUALITY_NAMES[idx])
+
+func _draw_3d_as(kind: int, level: int, title: String, choice: String) -> void:
+	Upscaler3D.choose(kind, level)
+	if is_inside_tree():
+		get_tree().call_group(ArtStylePref.GROUP, "apply_art_style_pref")
+	if status_label:
+		status_label.text = tr("Changed: %s -> %s") % [tr(title), tr(choice)]
+
+# One row of a setting the engine does not know: `<id>Row` with the choices in `<id>Option`; `key` is its name in visual_rows.gd.
+func _add_godot_row(key: String, id: String, title: String, choices: Array, current: int, on_selected: Callable, desc: String) -> void:
 	var row := _new_row(title, desc, id + "Row")
+	rows[key] = row.get_parent()
 	var opt_btn := OptionButton.new()
 	opt_btn.name = id + "Option"
 	opt_btn.custom_minimum_size = Vector2(260, 36)
@@ -390,4 +455,6 @@ func _on_visuals_selected(idx: int) -> void:
 	if status_label:
 		var fmt = tr("Changed: %s -> %s")
 		status_label.text = fmt % [tr("Visuals"), ArtStylePref.CHOICE_NAMES[idx]]
+	_look = int(ArtStylePref.CHOICES[idx])
+	_show_other_rows("look")
 

@@ -122,7 +122,7 @@ func _level(level: int) -> void:
 		var end := Time.get_ticks_msec() + 700
 		while Time.get_ticks_msec() < end:
 			for m in bridge.get_active_missiles():
-				if int(m.get("pact", 0)) > 0 or m["cel"] == "doom":
+				if int(m.get("pact", 0)) > 0 or int(m["type"]) == 14:
 					seen[int(m["pact"])] = true
 			await process_frame
 	_picture(level, "legacy")

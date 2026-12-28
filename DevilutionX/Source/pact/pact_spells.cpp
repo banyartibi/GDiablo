@@ -1,6 +1,7 @@
 #include "pact/pact_spells.hpp"
 
 #include <algorithm>
+#include <cstdlib>
 #include <optional>
 #include <vector>
 
@@ -39,10 +40,7 @@ std::optional<PactSpell> PriceTag(SpellID spell)
 	}
 }
 
-constexpr int DrainReach = 8;  // cells from the one he aims at
-constexpr int RitualReach = 2; // cells from the demon
-constexpr int SerpentReach = 10;
-constexpr int SerpentTicks = 5 * 20;
+constexpr int DrainReach = 8; // cells from the one he aims at
 
 /** An enemy that a spell of his can strike without a throw of the dice. */
 bool IsEnemy(const Monster &monster)
@@ -88,14 +86,16 @@ void Strike(Monster &monster, const Player &player, DamageType type, int damage,
 	}
 }
 
-/** A burst of blood on a cell; `missile` lends it its owner. */
-void Burst(Missile &missile, Point cell, PactLook look)
+/** A burst of blood on a cell; `missile` lends it its owner. `reach`: as many cells round it are struck, for the picture. */
+void Burst(Missile &missile, Point cell, PactLook look, int reach = 0)
 {
 	missile.position.tile = cell;
 	missile.position.start = cell;
 	Missile *burst = AddMissile(cell, cell, Direction::South, MissileID::BloodArrowExplosion, missile._micaster, missile._misource, 0, 0, &missile);
-	if (burst != nullptr)
+	if (burst != nullptr) {
 		burst->var2 = static_cast<int>(look);
+		burst->_mispllvl = reach;
+	}
 }
 
 /** The spell does not start and costs nothing. */
@@ -124,13 +124,30 @@ PactLook LookOf(const Missile &missile)
 	return named ? static_cast<PactLook>(missile.var2) : PactLook::Struck;
 }
 
+int ReachOf(const Missile &missile)
+{
+	return LookOf(missile) == PactLook::Ritual ? missile._mispllvl : 0;
+}
+
 bool IsPactSpell(SpellID spell)
 {
 	return spell == SpellID::Bind || PriceTag(spell).has_value();
 }
 
+bool PaysWithLife(const Player &player, SpellID spell)
+{
+	return IsPactSpell(spell) || (player._pClass == HeroClass::Warlock && spell == SpellID::BloodStar);
+}
+
+int BloodStarAttribute(const Player &player)
+{
+	return player._pClass == HeroClass::Warlock ? player._pVitality : player._pMagic;
+}
+
 int LifeCostOf(const Player &player, SpellID spell)
 {
+	if (spell == SpellID::BloodStar && PaysWithLife(player, spell))
+		return GetManaAmount(player, spell); // as much as it costs others in mana (owner, 2026-12-28)
 	const std::optional<PactSpell> tag = PriceTag(spell);
 	return tag ? LifeCost(*tag, FullMaxLife(player), player.GetSpellLevel(spell)) : 0;
 }
@@ -163,31 +180,33 @@ std::string SpellCard(const Player &player, SpellID spell)
 	const int level = player.GetSpellLevel(spell);
 	const int back = StolenByHero(100); // percent
 	const int demonsBack = StolenByDemon(100, false);
+	const std::string most = " " + fmt::format(fmt::runtime(_("One cast gives at most {:d}% of the life your demons leave you.")), MostFromOneCast(100));
 	switch (spell) {
 	case SpellID::Bind:
 		return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs.")),
 		    HeldLife(100, true, 0), HeldLife(100, false, 1), back, demonsBack, WeaponNeedBonus(player._pVitality));
 	case SpellID::DrainLife:
-		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes.")), DrainedByHero(100));
+		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), DrainedByHero(100, level)) + most;
 	case SpellID::DoomSerpents:
-		return fmt::format(fmt::runtime(_("Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower.")),
-		    SerpentCount(level), StolenBySerpent(100, level));
+		return fmt::format(fmt::runtime(_("Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life.")),
+		           SerpentCount(level), StolenBySerpent(100))
+		    + most;
 	case SpellID::DemonicFury:
 		return fmt::format(fmt::runtime(_("For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life.")),
 		    FuryTicks(level) / 20, FuriousDamage(100) - 100, demonsBack, StolenByDemon(100, true));
 	case SpellID::TradePlaces:
 		return std::string(_("You and your own demon change places. It gives no life back."));
 	case SpellID::BloodRitual:
-		return fmt::format(fmt::runtime(_("Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left.")), RitualLife(100));
+		return fmt::format(fmt::runtime(_("Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left.")),
+		           RitualReach(level), RitualLife(100))
+		    + most;
+	case SpellID::BloodArrow:
+		return fmt::format(fmt::runtime(_("You get {:d}% of its damage back as life; this share falls as the spell's level rises.")), StolenByBloodArrow(100, level));
+	case SpellID::BloodStar:
+		return std::string(_("You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."));
 	default:
-		break;
+		return {}; // a common spell gives nothing back (owner, 2026-12-28)
 	}
-	int least = -1;
-	int most = -1;
-	GetDamageAmt(spell, &least, &most);
-	if (spell != SpellID::BoneSpirit && (least == -1 || IsAnyOf(spell, SpellID::Healing, SpellID::HealOther)))
-		return {};
-	return fmt::format(fmt::runtime(_("You get {:d}% of its damage back as life.")), spell == SpellID::BloodArrow ? StolenByBloodArrow(100) : back);
 }
 
 void KnowFirstSpell(Player &player)
@@ -197,13 +216,14 @@ void KnowFirstSpell(Player &player)
 	level = std::max<uint8_t>(level, 1);
 }
 
-int StolenByMissile(const Player &player, MissileID missile, int damage)
+void StealByMissile(Player &player, MissileID missile, int damage)
 {
 	if (missile == MissileID::BloodArrow)
-		return StolenByBloodArrow(damage);
-	if (missile == MissileID::DoomSerpents)
-		return StolenBySerpent(damage, player.GetSpellLevel(SpellID::DoomSerpents));
-	return StolenByHero(damage);
+		GiveLifeOfCast(player, StolenByBloodArrow(damage, player.GetSpellLevel(SpellID::BloodArrow)));
+	else if (missile == MissileID::DoomSerpents)
+		GiveLifeOfCast(player, StolenBySerpent(damage));
+	else if (missile == MissileID::WeaponExplosion) // the fire or lightning of a blow with his staff; no common spell (owner, 2026-12-28)
+		GiveLife(player, StolenByHero(damage));
 }
 
 bool PiercesImmunity(MissileID missile)
@@ -213,7 +233,7 @@ bool PiercesImmunity(MissileID missile)
 
 int SpellToHit(const Player &player, MissileID missile)
 {
-	const bool his = player._pClass == HeroClass::Warlock && IsPactMissile(missile);
+	const bool his = player._pClass == HeroClass::Warlock && (IsPactMissile(missile) || missile == MissileID::BloodStar);
 	return player.GetMagicToHit() + (his ? SpellHitBonus(player._pVitality) : 0);
 }
 
@@ -226,6 +246,7 @@ void AddBind(Missile &missile, AddMissileParameter &parameter)
 void AddBloodArrow(Missile &missile, AddMissileParameter &parameter)
 {
 	const Player &player = *missile.sourcePlayer();
+	StartCast(player);
 	const auto [least, most] = BloodArrowDamage(player._pVitality, player._pLevel, missile._mispllvl);
 	missile._midam = least + GenerateRnd(most - least + 1);
 	AddGenericMagicMissile(missile, parameter);
@@ -247,7 +268,8 @@ void AddDrainLife(Missile &missile, AddMissileParameter &parameter)
 	const bool resists = monster.isImmune(missile._mitype, DamageType::Magic) || monster.isResistant(missile._mitype, DamageType::Magic);
 	if (resists)
 		damage /= 2;
-	missile.var1 = DrainedByHero(std::min(damage, monster.hitPoints));
+	StartCast(player);
+	missile.var1 = DrainedByHero(std::min(damage, monster.hitPoints), missile._mispllvl);
 	missile._mirange = 1;
 	Burst(missile, monster.position.tile, PactLook::Drained);
 	Strike(monster, player, DamageType::Magic, damage, !resists);
@@ -262,19 +284,20 @@ void AddBloodRitual(Missile &missile, AddMissileParameter &parameter)
 		return;
 	}
 	const Point cell = demon->position.tile;
-	const int damage = RitualDamage(demon->hitPoints, player._pLevel, missile._mispllvl);
+	StartCast(player);
 	missile.var1 = RitualLife(demon->hitPoints);
 	missile._mirange = 1;
 	M_StartKill(*demon, player); // and what it held of his life is free
-	Burst(missile, cell, PactLook::Ritual);
-	for (Monster *enemy : EnemiesSeen(cell, cell, RitualReach))
-		Strike(*enemy, player, DamageType::Physical, damage, true);
+	const int reach = RitualReach(missile._mispllvl);
+	Burst(missile, cell, PactLook::Ritual, reach);
+	for (Monster *enemy : EnemiesSeen(cell, cell, reach))
+		Strike(*enemy, player, DamageType::Physical, RitualDamage(enemy->hitPoints), true);
 }
 
 void ProcessGainedLife(Missile &missile)
 {
 	missile._miDelFlag = true;
-	GiveLife(*missile.sourcePlayer(), missile.var1);
+	GiveLifeOfCast(*missile.sourcePlayer(), missile.var1);
 }
 
 void AddDemonicFury(Missile &missile, AddMissileParameter &parameter)
@@ -308,62 +331,40 @@ void AddTradePlaces(Missile &missile, AddMissileParameter &parameter)
 
 void AddDoomSerpents(Missile &missile, AddMissileParameter &parameter)
 {
+	missile._mirange = 255; // on to the next wall
+	missile._miAnimFrame = GenerateRnd(missile._miAnimLen) + 1;
+	missile._miLightFlag = true;
+	if (parameter.pParent != nullptr) {
+		missile._midam = parameter.pParent->_midam;
+		UpdateMissileVelocity(missile, parameter.dst, 16);
+		return;
+	}
+
 	const Player &player = *missile.sourcePlayer();
+	StartCast(player);
 	const auto [least, most] = SerpentDamage(player._pVitality, player._pLevel, missile._mispllvl);
 	missile._midam = least + GenerateRnd(most - least + 1);
-	missile._mirange = SerpentTicks;
-	missile._mlid = AddLight(missile.position.start, 5);
-	missile.var1 = -1;
-	const Direction ahead = missile.position.start == parameter.dst ? parameter.midir : GetDirection(missile.position.start, parameter.dst);
-	TurnSerpent(missile, missile.position.start + ahead);
-	if (parameter.pParent != nullptr)
-		return;
-
-	const std::vector<Monster *> enemies = EnemiesSeen(player.position.tile, parameter.dst, SerpentReach);
-	const auto seek = [&enemies](Missile &serpent, size_t number) {
-		if (enemies.empty())
-			return;
-		const Monster &prey = *enemies[number % enemies.size()];
-		serpent.var1 = static_cast<int>(prey.getId());
-		TurnSerpent(serpent, prey.position.tile); // from the first step on, or they would all strike the first one in the way
-	};
-	seek(missile, 0);
-	for (int i = 1; i < SerpentCount(missile._mispllvl); i++) {
-		// with nobody to seek they part to the left and right of the way he looks
-		const Direction side = i % 2 != 0 ? Left(ahead) : Right(ahead);
-		Missile *next = AddMissile(missile.position.start, missile.position.start + (enemies.empty() ? side : ahead), ahead, missile._mitype,
-		    missile._micaster, missile._misource, 0, missile._mispllvl, &missile, SFX_NONE);
-		if (next != nullptr)
-			seek(*next, i);
+	const Point middle = missile.position.start;
+	const int ring = SerpentCount(missile._mispllvl) / 8; // so many cells off lie just eight times as many: one way for each
+	bool first = true;
+	for (int y = -ring; y <= ring; y++) {
+		for (int x = -ring; x <= ring; x++) {
+			if (std::max(std::abs(x), std::abs(y)) != ring)
+				continue;
+			const Point towards = middle + Displacement { x, y };
+			if (first)
+				UpdateMissileVelocity(missile, towards, 16);
+			else
+				AddMissile(middle, towards, parameter.midir, missile._mitype, missile._micaster, missile._misource, 0, missile._mispllvl, &missile, SFX_NONE);
+			first = false;
+		}
 	}
 }
 
-void TurnSerpent(Missile &serpent, Point towards)
+void SerpentStruck(Missile &serpent)
 {
-	if (towards == serpent.position.tile)
-		return; // there: on, and round again if it misses
-	SetMissDir(serpent, GetDirection(serpent.position.tile, towards));
-	UpdateMissileVelocity(serpent, towards, 16);
-}
-
-Monster *SerpentPrey(Missile &serpent)
-{
-	if (serpent.var1 >= 0 && serpent.var1 < static_cast<int>(MaxMonsters)) {
-		Monster &monster = Monsters[serpent.var1];
-		if (IsEnemy(monster) && LineClearMissile(serpent.position.tile, monster.position.tile))
-			return &monster;
-	}
-	const std::vector<Monster *> enemies = EnemiesSeen(serpent.position.tile, serpent.position.tile, SerpentReach);
-	serpent.var1 = enemies.empty() ? -1 : static_cast<int>(enemies.front()->getId());
-	return enemies.empty() ? nullptr : enemies.front();
-}
-
-void EndSerpent(Missile &serpent)
-{
-	serpent._miDelFlag = true;
-	AddUnLight(serpent._mlid);
-	if (InDungeonBounds(serpent.position.tile))
-		AddMissile(serpent.position.tile, serpent.position.tile, Direction::South, MissileID::BloodArrowExplosion, serpent._micaster, serpent._misource, 0, 0, &serpent);
+	const Point cell = serpent.position.tile;
+	AddMissile(cell, cell, Direction::South, MissileID::BloodArrowExplosion, serpent._micaster, serpent._misource, 0, 0, &serpent);
 }
 
 } // namespace devilution

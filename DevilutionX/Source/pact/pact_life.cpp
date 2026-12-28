@@ -16,6 +16,7 @@ constexpr int OnePoint = 64;
 
 int Locked;    // of the player's own hero, by the last count of his items
 int Lent;      // see HoldOnToLife()
+int GivenByCast; // by the spell he has cast last
 int Pretended; // demons, for tests
 
 } // namespace
@@ -78,6 +79,21 @@ void GiveLife(Player &player, int amount)
 {
 	if (amount > 0 && player._pHitPoints >= OnePoint)
 		SetPlayerHitPoints(player, std::min(player._pHitPoints + amount, player._pMaxHP));
+}
+
+void StartCast(const Player &player)
+{
+	if (&player == MyPlayer)
+		GivenByCast = 0;
+}
+
+void GiveLifeOfCast(Player &player, int amount)
+{
+	if (&player == MyPlayer) {
+		amount = std::min(amount, MostFromOneCast(player._pMaxHP) - GivenByCast);
+		GivenByCast += std::max(amount, 0);
+	}
+	GiveLife(player, amount);
 }
 
 #ifdef _DEBUG

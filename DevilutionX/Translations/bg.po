@@ -11621,23 +11621,14 @@ msgstr "Собственият демон на чернокнижника не �
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Подчинява отслабен демон. На празно място: призовава собствения ти демон. Върху подчинен: освобождава го. Можеш да имаш 1 подчинен, от ниво 15 двама, от ниво 30 трима. Докато са живи, собственият ти демон заключва {:d}% от живота ти, а всеки подчинен {:d}%. Връщат ти се като живот {:d}% от щетите на ударите ти и {:d}% от щетите на демоните ти. Държиш само жезли и двуръчни уникални оръжия; половината от жизнеността ти (сега +{:d}) се брои към изискванията на оръжията, но не и на броните."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Никога не пропуска. Получаваш {:d}% от отнетия живот."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Змии: {:d}, още по една на 3, 7, 15 и 20 ниво на заклинанието. Всяка поразява по един враг. {:d}% от щетите им се връщат като живот. С повече змии цената е по-висока, а този дял – по-малък."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "За {:d} секунди демоните ти са по-бързи и нанасят {:d}% повече щети, а вместо {:d}% от тях ти се връщат {:d}% като живот."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Ти и собственият ти демон си разменяте местата. Не връща живот."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Убива подчинен демон и поразява всички врагове около него. Получаваш {:d}% от живота, който му е оставал."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "{:d}% от щетите се връщат като живот."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Щети в секунда: {:d} - {:d}. Гори {:d} секунди."
 
 msgid "Warlock class"
 msgstr "Клас чернокнижник"
@@ -11701,3 +11692,24 @@ msgstr "Счупено: {:s}"
 
 msgid "Nearly worn out: {:s}"
 msgstr "Почти износено: {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Жив"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Никога не пропуска. Получаваш {:d}% от отнетия живот; този дял намалява с нивото на заклинанието."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "{:d}% от щетите се връщат като живот; този дял намалява с нивото на заклинанието."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Едно изричане връща най-много {:d}% от живота, който демоните ти оставят."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Змии в кръг: {:d} (16 от 6 ниво на заклинанието, 24 от 11, 32 от 16). Минават през всички врагове, които поразяват. {:d}% от щетите им се връщат като живот."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Убива подчинен демон. Всички врагове до {:d} полета от него губят една трета от живота си (3 полета от 7 ниво на заклинанието, 4 от 15). Получаваш {:d}% от живота, който му е оставал."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Плащаш с живот вместо с мана. Щетите, шансът за попадение и изискването на книгата зависят от жизнеността ти вместо от магията. Не връща живот."

@@ -153,6 +153,13 @@ func _run_tests():
 	assert(hud.tooltip.visible == false, "Tooltip card must hide cleanly on unhover")
 	print("  PASS: Tooltip card hides cleanly on unhover.")
 
+	# A book of Blood Star asks a Warlock for Vitality (owner, 2026-12-28)
+	var book := {"name": "Book of Blood Star", "req_mag": 0, "req_vit": 70}
+	var needs := func(vitality: int) -> String: return "\n".join(PackedStringArray(hud.tooltip.ground_lines(book, {"mag_now": 10, "vit_now": vitality})))
+	assert(needs.call(69).contains("(! Vit: 70 !)"), "69 Vitality is too little for 70")
+	assert(needs.call(70).contains("Vit: 70") and not needs.call(70).contains("(!"), "70 is enough")
+	print("  PASS: a book that needs Vitality says so, and warns below it.")
+
 	print("\n==================================================================")
 	print("  ALL D4 TOOLTIP TESTS PASSED 100%!")
 	print("==================================================================")

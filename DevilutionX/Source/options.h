@@ -73,7 +73,7 @@ enum class UpscalerMode : uint8_t {
 	XBRZ = 0,
 	SDF_Silhouette = 1,
 	Kuwahara_Bilateral = 2,
-	FSR_FullScreen = 3,
+	// 3 was AMD FSR 1.0 (until 0.2.11, plan item 144)
 	NativePixelArt = 4,
 };
 

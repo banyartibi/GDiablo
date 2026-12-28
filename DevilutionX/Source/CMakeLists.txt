@@ -73,6 +73,7 @@ set(libdevilutionx_SRCS
   controls/menu_controls.cpp
   controls/plrctrls.cpp
   controls/touch_items.cpp
+  hero_file.cpp
   leave_save.cpp
 
   DiabloUI/button.cpp

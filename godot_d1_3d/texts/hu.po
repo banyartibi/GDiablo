@@ -838,9 +838,6 @@ msgstr "Képsimítás: SDF körvonal"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Képsimítás: Kuwahara / bilaterális szűrő"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Képsimítás: AMD FSR 1.0 (teljes képernyő)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Képsimítás: eredeti pixelek 1:1"
 
@@ -1522,8 +1519,8 @@ msgstr "Domború felületek a játéktéren."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Nedvesen csillogó kövezet, tükröződő tócsák."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Vér, csontszilánkok és a varázslatok effektjei."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Vér, csontszilánkok és a varázslatok effektjei. Legacy nézetben ezek is: Lágy fáklyafény, Felületek domborzata, Nedves padló."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Bekapcsolva az üstök, valamint a lenyűgöző, a kecske-, a díszes, a szent és Murphy szentélye nem kattintható, és kikapcsoltként jelenik meg."
@@ -1554,9 +1551,6 @@ msgstr "SDF körvonal"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / bilaterális szűrő"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (teljes képernyő)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "Eredeti pixelek 1:1"
@@ -1590,6 +1584,78 @@ msgstr "Kilépés"
 
 msgid "Restart In Town"
 msgstr "Folytatás a városból"
+
+msgid "Export Hero"
+msgstr "Hős kimentése"
+
+msgid "Import Hero"
+msgstr "Hős betöltése"
+
+msgid "%s is in the file now."
+msgstr "%s most már a fájlban is megvan."
+
+msgid "The file could not be written."
+msgstr "A fájlt nem sikerült megírni."
+
+msgid "The file could not be read."
+msgstr "A fájlt nem sikerült beolvasni."
+
+msgid "%s is in the list now."
+msgstr "%s bekerült a listába."
+
+msgid "There is no room for another hero."
+msgstr "Nincs hely több hősnek."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s már itt van, a szintje: %d.\nA fájlban a szintje: %d."
+
+msgid "Replace"
+msgstr "Csere"
+
+msgid "Keep Both"
+msgstr "Legyen mindkettő"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Ez nem ennek a játéknak a hőse, vagy hiányzik a fájl egy része."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Ez a hős a Hellfire-ből való, az pedig itt nincs meg."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Ennek a hősnek a kasztja ki van kapcsolva a beállításokban."
+
+msgid "EXPORT HERO"
+msgstr "HŐS KIMENTÉSE"
+
+msgid "IMPORT HERO"
+msgstr "HŐS BETÖLTÉSE"
+
+msgid "The file chooser does not open."
+msgstr "A fájlválasztó nem nyílik meg."
+
+msgid "Native"
+msgstr "Natív"
+
+msgid "Supersampling (150%)"
+msgstr "Élsimított (150%)"
+
+msgid "Quality (67%)"
+msgstr "Minőség (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Kiegyensúlyozott (59%)"
+
+msgid "Performance (50%)"
+msgstr "Teljesítmény (50%)"
+
+msgid "3D Quality"
+msgstr "3D minőség"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Hogyan készül a 3D kép. Natív: a képernyő minden pixele. AMD FSR 2: kevesebb pixel, felnagyítva; könnyebb a videokártyának. Élsimított: több pixel, mint amennyi a képernyőn van; a legélesebb és a legnehezebb."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "Hány pixelből indul az AMD FSR 2. A kevesebb gyorsabb és lágyabb."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "boszorkánymester"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "kalandozó"
+
+msgid "Required Vitality"
+msgstr "Szükséges egészség"

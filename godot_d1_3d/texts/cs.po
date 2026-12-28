@@ -793,9 +793,6 @@ msgstr "Zvětšování: SDF vyhlazení siluet"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Zvětšování: Kuwahara / bilaterální dither filtr"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Zvětšování: AMD FSR 1.0 (EASU + RCAS celá obrazovka)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Zvětšování: Nativní 1:1 přímá retro pixel-art"
 
@@ -1522,8 +1519,8 @@ msgstr "3D reliéf povrchu herní plochy pomocí bump mappingu."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Mokrá a lesklá dlažba (lesklé kaluže)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Krev a efekty kouzel v boji (krvavé šmouhy, střepiny kostí, výbuchy ohnivých koulí)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Krev a efekty kouzel v boji (krvavé šmouhy, střepiny kostí, výbuchy ohnivých koulí). Ve vzhledu Legacy také: Měkké světlo pochodní, 3D reliéf povrchu, Mokrá podlaha."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Při ZAP nelze Velké Kotle, Fascinující Oltáře, Oltáře Kozlů, Ozdobené Oltáře, Posvátné Oltáře ani Murphyho Oltáře kliknout a jsou označeny jako vypnuté."
@@ -1554,9 +1551,6 @@ msgstr "SDF vyhlazení siluet"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / bilaterální dither filtr"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS celá obrazovka)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "Nativní 1:1 přímá retro pixel-art"
@@ -1590,6 +1584,78 @@ msgstr "Ukončit hru"
 
 msgid "Restart In Town"
 msgstr "Restartuj Hru ve Městě"
+
+msgid "Export Hero"
+msgstr "Exportovat hrdinu"
+
+msgid "Import Hero"
+msgstr "Importovat hrdinu"
+
+msgid "%s is in the file now."
+msgstr "%s je teď v souboru."
+
+msgid "The file could not be written."
+msgstr "Soubor se nepodařilo zapsat."
+
+msgid "The file could not be read."
+msgstr "Soubor se nepodařilo přečíst."
+
+msgid "%s is in the list now."
+msgstr "%s je teď v seznamu."
+
+msgid "There is no room for another hero."
+msgstr "Pro dalšího hrdinu není místo."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s už tu je, úroveň %d.\nV souboru: úroveň %d."
+
+msgid "Replace"
+msgstr "Nahradit"
+
+msgid "Keep Both"
+msgstr "Nechat oba"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Tohle není hrdina z této hry, nebo část souboru chybí."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Tento hrdina je z Hellfire, které tu chybí."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Povolání tohoto hrdiny je v nastavení vypnuté."
+
+msgid "EXPORT HERO"
+msgstr "EXPORTOVAT HRDINU"
+
+msgid "IMPORT HERO"
+msgstr "IMPORTOVAT HRDINU"
+
+msgid "The file chooser does not open."
+msgstr "Výběr souborů se neotevře."
+
+msgid "Native"
+msgstr "Nativní"
+
+msgid "Supersampling (150%)"
+msgstr "Supersampling (150%)"
+
+msgid "Quality (67%)"
+msgstr "Kvalita (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Vyvážené (59%)"
+
+msgid "Performance (50%)"
+msgstr "Výkon (50%)"
+
+msgid "3D Quality"
+msgstr "Kvalita 3D"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Jak se kreslí 3D obraz. Nativní: každý pixel obrazovky. AMD FSR 2: méně pixelů, zvětšených; lehčí pro grafickou kartu. Supersampling: více pixelů, než má obrazovka; nejostřejší a nejnáročnější."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "Z kolika pixelů AMD FSR 2 vychází. Méně je rychlejší a měkčí."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Černokněžník"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Dobrodruh"
+
+msgid "Required Vitality"
+msgstr "Vyžadovaná vitalita"

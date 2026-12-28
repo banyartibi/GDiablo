@@ -793,9 +793,6 @@ msgstr "Skalowanie: wygładzanie sylwetek SDF"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Skalowanie: filtr Kuwahara / dwustronny dithering"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Skalowanie: AMD FSR 1.0 (EASU + RCAS na cały ekran)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Skalowanie: natywne 1:1, bezpośredni retro pixel-art"
 
@@ -1522,8 +1519,8 @@ msgstr "Reliefowa powierzchnia z mapowaniem nierówności dla pola gry."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Mokry i błyszczący bruk (lśniące kałuże)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Krew i efekty zaklęć w walce (rozbryzgi krwi, odłamki kości, wybuchy kul ognia)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Krew i efekty zaklęć w walce (rozbryzgi krwi, odłamki kości, wybuchy kul ognia). W wyglądzie Legacy także: Miękkie światło pochodni, Reliefowa powierzchnia 3D, Mokra podłoga."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Po włączeniu kotły, czarujące kapliczki, koźle kapliczki, ozdobne kapliczki, święte kapliczki i czarnowidzące kapliczki nie będą klikalne i będą oznaczone jako wyłączone."
@@ -1554,9 +1551,6 @@ msgstr "wygładzanie sylwetek SDF"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "filtr Kuwahara / dwustronny dithering"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS na cały ekran)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "natywne 1:1, bezpośredni retro pixel-art"
@@ -1590,6 +1584,78 @@ msgstr "Wyjdź z gry"
 
 msgid "Restart In Town"
 msgstr "Kontynuuj rozgrywkę"
+
+msgid "Export Hero"
+msgstr "Eksportuj bohatera"
+
+msgid "Import Hero"
+msgstr "Importuj bohatera"
+
+msgid "%s is in the file now."
+msgstr "%s jest teraz w pliku."
+
+msgid "The file could not be written."
+msgstr "Nie udało się zapisać pliku."
+
+msgid "The file could not be read."
+msgstr "Nie udało się odczytać pliku."
+
+msgid "%s is in the list now."
+msgstr "%s jest teraz na liście."
+
+msgid "There is no room for another hero."
+msgstr "Nie ma miejsca na kolejnego bohatera."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s już tu jest, poziom %d.\nW pliku: poziom %d."
+
+msgid "Replace"
+msgstr "Zastąp"
+
+msgid "Keep Both"
+msgstr "Zachowaj obu"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "To nie jest bohater z tej gry albo brakuje części pliku."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Ten bohater pochodzi z Hellfire, którego tu brakuje."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Klasa tego bohatera jest wyłączona w ustawieniach."
+
+msgid "EXPORT HERO"
+msgstr "EKSPORTUJ BOHATERA"
+
+msgid "IMPORT HERO"
+msgstr "IMPORTUJ BOHATERA"
+
+msgid "The file chooser does not open."
+msgstr "Okno wyboru plików się nie otwiera."
+
+msgid "Native"
+msgstr "Natywna"
+
+msgid "Supersampling (150%)"
+msgstr "Supersampling (150%)"
+
+msgid "Quality (67%)"
+msgstr "Jakość (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Równowaga (59%)"
+
+msgid "Performance (50%)"
+msgstr "Wydajność (50%)"
+
+msgid "3D Quality"
+msgstr "Jakość 3D"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "Jak rysowany jest obraz 3D. Natywna: każdy piksel ekranu. AMD FSR 2: mniej pikseli, powiększonych; lżej dla karty graficznej. Supersampling: więcej pikseli, niż ma ekran; najostrzej i najciężej."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "Od ilu pikseli zaczyna AMD FSR 2. Mniej to szybciej i bardziej miękko."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Czarnoksiężnik"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Poszukiwacz przygód"
+
+msgid "Required Vitality"
+msgstr "Wymagana żywotność"

@@ -11,8 +11,10 @@ signal own_save_asked(hero: Dictionary)        # and take_back()
 
 const HeroSaves = preload("res://scenes/menu/remake/hero_saves.gd")
 const List = preload("res://scripts/ui/touch/touch_list.gd")
+const HeroFiles = preload("res://scripts/platform/hero_files.gd")
 
 const PLAY := 10.0                 # mm
+const FILE := 32.0                 # a button for a hero's file, at most
 
 var list := List.new()
 var hero_list: Array = []
@@ -23,6 +25,9 @@ var play: Button_
 var create: Button_
 var delete: Button_
 var own_save: Button_                          # only for a hero whom the phone has saved since he saved himself
+var files := HeroFiles.new()                   # a hero out as a file and in again (plan item 143)
+var export: Button_
+var import: Button_
 
 var _looking := false
 var _round := 0                    # an older search must not write over a newer one
@@ -42,6 +47,10 @@ func _init() -> void:
 	create = add_button(create_hero_requested.emit)
 	delete = add_button(_on_delete)
 	own_save = add_button(func(): own_save_asked.emit(hero_list[selected_index]))
+	export = add_button(func(): files.take_out(hero_list[selected_index]))
+	import = add_button(func(): files.take_in(hero_list))
+	files.came_in.connect(refresh_hero_list)
+	add_child(files)
 	_set_difficulty(0)
 	apply_localization()
 	set_heroes([])
@@ -49,6 +58,7 @@ func _init() -> void:
 
 func set_bridge(p_bridge: Object) -> void:
 	bridge = p_bridge
+	files.bridge = p_bridge
 
 
 func apply_localization() -> void:
@@ -59,10 +69,12 @@ func apply_localization() -> void:
 	create.text = tr("New Hero")
 	delete.text = tr("Delete")
 	own_save.text = tr("Back to My Save")
+	export.text = tr("Export Hero")
+	import.text = tr("Import Hero")
 	_show_rows()
 
 
-func refresh_hero_list() -> void:
+func refresh_hero_list(chosen := -1) -> void:
 	_round += 1
 	var mine := _round
 	_looking = true
@@ -70,6 +82,7 @@ func refresh_hero_list() -> void:
 	var found: Array = await HeroSaves.fetch(bridge, self)
 	if mine == _round and is_inside_tree():
 		set_heroes(HeroSaves.allowed(bridge, found))
+		select_hero(hero_list.map(func(h): return int(h.get("save_num", -1))).find(chosen))
 
 
 ## The hero chosen before stays so; one that was not there before is new, and is chosen.
@@ -103,6 +116,7 @@ func _show_rows() -> void:
 	var some := not hero_list.is_empty()
 	play.enabled = some
 	delete.enabled = some
+	export.enabled = some
 	play.lit = some
 	create.lit = not some
 	queue_redraw()
@@ -150,6 +164,9 @@ func take_back(hero: Dictionary) -> void:
 
 
 func _arrange() -> void:
+	var wide := minf((free.size.x - GAP * mm) / 2.0, FILE * mm)       # above, where only the sky is: below stand the heroes
+	export.put(Rect2(free.position, Vector2(wide, BUTTON * mm)), mm)
+	import.put(Rect2(free.position + Vector2(wide + GAP * mm, 0), Vector2(wide, BUTTON * mm)), mm)
 	own_save.put(Rect2(free.position.x, free.end.y - BUTTON * mm, minf(free.size.x, 44.0 * mm), BUTTON * mm), mm)
 	var bottom := panel.end.y - PLAY * mm
 	row([play, create, delete], bottom, PLAY, [1.7, 1.1, 0.9])

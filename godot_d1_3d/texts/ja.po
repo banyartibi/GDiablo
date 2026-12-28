@@ -793,9 +793,6 @@ msgstr "アップスケーラー: SDF シルエット平滑化"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "アップスケーラー: Kuwahara / バイラテラル・ディザフィルター"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "アップスケーラー: AMD FSR 1.0 (EASU + RCAS 全画面)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "アップスケーラー: ネイティブ 1:1 レトロ・ドット絵"
 
@@ -1522,8 +1519,8 @@ msgstr "プレイ画面の表面の凹凸 (バンプマッピング) による�
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "濡れて光沢のある石畳 (光る水たまり)。"
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "戦闘の血しぶきと呪文のエフェクト (血の飛沫、骨の破片、火球の爆発)。"
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "戦闘の血しぶきと呪文のエフェクト (血の飛沫、骨の破片、火球の爆発)。Legacy の見た目では次も含む：柔らかいたいまつの光、3D 表面の凹凸、濡れた床。"
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "有効にすると、地獄の大釜、魅了の祭壇、山羊の祭壇、華麗なる祭壇、厳粛なる祭壇、マーフィーズ祭壇はクリックできず、「無効」と表示されます。"
@@ -1554,9 +1551,6 @@ msgstr "SDF シルエット平滑化"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / バイラテラル・ディザフィルター"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS 全画面)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "ネイティブ 1:1 レトロ・ドット絵"
@@ -1590,6 +1584,78 @@ msgstr "ゲームの終了"
 
 msgid "Restart In Town"
 msgstr "町からやり直す"
+
+msgid "Export Hero"
+msgstr "ヒーローを書き出す"
+
+msgid "Import Hero"
+msgstr "ヒーローを読み込む"
+
+msgid "%s is in the file now."
+msgstr "%sをファイルに保存しました。"
+
+msgid "The file could not be written."
+msgstr "ファイルに書き込めませんでした。"
+
+msgid "The file could not be read."
+msgstr "ファイルを読み込めませんでした。"
+
+msgid "%s is in the list now."
+msgstr "%sを一覧に追加しました。"
+
+msgid "There is no room for another hero."
+msgstr "これ以上ヒーローを追加できません。"
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%sはすでにいます（レベル %d）。\nファイルのほうはレベル %d です。"
+
+msgid "Replace"
+msgstr "置き換える"
+
+msgid "Keep Both"
+msgstr "両方残す"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "このゲームのヒーローではないか、ファイルの一部が欠けています。"
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "このヒーローにはHellfireが必要ですが、ここにはありません。"
+
+msgid "This hero's class is switched off in the settings."
+msgstr "このヒーローのクラスは設定でオフになっています。"
+
+msgid "EXPORT HERO"
+msgstr "ヒーローを書き出す"
+
+msgid "IMPORT HERO"
+msgstr "ヒーローを読み込む"
+
+msgid "The file chooser does not open."
+msgstr "ファイル選択画面を開けません。"
+
+msgid "Native"
+msgstr "ネイティブ"
+
+msgid "Supersampling (150%)"
+msgstr "スーパーサンプリング (150%)"
+
+msgid "Quality (67%)"
+msgstr "画質優先 (67%)"
+
+msgid "Balanced (59%)"
+msgstr "バランス (59%)"
+
+msgid "Performance (50%)"
+msgstr "速度優先 (50%)"
+
+msgid "3D Quality"
+msgstr "3D 画質"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "3D 画面の描き方。ネイティブ：画面の全ピクセルを描く。AMD FSR 2：少ないピクセルを拡大し、グラフィックカードの負担が軽い。スーパーサンプリング：画面より多いピクセルを描き、最も鮮明で最も重い。"
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "AMD FSR 2 が元にするピクセルの量。少ないほど速く、柔らかくなる。"
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "ウォーロック"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "冒険者"
+
+msgid "Required Vitality"
+msgstr "必要バイタリティ"

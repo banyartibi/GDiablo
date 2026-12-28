@@ -13,19 +13,21 @@ const TOWNSFOLK := Color(0.90, 0.80, 0.55, 0.42)
 const IN_FRONT: Array[Vector2i] = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(2, 3), Vector2i(3, 3)]
 
 static var _made := {}
+const TOWN_FINE := 4       # the Town's map: so many texels for a cell, because a roof reaches over its walls
+const EAVES := 2           # and so many of them
+
 static var _walls: ImageTexture = null
+static var _town: ImageTexture = null
 
 
-## walls_only: only a wall in front counts (walls_are()), not another figure. Not in Town, where a house has no cells.
-static func of(color: Color, walls_only := false) -> ShaderMaterial:
-	var key := [color, walls_only]
+## Only a wall in front counts (walls_are(), town_is()): not another figure, nor his own weapon, nor a tree's leaves.
+static func of(color: Color, in_town := false) -> ShaderMaterial:
+	var key := [color, in_town]
 	if not _made.has(key):
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
 		m.set_shader_parameter("xray_color", color)
-		m.set_shader_parameter("walls_only", walls_only)
-		if walls_only:
-			m.set_shader_parameter("walls_map", _walls_map())
+		m.set_shader_parameter("walls_map", _town_map() if in_town else _walls_map())
 		_made[key] = m
 	return _made[key]
 
@@ -69,6 +71,24 @@ static func may_hide(cell: Vector2i, cover: PackedByteArray) -> bool:
 ## The level's walls, for every shape that asks for walls only.
 static func walls_are(cover: PackedByteArray) -> void:
 	_walls_map().set_image(Image.create_from_data(GRID, GRID, false, Image.FORMAT_R8, cover))
+
+
+## The Town's houses and walls (RemakeTownLayout.hiding_cells()).
+static func town_is(cells: Array[Vector2i]) -> void:
+	_town_map().set_image(town_image(cells))
+
+
+static func town_image(cells: Array[Vector2i]) -> Image:
+	var img := Image.create_empty(GRID * TOWN_FINE, GRID * TOWN_FINE, false, Image.FORMAT_R8)
+	for c in cells:
+		img.fill_rect(Rect2i(c * TOWN_FINE, Vector2i.ONE * TOWN_FINE).grow(EAVES), Color.WHITE)
+	return img
+
+
+static func _town_map() -> ImageTexture:
+	if _town == null:
+		_town = ImageTexture.create_from_image(Image.create_empty(GRID * TOWN_FINE, GRID * TOWN_FINE, false, Image.FORMAT_R8))
+	return _town
 
 
 static func _walls_map() -> ImageTexture:

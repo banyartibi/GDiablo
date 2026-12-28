@@ -10,6 +10,7 @@ const SPELL := 1
 const SKILL := 0
 const FIREBOLT := 1
 const HEALING := 2
+const BLOOD_STAR := 35
 const ZOMBIE := 0
 
 
@@ -25,6 +26,7 @@ func _init() -> void:
 			_known()
 			_paid()
 			_learnt()
+			_blood_star()
 			again("a new game", folder)
 			again("a save without his part", folder)
 			for t in parts:
@@ -51,6 +53,9 @@ func _init() -> void:
 			_check(_start_in(folder, 0) and save(), "a Warrior, saved")
 			_check(_measured("warlock/save/pact") == [0], "his save has no such part")
 			_check(not bridge.get_available_spells().any(func(s): return s["id"] == BLOOD_ARROW), "nor does he know the spell")
+			dev(LEARN, BLOOD_STAR * 100 + 1)
+			var star: Dictionary = bridge.get_spell_info(BLOOD_STAR, SPELL)
+			_check(star["mana"] > 0 and star["life_cost"] == 0 and star["note"] == "", "Blood Star stays as it was for him: mana %s" % [star])
 	finish()
 
 
@@ -86,11 +91,11 @@ func _known() -> void:
 	var a := _arrow()
 	_check(a["name"] != "" and a["level"] == 1 and a["can_cast"], "Blood Arrow at level 1 %s" % [a])
 	_check(a.get("life_cost") == 2 and a["mana"] == 0, "its price: 2 life, no mana")
-	_check(a["detail"] == "Damage: 6 - 11" or hungarian(), "what it does: %s" % a["detail"])
+	_check(a["detail"] == "Damage: 5 - 10" or hungarian(), "what it does: %s" % a["detail"])
 	_check(a.get("note", "").contains("15%"), "and what comes back to him (item 134): %s" % a.get("note"))
 	_check(bridge.get_spell_info(BIND, SKILL)["detail"].contains("5%") and bridge.get_spell_info(BIND, SKILL)["detail"].contains("10%"), "Bind says it of his blows and his demons'")
 	dev(LEARN, 100 + FIREBOLT)
-	_check(bridge.get_spell_info(FIREBOLT, SPELL).get("note", "") == a.get("note").replace("15%", "5%"), "of a Firebolt a third of that: every spell of his that hurts gives life back")
+	_check(bridge.get_spell_info(FIREBOLT, SPELL).get("note", "x") == "", "nothing of a Firebolt: only his blows and his own spells give life back (owner, 2026-12-28)")
 	dev(LEARN, 100 + HEALING)
 	_check(bridge.get_spell_info(HEALING, SPELL).get("note", "x") == "", "nothing of Healing")
 	var listed: Array = bridge.get_available_spells().filter(func(s): return s["id"] == BLOOD_ARROW)
@@ -153,9 +158,9 @@ func _paid() -> void:
 		if hurt.size() == 4:
 			break
 	_check(looks.has(1) and looks.has(2) and looks.size() == 2, "the picture knows the arrow and where it struck: %s" % [looks.keys()])
-	_check(hurt.size() == 4 and hurt.all(func(h): return h >= 3 and h <= 6), "magic does nothing to it, Blood Arrow half of 6 - 11, a half point counted as one: %s" % [hurt])
-	# 15% of 3 to 5.5 points, not the 5% of a common spell (owner, 2026-12-27)
-	_check(back.size() == 4 and back.all(func(b): return b >= 28 and b <= 53), "and 15%% of it comes back to him: %s" % [back])
+	_check(hurt.size() == 4 and hurt.all(func(h): return h >= 2 and h <= 5), "magic does nothing to it, Blood Arrow half of 5 - 10, a half point counted as one: %s" % [hurt])
+	# 15% of 2.5 to 5 points (owner, 2026-12-27)
+	_check(back.size() == 4 and back.all(func(b): return b >= 23 and b <= 48), "and 15%% of it comes back to him: %s" % [back])
 
 
 func _learnt() -> void:
@@ -165,3 +170,27 @@ func _learnt() -> void:
 	_check(save_and_load() and _arrow()["level"] == 3, "saved and loaded: still 3 %s" % [_arrow()])
 	_check(_measured("warlock/save/pact") == [1], "his part is in the save")
 	_check(_measured("warlock/book/pages") == [52, 53, 54, 55, 56, 17, 16, -1, 1], "the pages of his book %s" % [_measured("warlock/book/pages")])
+
+
+## Blood Star (owner, 2026-12-28): he alone pays it with life, as much as others pay mana, and Vitality is what they have Magic for.
+func _blood_star() -> void:
+	dev(LEARN, BLOOD_STAR * 100 + 1)
+	var star: Dictionary = bridge.get_spell_info(BLOOD_STAR, SPELL)
+	_check(star["life_cost"] == 25 and star["mana"] == 0, "25 life, no mana %s" % [star])
+	_check(star["detail"].contains("16"), "35 / 2 + 3 - 35 / 8 = 16 damage: %s" % star["detail"])
+	_check(star["note"].length() > 20, "its card says so: %s" % star["note"])
+	var listed: Array = bridge.get_available_spells().filter(func(s): return s["id"] == BLOOD_STAR)
+	_check(listed.size() == 1 and listed[0]["life_cost"] == 25 and listed[0]["mana_cost"] == 0, "in the list too %s" % [listed])
+	dev(NO_DEMON, 0)
+	bridge.bind_spell_hotkey(BLOOD_STAR, SPELL, 0)
+	OS.delay_msec(200)
+	dev(HERO_LIFE, 80)
+	var mana: int = bridge.get_player_mana_raw()
+	var fell := _cast(hero() + Vector2i(1, 0))
+	OS.delay_msec(500)
+	_check(fell == 25 * 64 and _raw() == 55 * 64, "a cast takes 25 life and not the 5 more of the others: %.1f" % (fell / 64.0))
+	_check(bridge.get_player_mana_raw() == mana, "and no mana")
+	dev(HERO_LIFE, 25)
+	_check(_cast(hero() + Vector2i(1, 0)) == 0, "one point must be left to him")
+	_check(_measured("warlock/needs/star") == [0, 1, 0, 0, 1], "his book of it: 69 Vitality no, 70 yes, 255 Magic no; for the second one 83 no, 84 yes %s" % [_measured("warlock/needs/star")])
+	_check(_measured("sorcerer/needs/star") == [0, 1, 0], "a Sorcerer's: 69 Magic no, 70 yes, 255 Vitality no %s" % [_measured("sorcerer/needs/star")])

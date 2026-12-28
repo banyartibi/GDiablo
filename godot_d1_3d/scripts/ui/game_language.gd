@@ -10,6 +10,7 @@ extends RefCounted
 
 const ArtStylePref = preload("res://scripts/art_style_pref.gd")
 const KeyMap = preload("res://scripts/platform/key_map.gd")
+const FontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 
 ## The engine's own (its list in options.cpp), without English.
 const CODES := ["bg", "cs", "da", "de", "el", "es", "fr", "hr", "hu", "it", "ja", "ko", "pl", "pt_BR", "ro", "ru", "sv", "tr", "uk", "zh_CN", "zh_TW"]
@@ -22,6 +23,11 @@ static var _texts: Translation
 
 static func code() -> String:
 	return _code
+
+
+## Chinese, Japanese or Korean: their letters are the system's, and the engine has none of them (ui_font_fallbacks.gd).
+static func of_wide_letters() -> bool:
+	return FontFallbacks.LETTERS.has(_code)
 
 
 static func file_of(language: String) -> String:
@@ -55,6 +61,7 @@ static func use(wanted: String) -> void:
 		_texts.locale = next
 		TranslationServer.add_translation(_texts)
 	TranslationServer.set_locale(next)
+	FontFallbacks.write_in(next)
 	KeyMap.revision += 1       # the bar writes its keys and their words again
 
 

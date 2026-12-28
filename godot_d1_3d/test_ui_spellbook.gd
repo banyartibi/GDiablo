@@ -6,7 +6,7 @@ const HudRootScene = preload("res://scenes/ui/hud_root.tscn")
 
 const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks 20% of your life and each bound one 10%. You get 5% of the damage of your blows back as life, and 10% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need, but not towards what armor needs."
 
-const NOTE := "Serpents: 1, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get 20% of their damage back as life. With more serpents the price is higher and this share lower."
+const NOTE := "Serpents in a circle: 8 (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get 10% of their damage back as life. One cast gives at most 50% of the life your demons leave you."
 
 var failures := 0
 
@@ -160,7 +160,7 @@ func _initialize() -> void:
 	mb.note = NOTE
 	sp.set_spells(mb.spells, 1, 1)
 	var lines: PackedStringArray = sp.slots[0].tooltip_text.split("\n")
-	check("a spell's tip: price, then what comes back", lines.size() >= 3 and lines[1].contains("Mana") and " ".join(lines.slice(2)) == NOTE)
+	check("a spell's tip: price, damage, then what comes back: %s" % [lines], lines.size() >= 4 and lines[1].contains("Mana") and lines[2] == "Damage: 6 - 11" and " ".join(lines.slice(3)) == NOTE)
 	mb.note = ""
 	mb.spells.pop_back()
 	mb.card = ""

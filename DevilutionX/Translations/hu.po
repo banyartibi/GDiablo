@@ -3000,14 +3000,6 @@ msgstr ""
 "követelményeibe, a páncélokéba nem."
 
 #: Source/pact/pact_spells.cpp
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Mindig talál. A levett élet {:d}%-át megkapod."
-
-#: Source/pact/pact_spells.cpp
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Kígyók száma: {:d}, eggyel több a 3., 7., 15. és 20. varázsszinten. Mindegyik egy ellenségre csap le. Sebzésük {:d}%-át életként visszakapod. Több kígyónál az ár magasabb, ez az arány kisebb."
-
-#: Source/pact/pact_spells.cpp
 msgid ""
 "For {:d} seconds your demons are faster and do {:d}% more damage, and instead "
 "of {:d}% you get {:d}% of it back as life."
@@ -3020,16 +3012,8 @@ msgid "You and your own demon change places. It gives no life back."
 msgstr "Helyet cserélsz a saját démonoddal. Életet nem ad vissza."
 
 #: Source/pact/pact_spells.cpp
-msgid ""
-"Kills a bound demon and strikes all enemies around it. You get {:d}% of the "
-"life it had left."
-msgstr ""
-"Megöli egy leigázott démonodat, és lecsap minden ellenségre körülötte. A "
-"démon maradék életének {:d}%-át megkapod."
-
-#: Source/pact/pact_spells.cpp
-msgid "You get {:d}% of its damage back as life."
-msgstr "A sebzés {:d}%-át életként visszakapod."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Sebzés másodpercenként: {:d} - {:d}. {:d} másodpercig ég."
 
 #: Source/items.cpp:1925 Source/stores.cpp:327
 #, c++-format
@@ -12452,10 +12436,6 @@ msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / bilaterális szűrő"
 
 #: Source/options.cpp
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (teljes képernyő)"
-
-#: Source/options.cpp
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "Eredeti pixelek 1:1"
 
@@ -12500,8 +12480,8 @@ msgid "Definitive Effects"
 msgstr "Látványeffektek"
 
 #: Source/options.cpp
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Vér, csontszilánkok és a varázslatok effektjei."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Vér, csontszilánkok és a varázslatok effektjei. Legacy nézetben ezek is: Lágy fáklyafény, Felületek domborzata, Nedves padló."
 
 #~ msgid "Options:"
 #~ msgstr "Beállítások:"
@@ -12585,3 +12565,24 @@ msgstr "Eltört: {:s}"
 #. TRANSLATORS: {:s} is an item he wears
 msgid "Nearly worn out: {:s}"
 msgstr "Mindjárt eltörik: {:s}"
+
+msgid " {:d} Vit"
+msgstr " {:d} Egészség"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Mindig talál. A levett élet {:d}%-át megkapod; ez az arány a varázsszinttel csökken."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "A sebzés {:d}%-át életként visszakapod; ez az arány a varázsszinttel csökken."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Egy varázslat legfeljebb annak az életnek a {:d}%-át adja vissza, amennyit a démonaid meghagynak neked."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Kígyók körben: {:d} (a 6. varázsszinttől 16, a 11.-től 24, a 16.-tól 32). Átsuhannak minden ellenségen, akit eltalálnak. Sebzésük {:d}%-át életként visszakapod."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Megöli egy leigázott démonodat. Minden ellenség, aki legfeljebb {:d} mezőre van tőle, elveszti élete harmadát (a 7. varázsszinttől 3 mező, a 15.-től 4). A démon maradék életének {:d}%-át megkapod."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Mana helyett élettel fizetsz érte. A sebzése, a találati esélye és a könyvének igénye mágia helyett az egészségedtől függ. Életet nem ad vissza."

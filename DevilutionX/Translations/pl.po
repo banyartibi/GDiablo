@@ -11348,23 +11348,14 @@ msgstr "Własny demon Czarnoksiężnika nie zniesie obok siebie golema"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Zniewala osłabionego demona. Na pustej ziemi: przywołuje twojego własnego demona. Na zniewolonym: uwalnia go. Możesz mieć 1 zniewolonego, od poziomu 15 dwóch, od poziomu 30 trzech. Dopóki żyją, twój własny demon blokuje {:d}% twojego życia, a każdy zniewolony {:d}%. Odzyskujesz jako życie {:d}% obrażeń swoich ciosów i {:d}% obrażeń swoich demonów. Dzierżysz tylko kostury i dwuręczne bronie unikatowe; połowa twojej żywotności (teraz +{:d}) liczy się do wymagań broni, ale nie pancerzy."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Nigdy nie chybia. Otrzymujesz {:d}% odebranego życia."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Liczba węży: {:d}, o jednego więcej na poziomach czaru 3, 7, 15 i 20. Każdy trafia jednego wroga. Odzyskujesz {:d}% ich obrażeń jako życie. Przy większej liczbie węży cena jest wyższa, a ten udział mniejszy."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Przez {:d} s twoje demony są szybsze i zadają o {:d}% więcej obrażeń, a zamiast {:d}% odzyskujesz z nich {:d}% jako życie."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Ty i twój własny demon zamieniacie się miejscami. Nie przywraca życia."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Zabija zniewolonego demona i razi wszystkich wrogów wokół niego. Otrzymujesz {:d}% życia, które mu zostało."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "Odzyskujesz {:d}% obrażeń jako życie."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Obrażenia na sekundę: {:d} - {:d}. Płonie przez {:d} s."
 
 msgid "Warlock class"
 msgstr "Klasa Czarnoksiężnik"
@@ -11439,3 +11430,24 @@ msgstr "Wróć na poziom {:d}"
 
 #~ msgid "Right click to read"
 #~ msgstr "PPM by odczytać"
+
+msgid " {:d} Vit"
+msgstr " {:d} Żyw"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Nigdy nie chybia. Otrzymujesz {:d}% odebranego życia; ten udział maleje wraz z poziomem czaru."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "Odzyskujesz {:d}% obrażeń jako życie; ten udział maleje wraz z poziomem czaru."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Jedno rzucenie daje najwyżej {:d}% życia, które zostawiają ci twoje demony."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Liczba węży w kręgu: {:d} (16 od poziomu czaru 6, 24 od 11, 32 od 16). Przelatują przez wszystkich trafionych wrogów. Odzyskujesz {:d}% ich obrażeń jako życie."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Zabija zniewolonego demona. Wszyscy wrogowie w promieniu {:d} pól od niego tracą jedną trzecią życia (3 pola od poziomu czaru 7, 4 od 15). Otrzymujesz {:d}% życia, które zostało demonowi."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Płacisz życiem zamiast many. Obrażenia, szansa trafienia i wymaganie księgi zależą od twojej żywotności zamiast magii. Nie zwraca życia."

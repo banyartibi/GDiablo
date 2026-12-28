@@ -10832,23 +10832,14 @@ msgstr "Vješčev vlastiti demon ne trpi golema pokraj sebe"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "Veže oslabljenog demona. Na praznom tlu: doziva tvog vlastitog demona. Na vezanom: pušta ga. Možeš imati 1 vezanog, od razine 15 dva, od razine 30 tri. Dok žive, tvoj vlastiti demon zaključava {:d}% tvog života, a svaki vezani {:d}%. Kao život ti se vraća {:d}% štete tvojih udaraca i {:d}% štete tvojih demona. Držiš samo štapove i dvoručna jedinstvena oružja; pola tvoje vitalnosti (sada +{:d}) računa se u zahtjeve oružja, ali ne i oklopa."
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "Nikad ne promašuje. Dobivaš {:d}% oduzetog života."
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "Broj zmija: {:d}, jedna više na razinama čarolije 3, 7, 15 i 20. Svaka pogađa jednog neprijatelja. {:d}% njihove štete vraća ti se kao život. S više zmija cijena je viša, a taj udio manji."
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Tijekom {:d} sekundi tvoji su demoni brži i nanose {:d}% više štete, a umjesto {:d}% vraća ti se {:d}% kao život."
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "Ti i tvoj vlastiti demon zamjenjujete mjesta. Ne vraća život."
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "Ubija vezanog demona i pogađa sve neprijatelje oko njega. Dobivaš {:d}% života koji mu je preostao."
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "{:d}% štete vraća ti se kao život."
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "Oštećenje u sekundi: {:d} - {:d}. Gori {:d} sekundi."
 
 msgid "Warlock class"
 msgstr "Klasa vještac"
@@ -10930,3 +10921,24 @@ msgstr ","
 
 #~ msgid "Unable to write to save file archive"
 #~ msgstr "Nemoguće zapisivanje arhive datoteke spremanja"
+
+msgid " {:d} Vit"
+msgstr " {:d} Vit"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "Nikad ne promašuje. Dobivaš {:d}% oduzetog života; taj udio pada kako raste razina čarolije."
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "{:d}% štete vraća ti se kao život; taj udio pada kako raste razina čarolije."
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "Jedna čarolija daje najviše {:d}% života koji ti demoni ostavljaju."
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Broj zmija u krugu: {:d} (16 od razine čarolije 6, 24 od 11, 32 od 16). Prolaze kroz sve neprijatelje koje pogode. {:d}% njihove štete vraća ti se kao život."
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "Ubija vezanog demona. Svi neprijatelji do {:d} polja od njega gube trećinu života (3 polja od razine čarolije 7, 4 od 15). Dobivaš {:d}% života koji je demonu preostao."
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "Plaćaš je životom umjesto manom. Šteta, izgled za pogodak i zahtjev knjige ovise o tvojoj vitalnosti umjesto o magiji. Ne vraća život."

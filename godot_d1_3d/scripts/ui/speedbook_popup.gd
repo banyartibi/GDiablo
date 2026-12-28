@@ -56,21 +56,26 @@ func set_spells(spells: Array, active_spell: int, active_type: int) -> void:
 			var life_cost := int(sp.get("life_cost", 0))
 			slot.set_price(mana_cost, life_cost)
 			slot.set_highlight(spell_id == active_spell and spell_type == active_type)
+			var info := _info(spell_id, spell_type)
+			var does := _lines(str(info.get("detail", "")))       # a skill's text; the damage of a spell, or what it does
 			var tip: Array[String] = [str(sp.get("name", ""))]
-			if spell_type != 0 or _card(spell_id, spell_type) == "":
+			if spell_type != 0 or does == "":
 				tip.append("%s: %d" % [tr("Life") if life_cost > 0 else tr("Mana"), maxi(life_cost, mana_cost)])
-			tip.append(_card(spell_id, spell_type))
+			tip.append(does)
+			if spell_type != 0:
+				tip.append(_lines(str(info.get("note", ""))))     # a Warlock's own: what comes back to him
 			slot.tooltip_text = "\n".join(tip.filter(func(t): return t != ""))
 	if hovered_index >= 0 and not (slots[hovered_index] as UiSlot).visible:
 		hovered_index = -1
 	reset_size()
 
-## What a skill does, or what a Warlock's spell does and gives back to him, in lines of at most 60 letters.
-func _card(spell_id: int, spell_type: int) -> String:
-	if bridge == null or not bridge.has_method("get_spell_info"):
-		return ""
+func _info(spell_id: int, spell_type: int) -> Dictionary:
+	return bridge.get_spell_info(spell_id, spell_type) if bridge != null and bridge.has_method("get_spell_info") else {}
+
+## In lines of at most 60 letters.
+func _lines(text: String) -> String:
 	var out: Array[String] = []
-	for word in str(bridge.get_spell_info(spell_id, spell_type).get("detail" if spell_type == 0 else "note", "")).split(" ", false):
+	for word in text.split(" ", false):
 		if out.is_empty() or out[-1].length() + 1 + word.length() > 60:
 			out.append(word)
 		else:

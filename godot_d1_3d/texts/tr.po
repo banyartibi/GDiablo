@@ -793,9 +793,6 @@ msgstr "Ölçekleyici: SDF siluet yumuşatma"
 msgid "Upscaler: Kuwahara / Bilateral Dither Filter"
 msgstr "Ölçekleyici: Kuwahara / iki yönlü dither filtresi"
 
-msgid "Upscaler: AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "Ölçekleyici: AMD FSR 1.0 (EASU + RCAS tam ekran)"
-
 msgid "Upscaler: Native 1:1 Direct Retro Pixel-Art"
 msgstr "Ölçekleyici: Yerel 1:1, doğrudan retro piksel sanatı"
 
@@ -1522,8 +1519,8 @@ msgstr "Oyun alanı için 3B yüzey kabartması."
 msgid "Wet & reflective cobblestone (glossy puddles)."
 msgstr "Islak ve yansıtıcı kaldırım taşı (parlak su birikintileri)."
 
-msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts)."
-msgstr "Dövüş kanı ve büyü görselleri (kan sıçraması, kemik parçaları, ateş topu patlamaları)."
+msgid "Combat gore & spell VFX (blood splatter, bone shards, fireball bursts). In the Legacy look also: Soft Torchlight, 3D Surface Relief, Wet Floor."
+msgstr "Dövüş kanı ve büyü görselleri (kan sıçraması, kemik parçaları, ateş topu patlamaları). Legacy görünümünde ayrıca: Yumuşak meşale ışığı, 3B yüzey kabartması, Islak zemin."
 
 msgid "When enabled Cauldrons, Fascinating Shrines, Goat Shrines, Ornate Shrines, Sacred Shrines and Murphy's Shrines are not able to be clicked on and labeled as disabled."
 msgstr "Açıkken Kazanlar, Büyüleyici Mabetler, Keçi Mabedi, Şatafatlı Mabetler, Kutsal Mabetler ve Lanetli Mabetler tıklanamaz olur ve devredışı diye işaretlenir."
@@ -1554,9 +1551,6 @@ msgstr "SDF siluet yumuşatma"
 
 msgid "Kuwahara / Bilateral Dither Filter"
 msgstr "Kuwahara / iki yönlü dither filtresi"
-
-msgid "AMD FSR 1.0 (EASU + RCAS Full-Screen)"
-msgstr "AMD FSR 1.0 (EASU + RCAS tam ekran)"
 
 msgid "Native 1:1 Direct Retro Pixel-Art"
 msgstr "Yerel 1:1, doğrudan retro piksel sanatı"
@@ -1590,6 +1584,78 @@ msgstr "Oyundan çık"
 
 msgid "Restart In Town"
 msgstr "Kasabada Yeniden Başla"
+
+msgid "Export Hero"
+msgstr "Kahramanı dışa aktar"
+
+msgid "Import Hero"
+msgstr "Kahraman içe aktar"
+
+msgid "%s is in the file now."
+msgstr "%s artık dosyada."
+
+msgid "The file could not be written."
+msgstr "Dosya yazılamadı."
+
+msgid "The file could not be read."
+msgstr "Dosya okunamadı."
+
+msgid "%s is in the list now."
+msgstr "%s artık listede."
+
+msgid "There is no room for another hero."
+msgstr "Başka bir kahraman için yer yok."
+
+msgid "%s is here already, at level %d.\nIn the file: level %d."
+msgstr "%s zaten burada, seviye %d.\nDosyada: seviye %d."
+
+msgid "Replace"
+msgstr "Değiştir"
+
+msgid "Keep Both"
+msgstr "İkisini de tut"
+
+msgid "This is not a hero of this game, or a part of the file is missing."
+msgstr "Bu, bu oyunun bir kahramanı değil ya da dosyanın bir kısmı eksik."
+
+msgid "This hero comes from Hellfire, which is missing here."
+msgstr "Bu kahraman Hellfire'dan geliyor, burada ise o yok."
+
+msgid "This hero's class is switched off in the settings."
+msgstr "Bu kahramanın sınıfı ayarlarda kapalı."
+
+msgid "EXPORT HERO"
+msgstr "KAHRAMANI DIŞA AKTAR"
+
+msgid "IMPORT HERO"
+msgstr "KAHRAMAN İÇE AKTAR"
+
+msgid "The file chooser does not open."
+msgstr "Dosya seçici açılmıyor."
+
+msgid "Native"
+msgstr "Doğal"
+
+msgid "Supersampling (150%)"
+msgstr "Süper örnekleme (150%)"
+
+msgid "Quality (67%)"
+msgstr "Kalite (67%)"
+
+msgid "Balanced (59%)"
+msgstr "Dengeli (59%)"
+
+msgid "Performance (50%)"
+msgstr "Performans (50%)"
+
+msgid "3D Quality"
+msgstr "3B kalitesi"
+
+msgid "How the 3D picture is drawn. Native: every pixel of the screen. AMD FSR 2: fewer pixels, enlarged; lighter for the graphics card. Supersampling: more pixels than the screen has; the sharpest and the heaviest."
+msgstr "3B görüntünün nasıl çizildiği. Doğal: ekranın her pikseli. AMD FSR 2: daha az piksel, büyütülmüş; ekran kartı için daha hafif. Süper örnekleme: ekranda olandan daha çok piksel; en keskin ve en ağır."
+
+msgid "How many pixels AMD FSR 2 starts from. Fewer are faster and softer."
+msgstr "AMD FSR 2'nin kaç pikselden başladığı. Daha azı daha hızlı ve daha yumuşaktır."
 
 # inside "Level 5 Warrior"
 msgctxt "class"
@@ -1630,3 +1696,6 @@ msgstr "Karabüyücü"
 msgctxt "class"
 msgid "Adventurer"
 msgstr "Maceracı"
+
+msgid "Required Vitality"
+msgstr "Gerekli yaşam"

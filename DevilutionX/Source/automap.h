@@ -6,6 +6,8 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
+#include <vector>
 
 #include "engine.h"
 #include "engine/displacement.hpp"
@@ -92,6 +94,9 @@ void AutomapZoomOut();
  * @brief Renders the automap to the given buffer.
  */
 void DrawAutomap(const Surface &out);
+
+/** @brief The level's name and the difficulty, when DrawAutomap() has no letters for them; empty when it writes them itself. */
+std::vector<std::string> GetUndrawnAutomapLines();
 
 /**
  * @brief Updates automap explorer at point if value is higher than existing.

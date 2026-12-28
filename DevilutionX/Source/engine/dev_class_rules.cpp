@@ -584,7 +584,21 @@ void WarlockRules(Json &json)
 	player._pBaseVit = player._pVitality = 200;
 	json.put("warlock/needs/end", { uses(staff, GetSpellData(SpellID::Apocalypse).minInt) });
 	json.put("warlock/spell_hit/end", { SpellToHit(player, MissileID::BloodArrow), SpellToHit(player, MissileID::DoomSerpents), SpellToHit(player, MissileID::Firebolt) });
+	Item star;
+	InitializeItem(star, IDI_GOLD);
+	star._itype = ItemType::Misc;
+	star._iMiscId = IMISC_BOOK;
+	star._iSpell = SpellID::BloodStar;
+	const auto reads = [&](int magic, int vitality, uint8_t known = 0) {
+		player._pMagic = magic;
+		player._pVitality = vitality;
+		player._pSplLvl[static_cast<int8_t>(SpellID::BloodStar)] = known;
+		star.updateRequiredStatsCacheForPlayer(player);
+		return static_cast<int64_t>(star._iStatFlag);
+	};
+	json.put("warlock/needs/star", { reads(10, 69), reads(10, 70), reads(255, 10), reads(10, 83, 1), reads(10, 84, 1) });
 	player._pClass = HeroClass::Sorcerer;
+	json.put("sorcerer/needs/star", { reads(69, 10), reads(70, 10), reads(10, 255) });
 	json.put("sorcerer/spell_hit", { SpellToHit(player, MissileID::BloodArrow) - player.GetMagicToHit(), SpellToHit(player, MissileID::DoomSerpents) - player.GetMagicToHit() });
 	player._pClass = HeroClass::Warlock;
 }

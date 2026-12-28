@@ -11911,23 +11911,14 @@ msgstr "術士自己的惡魔不容魔像在旁"
 msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr "束縛一隻虛弱的惡魔。對空地使用：召喚自己的惡魔。對已束縛的惡魔使用：將其釋放。可束縛1隻，15級起2隻，30級起3隻。牠們存活時，自己的惡魔鎖定你{:d}%的生命，每隻被束縛的惡魔鎖定{:d}%。你自身攻擊傷害的{:d}%和惡魔傷害的{:d}%會轉為生命返還。你只能持有法杖和雙手獨特武器；活力的一半（現在+{:d}）計入武器的需求，但不計入護甲的需求。"
 
-msgid "Never misses. You get {:d}% of the life it takes."
-msgstr "必定命中。你獲得所吸取生命的{:d}%。"
-
-msgid "Serpents: {:d}, one more at spell levels 3, 7, 15 and 20. Each strikes one enemy. You get {:d}% of their damage back as life. With more serpents the price is higher and this share lower."
-msgstr "毒蛇數量：{:d}，法術等級3、7、15和20時各增加一條。每條攻擊一名敵人。其傷害的{:d}%轉為生命返還。毒蛇越多，代價越高，返還比例越低。"
-
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒內，你的惡魔速度更快，傷害提高{:d}%，且其中轉為生命返還的比例由{:d}%變為{:d}%。"
 
 msgid "You and your own demon change places. It gives no life back."
 msgstr "你與自己的惡魔交換位置。不返還生命。"
 
-msgid "Kills a bound demon and strikes all enemies around it. You get {:d}% of the life it had left."
-msgstr "殺死一隻被束縛的惡魔，攻擊其周圍所有敵人。你獲得牠剩餘生命的{:d}%。"
-
-msgid "You get {:d}% of its damage back as life."
-msgstr "其傷害的{:d}%轉為生命返還。"
+msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
+msgstr "每秒傷害：{:d} - {:d}。燃燒{:d}秒。"
 
 msgid "Warlock class"
 msgstr "術士職業"
@@ -12005,3 +11996,24 @@ msgstr "返回​到​{:d}​層"
 
 #~ msgid "Resist All: 75% MAX"
 #~ msgstr "所有​抗性: 最​大{:+d}%"
+
+msgid " {:d} Vit"
+msgstr " {:d} 活力"
+
+msgid "Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises."
+msgstr "必定命中。你獲得所吸取生命的{:d}%；此比例隨法術等級提高而降低。"
+
+msgid "You get {:d}% of its damage back as life; this share falls as the spell's level rises."
+msgstr "其傷害的{:d}%轉為生命返還；此比例隨法術等級提高而降低。"
+
+msgid "One cast gives at most {:d}% of the life your demons leave you."
+msgstr "一次施法最多給予惡魔留給你的生命的{:d}%。"
+
+msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "環形毒蛇數量：{:d}（法術等級6起16條，11起24條，16起32條）。牠們會穿過所有擊中的敵人。其傷害的{:d}%轉為生命返還。"
+
+msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
+msgstr "殺死一隻被束縛的惡魔。其周圍{:d}格內的所有敵人失去三分之一的生命（法術等級7起3格，15起4格）。你獲得惡魔剩餘生命的{:d}%。"
+
+msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
+msgstr "以生命代替法力施放。其傷害、命中率和書籍需求取決於你的活力而非魔力。不返還生命。"

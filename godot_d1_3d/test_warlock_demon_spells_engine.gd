@@ -5,6 +5,7 @@ extends "res://warlock_binding.gd"
 # needs-local: godot_d1_3d/bin
 
 const DOOM_SERPENTS := 16
+const SERPENT_PICTURE := 14 # MissileGraphicID::DoomSerpents
 const BLOOD_RITUAL := 17
 const DRAIN_LIFE := 54
 const DEMONIC_FURY := 55
@@ -45,7 +46,7 @@ func _init() -> void:
 			"Blood Ritual":
 				_gives_up()
 			"Doom Serpents":
-				_seek()
+				_ring()
 			"Deep down":
 				_hits_deep_down()
 	finish()
@@ -54,7 +55,8 @@ func _init() -> void:
 ## Item 134 (owner, 2026-12-27): every card says what comes back to him as life.
 func _says(spell: int) -> void:
 	var note: String = bridge.get_spell_info(spell, SPELL).get("note", "")
-	var numbers: Array = {DRAIN_LIFE: ["50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%"], DOOM_SERPENTS: [" 1,", " 3, 7, 15 ", " 20.", "20%"], BLOOD_ARROW: ["15%"]}.get(spell, [])
+	var numbers: Array = {DRAIN_LIFE: ["30%", "50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%", "50%", " 2 "],
+			DOOM_SERPENTS: ["8 ", "16 ", "24 ", "32 ", "10%", "50%"], BLOOD_ARROW: ["15%"]}.get(spell, [])
 	_check(note.length() > 20 and numbers.all(func(n): return note.contains(n)), "its card says what it does and gives back: %s" % note)
 
 
@@ -91,8 +93,9 @@ func _drained(id: int, life: int) -> Array:
 func _drains() -> void:
 	dev(HERO_LEVEL, 10) # so that no kill in here brings him a new level, and with it all of his life
 	var known: Dictionary = bridge.get_spell_info(DRAIN_LIFE, SPELL)
-	var least := 11
-	_check(known["life_cost"] == ceili(_price(3) / 64.0) and known["detail"].contains("%d - %d" % [least, least + 4]), "what the book says %s" % [known])
+	var least := 19 # as Flash, and a tenth of 35 Vitality
+	var most := 35
+	_check(known["life_cost"] == ceili(_price(3) / 64.0) and known["detail"].contains("%d - %d" % [least, most]), "what the book says %s" % [known])
 	var own: Dictionary = monster(0)
 	_check(_cast_with(50, at(own)) == 50 * 64, "nobody there but his own demon: no price")
 	_check(message() in ["No enemy in sight", "Nincs ellenség a közelben"], "he is told why: %s" % message())
@@ -112,16 +115,16 @@ func _drains() -> void:
 		seen.append(_drained(fallen, 100))
 		if n == 0:
 			_check(_looks() == [3], "the picture knows it as Drain Life: %s" % [_looks()])
-	_check(seen.all(func(d): return d[1] >= least * 64 and d[1] <= (least + 5) * 64), "each cast hurts it at once: %s" % [seen])
-	_check(seen.all(func(d): return absi(d[0] - d[1] / 2) <= 32), "half of it is his")
+	_check(seen.all(func(d): return d[1] >= least * 64 and d[1] <= (most + 1) * 64), "each cast hurts it at once: %s" % [seen])
+	_check(seen.all(func(d): return absi(d[0] - d[1] * 3 / 10) <= 32), "three tenths of it are his: %s" % [seen])
 	var last := _drained(fallen, 1)
 	# it heals by 1/64 in every tick until the spell comes
-	_check(hp(fallen) == 0 and last[0] >= 32 and last[0] <= 48, "one that had a single point gives half a point: %s" % [last])
+	_check(hp(fallen) == 0 and last[0] >= 19 and last[0] <= 30, "one that had a single point gives a third of it: %s" % [last])
 
 	var zombie: int = spawn(ZOMBIE)[0]
 	dev(STONE, zombie)
 	var dead := _drained(zombie, 100)
-	_check(dead[1] >= least * 32 and dead[1] <= (least + 5) * 32 + 32 and absi(dead[0] - dead[1] / 2) <= 32, "a Zombie, whom no magic hurts, gives half as much: %s" % [dead])
+	_check(dead[1] >= least * 32 and dead[1] <= (most + 1) * 32 + 32 and absi(dead[0] - dead[1] * 3 / 10) <= 32, "a Zombie, whom no magic hurts, gives half as much: %s" % [dead])
 	set_life(zombie, 100)
 	var beside_it := hero() + (hero() - at(monster(zombie))) * 3
 	_cast_with(50, beside_it) # what it gives can be just the price
@@ -271,28 +274,54 @@ func _gives_up() -> void:
 	var goat := _bind_one(FLESH_CLAN)
 	_check(holds(10), "it holds 10% of his life")
 
-	# three Zombies round the goat, where it stands when the spell comes
-	var zombies: Array = spawn(ZOMBIE, 3)
+	# Zombies on the cells round about; the goat stands still beside him too
+	set_life(goat, 4000) # it is weak when it is bound, and they strike it until they stand still
+	dev(STONE, goat)
+	OS.delay_msec(600) # a step it had begun
+	var zombies: Array = spawn(ZOMBIE, 14)
 	for id in zombies:
 		dev(STONE, id)
-	var near := func() -> Array: return zombies.filter(func(id): return steps(at(monster(id)), at(monster(goat))) <= 2)
-	_check(_until(func(): return near.call().size() == 3, 15000), "the goat among three Zombies %s" % [near.call()])
-	for id in zombies:
-		set_life(id, 200)
+		set_life(id, 300)
 	set_life(goat, 40)
 	dev(HERO_LIFE, 50)
+	var where_it_stood := at(monster(goat))
 	var price := _price(3)
-	bridge.cast_at_cell(0, at(monster(goat)))
+	bridge.cast_at_cell(0, where_it_stood)
 	_check(_until(func(): return pact()["bound"].is_empty(), 2000), "the goat is given up")
 	_check(_until(func(): return _looks() == [6], 300), "with a burst of its own: %s" % [_looks()])
 	OS.delay_msec(150)
 	_check(hp(goat) == 0, "and dead")
-	var lost: Array = zombies.map(func(id): return 200 - hp(id))
-	_check(lost.all(func(l): return l >= 20 and l <= 60), "all three are hurt, for half of its 40 life and a little more: %s" % [lost])
+	_circle(zombies, where_it_stood, 2)
 	_check(holds(0), "what it held is his again (%d of %d)" % [max_life(), pact()["full_max_life"]])
 	var gained := _raw() - 50 * 64 + price
 	_check(gained >= 10 * 64 and gained <= 12 * 64, "a quarter of its life is his too (%d; a last blow of the goat gives a little more)" % gained)
 	_check(_cast_with(50, hero() + Vector2i(1, 0)) == 50 * 64, "a second time there is nobody: no price")
+	for id in zombies:
+		set_life(id, 0)
+
+	# deep in the book it reaches farther, and no cast gives him more than half of his life (owner, 2026-12-28)
+	clear_the_room()
+	goat = _bind_one(FLESH_CLAN)
+	set_life(goat, 4000)
+	dev(STONE, goat)
+	OS.delay_msec(600)
+	zombies = spawn(ZOMBIE, 14)
+	for id in zombies:
+		dev(STONE, id)
+		set_life(id, 300)
+	dev(LEARN, BLOOD_RITUAL * 100 + 15)
+	_check(bridge.get_spell_info(BLOOD_RITUAL, SPELL).get("note", "").contains("within 4 cells"), "its card says 4 cells at spell level 15")
+	set_life(goat, 4000)
+	dev(HERO_LIFE, 10)
+	where_it_stood = at(monster(goat))
+	bridge.cast_at_cell(0, where_it_stood)
+	_check(_until(func(): return pact()["bound"].is_empty(), 2000), "a mighty one is given up")
+	_check(_until(func(): return bridge.get_active_missiles().any(func(m): return m.get("pact", 0) == 6 and m.get("reach", 0) == 4), 300), "and the picture knows how far it reaches")
+	OS.delay_msec(300)
+	_circle(zombies, where_it_stood, 4)
+	gained = _raw() - 10 * 64 + price
+	_check(absi(gained - max_life() * 32) <= 64, "a quarter of its 4000 would be 1000: he gets half of his %d, %.1f" % [max_life(), gained / 64.0])
+	dev(LEARN, BLOOD_RITUAL * 100 + 1)
 	for id in zombies:
 		set_life(id, 0)
 
@@ -314,47 +343,89 @@ func _gives_up() -> void:
 	_check(save_and_load() and pact()["bound"].size() == 1 and holds(10), "saved and loaded: the other one is still his")
 
 
+## Those that stood within the reach lost a third of their 300 life, the others nothing.
+func _circle(zombies: Array, middle: Vector2i, reach: int) -> void:
+	var there := zombies.filter(func(id): return hp(id) > 0)
+	var in_it := there.filter(func(id): return steps(at(monster(id)), middle) <= reach)
+	var out := there.filter(func(id): return steps(at(monster(id)), middle) > reach)
+	_check(there.size() == zombies.size() and in_it.size() >= 4 and in_it.all(func(id): return hp(id) == 200), "%d within %d cells lose a third: %s" % [in_it.size(), reach, in_it.map(hp)])
+	_check(out.all(func(id): return hp(id) == 300), "%d farther off lose nothing: %s" % [out.size(), out.map(hp)])
+	if reach == 2:
+		_check(not out.is_empty(), "and there are such")
+
+
 func _serpents() -> int:
-	return bridge.get_active_missiles().filter(func(m): return m["cel"] == "doom").size()
+	return bridge.get_active_missiles().filter(func(m): return m["type"] == SERPENT_PICTURE).size()
 
 
-func _seek() -> void:
+## Doom Serpents go out in a circle, as the bolts of Nova do (owner, 2026-12-28).
+func _ring() -> void:
 	dev(NO_DEMON, 0)
 	var known: Dictionary = bridge.get_spell_info(DOOM_SERPENTS, SPELL)
 	_check(known["life_cost"] == 4, "4%% of his life %s" % [known])
 	_check(known["detail"].contains(" - "), "what they do: %s" % known["detail"])
-	dev(HERO_LIFE, 80)
-	var before := _raw()
-	bridge.cast_at_cell(0, hero() + Vector2i(1, 1))
-	_check(_until(func(): return _serpents() == 1, 1500), "one serpent at spell level 1")
-	_check(before - _raw() == _price(4), "for 4% of his life")
-	_check(_until(func(): return bridge.get_active_missiles().is_empty(), 6000), "with nobody there they end by themselves %s" % [bridge.get_active_missiles()])
-
-	dev(LEARN, DOOM_SERPENTS * 100 + 7)
-	var three: Array = spawn(FALLEN_ONE, 3)
-	for id in three:
-		dev(STONE, id)
-		set_life(id, 300)
-	var hurt := {}
-	for n in 3: # a serpent can miss as every spell can
+	# more of them with the spell's level, for a higher price
+	for step in [[1, 8, 4], [6, 16, 6], [11, 24, 8], [16, 32, 10]]:
+		dev(LEARN, DOOM_SERPENTS * 100 + step[0])
+		_gone()
 		dev(HERO_LIFE, 80)
+		var before := _raw()
+		var here := hero()
+		bridge.cast_at_cell(0, here + Vector2i(1, 1))
+		var most := [0]
+		var ways := {}
+		_until(func():
+			var flying: Array = bridge.get_active_missiles().filter(func(m): return m["type"] == SERPENT_PICTURE)
+			most[0] = maxi(most[0], flying.size())
+			for m in flying:
+				var way := Vector2(int(m["tile_x"]) - here.x, int(m["tile_y"]) - here.y)
+				if way.length() >= 1.0:
+					ways[roundi(way.angle() / (PI / 4.0)) & 7] = true
+			return most[0] == step[1] and ways.size() == 8, 2500)
+		_check(most[0] == step[1] and ways.size() == 8, "%d at spell level %d, to all eight sides (%d, %d)" % [step[1], step[0], most[0], ways.size()])
+		_check(before - _raw() == _price(step[2]), "for %d%% of his life" % step[2])
+	_check(_gone(), "at the walls they end")
+
+	# they fly through whom they strike: a crowd round him is struck in one cast, and a tenth of it is his
+	dev(LEARN, DOOM_SERPENTS * 100 + 6)
+	var crowd: Array = spawn(FALLEN_ONE, 14)
+	for id in crowd:
+		dev(STONE, id)
+	OS.delay_msec(600)
+	var hurt := {}
+	for n in 3: # each can miss as every spell can
+		for id in crowd:
+			set_life(id, 900)
+		dev(HERO_LIFE, 20)
+		var before := _raw()
 		bridge.cast_at_nearest(0)
 		_until(func(): return _serpents() > 0, 1500)
-		_until(func(): return bridge.get_active_missiles().is_empty(), 6000)
-		for id in three:
-			if hp(id) < 295:
-				hurt[id] = 300 - hp(id)
-		if n == 0:
-			_check(hurt.size() >= 2, "each seeks one of its own: %s" % hurt)
-	_check(hurt.size() == 3, "all three are hit: %s" % hurt)
-	for id in three.slice(1):
-		set_life(id, 0)
-	# more serpents with the spell's level, for a higher price, and a smaller share comes back (owner, 2026-12-28)
-	for step in [[1, 1, 4, 20], [3, 2, 7, 18], [7, 3, 9, 15], [15, 4, 10, 12], [20, 5, 11, 10]]:
-		dev(LEARN, DOOM_SERPENTS * 100 + step[0])
-		_strike_one(three[0], step[1], step[2], step[3])
-	set_life(three[0], 0)
+		_gone()
+		var lost: Array = crowd.map(func(id): return 900 - hp(id))
+		var all: int = lost.reduce(func(a, b): return a + b, 0)
+		var back := (_raw() - before + _price(6)) / 64.0
+		_check(all > 0 and absf(back - minf(all / 10.0, max_life() / 2.0)) < 1.5, "%.1f of %d come back" % [back, all])
+		for i in crowd.size():
+			if lost[i] > 5:
+				hurt[steps(at(monster(crowd[i])), hero())] = hurt.get(steps(at(monster(crowd[i])), hero()), 0) + 1
+	_check(hurt.get(1, 0) >= 5 and hurt.get(2, 0) >= 1, "those beside him and those behind them (cells off: how often): %s" % hurt)
 
+	# half of his life is the most that one cast gives
+	dev(LEARN, DOOM_SERPENTS * 100 + 16)
+	for id in crowd:
+		set_life(id, 9000)
+	dev(HERO_LIFE, 20)
+	var had := _raw()
+	bridge.cast_at_nearest(0)
+	_until(func(): return _serpents() > 0, 1500)
+	_gone()
+	var total: int = crowd.map(func(id): return 9000 - hp(id)).reduce(func(a, b): return a + b, 0)
+	var got := (_raw() - had + _price(10)) / 64.0
+	_check(total / 10.0 > max_life() / 2.0 and absf(got - max_life() / 2.0) <= 1.0, "a tenth of %d would be more than half of his %d: he gets %.1f" % [total, max_life(), got])
+	for id in crowd:
+		set_life(id, 0)
+
+	dev(LEARN, DOOM_SERPENTS * 100 + 6)
 	var zombie: int = spawn(ZOMBIE)[0]
 	dev(STONE, zombie)
 	set_life(zombie, 300)
@@ -362,30 +433,17 @@ func _seek() -> void:
 	bridge.cast_at_nearest(0)
 	_check(_until(func(): return hp(zombie) < 295, 5000), "a Zombie, whom no magic hurts, is hurt (%d)" % hp(zombie))
 	set_life(zombie, 0)
-	_until(func(): return bridge.get_active_missiles().is_empty(), 6000)
+	_gone()
 
 	dev(HERO_LIFE, 80)
 	bridge.cast_at_cell(0, hero() + Vector2i(1, 1))
 	_until(func(): return _serpents() > 0, 1500)
 	_check(save_and_load(), "saved and loaded while they fly")
-	_check(_until(func(): return bridge.get_active_missiles().is_empty(), 7000), "they end there too")
+	_check(_gone(), "they end there too")
 
 
-## All serpents of one cast on one enemy that stands still: how many, what they cost and what comes back, in percent.
-func _strike_one(id: int, count: int, price: int, share: int) -> void:
-	set_life(id, 900)
-	dev(HERO_LIFE, 40)
-	var before := _raw()
-	bridge.cast_at_nearest(0)
-	var most := [0]
-	_until(func():
-		most[0] = maxi(most[0], _serpents())
-		return most[0] == count, 1500)
-	_until(func(): return bridge.get_active_missiles().is_empty(), 6000)
-	var hurt := 900 - hp(id)
-	var back := (_raw() - before + _price(price)) / 64.0
-	_check(most[0] == count and bridge.get_spell_info(DOOM_SERPENTS, SPELL).get("note", "").contains("%d%%" % share), "%d of them, and the card says %d%%" % [count, share])
-	_check(hurt > 0 and absf(back - hurt * share / 100.0) < 0.2, "for %d%% of his life; %.2f of %d come back" % [price, back, hurt])
+func _gone() -> bool:
+	return _until(func(): return bridge.get_active_missiles().is_empty(), 8000)
 
 
 ## Half of his Vitality counts for the chance to hit (owner, 2026-12-27): about two arrows in three instead of one in twenty.

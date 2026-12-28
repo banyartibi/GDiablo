@@ -22,6 +22,7 @@
 #include "minitext.h"
 #include "engine/render_bridge.hpp"
 #include "options.h"
+#include "pact/pact_weapons.hpp"
 #include "qol/stash.h"
 #include "towners.h"
 #include "utils/language.h"
@@ -368,7 +369,7 @@ void PrintStoreItem(const Item &item, int l, UiFlags flags, bool cursIndent = fa
 		if (str != 0)
 			productLine.append(fmt::format(fmt::runtime(_(" {:d} Str")), str));
 		if (mag != 0)
-			productLine.append(fmt::format(fmt::runtime(_(" {:d} Mag")), mag));
+			productLine.append(fmt::format(fmt::runtime(NeedsVitality(*MyPlayer, item) ? _(" {:d} Vit") : _(" {:d} Mag")), mag));
 		if (dex != 0)
 			productLine.append(fmt::format(fmt::runtime(_(" {:d} Dex")), dex));
 	}

@@ -252,7 +252,7 @@ static func ground_lines(d: Dictionary, char_info: Dictionary) -> Array:
 	if max_dur > 0:
 		lines.append("Durability: %d / %d" % [int(d.get("durability", 0)), max_dur])
 	var reqs: Array = []
-	for r in [["req_str", "str_now", "Str"], ["req_dex", "dex_now", "Dex"], ["req_mag", "mag_now", "Mag"]]:
+	for r in [["req_str", "str_now", "Str"], ["req_dex", "dex_now", "Dex"], ["req_mag", "mag_now", "Mag"], ["req_vit", "vit_now", "Vit"]]:
 		var need: int = int(d.get(r[0], 0))
 		if need > 0:
 			var have: int = int(char_info.get(r[1], 0))

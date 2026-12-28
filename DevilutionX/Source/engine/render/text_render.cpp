@@ -26,6 +26,7 @@
 #include "engine/render/clx_render.hpp"
 #include "engine/render/primitive_render.hpp"
 #include "engine/surface.hpp"
+#include "init.h"
 #include "utils/algorithm/container.hpp"
 #include "utils/language.h"
 #include "utils/log.hpp"
@@ -167,6 +168,15 @@ bool IsSmallFontTallRow(uint16_t row)
 	return IsCJK(row) || IsHangul(row);
 }
 
+/**
+ * The letters of Chinese, Japanese and Korean are only in fonts.mpq, which this game does not ask for: the host writes them
+ * with the system's fonts (plan item 137), and the engine only counts how wide they are, one em.
+ */
+bool IsWideRow(uint16_t row)
+{
+	return IsSmallFontTallRow(row) || row == 0x11 || row == 0xff;
+}
+
 void GetFontPath(GameFontTables size, uint16_t row, string_view ext, char *out)
 {
 	*BufCopy(out, "fonts\\", FontSizes[size], "-", AsHexPad2(row), ext) = '\0';
@@ -196,6 +206,8 @@ FontStack LoadFont(GameFontTables size, text_color color, uint16_t row)
 	}
 
 	OwnedFontStack &font = Fonts[fontId];
+	if (IsWideRow(row) && !HaveExtraFonts())
+		return FontStack(font);
 	char path[32];
 
 	// Load language-specific glyphs:
@@ -243,7 +255,7 @@ public:
 	{
 		const uint32_t unicodeRow = GetUnicodeRow(next);
 		if (unicodeRow == currentUnicodeRow_ && hasAttemptedLoad_) {
-			return true;
+			return fontStack.has_value();
 		}
 
 		fontStack = LoadFont(size, color, unicodeRow);
@@ -273,6 +285,17 @@ void DrawFont(const Surface &out, Point position, ClxSprite glyph, text_color co
 	} else {
 		RenderClxSprite(out, glyph, position);
 	}
+}
+
+int LetterWidth(CurrentFont &font, GameFontTables size, char32_t letter)
+{
+	if (font.load(size, text_color::ColorDialogWhite, letter))
+		return font.glyph(letter & 0xFF).width();
+	if (IsWideRow(GetUnicodeRow(letter)))
+		return FontSizes[size];
+	if (!font.load(size, text_color::ColorDialogWhite, U'?'))
+		app_fatal("Missing fonts");
+	return font.glyph('?').width();
 }
 
 bool IsFullWidthPunct(char32_t c)
@@ -554,21 +577,26 @@ int GetLineWidth(string_view text, GameFontTables size, int spacing, int *charac
 		if (next == U'\n')
 			break;
 
-		if (!currentFont.load(size, text_color::ColorDialogWhite, next)) {
-			next = U'?';
-			if (!currentFont.load(size, text_color::ColorDialogWhite, next)) {
-				app_fatal("Missing fonts");
-			}
-		}
-
-		const uint8_t frame = next & 0xFF;
-		lineWidth += currentFont.glyph(frame).width() + spacing;
+		lineWidth += LetterWidth(currentFont, size, next) + spacing;
 		++codepoints;
 	}
 	if (charactersInLine != nullptr)
 		*charactersInLine = codepoints;
 
 	return lineWidth != 0 ? (lineWidth - spacing) : 0;
+}
+
+bool HasLettersFor(string_view text, GameFontTables size)
+{
+	CurrentFont font;
+	while (!text.empty()) {
+		const char32_t letter = ConsumeFirstUtf8CodePoint(&text);
+		if (letter == Utf8DecodeError)
+			break;
+		if (letter != ZWSP && letter != U'\n' && !font.load(size, text_color::ColorDialogWhite, letter))
+			return false;
+	}
+	return true;
 }
 
 bool IsConsumed(string_view s) { return s.empty() || s[0] == '\0'; };
@@ -685,17 +713,8 @@ std::string WordWrapString(string_view text, unsigned width, GameFontTables size
 			continue;
 		}
 
-		if (codepoint != ZWSP) {
-			const uint8_t frame = codepoint & 0xFF;
-			if (!currentFont.load(size, text_color::ColorDialogWhite, codepoint)) {
-				codepoint = U'?';
-				if (!currentFont.load(size, text_color::ColorDialogWhite, codepoint)) {
-					app_fatal("Missing fonts");
-				}
-			}
-
-			lineWidth += currentFont.glyph(frame).width() + spacing;
-		}
+		if (codepoint != ZWSP)
+			lineWidth += LetterWidth(currentFont, size, codepoint) + spacing;
 
 		if (IsBreakableWhitespace(codepoint)) {
 			lastBreakablePos = remaining.data() - begin - codepointLen;

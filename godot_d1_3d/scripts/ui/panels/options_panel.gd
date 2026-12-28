@@ -12,6 +12,9 @@ extends Control
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 const EngineSetting = preload("res://scripts/ui/engine_setting.gd")
 const FpsLine = preload("res://scripts/platform/fps_line.gd")
+const ArtStylePref = preload("res://scripts/art_style_pref.gd")
+const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
+const VisualRows = preload("res://scripts/ui/visual_rows.gd")
 
 signal close_requested
 
@@ -28,7 +31,9 @@ var is_open := false
 var bridge = null
 var brightness_host = null   # bridge_receiver (owns GameView + global brightness)
 var close_button: Button
+var rows := {}                       # of the picture, by the ids of visual_rows.gd
 
+var _box: PanelContainer
 var _opt_music_slider: HSlider
 var _opt_sound_slider: HSlider
 var _opt_gamma_slider: HSlider
@@ -42,6 +47,8 @@ var _opt_fog_button: Button = null
 var _opt_color_button: Button = null
 var _opt_hdr_button: Button = null
 var _opt_upscaler_button: Button = null
+var _opt_upscaler_3d_button: Button = null
+var _opt_quality_3d_button: Button = null
 var _opt_relief_button: Button = null
 var _opt_wet_floor_button: Button = null
 var _opt_effects_button: Button = null
@@ -68,6 +75,7 @@ func _init() -> void:
 
 	var box := PanelContainer.new()
 	box.name = "OptBox"
+	_box = box
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -138,51 +146,25 @@ func _init() -> void:
 	_opt_speed_value = speed_row.get_node("ValueLabel")
 	_opt_speed_slider.value_changed.connect(_on_opt_speed_changed)
 
-	var hd_row := _add_option_button_row(vbox, "Visuals", "Definitive Edition")
-	_opt_hd_button = hd_row.get_node("Button")
-	_opt_hd_button.pressed.connect(_on_opt_hd_toggled)
-
-	var mist_row := _add_option_button_row(vbox, "Floor Mist", "On")
-	_opt_mist_button = mist_row.get_node("Button")
+	# Only those that do something in the look on screen are visible (_show_rows()).
+	_opt_hd_button = _picture_row(vbox, "Visuals", "look", _on_opt_hd_toggled)
+	_opt_upscaler_button = _picture_row(vbox, "Upscaler", "Upscaler Mode", _on_opt_upscaler_cycled)
+	_opt_upscaler_3d_button = _picture_row(vbox, "Upscaler", "upscaler", _on_opt_upscaler_3d_cycled)
+	_opt_quality_3d_button = _picture_row(vbox, "3D Quality", "quality_3d", _on_opt_quality_3d_cycled)
+	_opt_mist_button = _picture_row(vbox, "Floor Mist", "mist", _on_opt_mist_toggled)
 	_opt_mist_button.name = "FloorMistButton"
-	_opt_mist_button.pressed.connect(_on_opt_mist_toggled)
+	_opt_effects_button = _picture_row(vbox, "Definitive Effects", "Definitive Effects", _on_opt_d1de_effects_toggled)
+	_opt_torchlight_button = _picture_row(vbox, "Soft Torchlight", "Soft Torchlight", _on_opt_torchlight_toggled)
+	_opt_relief_button = _picture_row(vbox, "3D Surface Relief", "Surface Relief Mode", _on_opt_relief_cycled)
+	_opt_wet_floor_button = _picture_row(vbox, "Wet Floor", "Wet Floor", _on_opt_wet_floor_toggled)
+	_opt_fog_button = _picture_row(vbox, "Atmospheric Fog", "Atmospheric Fog", _on_opt_fog_cycled)
+	_opt_color_button = _picture_row(vbox, "Color Profile", "Color Profile", _on_opt_color_cycled)
+	_opt_hdr_button = _picture_row(vbox, "Engine HDR Glow", "HDR Glow Level", _on_opt_hdr_cycled)
 
 	var labels_row := _add_option_button_row(vbox, "Item Labels", "Off")
 	_opt_labels_button = labels_row.get_node("Button")
 	_opt_labels_button.name = "ItemLabelsButton"
 	_opt_labels_button.pressed.connect(_on_opt_labels_toggled)
-
-	var torchlight_row := _add_option_button_row(vbox, "Soft Torchlight", "Off")
-	_opt_torchlight_button = torchlight_row.get_node("Button")
-	_opt_torchlight_button.pressed.connect(_on_opt_torchlight_toggled)
-
-	var fog_row := _add_option_button_row(vbox, "Atmospheric Fog", "Cycle")
-	_opt_fog_button = fog_row.get_node("Button")
-	_opt_fog_button.pressed.connect(_on_opt_fog_cycled)
-
-	var color_row := _add_option_button_row(vbox, "Color Profile", "Cycle")
-	_opt_color_button = color_row.get_node("Button")
-	_opt_color_button.pressed.connect(_on_opt_color_cycled)
-
-	var hdr_row := _add_option_button_row(vbox, "Engine HDR Glow", "Cycle")
-	_opt_hdr_button = hdr_row.get_node("Button")
-	_opt_hdr_button.pressed.connect(_on_opt_hdr_cycled)
-
-	var upscaler_row := _add_option_button_row(vbox, "Upscaler", "Cycle")
-	_opt_upscaler_button = upscaler_row.get_node("Button")
-	_opt_upscaler_button.pressed.connect(_on_opt_upscaler_cycled)
-
-	var relief_row := _add_option_button_row(vbox, "3D Surface Relief", "Cycle")
-	_opt_relief_button = relief_row.get_node("Button")
-	_opt_relief_button.pressed.connect(_on_opt_relief_cycled)
-
-	var wet_floor_row := _add_option_button_row(vbox, "Wet Floor", "On")
-	_opt_wet_floor_button = wet_floor_row.get_node("Button")
-	_opt_wet_floor_button.pressed.connect(_on_opt_wet_floor_toggled)
-
-	var effects_row := _add_option_button_row(vbox, "Definitive Effects", "On")
-	_opt_effects_button = effects_row.get_node("Button")
-	_opt_effects_button.pressed.connect(_on_opt_d1de_effects_toggled)
 
 	var vsync_row := _add_option_button_row(vbox, "V-Sync", "On")
 	_opt_vsync_button = vsync_row.get_node("Button")
@@ -258,7 +240,24 @@ func refresh_values() -> void:
 	_set_row_text(_opt_effects_button, "Definitive Edition", "Definitive Effects")
 	_set_row_text(_opt_vsync_button, "Graphics", "V-Sync")
 	_show_fps_choice()
+	_show_rows()
 	_options_refreshing = false
+
+# After every change that brings or takes rows: the look, the Definitive Effects, the upscaler.
+func _show_rows() -> void:
+	var indie: bool = not (brightness_host and brightness_host.has_method("get_graphics_style_label")) \
+			or brightness_host.get_graphics_style_label() == ArtStylePref.CHOICE_NAMES[ArtStylePref.INDIE]
+	var effects = _get_bridge_entry("Definitive Edition", "Definitive Effects")
+	var picture := _upscaler_3d()
+	for id in rows:
+		rows[id].visible = VisualRows.shows(id, indie, effects == null or bool(effects["bool_val"]), picture.x)
+	if picture.x >= 0:
+		_opt_upscaler_3d_button.text = Upscaler3D.NAMES[picture.x]
+		_opt_quality_3d_button.text = Upscaler3D.QUALITY_NAMES[picture.y]
+	_box.reset_size.call_deferred()      # it grows by itself, but does not shrink
+
+func _upscaler_3d() -> Vector2i:
+	return brightness_host.get_upscaler_3d() if brightness_host and brightness_host.has_method("get_upscaler_3d") else Vector2i(-2, -2)
 
 func _pct_to_vol(pct: int) -> int:
 	var v := OPT_VOLUME_MIN + pct * 16
@@ -341,6 +340,20 @@ func _on_opt_hd_toggled() -> void:
 		var label: String = brightness_host.toggle_graphics_style()
 		if _opt_hd_button:
 			_opt_hd_button.text = label
+		_show_rows()
+
+## The Definitive Edition's 3D picture (upscaler_3d.gd); the Legacy filters are the engine's "Upscaler Mode".
+func _on_opt_upscaler_3d_cycled() -> void:
+	var now := _upscaler_3d()
+	if not _options_refreshing and now.x >= 0:
+		brightness_host.set_upscaler_3d((now.x + 1) % Upscaler3D.NAMES.size(), now.y)
+		_show_rows()
+
+func _on_opt_quality_3d_cycled() -> void:
+	var now := _upscaler_3d()
+	if not _options_refreshing and now.x >= 0:
+		brightness_host.set_upscaler_3d(now.x, (now.y + 1) % Upscaler3D.QUALITY_NAMES.size())
+		_show_rows()
 
 func _on_opt_mist_toggled() -> void:
 	if _options_refreshing:
@@ -375,6 +388,7 @@ func _on_opt_wet_floor_toggled() -> void:
 
 func _on_opt_d1de_effects_toggled() -> void:
 	_toggle_d1de_bool(_opt_effects_button, "Definitive Edition", "Definitive Effects")
+	_show_rows()
 
 func _on_opt_resurrected_effects_toggled() -> void:
 	_on_opt_d1de_effects_toggled()
@@ -441,6 +455,12 @@ func _on_opt_speed_changed(v: float) -> void:
 		bridge.set_speed(s)
 
 # --- row builders (chrome comes from the shared theme inherited from modal_root) ---
+
+func _picture_row(parent: Control, text: String, id: String, on_pressed: Callable) -> Button:
+	rows[id] = _add_option_button_row(parent, text, "-")
+	var button: Button = rows[id].get_node("Button")
+	button.pressed.connect(on_pressed)
+	return button
 
 func _add_option_button_row(parent: Control, text: String, default_btn_text: String) -> HBoxContainer:
 	var row := HBoxContainer.new()

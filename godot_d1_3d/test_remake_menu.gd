@@ -42,6 +42,14 @@ class MockBridge extends Node:
 	func create_hero(n: String, c: int) -> bool:
 		created.append([n, c])
 		return true
+	var taken := []
+	func read_hero_file(s: int) -> PackedByteArray: return ("hero %d" % s).to_utf8_buffer()
+	func look_at_hero_file(b: PackedByteArray) -> Dictionary:
+		return {"problem": "" if not b.is_empty() else "no_hero", "name": "Brann", "level": 12, "class_id": 5}
+	func take_hero_file(over: int) -> int:
+		taken.append(over)
+		heroes.append({"name": "Brann", "class_id": 5, "level": 12, "save_num": 11})
+		return 11 if over < 0 else over
 	func delete_hero(s: int) -> bool:
 		deleted.append(s)
 		return true
@@ -53,6 +61,48 @@ class MockBridge extends Node:
 func _fail(msg: String) -> void:
 	print("FAIL: " + msg)
 	_failed = true
+
+
+# Plan item 143: a hero out as a file and in again; what happens to the file is test_hero_files.gd's.
+func _test_hero_files(sel, bridge) -> void:
+	var path := OS.get_cache_dir().path_join("d1de_menu_hero_%d.hsv" % OS.get_process_id())
+	var asked := []
+	sel.files.choose = func(save: bool, _title: String, file: String, done: Callable) -> int:
+		asked.append([save, file])
+		done.call(true, PackedStringArray([path]), 0)
+		return OK
+	sel.select_hero(1)
+	sel.export_button.pressed.emit()
+	await process_frame
+	await process_frame
+	_check(asked == [[true, "Brann_9.hsv"]] and FileAccess.get_file_as_string(path) == "hero 7", "Export writes the chosen hero; got %s" % [asked])
+	_check(sel.note_dialog.visible and sel.note_dialog.dialog_text.contains("Brann"), "and says so: %s" % sel.note_dialog.dialog_text)
+	sel.note_dialog.hide()
+	sel.import_button.pressed.emit()
+	await process_frame
+	await process_frame
+	_check(sel.twin_dialog.visible and bridge.taken.is_empty() and sel.twin_dialog.dialog_text.contains("12"), "Import asks when there is one like him: %s" % sel.twin_dialog.dialog_text)
+	sel.twin_dialog.hide()
+	_check(bridge.taken.is_empty() and sel.hero_list.size() == 3, "closed: nothing happens")
+	sel.import_button.pressed.emit()
+	await process_frame
+	await process_frame
+	sel.twin_dialog.custom_action.emit("both")
+	await process_frame
+	_check(bridge.taken == [-1] and not sel.twin_dialog.visible, "Keep Both: a place of his own; got %s" % [bridge.taken])
+	_check(sel.hero_list.size() == 4 and sel.hero_list[sel.selected_index]["save_num"] == 11, "he is in the list, and chosen")
+	sel.note_dialog.hide()
+	bridge.heroes.pop_back()
+	sel.import_button.pressed.emit()
+	await process_frame
+	await process_frame
+	sel.twin_dialog.confirmed.emit()
+	await process_frame
+	_check(bridge.taken == [-1, 7], "Replace: in his place; got %s" % [bridge.taken])
+	sel.note_dialog.hide()
+	sel.set_heroes([])
+	_check(sel.export_button.disabled and not sel.import_button.disabled, "with no hero there is only Import")
+	DirAccess.remove_absolute(path)
 
 
 func _check(cond: bool, msg: String) -> void:
@@ -192,6 +242,8 @@ func _run() -> void:
 	# --- multiplayer goes to hero select too
 	menu.btn_multiplayer.pressed.emit()
 	_check(bridge.calls.has("multi") and menu.current_state == menu.MenuState.CHARACTER_SELECT, "multiplayer -> hero select")
+	menu.show()                # Play has hidden it
+	await _test_hero_files(sel, bridge)
 
 	# --- settings: the options dialog with its Definitive Edition Visuals row
 	menu._apply_state(menu.MenuState.MAIN_MENU)

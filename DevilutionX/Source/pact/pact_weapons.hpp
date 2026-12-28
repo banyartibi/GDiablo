@@ -14,6 +14,9 @@ struct Player;
 /** False for a weapon or shield that this hero never holds, whatever his attributes are. */
 bool MayHold(const Player &player, const Item &item);
 
+/** A book of Blood Star asks a Warlock for as much Vitality as it asks others for Magic (owner, 2026-12-28). */
+bool NeedsVitality(const Player &player, const Item &item);
+
 /** Whether these attributes are enough for the item in this hero's hands. */
 bool MeetsNeeds(const Player &player, const Item &item, int strength, int magic, int dexterity, int vitality);
 

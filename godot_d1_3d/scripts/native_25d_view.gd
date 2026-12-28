@@ -33,6 +33,7 @@ const RemakeLightMapSync = preload("res://scripts/remake/character/remake_light_
 const RemakeTownLayer = preload("res://scripts/remake/town/remake_town_layer.gd")
 const RemakeTownLayout = preload("res://scripts/remake/town/town_layout.gd")
 const RemakeProjection = preload("res://scripts/remake/remake_projection.gd")
+const RenderQuality = preload("res://scripts/platform/render_quality.gd")
 const RemakeDungeonLayer = preload("res://scripts/remake/dungeon/remake_dungeon_layer.gd")
 const RemakeGlow = preload("res://scripts/remake/remake_glow.gd")
 const RemakeGoldPile = preload("res://scripts/remake/items/gold_pile.gd")
@@ -839,6 +840,12 @@ func set_upscaler_mode(mode: int) -> void:
 	if char_lit_remake_material:
 		char_lit_remake_material.set_shader_parameter("upscaler_mode", 4)   # always passthrough (a 3D render)
 	_apply_texture_filtering()
+
+## The 3D picture as the player chose it (upscaler_3d.gd), at once.
+func show_upscaler_3d() -> void:
+	for layer in [remake_layer, remake_dungeon_layer]:
+		if layer != null and is_instance_valid(layer) and layer.viewport != null:
+			RenderQuality.fit(layer.viewport)
 
 func set_relief_mode(mode: int) -> void:
 	current_relief_mode = mode
@@ -3652,6 +3659,8 @@ func update_visual_effects():
 
 static func _classify_missile_element(m_type: int, cel_name: String) -> int:
 	# Returns: 0=generic, 1=fire, 2=lightning, 3=holy, 4=arcane/portal, 5=acid
+	if m_type == 14: # Doom Serpents: Nova's ring in red, so its picture is that of a lightning
+		return 1
 	var cel = cel_name.to_lower()
 	if m_type in [3, 21, 26, 29] or cel.begins_with("lgh") or cel.begins_with("thin") or cel.begins_with("mini") or cel.begins_with("larrow"):
 		return 2

@@ -15,10 +15,11 @@ const Options = preload("res://scripts/ui/touch/touch_options.gd")
 const Pane = preload("res://scripts/ui/touch/touch_menu_pane.gd")
 const Level = preload("res://scripts/platform/quality_level.gd")
 const FpsLine = preload("res://scripts/platform/fps_line.gd")
+const Upscaler3D = preload("res://scripts/platform/upscaler_3d.gd")
 const Dialog = preload("res://scenes/menu/settings_dialog.tscn")
 
 ## MISMATCH stands only in the log.
-const SAME := ["Diablo: Definitive Edition", "MISMATCH", "Legacy", "Definitive Edition", "DIABLO", "HELLFIRE", "Gamma", "Tristram", "Diablo", "OK", "FPS", "Godot 4.8  ·  DevilutionX"]
+const SAME := ["Diablo: Definitive Edition", "MISMATCH", "Legacy", "Definitive Edition", "DIABLO", "HELLFIRE", "Gamma", "Tristram", "Diablo", "OK", "FPS", "AMD FSR 2", "Godot 4.8  ·  DevilutionX"]
 ## Names of pictures, not words (touch_sheet.gd).
 const PICTURES := ["bag", "hero", "book", "scroll"]
 ## How a text gets on the screen in these sources.
@@ -89,7 +90,7 @@ func _table() -> void:
 			shown[text] = "a list"
 	var letters := RegEx.create_from_string("[A-Za-z]{3}")
 	for text in Class_.CLASS_DATA.reduce(func(all, c): return all + [c["role"], c["lore"], c["perk"]], []) + Options.PICTURE.map(func(w): return w[1]) + Options.SOUND.map(func(w): return w[1]) \
-			+ Options.GAME.map(func(w): return w[1]) + Options.TABS + Level.NAMES + FpsLine.NAMES + Pane.STAT_NAMES + ["Normal", "Nightmare", "Hell", "The phone ran out of memory"]:
+			+ Options.GAME.map(func(w): return w[1]) + Options.TABS + Level.NAMES + FpsLine.NAMES + Upscaler3D.NAMES + Upscaler3D.QUALITY_NAMES + Pane.STAT_NAMES + ["Normal", "Nightmare", "Hell", "The phone ran out of memory"]:
 		shown[text] = "a list"
 	for row in ["Save Game", "Options", "New Game", "Load Game", "Quit Game", "Restart In Town"]:
 		shown[row] = "gamemenu.cpp"      # the engine hands its game menu over in English

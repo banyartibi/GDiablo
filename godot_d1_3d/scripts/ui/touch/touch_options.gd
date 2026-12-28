@@ -8,6 +8,8 @@ signal close_requested
 signal language_changed
 signal exit_requested               # new game files: they are used from the next start
 
+const ArtStylePref = preload("res://scripts/art_style_pref.gd")
+const VisualRows = preload("res://scripts/ui/visual_rows.gd")
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const FpsLine = preload("res://scripts/platform/fps_line.gd")
@@ -30,8 +32,8 @@ const SHADE := Color(0.02, 0.018, 0.024, 0.95)
 
 # [key of the engine or a name of ours ("look" ... "speed"), English]
 const PICTURE := [["look", "Visuals"], ["quality", "Quality"], ["brightness", "Brightness"], ["gamma", "Gamma"], ["mist", "Floor Mist"],
-	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"],
-	["Wet Floor", "Wet Floor"], ["Definitive Effects", "Definitive Effects"], ["fps", "Show FPS"],
+	["Definitive Effects", "Definitive Effects"], ["Wet Floor", "Wet Floor"],
+	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"], ["fps", "Show FPS"],
 	["measure", "Speed Test"]]
 const SOUND := [["music", "Music"], ["sound", "Sound"]]
 const GAME := [["Test Bard", "Bard class"], ["Test Barbarian", "Barbarian class"], ["Warlock Class", "Warlock class"], ["Show Item Labels", "Item Labels"], ["speed", "Speed"],
@@ -179,7 +181,11 @@ func _show_rows(top: bool) -> void:
 		return
 	var wanted: Array = [PICTURE, SOUND, GAME][tab]
 	var rows := []
+	var indie: bool = host == null or host.get_graphics_style_label() == ArtStylePref.CHOICE_NAMES[ArtStylePref.INDIE]
+	var effects := bool(_entries.get("Definitive Effects", {}).get("bool_val", true))
 	for w in wanted:
+		if not VisualRows.shows(w[0], indie, effects):      # it would do nothing in this look (plan item 144)
+			continue
 		var row := _row(w[0], tr(w[1]))
 		if not row.is_empty():
 			rows.append(row)

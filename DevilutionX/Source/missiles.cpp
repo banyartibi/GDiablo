@@ -271,7 +271,7 @@ bool MonsterMHit(int pnum, int monsterId, int mindam, int maxdam, int dist, Miss
 	if (&player == MyPlayer)
 		ApplyMonsterDamage(damageType, monster, dam);
 	if (player._pClass == HeroClass::Warlock)
-		GiveLife(player, StolenByMissile(player, t, dam));
+		StealByMissile(player, t, dam);
 
 	if (monster.hitPoints >> 6 <= 0) {
 		M_StartKill(monster, player);
@@ -915,17 +915,36 @@ void GetDamageAmt(SpellID i, int *mind, int *maxd)
 		std::tie(*mind, *maxd) = BloodArrowDamage(myPlayer._pVitality, myPlayer._pLevel, sl);
 		break;
 	case SpellID::DoomSerpents:
-		std::tie(*mind, *maxd) = SerpentDamage(myPlayer._pVitality, myPlayer._pLevel, sl);
+		std::tie(*mind, *maxd) = SerpentCardDamage(myPlayer._pVitality, myPlayer._pLevel, sl);
 		break;
 	case SpellID::DrainLife:
 		std::tie(*mind, *maxd) = DrainLifeDamage(myPlayer._pVitality, myPlayer._pLevel, sl);
 		break;
 	case SpellID::BloodStar:
-		*mind = (myPlayer._pMagic / 2) + 3 * sl - (myPlayer._pMagic / 8);
+		*mind = BloodStarDamage(BloodStarAttribute(myPlayer), sl);
 		*maxd = *mind;
 		break;
 	default:
 		break;
+	}
+}
+
+std::optional<BurningDamage> GetBurningDamage(const Player &player, SpellID spell)
+{
+	constexpr int TicksPerSecond = 20;
+	const int least = player._pLevel + 2; // and up to 18 more: AddFireWall(), ProcessLightningWallControl()
+	const int spellLevel = player.GetSpellLevel(spell);
+	const auto burning = [&](int shareOf64, int ticks) {
+		return BurningDamage { least * shareOf64 * TicksPerSecond / 64, (least + 18) * shareOf64 * TicksPerSecond / 64, ticks * (spellLevel + 1) / TicksPerSecond };
+	};
+	switch (spell) {
+	case SpellID::FireWall:
+	case SpellID::RingOfFire:
+		return burning(8, 160);
+	case SpellID::LightningWall:
+		return burning(16, 255);
+	default:
+		return std::nullopt;
 	}
 }
 
@@ -2260,7 +2279,7 @@ void AddGenericMagicMissile(Missile &missile, AddMissileParameter &parameter)
 		switch (missile.sourceType()) {
 		case MissileSource::Player: {
 			const Player &player = *missile.sourcePlayer();
-			missile._midam = 3 * missile._mispllvl - (player._pMagic / 8) + (player._pMagic / 2);
+			missile._midam = BloodStarDamage(BloodStarAttribute(player), missile._mispllvl);
 			break;
 		}
 		case MissileSource::Monster:
@@ -4116,18 +4135,15 @@ void ProcessElemental(Missile &missile)
 void ProcessDoomSerpents(Missile &missile)
 {
 	missile._mirange--;
-	if (missile._mirange % 4 == 0) {
-		const Monster *prey = SerpentPrey(missile);
-		if (prey != nullptr)
-			TurnSerpent(missile, prey->position.tile);
+	const int range = missile._mirange;
+	missile._miHitFlag = false;
+	MoveMissileAndCheckMissileCol(missile, GetMissileData(missile._mitype).damageType(), missile._midam, missile._midam, false, false);
+	if (missile._miHitFlag) { // it flies on, as a bolt of Nova does
+		missile._mirange = range;
+		SerpentStruck(missile);
 	}
-	if (missile._mirange > 0)
-		MoveMissileAndCheckMissileCol(missile, GetMissileData(missile._mitype).damageType(), missile._midam, missile._midam, false, false);
-	if (missile._mirange <= 0) {
-		EndSerpent(missile);
-		return;
-	}
-	ChangeLight(missile._mlid, missile.position.tile, 5);
+	if (missile._mirange == 0)
+		missile._miDelFlag = true;
 	PutMissile(missile);
 }
 

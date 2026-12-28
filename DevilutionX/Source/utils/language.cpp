@@ -369,19 +369,6 @@ void LanguageInitialize()
 		return;
 	}
 
-	if (IsSmallFontTall() && !HaveExtraFonts()) {
-		UiErrorOkDialog(
-		    "Missing fonts.mpq",
-		    StrCat("fonts.mpq is required for locale \"",
-		        GetLanguageCode(),
-		        "\"\n\n"
-		        "Please download fonts.mpq from:\n"
-		        "github.com/diasurgical/\ndevilutionx-assets/releases"));
-		forceLocale = "en";
-		GetLocalPluralId = PluralIfNotOne;
-		return;
-	}
-
 	AssetHandle handle;
 	const uint32_t loadTranslationsStart = host::GetTicks();
 

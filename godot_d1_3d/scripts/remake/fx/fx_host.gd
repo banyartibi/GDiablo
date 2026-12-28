@@ -69,6 +69,9 @@ func update(delta: float, missiles: Array) -> void:
 			fx = MissileFx.new(g, false)
 			add_child(fx)
 			effects[key] = fx
+			if g == MissileFx.GFX_PACT_RITUAL:
+				var wide: float = m.get("reach", 2) / 2.0   # its ring is made for two cells
+				fx.scale = Vector3(wide, 1.0, wide)
 			if int(m.get("dir", 0)) == 1:
 				fx.open_already()
 			if MissileFx.LIGHTNING_LIKE.has(g):

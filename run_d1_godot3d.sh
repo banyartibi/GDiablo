@@ -34,6 +34,16 @@ case "$GODOT_VER" in
     4.8*) SO_SNAP="$SO_DIR/$SO_BASE.godot48" ;;
     *)    SO_SNAP="" ;;
 esac
+# After a merge the library may be older than its sources and the class list older than the scripts: refresh them first
+# (scripts/lib/fresh.sh). D1DE_NO_REFRESH=1 starts what is there.
+. "$DIR/scripts/lib/fresh.sh"
+if [ -z "${D1DE_NO_REFRESH:-}" ] && [ -z "${GODOT_SO:-}" ] && [[ "$GODOT_VER" == 4.8* ]] && engine_is_old "$DIR" "$SO_SNAP"; then
+    echo "[so] the engine library is older than its sources: building it (a few minutes after a big change)..."
+    if ! "$DIR/build_gdextension.sh"; then
+        echo "ERROR: the engine could not be built, see above. D1DE_NO_REFRESH=1 $0 starts the old one."
+        exit 1
+    fi
+fi
 if [ -n "${GODOT_SO:-}" ]; then
     SO_SNAP="$GODOT_SO"
 elif [ -z "$SO_SNAP" ] || [ ! -f "$SO_SNAP" ]; then
@@ -66,6 +76,12 @@ if [ -d "$MAIN/assets" ]; then
     export D1_ASSETS_DIR="$MAIN/assets"
 else
     export D1_ASSETS_DIR="$MAIN/DevilutionX/build/assets"
+fi
+
+if [ -z "${D1DE_NO_REFRESH:-}" ] && classes_are_old "$DIR"; then
+    echo "[godot] scripts changed: refreshing the class list (a few seconds)..."
+    mkdir -p "$DIR/scratch/logs"
+    refresh_classes "$DIR" "$GODOT" "$DIR/scratch/logs/import.log" || echo "[godot] the import failed, see scratch/logs/import.log"
 fi
 
 echo "[1/1] Starting Godot ${GODOT_VER:-4.x} with embedded DevilutionX Core (GDExtension)..."
