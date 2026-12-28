@@ -155,7 +155,7 @@ HOST_TEST(pact_blood_ritual)
 HOST_TEST(pact_doom_serpents)
 {
 	// a full circle has eight ways; from which spell level, how many and their price in percent (owner, 2026-12-28)
-	constexpr int Steps[][3] = { { 1, 8, 4 }, { 6, 16, 6 }, { 11, 24, 8 }, { 16, 32, 10 } };
+	constexpr int Steps[][3] = { { 1, 8, 4 }, { 4, 16, 6 }, { 8, 24, 8 }, { 12, 32, 10 } };
 	for (int level = 0; level <= 25; level++) {
 		const int *step = Steps[0];
 		for (const auto &next : Steps) {
@@ -169,6 +169,30 @@ HOST_TEST(pact_doom_serpents)
 	// what the card says, as Nova's does: those that strike one who stands beside him. Nova there: 810 to 1225
 	CHECK(SerpentCardDamage(140, 50, 16) == std::make_pair(902, 1324));
 	CHECK(SerpentCardDamage(70, 8, 1).first >= SerpentDamage(70, 8, 1).first);
+	// Books end at spell level 15: from 12 on he is a little above Nova without any item (owner, 2026-12-28), from 8 on close to it.
+	constexpr int Heroes[][2] = { { 22, 149 }, { 32, 150 }, { 50, 140 }, { 50, 200 } }; // level, Vitality
+	for (const auto &[heroLevel, vitality] : Heroes) {
+		for (int level = 8; level <= 20; level++) {
+			const auto up = [level](int base) { for (int i = 0; i < level; i++) base += base / 8; return base * 5; };
+			const auto [least, most] = SerpentCardDamage(vitality, heroLevel, level);
+			const double ratio = static_cast<double>(least + most) / (up((heroLevel + 5) / 2) + up((heroLevel + 30) / 2));
+			CHECK(level >= 12 ? ratio > 1.05 && ratio < 1.35 : ratio > 0.8 && ratio < 1.2);
+		}
+	}
+}
+
+/** The one thing its level changes (owner, 2026-12-28). */
+HOST_TEST(pact_trade_places_gets_cheaper)
+{
+	constexpr int Steps[][2] = { { 1, 5 }, { 4, 4 }, { 8, 3 }, { 12, 2 } }; // from which spell level, percent
+	for (int level = 0; level <= 25; level++) {
+		int percent = Steps[0][1];
+		for (const auto &next : Steps) {
+			if (level >= next[0])
+				percent = next[1];
+		}
+		CHECK(LifeCost(PactSpell::TradePlaces, 100 * 64, level) == percent * 64);
+	}
 }
 
 HOST_TEST(pact_blood_star)

@@ -11624,8 +11624,8 @@ msgstr "Подчинява отслабен демон. На празно мяс
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "За {:d} секунди демоните ти са по-бързи и нанасят {:d}% повече щети, а вместо {:d}% от тях ти се връщат {:d}% като живот."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Ти и собственият ти демон си разменяте местата. Не връща живот."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Ти и собственият ти демон си разменяте местата. Цената намалява с нивото на заклинанието: 5% от живота ти, 4% от 4 ниво, 3% от 8, 2% от 12. Не връща живот."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Щети в секунда: {:d} - {:d}. Гори {:d} секунди."
@@ -11705,8 +11705,8 @@ msgstr "{:d}% от щетите се връщат като живот; този 
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Едно изричане връща най-много {:d}% от живота, който демоните ти оставят."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Змии в кръг: {:d} (16 от 6 ниво на заклинанието, 24 от 11, 32 от 16). Минават през всички врагове, които поразяват. {:d}% от щетите им се връщат като живот."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Змии в кръг: {:d} (16 от 4 ниво на заклинанието, 24 от 8, 32 от 12). Минават през всички врагове, които поразяват. {:d}% от щетите им се връщат като живот."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Убива подчинен демон. Всички врагове до {:d} полета от него губят една трета от живота си (3 полета от 7 ниво на заклинанието, 4 от 15). Получаваш {:d}% от живота, който му е оставал."

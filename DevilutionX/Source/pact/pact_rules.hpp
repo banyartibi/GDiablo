@@ -26,7 +26,7 @@ enum class PactSpell {
 /** The part of his full life that his demons hold while they live. */
 int HeldLife(int fullMaxLife, bool ownDemon, int boundCount);
 
-/** What a spell costs; at least one point. The prices of Blood Arrow, Drain Life and Doom Serpents grow with the spell's level. */
+/** What a spell costs; at least one point. The prices of Blood Arrow, Drain Life and Doom Serpents grow with the spell's level, that of Trade Places falls. */
 int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel = 1);
 
 /** One point is always left to him: no spell kills him. */

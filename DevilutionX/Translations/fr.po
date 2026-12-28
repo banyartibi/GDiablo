@@ -11750,8 +11750,8 @@ msgstr "Asservit un démon affaibli. Sur un sol vide : appelle votre propre dém
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Pendant {:d} secondes, vos démons sont plus rapides et infligent {:d}% de dégâts en plus, et au lieu de {:d}% vous en récupérez {:d}% en vie."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Vous et votre propre démon échangez vos places. Ne rend pas de vie."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Vous et votre propre démon échangez vos places. Le prix baisse quand le niveau du sort monte : 5% de votre vie, 4% dès le niveau 4, 3% dès le 8, 2% dès le 12. Ne rend pas de vie."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Dégâts par seconde : {:d} - {:d}. Brûle pendant {:d} secondes."
@@ -11831,8 +11831,8 @@ msgstr "Vous récupérez {:d}% de ses dégâts en vie ; cette part baisse quand 
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Un sort rend au plus {:d}% de la vie que vos démons vous laissent."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Serpents en cercle : {:d} (16 dès le niveau de sort 6, 24 dès le 11, 32 dès le 16). Ils traversent tous les ennemis qu'ils frappent. Vous récupérez {:d}% de leurs dégâts en vie."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Serpents en cercle : {:d} (16 dès le niveau de sort 4, 24 dès le 8, 32 dès le 12). Ils traversent tous les ennemis qu'ils frappent. Vous récupérez {:d}% de leurs dégâts en vie."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Tue un démon asservi. Tous les ennemis à {:d} cases ou moins perdent un tiers de leur vie (3 cases dès le niveau de sort 7, 4 dès le 15). Vous recevez {:d}% de la vie qui restait au démon."

@@ -12029,8 +12029,8 @@ msgstr "Підкорює ослабленого демона. На порожн�
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} с ваші демони швидші й завдають на {:d}% більше шкоди, а замість {:d}% вам повертається {:d}% її як життя."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Ви і ваш власний демон міняєтеся місцями. Життя не повертається."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Ви і ваш власний демон міняєтеся місцями. Ціна меншає з рівнем чар: 5% вашого життя, 4% з рівня 4, 3% з 8, 2% з 12. Життя не повертається."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Шкода за секунду: {:d} - {:d}. Горить {:d} с."
@@ -12110,8 +12110,8 @@ msgstr "{:d}% шкоди повертається як життя; ця част
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Одне закляття дає щонайбільше {:d}% життя, яке лишають вам демони."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Змій у колі: {:d} (16 з рівня чар 6, 24 з 11, 32 з 16). Вони пролітають крізь усіх уражених ворогів. {:d}% їхньої шкоди повертається як життя."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Змій у колі: {:d} (16 з рівня чар 4, 24 з 8, 32 з 12). Вони пролітають крізь усіх уражених ворогів. {:d}% їхньої шкоди повертається як життя."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Вбиває підкореного демона. Усі вороги не далі {:d} клітинок від нього втрачають третину життя (3 клітинки з рівня чар 7, 4 з 15). Ви отримуєте {:d}% життя, що лишалося в демона."

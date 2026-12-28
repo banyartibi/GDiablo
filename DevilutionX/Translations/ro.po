@@ -10533,8 +10533,8 @@ msgstr "Leagă un demon slăbit. Pe pământ gol: îți cheamă propriul demon. 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Timp de {:d} secunde demonii tăi sunt mai rapizi și fac cu {:d}% mai multe daune, iar în loc de {:d}% primești înapoi {:d}% din ele ca viață."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Tu și propriul tău demon faceți schimb de locuri. Nu dă viață înapoi."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Tu și propriul tău demon faceți schimb de locuri. Prețul scade când crește nivelul vrăjii: 5% din viața ta, 4% de la nivelul 4, 3% de la 8, 2% de la 12. Nu dă viață înapoi."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Daune pe secundă: {:d} - {:d}. Arde {:d} secunde."
@@ -10625,8 +10625,8 @@ msgstr "Primești înapoi ca viață {:d}% din daune; această parte scade când
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "O vrajă dă cel mult {:d}% din viața pe care ți-o lasă demonii."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Șerpi în cerc: {:d} (16 de la nivelul de vrajă 6, 24 de la 11, 32 de la 16). Trec prin toți dușmanii pe care îi lovesc. Primești înapoi ca viață {:d}% din daunele lor."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Șerpi în cerc: {:d} (16 de la nivelul de vrajă 4, 24 de la 8, 32 de la 12). Trec prin toți dușmanii pe care îi lovesc. Primești înapoi ca viață {:d}% din daunele lor."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Ucide un demon legat. Toți dușmanii aflați la cel mult {:d} pătrate de el pierd o treime din viață (3 pătrate de la nivelul de vrajă 7, 4 de la 15). Primești {:d}% din viața care îi rămăsese demonului."

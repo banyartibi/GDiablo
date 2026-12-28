@@ -11492,8 +11492,8 @@ msgstr "Spoutá oslabeného démona. Na prázdné zemi: přivolá tvého vlastn�
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Po {:d} sekund jsou tvoji démoni rychlejší a působí o {:d}% větší poškození a místo {:d}% se ti z něj vrací {:d}% jako životy."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Ty a tvůj vlastní démon si vyměníte místa. Žádné životy nevrací."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Ty a tvůj vlastní démon si vyměníte místa. Cena s úrovní kouzla klesá: 5% tvých životů, 4% od úrovně 4, 3% od 8, 2% od 12. Žádné životy nevrací."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Poškození za sekundu: {:d} - {:d}. Hoří {:d} sekund."
@@ -11573,8 +11573,8 @@ msgstr "{:d}% poškození se ti vrátí jako životy; tento podíl s úrovní ko
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Jedno seslání vrátí nejvýš {:d}% životů, které ti démoni nechávají."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Počet hadů v kruhu: {:d} (16 od úrovně kouzla 6, 24 od 11, 32 od 16). Proletí všemi nepřáteli, které zasáhnou. {:d}% jejich poškození se ti vrátí jako životy."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Počet hadů v kruhu: {:d} (16 od úrovně kouzla 4, 24 od 8, 32 od 12). Proletí všemi nepřáteli, které zasáhnou. {:d}% jejich poškození se ti vrátí jako životy."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Zabije spoutaného démona. Všichni nepřátelé do {:d} polí od něj ztratí třetinu životů (3 pole od úrovně kouzla 7, 4 od 15). Získáš {:d}% životů, které mu zbývaly."

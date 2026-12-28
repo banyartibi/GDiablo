@@ -56,7 +56,7 @@ func _init() -> void:
 func _says(spell: int) -> void:
 	var note: String = bridge.get_spell_info(spell, SPELL).get("note", "")
 	var numbers: Array = {DRAIN_LIFE: ["30%", "50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%", "50%", " 2 "],
-			DOOM_SERPENTS: ["8 ", "16 ", "24 ", "32 ", "10%", "50%"], BLOOD_ARROW: ["15%"]}.get(spell, [])
+			DOOM_SERPENTS: ["8 ", "16 ", "24 ", "32 ", "10%", "50%"], BLOOD_ARROW: ["15%"], TRADE_PLACES: ["5%", "4%", "3%", "2%"]}.get(spell, [])
 	_check(note.length() > 20 and numbers.all(func(n): return note.contains(n)), "its card says what it does and gives back: %s" % note)
 
 
@@ -248,6 +248,14 @@ func _trades() -> void:
 			wrong.append([before, _places(), message()])
 	_check(traded == 50, "fifty times beside the stairs they have changed places: %d %s" % [traded, wrong])
 	_check(70 * 64 - _raw() == _price(5), "for 5%% of his life (%d)" % (70 * 64 - _raw()))
+	# the price is what its level changes (owner, 2026-12-28)
+	for step in [[4, 4], [8, 3], [12, 2]]:
+		dev(LEARN, TRADE_PLACES * 100 + step[0])
+		_until(func(): return bridge.get_player_continuous_pos()["mode"] == 0 and monster(0).get("mode", -1) == 0, 2000)
+		dev(HERO_LIFE, 70)
+		var here := hero()
+		bridge.cast_at_cell(0, here + Vector2i(1, 0))
+		_check(_until(func(): return hero() != here, 1500) and 70 * 64 - _raw() == _price(step[1]), "at spell level %d for %d%%" % step)
 	_check(walk(4) >= 4, "he can walk on")
 	_until(_still, 4000)
 	_until(func(): return bridge.dev_class_rules() != "", 60000)
@@ -365,7 +373,7 @@ func _ring() -> void:
 	_check(known["life_cost"] == 4, "4%% of his life %s" % [known])
 	_check(known["detail"].contains(" - "), "what they do: %s" % known["detail"])
 	# more of them with the spell's level, for a higher price
-	for step in [[1, 8, 4], [6, 16, 6], [11, 24, 8], [16, 32, 10]]:
+	for step in [[1, 8, 4], [4, 16, 6], [8, 24, 8], [12, 32, 10]]:
 		dev(LEARN, DOOM_SERPENTS * 100 + step[0])
 		_gone()
 		dev(HERO_LIFE, 80)

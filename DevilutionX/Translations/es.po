@@ -11879,8 +11879,8 @@ msgstr "Somete a un demonio debilitado. En suelo vacío: llama a tu propio demon
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Durante {:d} segundos tus demonios son más rápidos y hacen un {:d}% más de daño, y en vez del {:d}% recuperas el {:d}% como vida."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Tú y tu propio demonio cambiáis de lugar. No devuelve vida."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Tú y tu propio demonio cambiáis de lugar. El precio baja al subir el nivel del hechizo: 5% de tu vida, 4% desde el nivel 4, 3% desde el 8, 2% desde el 12. No devuelve vida."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Daño por segundo: {:d} - {:d}. Arde durante {:d} segundos."
@@ -12017,8 +12017,8 @@ msgstr "Recuperas el {:d}% de su daño como vida; esta parte baja al subir el ni
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Un lanzamiento da como máximo el {:d}% de la vida que te dejan tus demonios."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Serpientes en círculo: {:d} (16 desde el nivel de hechizo 6, 24 desde el 11, 32 desde el 16). Atraviesan a todos los enemigos que golpean. Recuperas el {:d}% de su daño como vida."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Serpientes en círculo: {:d} (16 desde el nivel de hechizo 4, 24 desde el 8, 32 desde el 12). Atraviesan a todos los enemigos que golpean. Recuperas el {:d}% de su daño como vida."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Mata a un demonio sometido. Todos los enemigos a {:d} casillas o menos pierden un tercio de su vida (3 casillas desde el nivel de hechizo 7, 4 desde el 15). Obtienes el {:d}% de la vida que le quedaba al demonio."

@@ -12168,8 +12168,8 @@ msgstr "Подчиняет ослабленного демона. На пуст�
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} сек. ваши демоны быстрее и наносят на {:d}% больше урона, и вместо {:d}% вам возвращается {:d}% его в виде здоровья."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Вы и ваш собственный демон меняетесь местами. Здоровье не возвращается."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Вы и ваш собственный демон меняетесь местами. Цена падает с ростом уровня заклинания: 5% вашего здоровья, 4% с уровня 4, 3% с 8, 2% с 12. Здоровье не возвращается."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Урон в секунду: {:d} - {:d}. Горит {:d} с."
@@ -12441,8 +12441,8 @@ msgstr "{:d}% урона возвращается в виде здоровья; 
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Одно заклинание даёт не больше {:d}% здоровья, которое оставляют вам демоны."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Змей в круге: {:d} (16 с уровня заклинания 6, 24 с 11, 32 с 16). Они пролетают сквозь всех поражённых врагов. {:d}% их урона возвращается в виде здоровья."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Змей в круге: {:d} (16 с уровня заклинания 4, 24 с 8, 32 с 12). Они пролетают сквозь всех поражённых врагов. {:d}% их урона возвращается в виде здоровья."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Убивает подчинённого демона. Все враги не дальше {:d} клеток от него теряют треть здоровья (3 клетки с уровня заклинания 7, 4 с 15). Вы получаете {:d}% здоровья, оставшегося у демона."

@@ -11575,8 +11575,8 @@ msgstr "Binder en försvagad demon. På tom mark: kallar på din egen demon. På
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder är dina demoner snabbare och gör {:d}% mer skada, och i stället för {:d}% får du tillbaka {:d}% av den som liv."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Du och din egen demon byter plats. Det ger inget liv tillbaka."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Du och din egen demon byter plats. Priset sjunker när trollformelsnivån stiger: 5% av ditt liv, 4% från nivå 4, 3% från 8, 2% från 12. Det ger inget liv tillbaka."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Skada per sekund: {:d} - {:d}. Brinner i {:d} sekunder."
@@ -11667,8 +11667,8 @@ msgstr "Du får tillbaka {:d}% av skadan som liv; andelen sjunker när trollform
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "En trollformel ger högst {:d}% av livet som dina demoner lämnar dig."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Ormar i en cirkel: {:d} (16 från trollformelsnivå 6, 24 från 11, 32 från 16). De flyger genom alla fiender de träffar. Du får tillbaka {:d}% av deras skada som liv."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Ormar i en cirkel: {:d} (16 från trollformelsnivå 4, 24 från 8, 32 från 12). De flyger genom alla fiender de träffar. Du får tillbaka {:d}% av deras skada som liv."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Dödar en bunden demon. Alla fiender inom {:d} rutor från den förlorar en tredjedel av sitt liv (3 rutor från trollformelsnivå 7, 4 från 15). Du får {:d}% av livet demonen hade kvar."

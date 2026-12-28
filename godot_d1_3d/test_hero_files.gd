@@ -74,6 +74,7 @@ func _clear() -> void:
 func _run() -> void:
 	tmp = OS.get_cache_dir().path_join("d1de_hero_files_%d" % OS.get_process_id())
 	DirAccess.make_dir_recursive_absolute(tmp)
+	OS.set_environment("D1DE_SAVE_DIR", tmp)       # a runner's own folder may have the hero that is missing here
 	bridge = MockBridge.new()
 	files = HeroFiles.new()
 	root.add_child(bridge)
@@ -116,11 +117,36 @@ func _test_out() -> void:
 	_chooser(tmp.path_join("no/such/folder/out.hsv"))
 	files.take_out(_hero("Aidan", 0, 24, 4))
 	await _wait()
-	_check(said.size() == 1 and said[0][1] == "The file could not be written.", "a file that cannot be written: %s" % [said])
+	_check(said.size() == 1 and said[0][1].begins_with("The file could not be written.\n") and said[0][1].contains(error_string(ERR_FILE_NOT_FOUND)),
+			"a file that cannot be written, and why: %s" % [said])
 	_clear()
+	asked.clear()
+	_chooser(tmp.path_join("99.hsv"), asked)
 	files.take_out(_hero("Nobody", 0, 24, 99))
 	await _wait()
-	_check(said.size() == 1 and said[0][1] == "The file could not be written.", "a save that is not there: %s" % [said])
+	_check(asked.is_empty() and said.size() == 1 and said[0][1].begins_with("The file could not be read.\n") and said[0][1].contains("99"),
+			"a save that is not there: said at once, and which one: %s" % [said])
+	# owner's phone, 0.3.0: no chooser came, only "could not be written". What the engine does not give is read from its folder.
+	_clear()
+	FileAccess.open(tmp.path_join("single_99.hsv"), FileAccess.WRITE).store_string("from the folder")
+	files.take_out(_hero("Nobody", 0, 24, 99))
+	await _wait()
+	_check(FileAccess.get_file_as_string(tmp.path_join("99.hsv")) == "from the folder" and said[0][1].contains("Nobody"), "the engine gives nothing: from the save folder %s" % [said])
+	# a phone's cloud folder gives a place that Godot cannot open for writing
+	_clear()
+	var streamed := []
+	files.stream = func(path: String, bytes: PackedByteArray) -> bool:
+		streamed.append([path, bytes.get_string_from_utf8()])
+		return true
+	_chooser("content://cloud/7")
+	files.take_out(_hero("Aidan", 0, 24, 4))
+	await _wait()
+	_check(streamed == [["content://cloud/7", "hero 4"]] and said.size() == 1 and said[0][1].contains("Aidan"), "through the phone's own way: %s %s" % [streamed, said])
+	_clear()
+	files.stream = func(_path: String, _bytes: PackedByteArray) -> bool: return false
+	files.take_out(_hero("Aidan", 0, 24, 4))
+	await _wait()
+	_check(said.size() == 1 and said[0][1].begins_with("The file could not be written.\n"), "and when that fails too: %s" % [said])
 
 
 func _test_in() -> void:

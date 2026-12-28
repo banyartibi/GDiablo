@@ -11351,8 +11351,8 @@ msgstr "Zniewala osłabionego demona. Na pustej ziemi: przywołuje twojego włas
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Przez {:d} s twoje demony są szybsze i zadają o {:d}% więcej obrażeń, a zamiast {:d}% odzyskujesz z nich {:d}% jako życie."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Ty i twój własny demon zamieniacie się miejscami. Nie przywraca życia."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Ty i twój własny demon zamieniacie się miejscami. Koszt maleje wraz z poziomem czaru: 5% twojego życia, 4% od poziomu 4, 3% od 8, 2% od 12. Nie przywraca życia."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Obrażenia na sekundę: {:d} - {:d}. Płonie przez {:d} s."
@@ -11443,8 +11443,8 @@ msgstr "Odzyskujesz {:d}% obrażeń jako życie; ten udział maleje wraz z pozio
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Jedno rzucenie daje najwyżej {:d}% życia, które zostawiają ci twoje demony."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Liczba węży w kręgu: {:d} (16 od poziomu czaru 6, 24 od 11, 32 od 16). Przelatują przez wszystkich trafionych wrogów. Odzyskujesz {:d}% ich obrażeń jako życie."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Liczba węży w kręgu: {:d} (16 od poziomu czaru 4, 24 od 8, 32 od 12). Przelatują przez wszystkich trafionych wrogów. Odzyskujesz {:d}% ich obrażeń jako życie."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Zabija zniewolonego demona. Wszyscy wrogowie w promieniu {:d} pól od niego tracą jedną trzecią życia (3 pola od poziomu czaru 7, 4 od 15). Otrzymujesz {:d}% życia, które zostało demonowi."

@@ -10873,8 +10873,8 @@ msgstr "Binder en svækket dæmon. På tom jord: kalder din egen dæmon. På en 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder er dine dæmoner hurtigere og gør {:d}% mere skade, og i stedet for {:d}% får du {:d}% af den tilbage som liv."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Du og din egen dæmon bytter plads. Det giver intet liv tilbage."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Du og din egen dæmon bytter plads. Prisen falder, når maginiveauet stiger: 5% af dit liv, 4% fra niveau 4, 3% fra 8, 2% fra 12. Det giver intet liv tilbage."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Skade pr. sekund: {:d} - {:d}. Brænder i {:d} sekunder."
@@ -10959,8 +10959,8 @@ msgstr "Du får {:d}% af skaden tilbage som liv; andelen falder, når maginiveau
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Én besværgelse giver højst {:d}% af det liv, dine dæmoner lader dig beholde."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Slanger i en cirkel: {:d} (16 fra maginiveau 6, 24 fra 11, 32 fra 16). De flyver gennem alle fjender, de rammer. Du får {:d}% af deres skade tilbage som liv."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Slanger i en cirkel: {:d} (16 fra maginiveau 4, 24 fra 8, 32 fra 12). De flyver gennem alle fjender, de rammer. Du får {:d}% af deres skade tilbage som liv."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Dræber en bundet dæmon. Alle fjender inden for {:d} felter af den mister en tredjedel af deres liv (3 felter fra maginiveau 7, 4 fra 15). Du får {:d}% af det liv, den havde tilbage."

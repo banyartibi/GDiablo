@@ -20,20 +20,31 @@ const HERO_CHOICE := 2                 # get_menu_mode()
 var bridge: Object = null
 ## (save, title, file name, done(ok, paths, filter)) -> Error. Tests put their own here.
 var choose := _system_chooser
+## (path, bytes) -> bool: writes to a place that only the phone itself can open.
+var stream := _phone_stream
 
 var _file := PackedByteArray()         # the one that waits for settle()
 var _who := {}
 
 
 func take_out(hero: Dictionary) -> void:
-	var bytes: PackedByteArray = bridge.read_hero_file(int(hero.get("save_num", -1)))
+	var number := int(hero.get("save_num", -1))
+	var ending := "hsv" if bridge.is_hellfire() else "sv"
 	var hero_name := str(hero.get("name", "?"))
-	if bytes.is_empty():
-		said.emit(tr("Export Hero"), tr("The file could not be written."))
-		return
-	var file := "%s_%d.%s" % [hero_name.validate_filename(), int(hero.get("level", 1)), "hsv" if bridge.is_hellfire() else "sv"]
+	var bytes: PackedByteArray = bridge.read_hero_file(number)
+	if bytes.is_empty():               # the owner's phone, 0.3.0: here it ended at once. The log and the message say why.
+		var save := "single_%d.%s" % [number, ending]
+		var path := OS.get_environment("D1DE_SAVE_DIR").path_join(save)
+		bytes = FileAccess.get_file_as_bytes(path)
+		var why := "%s, menu %d, %s" % [save, bridge.get_menu_mode(), error_string(FileAccess.get_open_error())]
+		print("[hero file] the engine gave nothing: %s, %d bytes in %s" % [why, bytes.size(), path])
+		if bytes.is_empty():
+			said.emit(tr("Export Hero"), "%s\n(%s)" % [tr("The file could not be read."), why])
+			return
+	var file := "%s_%d.%s" % [hero_name.validate_filename(), int(hero.get("level", 1)), ending]
 	_ask(true, tr("Export Hero"), file, func(path: String) -> void:
-		said.emit(tr("Export Hero"), (tr("%s is in the file now.") % hero_name) if _write(path, bytes) else tr("The file could not be written.")))
+		var why := _write(path, bytes)
+		said.emit(tr("Export Hero"), (tr("%s is in the file now.") % hero_name) if why == "" else "%s\n(%s)" % [tr("The file could not be written."), why]))
 
 
 ## `heroes`: those in the list, to find one like him.
@@ -78,13 +89,33 @@ func twin_text(who: Dictionary, twin: Dictionary) -> String:
 	return tr("%s is here already, at level %d.\nIn the file: level %d.") % [who["name"], int(twin["level"]), int(who["level"])]
 
 
-func _write(path: String, bytes: PackedByteArray) -> bool:
+## "" when it is written, or what went wrong.
+func _write(path: String, bytes: PackedByteArray) -> String:
 	var to := FileAccess.open(path, FileAccess.WRITE)
-	if to == null:
+	var why := FileAccess.get_open_error() if to == null else (OK if to.store_buffer(bytes) else ERR_FILE_CANT_WRITE)
+	if to != null:
+		to.close()
+	# Godot empties the file before it writes, which a cloud's folder (a pipe) does not allow.
+	if why != OK and path.begins_with("content://") and stream.call(path, bytes) == true:
+		why = OK
+	if why == OK:
+		return ""
+	print("[hero file] not written: %s, %s" % [error_string(why), path])
+	return error_string(why)
+
+
+func _phone_stream(path: String, bytes: PackedByteArray) -> bool:
+	var runtime: Object = Engine.get_singleton("AndroidRuntime") if Engine.has_singleton("AndroidRuntime") else null
+	if runtime == null:
 		return false
-	var done := to.store_buffer(bytes)
-	to.close()
-	return done
+	var java: Object = Engine.get_singleton("JavaClassWrapper")
+	var place: Object = java.wrap("android.net.Uri").parse(path)
+	var out: Object = runtime.getApplicationContext().getContentResolver().openOutputStream(place, "wt")
+	if out == null:
+		return false
+	out.write(bytes)
+	out.close()
+	return java.get_exception() == null
 
 
 func _ask(save: bool, title: String, file: String, then: Callable) -> void:

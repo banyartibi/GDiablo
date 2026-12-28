@@ -12107,8 +12107,8 @@ msgstr "Soggioga un demone indebolito. Su terreno vuoto: chiama il tuo demone pe
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Per {:d} secondi i tuoi demoni sono più veloci e fanno il {:d}% di danno in più, e invece del {:d}% ne recuperi il {:d}% come vita."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Tu e il tuo demone personale vi scambiate di posto. Non restituisce vita."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Tu e il tuo demone personale vi scambiate di posto. Il prezzo cala al crescere del livello della magia: 5% della tua vita, 4% dal livello 4, 3% dall'8, 2% dal 12. Non restituisce vita."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Danno al secondo: {:d} - {:d}. Brucia per {:d} secondi."
@@ -12188,8 +12188,8 @@ msgstr "Recuperi il {:d}% del suo danno come vita; questa parte cala al crescere
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Un lancio dà al massimo il {:d}% della vita che i tuoi demoni ti lasciano."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Serpenti in cerchio: {:d} (16 dal livello di magia 6, 24 dall'11, 32 dal 16). Attraversano tutti i nemici che colpiscono. Recuperi il {:d}% del loro danno come vita."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Serpenti in cerchio: {:d} (16 dal livello di magia 4, 24 dall'8, 32 dal 12). Attraversano tutti i nemici che colpiscono. Recuperi il {:d}% del loro danno come vita."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Uccide un demone soggiogato. Tutti i nemici entro {:d} caselle perdono un terzo della vita (3 caselle dal livello di magia 7, 4 dal 15). Ottieni il {:d}% della vita che restava al demone."

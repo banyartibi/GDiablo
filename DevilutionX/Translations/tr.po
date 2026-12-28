@@ -12134,8 +12134,8 @@ msgstr "Zayıflamış bir iblisi bağlar. Boş zeminde: kendi iblisini çağır�
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} saniye boyunca iblislerin daha hızlıdır ve %{:d} daha fazla hasar verir; bu hasarın %{:d} yerine %{:d} kadarı can olarak geri döner."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Sen ve kendi iblisin yer değiştirirsiniz. Can geri vermez."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Sen ve kendi iblisin yer değiştirirsiniz. Bedeli büyü seviyesi yükseldikçe düşer: canının %5 kadarı, 4. seviyeden %4, 8. seviyeden %3, 12. seviyeden %2. Can geri vermez."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Saniyede hasar: {:d} - {:d}. {:d} saniye yanar."
@@ -12215,8 +12215,8 @@ msgstr "Hasarının %{:d} kadarı can olarak geri döner; bu oran büyü seviyes
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Tek bir büyü, iblislerinin sana bıraktığı canın en çok %{:d} kadarını verir."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Çember halinde yılan sayısı: {:d} (6. büyü seviyesinden 16, 11. seviyeden 24, 16. seviyeden 32). Vurdukları tüm düşmanların içinden geçerler. Hasarlarının %{:d} kadarı can olarak geri döner."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Çember halinde yılan sayısı: {:d} (4. büyü seviyesinden 16, 8. seviyeden 24, 12. seviyeden 32). Vurdukları tüm düşmanların içinden geçerler. Hasarlarının %{:d} kadarı can olarak geri döner."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Bağlı bir iblisi öldürür. Ona en çok {:d} kare uzaktaki tüm düşmanlar canlarının üçte birini yitirir (7. büyü seviyesinden 3 kare, 15. seviyeden 4 kare). İblisin kalan canının %{:d} kadarını kazanırsın."

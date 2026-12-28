@@ -11932,8 +11932,8 @@ msgstr "Δεσμεύει έναν εξασθενημένο δαίμονα. Σε 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Για {:d} δευτερόλεπτα οι δαίμονές σου είναι ταχύτεροι και κάνουν {:d}% περισσότερη ζημιά, και αντί για {:d}% παίρνεις πίσω {:d}% της ως ζωή."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Εσύ και ο δικός σου δαίμονας αλλάζετε θέσεις. Δεν δίνει πίσω ζωή."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Εσύ και ο δικός σου δαίμονας αλλάζετε θέσεις. Το κόστος μειώνεται όσο ανεβαίνει το επίπεδο του ξορκιού: 5% της ζωής σου, 4% από το επίπεδο 4, 3% από το 8, 2% από το 12. Δεν δίνει πίσω ζωή."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Ζημιά ανά δευτερόλεπτο: {:d} - {:d}. Καίει για {:d} δευτερόλεπτα."
@@ -12081,8 +12081,8 @@ msgstr "Παίρνεις πίσω {:d}% της ζημιάς του ως ζωή·
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Ένα ξόρκι δίνει το πολύ {:d}% της ζωής που σου αφήνουν οι δαίμονές σου."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Φίδια σε κύκλο: {:d} (16 από το επίπεδο ξορκιού 6, 24 από το 11, 32 από το 16). Περνούν μέσα από όλους τους εχθρούς που χτυπούν. Παίρνεις πίσω {:d}% της ζημιάς τους ως ζωή."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Φίδια σε κύκλο: {:d} (16 από το επίπεδο ξορκιού 4, 24 από το 8, 32 από το 12). Περνούν μέσα από όλους τους εχθρούς που χτυπούν. Παίρνεις πίσω {:d}% της ζημιάς τους ως ζωή."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Σκοτώνει έναν δεσμευμένο δαίμονα. Όλοι οι εχθροί έως {:d} τετράγωνα γύρω του χάνουν το ένα τρίτο της ζωής τους (3 τετράγωνα από το επίπεδο ξορκιού 7, 4 από το 15). Παίρνεις {:d}% της ζωής που του είχε μείνει."

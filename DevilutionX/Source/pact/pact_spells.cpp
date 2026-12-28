@@ -188,14 +188,14 @@ std::string SpellCard(const Player &player, SpellID spell)
 	case SpellID::DrainLife:
 		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), DrainedByHero(100, level)) + most;
 	case SpellID::DoomSerpents:
-		return fmt::format(fmt::runtime(_("Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life.")),
+		return fmt::format(fmt::runtime(_("Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life.")),
 		           SerpentCount(level), StolenBySerpent(100))
 		    + most;
 	case SpellID::DemonicFury:
 		return fmt::format(fmt::runtime(_("For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life.")),
 		    FuryTicks(level) / 20, FuriousDamage(100) - 100, demonsBack, StolenByDemon(100, true));
 	case SpellID::TradePlaces:
-		return std::string(_("You and your own demon change places. It gives no life back."));
+		return std::string(_("You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."));
 	case SpellID::BloodRitual:
 		return fmt::format(fmt::runtime(_("Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left.")),
 		           RitualReach(level), RitualLife(100))

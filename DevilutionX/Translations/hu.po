@@ -3008,8 +3008,8 @@ msgstr ""
 "sebzésük {:d}% helyett {:d}%-át kapod vissza életként."
 
 #: Source/pact/pact_spells.cpp
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Helyet cserélsz a saját démonoddal. Életet nem ad vissza."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Helyet cserélsz a saját démonoddal. Az ára a varázsszinttel csökken: az életed 5%-a, a 4. szinttől 4%, a 8.-tól 3%, a 12.-től 2%. Életet nem ad vissza."
 
 #: Source/pact/pact_spells.cpp
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
@@ -12578,8 +12578,8 @@ msgstr "A sebzés {:d}%-át életként visszakapod; ez az arány a varázsszintt
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Egy varázslat legfeljebb annak az életnek a {:d}%-át adja vissza, amennyit a démonaid meghagynak neked."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Kígyók körben: {:d} (a 6. varázsszinttől 16, a 11.-től 24, a 16.-tól 32). Átsuhannak minden ellenségen, akit eltalálnak. Sebzésük {:d}%-át életként visszakapod."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Kígyók körben: {:d} (a 4. varázsszinttől 16, a 8.-tól 24, a 12.-től 32). Átsuhannak minden ellenségen, akit eltalálnak. Sebzésük {:d}%-át életként visszakapod."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Megöli egy leigázott démonodat. Minden ellenség, aki legfeljebb {:d} mezőre van tőle, elveszti élete harmadát (a 7. varázsszinttől 3 mező, a 15.-től 4). A démon maradék életének {:d}%-át megkapod."

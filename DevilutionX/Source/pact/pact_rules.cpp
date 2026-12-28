@@ -25,22 +25,29 @@ constexpr int DemonSteals = 10;
 constexpr int FurySteals = 5; // more, while Demonic Fury lasts
 constexpr int SerpentSteals = 10;
 constexpr int OneCastGives = 50;
-constexpr int Costs[] = { 0, 0, 8, 5, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
+constexpr int Costs[] = { 0, 0, 8, 0, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
 
 /** The share for spell levels 1 to 20 (owner, 2026-12-28: about 15 to 5 and 30 to 10 up to level 16). Damage grows by an eighth a level. */
 constexpr int MostLevels = 20;
 constexpr int BloodArrowSteals[MostLevels] = { 15, 14, 13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4 };
 constexpr int DrainSteals[MostLevels] = { 30, 28, 26, 24, 22, 21, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6 };
 
-/** From a spell level on: the prices of the three, and how many serpents. */
-struct LevelStep {
+/** From a spell level on: what one shot costs. */
+struct ShotStep {
 	int fromLevel;
 	int arrowCosts;
 	int drainCosts;
-	int serpentCosts;
-	int serpents;
 };
-constexpr LevelStep LevelSteps[] = { { 1, 2, 3, 4, 8 }, { 6, 2, 4, 6, 16 }, { 11, 3, 4, 8, 24 }, { 16, 3, 5, 10, 32 } };
+constexpr ShotStep ShotSteps[] = { { 1, 2, 3 }, { 6, 2, 4 }, { 11, 3, 4 }, { 16, 3, 5 } };
+
+/** The full circle comes at 12: books end at 15, and it is the circle that puts the serpents above Nova (owner, 2026-12-28). */
+struct CircleStep {
+	int fromLevel;
+	int serpents;
+	int serpentCosts;
+	int tradeCosts;
+};
+constexpr CircleStep CircleSteps[] = { { 1, 8, 4, 5 }, { 4, 16, 6, 4 }, { 8, 24, 8, 3 }, { 12, 32, 10, 2 } };
 
 constexpr int PactBookLevels[PactBookCount] = { 2, 4, 7, 8, 13 };
 constexpr uint32_t OneBookIn = 3;
@@ -56,10 +63,11 @@ uint32_t Mixed(uint32_t seed)
 	return seed ^ seed >> 16;
 }
 
-const LevelStep &StepAt(int spellLevel)
+template <typename Step, size_t N>
+const Step &StepAt(const Step (&steps)[N], int spellLevel)
 {
-	const LevelStep *at = &LevelSteps[0];
-	for (const LevelStep &step : LevelSteps) {
+	const Step *at = &steps[0];
+	for (const Step &step : steps) {
 		if (spellLevel >= step.fromLevel)
 			at = &step;
 	}
@@ -87,9 +95,10 @@ int Scaled(int base, int spellLevel)
 int CostPercent(PactSpell spell, int spellLevel)
 {
 	switch (spell) {
-	case PactSpell::BloodArrow: return StepAt(spellLevel).arrowCosts;
-	case PactSpell::DrainLife: return StepAt(spellLevel).drainCosts;
-	case PactSpell::DoomSerpents: return StepAt(spellLevel).serpentCosts;
+	case PactSpell::BloodArrow: return StepAt(ShotSteps, spellLevel).arrowCosts;
+	case PactSpell::DrainLife: return StepAt(ShotSteps, spellLevel).drainCosts;
+	case PactSpell::DoomSerpents: return StepAt(CircleSteps, spellLevel).serpentCosts;
+	case PactSpell::TradePlaces: return StepAt(CircleSteps, spellLevel).tradeCosts;
 	default: return Costs[static_cast<int>(spell)];
 	}
 }
@@ -186,7 +195,7 @@ int RitualLife(int demonLife)
 
 int SerpentCount(int spellLevel)
 {
-	return StepAt(spellLevel).serpents;
+	return StepAt(CircleSteps, spellLevel).serpents;
 }
 
 std::pair<int, int> SerpentDamage(int vitality, int heroLevel, int spellLevel)

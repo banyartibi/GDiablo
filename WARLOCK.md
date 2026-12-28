@@ -130,9 +130,9 @@ His five books drop only in a Warlock's game, where one book in three is one of 
 | **Blood Arrow** | start | 2%, from spell level 11 on 3% | A shot at one enemy. |
 | **Drain Life** | book, dungeon level 2 | 3%, from spell level 6 on 4%, from 16 on 5% | Strikes one enemy in sight and never misses. As strong as *Flash*. |
 | **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. |
-| **Trade Places** | book, dungeon level 7 | 5% | He and his own demon change places. |
+| **Trade Places** | book, dungeon level 7 | 5%, from spell level 4 on 4%, 8 on 3%, 12 on 2% | He and his own demon change places. |
 | **Blood Ritual** | book, dungeon level 8 | 3% | Kills a bound demon. Every enemy around it loses a third of the life it has: within 2 cells, from spell level 7 on 3, from 15 on 4. |
-| **Doom Serpents** | book, dungeon level 13 | 4%, from spell level 6 on 6%, 11 on 8%, 16 on 10% | Serpents rush out in a circle through all enemies up to the next wall: 8, from spell level 6 on 16, 11 on 24, 16 on 32. |
+| **Doom Serpents** | book, dungeon level 13 | 4%, from spell level 4 on 6%, 8 on 8%, 12 on 10% | Serpents rush out in a circle through all enemies up to the next wall: 8, from spell level 4 on 16, 8 on 24, 12 on 32. |
 | **Blood Star** | common book, needs **70 Vitality** instead of 70 Magic | 25 points, 2 less with each spell level, at least 14 | The spell everybody knows, paid with life. |
 
 ### Damage at hero level 50 with 140 Vitality (398 life)
@@ -142,14 +142,15 @@ The price is in points of life, "back" is the share of the damage.
 | Spell level | Blood Arrow | price | back | Drain Life | price | back | Doom Serpents, each | price | on the card | Blood Star |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 55-96 | 7 | 15% | 98-182 | 11 | 30% | 8 x 51-68 | 15 | 56-75 | 56 |
-| 5 | 75-141 | 7 | 11% | 144-274 | 11 | 22% | 8 x 69-97 | 15 | 76-107 | 68 |
-| 10 | 120-237 | 7 | 8% | 245-476 | 15 | 16% | 16 x 110-157 | 23 | 244-348 | 83 |
-| 15 | 200-409 | 11 | 6% | 426-838 | 15 | 11% | 24 x 182-267 | 31 | 606-890 | 98 |
+| 5 | 75-141 | 7 | 11% | 144-274 | 11 | 22% | 16 x 69-97 | 23 | 153-215 | 68 |
+| 10 | 120-237 | 7 | 8% | 245-476 | 15 | 16% | 24 x 110-157 | 31 | 366-523 | 83 |
+| 15 | 200-409 | 11 | 6% | 426-838 | 15 | 11% | 32 x 182-267 | 39 | 808-1186 | 98 |
 | 16 | 222-458 | 11 | 5% | 477-940 | 19 | 10% | 32 x 203-298 | 39 | 902-1324 | 101 |
 | 20 | 343-722 | 11 | 4% | 752-1490 | 19 | 6% | 32 x 312-465 | 39 | 1386-2066 | 113 |
 
-*On the card* is what all serpents together do to one enemy beside him, counted as on the card of *Nova*. At spell level 16 that is about 10% more than
-*Nova* (810-1225); *Drain Life* there compares with *Flash* (463-926).
+*On the card* is what all serpents together do to one enemy beside him, counted as on the card of *Nova*. With the full circle, from
+spell level 12 on, that is about 10% more than *Nova* (720-1090 at level 15, 810-1225 at 16); no item is needed for it, since books teach a spell up to
+level 15. *Drain Life* at level 16 compares with *Flash* (463-926).
 
 ### The formulas
 
@@ -176,6 +177,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.3.1** | *Doom Serpents* grow earlier: 16 from spell level 4, 24 from 8, 32 from 12 (before: 6, 11, 16), each step at its old price. *Trade Places* gets cheaper with its level, 5% down to 2% (before: always 5%). |
 | **0.2.11** | *Doom Serpents* go out in a circle, 8 to 32 of them, and fly through their enemies (before: 1 to 5 that sought one each); they always give back 10%. *Drain Life* is as strong as *Flash*, *Blood Arrow* about half as strong; what they give back falls with the spell level. *Blood Ritual* takes a third of each enemy's life and reaches farther with its level. *Blood Star* is paid with life and grows with Vitality. One cast gives back at most half of his life. Common spells give no life back any more (before: 5%). |
 | **0.2.9** | *Doom Serpents* in steps: 1 to 5 serpents, 4 to 11% of his life, 20 to 10% back. |
 | **0.2.8** | Each spell's card says what it does and gives back. His own demon locks 20% (before: 10%), a bound one 10% (before: 15%). *Blood Arrow* and *Doom Serpents* give back 15% (before: 5%), demons under *Demonic Fury* 15% (before: 10%). All his texts in 21 languages. |

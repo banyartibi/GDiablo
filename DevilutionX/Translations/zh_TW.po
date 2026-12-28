@@ -11914,8 +11914,8 @@ msgstr "束縛一隻虛弱的惡魔。對空地使用：召喚自己的惡魔。
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒內，你的惡魔速度更快，傷害提高{:d}%，且其中轉為生命返還的比例由{:d}%變為{:d}%。"
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "你與自己的惡魔交換位置。不返還生命。"
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "你與自己的惡魔交換位置。消耗隨法術等級提高而降低：生命的5%，等級4起4%，8起3%，12起2%。不返還生命。"
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "每秒傷害：{:d} - {:d}。燃燒{:d}秒。"
@@ -12009,8 +12009,8 @@ msgstr "其傷害的{:d}%轉為生命返還；此比例隨法術等級提高而�
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "一次施法最多給予惡魔留給你的生命的{:d}%。"
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "環形毒蛇數量：{:d}（法術等級6起16條，11起24條，16起32條）。牠們會穿過所有擊中的敵人。其傷害的{:d}%轉為生命返還。"
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "環形毒蛇數量：{:d}（法術等級4起16條，8起24條，12起32條）。牠們會穿過所有擊中的敵人。其傷害的{:d}%轉為生命返還。"
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "殺死一隻被束縛的惡魔。其周圍{:d}格內的所有敵人失去三分之一的生命（法術等級7起3格，15起4格）。你獲得惡魔剩餘生命的{:d}%。"

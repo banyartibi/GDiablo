@@ -12157,8 +12157,8 @@ msgstr "Bindet einen geschwächten Dämon. Auf leerem Boden: ruft deinen eigenen
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} Sekunden lang sind deine Dämonen schneller und richten {:d}% mehr Schaden an, und statt {:d}% erhältst du {:d}% davon als Leben zurück."
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "Du und dein eigener Dämon tauscht die Plätze. Gibt kein Leben zurück."
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "Du und dein eigener Dämon tauscht die Plätze. Der Preis sinkt mit steigendem Zauberlevel: 5% deines Lebens, 4% ab Level 4, 3% ab 8, 2% ab 12. Gibt kein Leben zurück."
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "Schaden pro Sekunde: {:d} - {:d}. Brennt {:d} Sekunden lang."
@@ -12238,8 +12238,8 @@ msgstr "Du erhältst {:d}% des Schadens als Leben zurück; dieser Anteil sinkt m
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "Ein Zauber gibt höchstens {:d}% des Lebens, das dir deine Dämonen lassen."
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "Schlangen im Kreis: {:d} (16 ab Zauberlevel 6, 24 ab 11, 32 ab 16). Sie fliegen durch alle Feinde, die sie treffen. Du erhältst {:d}% ihres Schadens als Leben zurück."
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "Schlangen im Kreis: {:d} (16 ab Zauberlevel 4, 24 ab 8, 32 ab 12). Sie fliegen durch alle Feinde, die sie treffen. Du erhältst {:d}% ihres Schadens als Leben zurück."
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "Tötet einen gebundenen Dämon. Alle Feinde im Umkreis von {:d} Feldern verlieren ein Drittel ihres Lebens (3 Felder ab Zauberlevel 7, 4 ab 15). Du erhältst {:d}% des Lebens, das der Dämon noch hatte."

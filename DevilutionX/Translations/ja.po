@@ -11680,8 +11680,8 @@ msgstr "弱った悪魔を束縛する。何もない地面では自分の悪魔
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒間、悪魔が速くなり、ダメージが{:d}%増える。その{:d}%ではなく{:d}%がライフとして戻る。"
 
-msgid "You and your own demon change places. It gives no life back."
-msgstr "自分の悪魔と場所を入れ替わる。ライフは戻らない。"
+msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
+msgstr "自分の悪魔と場所を入れ替わる。コストはスペルレベルが上がるほど下がる：ライフの5%、レベル4から4%、8から3%、12から2%。ライフは戻らない。"
 
 msgid "Damage per second: {:d} - {:d}. It burns for {:d} seconds."
 msgstr "毎秒ダメージ: {:d} - {:d}。{:d}秒間燃え続ける。"
@@ -11839,8 +11839,8 @@ msgstr "ダメージの{:d}%がライフとして戻る。この割合はスペ�
 msgid "One cast gives at most {:d}% of the life your demons leave you."
 msgstr "1回の詠唱で得られるのは、悪魔が残してくれるライフの{:d}%まで。"
 
-msgid "Serpents in a circle: {:d} (16 from spell level 6, 24 from level 11, 32 from level 16). They fly through all enemies they strike. You get {:d}% of their damage back as life."
-msgstr "円状に放つ蛇の数：{:d}（スペルレベル6から16、11から24、16から32）。当たった敵をすべて貫いて進む。ダメージの{:d}%がライフとして戻る。"
+msgid "Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life."
+msgstr "円状に放つ蛇の数：{:d}（スペルレベル4から16、8から24、12から32）。当たった敵をすべて貫いて進む。ダメージの{:d}%がライフとして戻る。"
 
 msgid "Kills a bound demon. All enemies within {:d} cells of it lose a third of their life (3 cells from spell level 7, 4 from level 15). You get {:d}% of the life the demon had left."
 msgstr "束縛した悪魔を殺す。そこから{:d}マス以内のすべての敵がライフの3分の1を失う（スペルレベル7から3マス、15から4マス）。悪魔に残っていたライフの{:d}%を得る。"
