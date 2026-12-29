@@ -14,6 +14,23 @@ func _fail(msg: String) -> void:
 	_failed = true
 
 # how far the camera is from the world's middle
+# 0.3.4: Godot spreads a light's shadow map over all between the near and the far plane. The PC's camera stays at its 100 cells, its planes lie
+# close to what the screen shows: with 200 cells between them the shadow of a leg was thinner than a dot of the map.
+func _check_reach(cam: Camera3D, px: Vector2i, scale: float) -> void:
+	RemakeProjection.close_camera = false
+	RemakeProjection.configure_camera(cam, px, scale, Vector3(40.0, 0.0, 40.0))
+	var half := cam.size * 0.5
+	for up: float in [-half - 12.0 * cos(deg_to_rad(30.0)), half]:
+		var foot: Vector3 = Vector3(40.0, 0.0, 40.0) - Vector3(1.0, 0.0, 1.0).normalized() * (up / sin(deg_to_rad(30.0)))
+		for h: float in [0.0, 12.0]:
+			var depth: float = -(cam.transform.affine_inverse() * (foot + Vector3(0.0, h, 0.0))).z
+			if depth < cam.near or (h == 0.0 and depth > cam.far):
+				_fail("PC %s x%.1f: a thing at %.1f, %.0f high, is at depth %.1f of %.1f to %.1f" % [px, scale, up, h, depth, cam.near, cam.far])
+	var most := 2.0 * half / tan(deg_to_rad(30.0)) + 45.0
+	if cam.far - cam.near > most:
+		_fail("PC %s x%.1f: shadows for %.0f cells, %.0f are enough" % [px, scale, cam.far - cam.near, most])
+
+
 func to_far(cam: Camera3D) -> float:
 	return cam.transform.origin.length()
 
@@ -64,6 +81,7 @@ func _initialize() -> void:
 	var far_away := to_far(cam)
 	for px in [Vector2i(2400, 1080), Vector2i(1280, 720), Vector2i(2048, 1536)]:
 		for scale: float in [0.6, 1.0, 1.7, 3.0]:
+			_check_reach(cam, px, scale)
 			RemakeProjection.close_camera = true
 			RemakeProjection.configure_camera(cam, px, scale, Vector3(40.0, 0.0, 40.0))
 			var d := RemakeProjection.camera_distance(cam.size)
@@ -78,11 +96,11 @@ func _initialize() -> void:
 				_fail("%s x%.1f: the phone's camera hangs at %.0f and sees %.0f" % [px, scale, d, cam.far])
 			RemakeProjection.close_camera = false
 	RemakeProjection.configure_camera(cam, Vector2i(1280, 720), 2.0, Vector3.ZERO)
-	if not is_equal_approx(to_far(cam), far_away) or cam.far != 200.0:
+	if not is_equal_approx(to_far(cam), far_away):
 		_fail("the PC's camera is where it was")
 	# a 20-unit-tall object at the focus must sit between the near and far planes
 	var to_focus: float = cam.transform.origin.dot(b.z)   # camera distance from the focus (at the origin) along the view axis
-	if to_focus - 20.0 < cam.near or to_focus + 20.0 > cam.far:
+	if to_focus - 20.0 < cam.near or to_focus + 10.0 > cam.far:   # it rises towards the camera; what lies deeper than the ground is a pit or a stair
 		_fail("focus at depth %f does not fit a 20-unit object within near %f / far %f" % [to_focus, cam.near, cam.far])
 	if not _failed:
 		print("  PASS: configured camera matches the Diablo projection")

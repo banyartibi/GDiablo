@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode blend_mix, depth_draw_never, cull_disabled, ambient_light_disabled, specular_disabled, fog_disabled;
 
 // Remake Cathedral floor mist (docs/superpowers/plans/2026-12-06-remake-cathedral.md, Task 1): a low
 // alpha plane of slowly scrolling bluish noise. It thins out with height, fades softly where it meets
@@ -11,6 +11,7 @@ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabl
 uniform vec4 mist_color = vec4(0.463, 0.486, 0.525, 1.0);   // #767c86 (RC-2: was #6f7f99, too blue), sRGB (linearised below with the palette gamma, like the stone)
 uniform float max_alpha : hint_range(0.0, 0.6) = 0.30;
 uniform float mist_energy = 0.22;   // unshaded: brightness relative to the crypt's dim cold ambient, so it hazes, never glows
+uniform float in_shadow : hint_range(0.0, 1.0) = 1.0;   // of its brightness left where a figure takes the figures' light away; 1: it takes no light at all
 uniform float mist_top = 0.6;        // world height where the mist is gone
 uniform float scroll_speed = 0.04;
 uniform float soft_distance = 0.25;  // fade over this depth gap where the plane cuts through geometry
@@ -42,6 +43,14 @@ void fragment() {
 
 	float light = remake_light_sample(world_pos);
 	vec3 c = pow(pow(mist_color.rgb, vec3(palette_gamma)), vec3(2.2));
+	NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
 	ALBEDO = c * light * mist_energy;
+	EMISSION = ALBEDO * in_shadow;
 	ALPHA = min(density * max_alpha, 0.6);
+}
+
+// The figures' light (remake_dungeon_layer.gd) says only where their shadows lie. No lamp makes the mist glow.
+void light() {
+	if (LIGHT_IS_DIRECTIONAL)
+		DIFFUSE_LIGHT += vec3(ATTENUATION * (1.0 - in_shadow));
 }

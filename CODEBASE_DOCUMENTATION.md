@@ -118,7 +118,7 @@ The two display modes (the engine's own 1996 frame and the Definitive Edition vi
 The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026-12-22 (item 90; see §3.3). The HD code (`hd_sprite_provider.gd`, `UpscalerModelConfig`), the HD tools and the HD gates are removed from the repository (2026-12-22); old HD folders may still be on a disk, but nothing reads them.
 
 **Indie after the original (item 92, first round, 2026-12-22).** The measure is the 1996 picture: `scripts/look_pairs.sh` shoots the same place in Legacy and Indie and `tools/look_colors.py` compares hue, saturation and brightness of floor, wall, liquid and plants.
-* **Light:** the hero carries a shadow-casting lantern; a dungeon wall reads the engine's light map in front of its face and a part of its own cell's.
+* **Light:** the key light from above and, at High and Medium, the figures' light from the side (`_share_light()`; only heroes and monsters throw shadows in it, the mist shows them); the hero carries a shadow-casting lantern; a dungeon wall reads the engine's light map in front of its face and a part of its own cell's.
 * **Languages:** the game's language is the engine's ([Language] Code in `diablo.ini`). The project's own texts are written in English in the code and
   translated in `godot_d1_3d/texts/<code>.po`, one for each of the engine's 21 other languages (gettext; class names with `msgctxt "class"`).
   `scripts/ui/game_language.gd` loads the one the engine uses and follows it (`follow()`); controls translate themselves, drawn text goes through `tr()` or

@@ -18,6 +18,8 @@ const CAMERA_DISTANCE := 100.0          # orthographic: decides near/far clippin
 # orthographic camera Godot works out the shadows of the sun and of the dungeons' key light for all it could see from its near
 # to its far plane, and takes no notice of directional_shadow_max_distance: with 200 cells of that, two thirds of a level's
 # draws were shadows of walls far outside the screen.
+# The PC's camera stays where it is (Town's haze is tuned for that), but since 0.3.4 its near and far plane lie as close to what the screen
+# shows: the same shadow map for a third of the cells, so a figure's legs have a shadow too.
 const TALLEST := 12.0                   # a church tower whose foot is under the screen's lower edge
 const CLOSE_STEP := 8.0                 # so the shadows keep still while the zoom moves a little
 static var close_camera := false        # RenderQuality.is_mobile(), set by the two layers
@@ -29,9 +31,13 @@ static func camera_distance(cam_size: float) -> float:
 
 ## How far from the camera the last ground on the screen is, and a little more.
 static func camera_far(cam_size: float) -> float:
-	if not close_camera:
-		return CAMERA_DISTANCE * 2.0
 	return camera_distance(cam_size) + ceilf((cam_size * 0.5 / tan(deg_to_rad(PITCH_DEG)) + 2.0) / CLOSE_STEP) * CLOSE_STEP
+
+## And where the nearest thing on it begins: the phone's camera hangs there already.
+static func camera_near(cam_size: float) -> float:
+	if close_camera:
+		return 0.05
+	return maxf(CAMERA_DISTANCE - ceilf((cam_size * 0.5 / tan(deg_to_rad(PITCH_DEG)) + TALLEST * 2.0) / CLOSE_STEP) * CLOSE_STEP, 0.05)
 
 static func cell_to_world(cell: Vector2, height: float = 0.0) -> Vector3:
 	return Vector3(cell.x, height, cell.y)
@@ -70,7 +76,7 @@ static func configure_camera(cam: Camera3D, viewport_px: Vector2i, texel_scale: 
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.size = float(viewport_px.y) / (PX_PER_UNIT * texel_scale)
-	cam.near = 0.05
+	cam.near = camera_near(cam.size)
 	cam.far = camera_far(cam.size)
 	var xf := Transform3D(Basis.looking_at(-back, Vector3.UP), focus + back * camera_distance(cam.size))
 	if cam.is_inside_tree():

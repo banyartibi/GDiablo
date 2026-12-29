@@ -88,8 +88,8 @@ func _test_materials() -> void:
 			_fail("%s does not load" % MIST_SHADER)
 		else:
 			var code := mist.code
-			if code.find("unshaded") < 0:
-				_fail("the mist must be unshaded")
+			if code.find("EMISSION = ALBEDO * in_shadow") < 0 or code.find("LIGHT_IS_DIRECTIONAL") < 0 or code.find("LIGHT_COLOR") >= 0:
+				_fail("the mist takes no light but the figures' one, and that only for their shadows")
 			if code.find("remake_light_sample") < 0:
 				_fail("the mist must follow the engine light map")
 	if not _failed:

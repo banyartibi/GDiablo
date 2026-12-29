@@ -18,6 +18,7 @@ const VALUES := {
 	&"flat": [1.0, 1.0, 0.5],                  # and of the game view it is shown in, with the brightness pass: on Low the screen only enlarges what comes out
 	&"lamp_shadows": [true, false, false],     # of torches and the hero's lantern
 	&"world_shadows": [true, true, false],     # walls, houses, trees in the key light or the sun; figures always
+	&"figure_light": [true, true, false],      # a dungeon's light from the side, for the shadows of figures; without it they are short and weak
 	&"glow": [true, true, false],
 	&"mist": [true, true, false],
 	&"still": [false, false, true],            # what never moves in a level is drawn once and kept (still_picture.gd)

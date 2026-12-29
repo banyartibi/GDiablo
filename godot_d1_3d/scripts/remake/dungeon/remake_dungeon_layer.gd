@@ -75,6 +75,16 @@ const AMBIENT_ENERGY := 0.575
 const KEY_COLOR := Color(1.0, 0.98, 0.96)
 const KEY_ENERGY := 0.80
 const KEY_DIRECTION := Vector3(-0.12, -0.80, -0.62)   # the way it shines: onto floors and the faces that look left
+# 0.3.4 (owner: the shadows are weak, and with the floor mist one does not see them): the key light comes from high above, so a figure's shadow
+# lay under it, and the lantern over the hero lit it up again. Where the quality level has it (quality_level.gd), figures have a light of their
+# own from the side: only they stand in its way, and it is most of the light a floor gets. The others give up as much, so a floor is as bright
+# as before. The mist shows that light's shadows and no other light.
+const FIGURE_LIGHT_COLOR := Color(1.0, 0.95, 0.88)
+const FIGURE_LIGHT_ENERGY := 1.0
+const FIGURE_LIGHT_DIRECTION := Vector3(0.72, -0.78, -0.27)   # flatter, and the Caves' floor turns to rubble
+const BESIDE_IT := {"ambient": 0.37, "key": 0.24, "lantern": 0.60}   # the others' energies with it
+const MIST_IN_SHADOW := 0.35
+const MIST_LAYER := 1 << 8           # the mist's render layer: the key light leaves it alone
 const GLOW_INTENSITY := 0.6    # at the glow option's 1x (remake_glow.gd)
 const GLOW_BLOOM := 0.04
 const LANTERN_COLOR := Color("#ffc07a")
@@ -161,6 +171,7 @@ var _fade_stale := true   # re-read the mask even if its hash is unchanged (the 
 var _fade_target: Dictionary = {}   # Vector2i -> 1.0 for walls the mask asks to fade
 var _fade_now: Dictionary = {}      # Vector2i -> current fade (only cells not at 0)
 var key_light: DirectionalLight3D = null     # the light from above that every figure and wall stands in
+var figure_light: DirectionalLight3D = null  # from the side: the shadows of figures
 var lantern: OmniLight3D            # the light the hero carries (item 92)
 var lantern_radius := 10.0          # the engine's light radius of the hero, from add_engine_lights
 var _torches: Array[OmniLight3D] = []
@@ -436,19 +447,48 @@ func _build_environment(theme: StringName = Kit.THEME_CATHEDRAL) -> void:
 	key_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	key_light.directional_shadow_max_distance = 140.0      # the camera sits RemakeProjection.CAMERA_DISTANCE (100) from its focus
 	key_light.basis = Basis.looking_at(KEY_DIRECTION.normalized(), Vector3.UP)
+	key_light.light_cull_mask &= ~MIST_LAYER
 	world.add_child(key_light)
+	figure_light = DirectionalLight3D.new()
+	figure_light.name = "FigureLight"
+	figure_light.light_color = FIGURE_LIGHT_COLOR
+	figure_light.light_energy = FIGURE_LIGHT_ENERGY
+	figure_light.shadow_enabled = true
+	figure_light.shadow_caster_mask = QualityLevel.FIGURES
+	figure_light.shadow_blur = 0.7
+	figure_light.shadow_bias = 0.02              # Godot's own (0.1 and 2.0) cut a thin figure's shadow away
+	figure_light.shadow_normal_bias = 0.3
+	figure_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	figure_light.directional_shadow_max_distance = 140.0
+	figure_light.basis = Basis.looking_at(FIGURE_LIGHT_DIRECTION.normalized(), Vector3.UP)
+	world.add_child(figure_light)
+	if not QualityLevel.phone:   # four samples more for each pixel: with Godot's own number the edge is a net of dots
+		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+	_share_light()
+
+# With the figures' light the others are weaker, without it as strong as they were.
+func _share_light() -> void:
+	var on: bool = QualityLevel.value(&"figure_light")
+	figure_light.visible = on
+	env.ambient_light_energy = BESIDE_IT["ambient"] if on else AMBIENT_ENERGY
+	key_light.light_energy = BESIDE_IT["key"] if on else KEY_ENERGY
+	if lantern != null:
+		lantern.light_energy = BESIDE_IT["lantern"] if on else LANTERN_ENERGY
+	var mist := world.get_node_or_null(^"Mist") as MeshInstance3D
+	if mist != null:
+		(mist.material_override as ShaderMaterial).set_shader_parameter("in_shadow", MIST_IN_SHADOW if on else 1.0)
 
 func _build_lantern() -> void:
 	lantern = OmniLight3D.new()
 	lantern.name = "Lantern"
 	lantern.light_color = LANTERN_COLOR
-	lantern.light_energy = LANTERN_ENERGY
 	lantern.light_specular = LANTERN_SPECULAR
 	lantern.omni_attenuation = 1.1
 	lantern.shadow_enabled = true
 	lantern.shadow_blur = 1.5
 	lantern.light_size = 0.12
 	world.add_child(lantern)
+	_share_light()
 	_place_lantern(PackedByteArray())
 
 # With the hero, as wide as the engine's own light radius; out where the engine says the hero stands in the dark.
@@ -572,8 +612,10 @@ func _add_mist(theme: StringName = Kit.THEME_CATHEDRAL) -> void:
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.position = Vector3(GRID * 0.5, MIST_Y, GRID * 0.5)
+	mi.layers = MIST_LAYER
 	mi.visible = mist_on and QualityLevel.value(&"mist")
 	world.add_child(mi)
+	_share_light()
 
 ## The resolution of the 3D picture as a part of the screen's (plan item 88: a phone has as many pixels as the PC, with a
 ## far smaller chip). The sprites' packed depth stays at full size: its bytes must not be blended.
@@ -586,6 +628,7 @@ func take_quality() -> void:
 	_quality = QualityLevel.current()
 	RenderQuality.fit(viewport)
 	QualityLevel.set_casters(key_light)
+	_share_light()
 	if lantern != null:
 		lantern.shadow_enabled = QualityLevel.value(&"lamp_shadows")
 	_pick_shadows()

@@ -101,6 +101,28 @@ func _casts(l: Light3D, n: VisualInstance3D) -> bool:
 	return l.shadow_enabled and (l.shadow_caster_mask & n.layers) != 0
 
 
+# 0.3.4 (owner: "the shadows are very weak, with the floor mist on one does not see them"): a light of their own, from the side, throws the
+# shadows of figures; the other lights leave them dark, the mist too. Low keeps the lights it had: its still picture is drawn with them.
+func _check_figure_light(layer: Node, bodies: Array, still: Array, mist: Node3D, on: bool, what: String) -> void:
+	var l: DirectionalLight3D = layer.figure_light
+	_check(l.visible == on, "%s: the figures' light is %s" % [what, "on" if on else "off"])
+	var others: float = layer.key_light.light_energy + layer.env.ambient_light_energy
+	if not on:
+		_check(is_equal_approx(layer.key_light.light_energy, layer.KEY_ENERGY) and is_equal_approx(layer.env.ambient_light_energy, layer.AMBIENT_ENERGY)
+				and is_equal_approx(layer.lantern.light_energy, layer.LANTERN_ENERGY), "%s: the other lights are as strong as before" % what)
+		return
+	_check(bodies.all(func(n): return _casts(l, n)) and not still.any(func(n): return _casts(l, n)), "%s: only figures stand in its way" % what)
+	var way: Vector3 = -l.basis.z
+	var length: float = Vector2(way.x, way.z).length() / -way.y
+	_check(length > 0.9 and length < 1.6, "%s: a shadow is about as long as its figure is tall (%.2f)" % [what, length])
+	var seen := Vector3(way.x, 0.0, way.z)   # as it lies on the floor
+	_check(absf(seen.dot(layer.camera.basis.x)) > absf(seen.dot(layer.camera.basis.y)), "%s: it falls to the side in the picture, not behind the figure" % what)
+	_check(l.light_energy > others, "%s: most of a floor's light is gone in it (%.2f of %.2f)" % [what, l.light_energy, l.light_energy + others])
+	var mat: ShaderMaterial = mist.material_override
+	_check(float(mat.get_shader_parameter("in_shadow")) < 0.5, "%s: the mist is dark in it too" % what)
+	_check((l.light_cull_mask & mist.layers) != 0 and (layer.key_light.light_cull_mask & mist.layers) == 0, "%s: and only this light counts for the mist" % what)
+
+
 func _test_layer(room: String) -> void:
 	Level.choose(Level.HIGH)
 	Glow.level = 1
@@ -125,6 +147,7 @@ func _test_layer(room: String) -> void:
 		if not town:
 			_check(lamps.is_empty() == (level != Level.HIGH), "%s: %d lamps throw shadows" % [what, lamps.size()])
 			_check(mist != null and mist.visible == (level != Level.LOW), "%s: the mist" % what)
+			_check_figure_light(layer, bodies, still, mist, level != Level.LOW, what)
 		_check(layer.env.glow_enabled == (level != Level.LOW), "%s: the glow" % what)
 	# without being asked, with the next frame's update
 	Level.choose(Level.LOW)
