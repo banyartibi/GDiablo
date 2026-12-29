@@ -2729,6 +2729,8 @@ void CalcPlrItemVals(Player &player, bool loadgfx)
 		player._pIAC += player._pLevel / 4;
 	} else {
 		player._pDamageMod = player._pLevel * player._pStrength / 100;
+		if (HoldsFlail(player))
+			player._pDamageMod += FlailDamage(player._pLevel, player._pVitality);
 	}
 
 	player._pISpells = spl;

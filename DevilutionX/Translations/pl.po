@@ -11345,11 +11345,39 @@ msgstr "Tylko dla Czarnoksiężnika"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Własny demon Czarnoksiężnika nie zniesie obok siebie golema"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Zniewala osłabionego demona. Na pustej ziemi: przywołuje twojego własnego demona. Na zniewolonym: uwalnia go. Możesz mieć 1 zniewolonego, od poziomu 15 dwóch, od poziomu 30 trzech. Dopóki żyją, twój własny demon blokuje {:d}% twojego życia, a każdy zniewolony {:d}%. Odzyskujesz jako życie {:d}% obrażeń swoich ciosów i {:d}% obrażeń swoich demonów. Dzierżysz tylko kostury i dwuręczne bronie unikatowe; połowa twojej żywotności (teraz +{:d}) liczy się do wymagań broni, ale nie pancerzy."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Zniewala osłabionego demona. Na pustej ziemi: przywołuje twojego własnego demona. Na zniewolonym: uwalnia go. Możesz mieć 1 zniewolonego, od poziomu 15 dwóch, od poziomu 30 trzech. Dopóki żyją, twój własny demon blokuje {:d}% twojego życia, a każdy zniewolony {:d}%. Odzyskujesz jako życie {:d}% obrażeń swoich ciosów i {:d}% obrażeń swoich demonów. Dzierżysz tylko kostury, korbacze i dwuręczne bronie unikatowe; połowa twojej żywotności (teraz +{:d}) liczy się do wymagań broni, ale nie pancerzy."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Przez {:d} s twoje demony są szybsze i zadają o {:d}% więcej obrażeń, a zamiast {:d}% odzyskujesz z nich {:d}% jako życie."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Trafia też oba pola obok wroga, za {:d}% obrażeń"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} obrażeń z twojej żywotności"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% jego obrażeń wraca jako życie"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Demoniczna furia działa też na ciebie: szybsze ciosy, o {:d}% więcej obrażeń, {:d}% wraca jako życie"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Demoniczna furia działa też na ciebie"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Możesz zniewolić demona już przy {:d}% jego życia"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Ty i twój własny demon zamieniacie się miejscami. Koszt maleje wraz z poziomem czaru: 5% twojego życia, 4% od poziomu 4, 3% od 8, 2% od 12. Nie przywraca życia."

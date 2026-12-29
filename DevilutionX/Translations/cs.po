@@ -11486,11 +11486,39 @@ msgstr "Jen pro černokněžníka"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Vlastní démon černokněžníka vedle sebe golema nesnese"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Spoutá oslabeného démona. Na prázdné zemi: přivolá tvého vlastního démona. Na spoutaném: propustí ho. Můžeš mít 1 spoutaného, od úrovně 15 dva, od úrovně 30 tři. Dokud žijí, tvůj vlastní démon uzamyká {:d}% tvých životů a každý spoutaný {:d}%. Jako životy se ti vrací {:d}% poškození tvých úderů a {:d}% poškození tvých démonů. Držíš jen hole a obouruční unikátní zbraně; polovina tvé vitality (nyní +{:d}) se počítá do požadavků zbraní, ale ne do požadavků zbroje."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Spoutá oslabeného démona. Na prázdné zemi: přivolá tvého vlastního démona. Na spoutaném: propustí ho. Můžeš mít 1 spoutaného, od úrovně 15 dva, od úrovně 30 tři. Dokud žijí, tvůj vlastní démon uzamyká {:d}% tvých životů a každý spoutaný {:d}%. Jako životy se ti vrací {:d}% poškození tvých úderů a {:d}% poškození tvých démonů. Držíš jen hole, řemdihy a obouruční unikátní zbraně; polovina tvé vitality (nyní +{:d}) se počítá do požadavků zbraní, ale ne do požadavků zbroje."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Po {:d} sekund jsou tvoji démoni rychlejší a působí o {:d}% větší poškození a místo {:d}% se ti z něj vrací {:d}% jako životy."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Zasáhne i obě pole vedle nepřítele, za {:d}% poškození"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} poškození z tvé vitality"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% jeho poškození se vrací jako životy"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Démonická zuřivost platí i pro tebe: rychlejší údery, o {:d}% větší poškození, {:d}% zpět jako životy"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Démonická zuřivost platí i pro tebe"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Démona můžeš spoutat už při {:d}% jeho životů"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Ty a tvůj vlastní démon si vyměníte místa. Cena s úrovní kouzla klesá: 5% tvých životů, 4% od úrovně 4, 3% od 8, 2% od 12. Žádné životy nevrací."

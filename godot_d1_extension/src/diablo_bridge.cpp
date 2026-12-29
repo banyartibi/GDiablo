@@ -498,6 +498,7 @@ Dictionary DiabloBridge::get_pact_state() const {
 	}
 	d["bound_ones"] = boundOnes;
 	d["fury"] = state.fury;
+	d["fury_on_him"] = state.furyOnHim;
 	return d;
 }
 
@@ -2196,11 +2197,17 @@ static Dictionary InvDataToDict(const devilution::D1InvItemData &item) {
 	for (const std::string &power : item.powers)
 		powers.push_back(String::utf8(power.c_str()));
 	d["powers"] = powers;
+	PackedStringArray class_lines;
+	for (const std::string &line : item.classLines)
+		class_lines.push_back(String::utf8(line.c_str()));
+	d["class_lines"] = class_lines;
 	d["cell_x"] = item.cellX;
 	d["cell_y"] = item.cellY;
 	d["cell_w"] = item.cellW;
 	d["cell_h"] = item.cellH;
 	d["can_use"] = item.canUse;
+	d["needs_met"] = item.needsMet;
+	d["refused"] = String::utf8(item.refused.c_str());
 	d["is_identified"] = item.isIdentified;
 	d["durability"] = item.durability;
 	d["max_durability"] = item.maxDurability;

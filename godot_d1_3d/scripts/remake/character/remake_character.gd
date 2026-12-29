@@ -19,10 +19,12 @@ const Store = preload("res://scripts/remake/figures/figure_store.gd")
 const Items = preload("res://scripts/remake/figures/hero_items.gd")
 const ItemModels = preload("res://scripts/remake/items/item_models.gd")
 const ItemKit = preload("res://scripts/remake/items/item_kit.gd")
+const Flail = preload("res://scripts/remake/figures/flail.gd")
 
 const FIGURES: Array[String] = ["warrior", "rogue", "sorcerer", "monk", "bard", "barbarian", "warlock"]   # by the engine's HeroClass
 const TIERS: Array[String] = ["l", "m", "h"]
 const HELM := "helm"
+const WARLOCK := 6
 
 var hero_class := 0
 var gear: RemakeGearState = null          # the gear shown now (this character's own copy)
@@ -34,6 +36,7 @@ var _scratch := RemakeGearState.new()
 var _skin: ShaderMaterial = null
 var _item_skin: ShaderMaterial = null
 var _held := {}                            # "grip.R", "grip.L", HELM -> MeshInstance3D
+var _flails := {}                          # slot -> the chain and ball of a flail held there
 var _wanted := {}                          # the same keys -> icurs whose model is still being built
 var _xray_pass: Material = null
 var _light_map: Texture2D = null
@@ -57,6 +60,8 @@ func _init(cls: int = 0) -> void:
 
 ## The animator's tables: (action, stance, town) -> table.
 func library(action: String, stance: String, town: bool) -> Dictionary:
+	if stance == "mace" and hero_class == WARLOCK and gear != null and gear.right_item == Flail.ICURS:
+		stance = "flail"   # in both his hands (plan item 152); a maul he holds like a two-handed sword
 	return _moves.table(action, stance, town)
 
 
@@ -112,8 +117,14 @@ func _hold(slot: String, icurs: int, wait: bool) -> void:
 		old.get_parent().remove_child(old)
 		old.queue_free()
 		_held.erase(slot)
+	if _flails.has(slot):
+		_flails[slot].queue_free()
+		_flails.erase(slot)
 	_wanted.erase(slot)
 	if icurs < 0:
+		return
+	if icurs == Flail.ICURS:
+		_hold_flail(slot)
 		return
 	if not wait and not ItemModels.ready(icurs):
 		ItemModels.request(icurs)
@@ -129,6 +140,37 @@ func _hold(slot: String, icurs: int, wait: bool) -> void:
 	mi.set_meta(&"icurs", icurs)
 	mi.layers |= QualityLevel.FIGURES
 	_held[slot] = mi
+
+
+## Demonic Fury on himself (pact_marks.gd): laid over his figure, null takes it off.
+func set_glow(glow: ShaderMaterial) -> void:
+	if mesh.material_overlay != glow:
+		mesh.material_overlay = glow
+
+
+## A flail is two things: the shaft in the hand, and the chain with its ball, which swings (drive()).
+func _hold_flail(slot: String) -> void:
+	var shaft := MeshInstance3D.new()
+	shaft.name = "Weapon" + slot.right(1)
+	shaft.mesh = Flail.shaft_mesh(hero_class == WARLOCK)
+	shaft.set_meta(&"icurs", Flail.ICURS)
+	var head := Flail.new(hero_class == WARLOCK)
+	for mi: MeshInstance3D in [shaft, head]:
+		mi.material_override = _item_skin
+		mi.layers |= QualityLevel.FIGURES
+	add_child(head)
+	_held[slot] = shaft
+	_flails[slot] = head
+
+
+func _swing(delta: float) -> void:
+	for slot: String in _flails:
+		var shaft: MeshInstance3D = _held[slot]
+		var head: Flail = _flails[slot]
+		head.visible = shaft.visible
+		var bone := skeleton.find_bone(slot)
+		if shaft.visible and is_inside_tree() and bone >= 0:   # the bone itself: its attachment follows a frame later
+			head.follow(delta, skeleton.global_transform * skeleton.get_bone_global_pose(bone) * Flail.tip(hero_class == WARLOCK), global_position)
 
 
 ## Every worn item to its bone for the place (Town or not) and the state, and what the armour itself hides or shows.
@@ -147,7 +189,7 @@ func _arrange() -> void:
 		elif _town and slot == "grip.R" and gear.stance in ["axe", "staff"]:
 			_attach(mi, "grip." + str((_moves.meta.get("town_hand", {}) as Dictionary).get(gear.stance, "R")), Items.in_hand(icurs))
 		else:
-			_attach(mi, slot, Items.in_hand(icurs))
+			_attach(mi, slot, Items.in_hand(icurs) if icurs != Flail.ICURS else Transform3D.IDENTITY)
 	var helm_on := _held.has(HELM)
 	var own_helm := bool(data_of_tier().meta.get("helmet", false))
 	_skin.set_shader_parameter("hide", Vector4(
@@ -202,6 +244,8 @@ func drive(delta: float, state: Dictionary) -> void:
 		_dead = dead
 		_arrange()
 	transform = Transform3D(Basis(Vector3.UP, last_out["facing"]), state.get("world", position))
+	if not _flails.is_empty():
+		_swing(delta)
 
 
 ## How far from where the hero stands, and how high, the body can be now; and what it holds, as it was drawn last.
@@ -212,6 +256,8 @@ func reach() -> Vector2:
 			var box := mi.global_transform * mi.get_aabb()
 			var far := (box.position - global_position).abs().max((box.end - global_position).abs())
 			out = out.max(Vector2(Vector2(far.x, far.z).length(), box.end.y - global_position.y))
+	for head: Flail in _flails.values():
+		out = out.max(head.reach(global_position))
 	return out
 
 

@@ -141,6 +141,7 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
 * **Map Transparency** (`scripts/ui/map/map_look.gd`): 0 to 100%, `map_transparency` in `user://d1de_view.cfg`; Esc → Options, the main menu's Settings and the phone's options.
 * **Upscaler of the 3D picture** (PC, Definitive Edition): `scripts/platform/upscaler_3d.gd`, `upscaler_3d` and `quality_3d` in `user://d1de_view.cfg`; Native, FSR 2 (100% "Native AA", 67, 59, 50%; shown in the order of `QUALITY_ORDER`, stored by number) or 150%. `RenderQuality.fit()` puts it on the two layers' viewports; a measurement's own size (`hold()`) comes first. A phone follows `quality_level.gd` instead.
 * **Walls** (`cathedral_kit.gd`): Cathedral blind arches over two cells (`arcade_half()` in the builder pairs the cells), Hell's flesh in a frame of bone, faceted rock in the Caves whose shape comes from the world position, so it runs on over the cells. `RemakeMeshKit.flat_uv` marks dressed stone for `remake_crypt_stone.gdshader`; set it back after use.
+* **A flail in the hand** (`figures/flail.gd`, item 152) is a shaft on the grip bone and a `FlailHead` (chain and ball) that `RemakeCharacter._swing()` moves once a frame like a pendulum. The Warlock's stance `flail` is asked for in `RemakeCharacter.library()`.
 * **The Crypt** (item 151) follows the original's tiles of two cells: a pier stands where two of them meet (even cells). In `cathedral_level_builder.gd`, `crypt_seam()` says which half of it a wall brings, `crypt_end()` where a wall is only a pillar, `crypt_open()` and
   `crypt_pillars()` which tile is a bay of a colonnade. The carvings are worked out in `remake_crypt_stone.gdshader` (`carving()`, chosen by `Kit._carve()`), the ring floor in `remake_ring_floor.gdshader`; the map of flowers, glow, rubble and melted places comes from the piece
   lists in `cathedral_blood.gd`. Masks (`masks` in the builder's result), statues and door heads are baked objects of `tools/figures/objects_statues.py`.
@@ -277,7 +278,7 @@ The class is the engine's (Rule #8); Godot only shows what it says.
 | `pact/pact_spells` | *Bind* and his six spells; `PactLook`: which of them a missile belongs to, for the picture |
 | `pact/pact_demons` | his own demon (monster place 0, the Golem's), binding (`MFLAG_BOUND`), who can be bound, the pack for a level without a demon; `FindPrey()` and `Ways` (steps over free cells within his screen): how they hunt, roam and come home |
 | `pact/pact_books` | his five books, items 168 to 172 |
-| `pact/pact_weapons` | what he may hold and what counts towards its needs |
+| `pact/pact_weapons` | what he may hold and what counts towards its needs; whether he fights with a flail (`HoldsFlail()`), whether *Demonic Fury* is on him (`FuryOnHim()`), how fast he strikes (`SkippedBySwing()`) |
 | `pact/pact_save` | the file `pact` in his save: his spells' levels, his demon, the bound ones |
 | `pact/recolour` | Legacy, worked out in memory (Rule #12): dark red for his demon and serpents, lighter shades for the Sorcerer's sprite on him, red for the cloud of his spells |
 

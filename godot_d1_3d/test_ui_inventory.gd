@@ -206,6 +206,11 @@ func _initialize() -> void:
 	tip.show_item({"name": "Bronze Bow of readiness", "quality": 1, "stats": "Damage: 1-4  Dur: 18/30\nchance to hit: +4%\nquick attack\nRequired Dexterity: 20",
 		"powers": ["chance to hit: +4%", "quick attack"], "can_use": true}, Vector2(100, 100))
 	check("its powers are blue, nothing else: %s" % [blues.call()], blues.call() == ["chance to hit: +4%", "quick attack"] and tip.stats_text().split("\n").size() == 5)
+	tip.show_item({"name": "Flail", "quality": 0, "stats": "Damage: 2-12  Dur: 32/32\nhis alone", "class_lines": ["his alone"], "can_use": true}, Vector2(100, 100))
+	check("what a thing does for this hero alone is orange", tip.stat_labels.filter(func(l): return l.visible and l.get_theme_color("font_color") == tip.COLOR_CLASS).map(func(l): return l.text) == ["his alone"])
+	var long := "Demonic Fury applies to you too with a flail: faster blows, 50% more damage, 20% of it comes back as life"
+	tip.show_item({"name": "Flail", "quality": 0, "stats": "Damage: 2-12\n" + long, "class_lines": [long], "can_use": true}, Vector2(100, 100))
+	check("a long line is broken, not the card made wide: %s" % [tip.size], tip.size.x <= tip.WIDEST + 40.0 and tip.stats_text().replace("\n", " ") == "Damage: 2-12 " + long)
 	tip.show_ground_item({"name": "Short Bow", "min_dam": 1, "max_dam": 4, "magic_desc": "+10 to Strength | Steals 20% Life", "value": 40}, {}, Vector2(100, 100))
 	check("on the floor too: %s" % [blues.call()], blues.call() == ["• +10 to Strength", "• Steals 20% Life"])
 	tip.show_item({"name": "Cap", "quality": 0, "stats": "Armor: 3", "can_use": true}, Vector2(100, 100))

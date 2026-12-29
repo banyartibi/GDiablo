@@ -10867,11 +10867,39 @@ msgstr "Kun for heksemestre"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Heksemesterens egen dæmon tåler ingen golem ved sin side"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Binder en svækket dæmon. På tom jord: kalder din egen dæmon. På en bundet: slipper den fri. Du kan have 1 bundet, 2 fra niveau 15, 3 fra niveau 30. Mens de lever, låser din egen dæmon {:d}% af dit liv og hver bundet {:d}%. Du får {:d}% af dine slags skade tilbage som liv og {:d}% af dine dæmoners. Du bærer kun stave og unikke tohåndsvåben; halvdelen af din vitalitet (nu +{:d}) tæller med i våbnenes krav, men ikke i rustningers."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Binder en svækket dæmon. På tom jord: kalder din egen dæmon. På en bundet: slipper den fri. Du kan have 1 bundet, 2 fra niveau 15, 3 fra niveau 30. Mens de lever, låser din egen dæmon {:d}% af dit liv og hver bundet {:d}%. Du får {:d}% af dine slags skade tilbage som liv og {:d}% af dine dæmoners. Du bærer kun stave, plejle og unikke tohåndsvåben; halvdelen af din vitalitet (nu +{:d}) tæller med i våbnenes krav, men ikke i rustningers."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder er dine dæmoner hurtigere og gør {:d}% mere skade, og i stedet for {:d}% får du {:d}% af den tilbage som liv."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Rammer også begge felter ved siden af fjenden, med {:d}% skade"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} skade fra din vitalitet"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% af dens skade kommer tilbage som liv"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Dæmonisk raseri gælder også dig: hurtigere slag, {:d}% mere skade, {:d}% tilbage som liv"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Dæmonisk raseri gælder også dig"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Du kan binde en dæmon ved {:d}% af dens liv"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Du og din egen dæmon bytter plads. Prisen falder, når maginiveauet stiger: 5% af dit liv, 4% fra niveau 4, 3% fra 8, 2% fra 12. Det giver intet liv tilbage."

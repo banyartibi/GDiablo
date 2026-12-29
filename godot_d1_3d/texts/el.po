@@ -1381,8 +1381,8 @@ msgstr "Κύριος των δαιμόνων που πληρώνει με τη �
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "Άνθρωπος των απαγορευμένων συμφωνιών, που ήρθε στα βάθη όχι για να πολεμήσει αλλά για να βρει υπηρέτες. Ό,τι κάνει του στοιχίζει ζωή, και την παίρνει πίσω από τους εχθρούς του."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Όπλα: ράβδοι και δίχειρα μοναδικά όπλα, χωρίς ασπίδα και χωρίς τόξο. Η μισή του ζωτικότητα μετράει για τις απαιτήσεις των όπλων, όχι του θώρακα."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Όπλα: ράβδοι, κόπανοι και δίχειρα μοναδικά όπλα, χωρίς ασπίδα και χωρίς τόξο. Η μισή του ζωτικότητα μετράει για τις απαιτήσεις των όπλων, όχι του θώρακα."
 
 msgid "Town portal"
 msgstr "Πύλη Πόλης"

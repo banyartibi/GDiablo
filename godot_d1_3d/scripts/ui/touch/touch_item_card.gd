@@ -59,13 +59,13 @@ func put(rect: Rect2, px_mm: float) -> void:
 ## `buttons`: [action, text, enabled] each.
 func show_item(p_item: Dictionary, p_worn: Dictionary, buttons: Array) -> void:
 	item = p_item
-	worn = p_worn
+	worn = _without_his(p_worn)
 	lines = lines_of(item)
 	_worn_lines = lines_of(worn)
 	_colours = colours_of(item, UiTheme.TEXT)
 	_worn_colours = colours_of(worn, DIM)
 	compared = compare(item, worn)
-	red_lines = lines.filter(func(l): return l.begins_with("Required: ")) if not item.is_empty() and not bool(item.get("can_use", true)) else []
+	red_lines = red_lines_of(item)
 	while _buttons.size() < buttons.size():
 		var b := Button_.new()
 		b.pressed.connect(_on_pressed.bind(_buttons.size()))
@@ -116,11 +116,21 @@ static func said(line: String) -> String:
 	return out
 
 
-## The colour of each line: red for what he lacks, blue for what its magic adds.
+## What is in the way of using it: attributes he lacks, or his class.
+static func red_lines_of(it: Dictionary) -> Array:
+	if it.is_empty() or bool(it.get("can_use", true)):
+		return []
+	var refused := str(it.get("refused", ""))
+	return lines_of(it).filter(func(l): return (refused != "" and l == refused) or (l.begins_with("Required: ") and not bool(it.get("needs_met", false))))
+
+
+## The colour of each line: red for what he lacks, blue for what its magic adds, orange for what it does for this hero alone.
 static func colours_of(it: Dictionary, usual: Color) -> Array:
 	var powers: Array = Array(it.get("powers", []))
-	var lacks := not it.is_empty() and not bool(it.get("can_use", true))
-	return lines_of(it).map(func(l): return RED if lacks and l.begins_with("Required: ") else Tooltip.COLOR_MAGIC.lerp(DIM, 0.4 if usual == DIM else 0.0) if l in powers else usual)
+	var his: Array = Array(it.get("class_lines", []))
+	var red := red_lines_of(it)
+	var dimmed := 0.4 if usual == DIM else 0.0
+	return lines_of(it).map(func(l): return RED if l in red else Tooltip.COLOR_MAGIC.lerp(DIM, dimmed) if l in powers else Tooltip.COLOR_CLASS.lerp(DIM, dimmed) if l in his else usual)
 
 
 ## Damage or armor against the worn one's. Magic powers are not added up.
@@ -190,7 +200,44 @@ func _tall_picture() -> float:
 ## The height of the item's lines: the usual one, or as much less as many lines ask for.
 func line_px() -> float:
 	var room := _text_rect().size.y - HEAD * LINE * mm - (TEXT * LINE * mm if message != "" else 0.0)
-	return minf(TEXT * mm, room / LINE / maxi(maxi(lines.size(), _worn_lines.size()), 1))
+	var high := minf(TEXT * mm, room / LINE / maxi(maxi(lines.size(), _worn_lines.size()), 1))
+	while high > 1.0 * mm and columns().any(func(c): return rows(c, high).size() * high * LINE > room):
+		high -= 0.05 * mm
+	return high
+
+
+## The worn thing beside another one needs only what can be compared.
+static func _without_his(it: Dictionary) -> Dictionary:
+	var his: Array = Array(it.get("class_lines", []))
+	if his.is_empty():
+		return it
+	var out := it.duplicate()
+	out["stats"] = "\n".join(Array(str(it["stats"]).split("\n")).filter(func(l): return not l in his))
+	out["class_lines"] = []
+	return out
+
+
+## What is written beside each other: the item, and the worn one where there is room. One that does much for this hero alone has it all.
+func columns() -> Array[Dictionary]:
+	var room := _text_rect()
+	var beside := not worn.is_empty() and room.size.x >= SECOND * mm and Array(item.get("class_lines", [])).is_empty()
+	var first := Rect2(room.position, Vector2(room.size.x * 0.54 if beside else room.size.x, room.size.y))
+	var out: Array[Dictionary] = [{"of": item, "rect": first, "lines": lines, "colours": _colours}]
+	if beside:
+		var at := first.end.x + 1.5 * mm
+		out.append({"of": worn, "rect": Rect2(at, room.position.y, room.end.x - at, room.size.y), "lines": _worn_lines, "colours": _worn_colours})
+	return out
+
+
+## [text, colour] for each row of a column. What a thing does for this hero alone is long: it goes on, any other line is one row.
+func rows(column: Dictionary, high: float) -> Array:
+	var his: Array = Array(column["of"].get("class_lines", []))
+	var out := []
+	for i in column["lines"].size():
+		var line: String = column["lines"][i]
+		for part: String in wrapped(said(line), high / mm, column["rect"].size.x) if line in his else [said(line)]:
+			out.append([part, column["colours"][i]])
+	return out
 
 
 func _draw() -> void:
@@ -203,28 +250,29 @@ func _draw() -> void:
 		draw_fitted(IconProvider.item_icon(bridge, item), Rect2(1.5 * mm, 1.5 * mm, size.x - 3.0 * mm, _tall_picture() * mm))
 	elif not _narrow():
 		draw_fitted(IconProvider.item_icon(bridge, item), Rect2(1.5 * mm, 1.5 * mm, PICTURE * mm, size.y - 3.0 * mm))
-	var beside := not worn.is_empty() and room.size.x >= SECOND * mm
-	var column := Rect2(room.position, Vector2(room.size.x * 0.54 if beside else room.size.x, room.size.y))
-	_column(column, str(item.get("name", "")), colour_of(item), lines, _colours, compared)
-	if beside:
-		var second := Rect2(Vector2(column.end.x + 1.5 * mm, room.position.y), Vector2(room.end.x - column.end.x - 1.5 * mm, room.size.y))
+	var beside := columns()
+	_column(beside[0], str(item.get("name", "")), colour_of(item), compared)
+	if beside.size() > 1:
+		var second: Rect2 = beside[1]["rect"]
 		draw_line(second.position - Vector2(0.75 * mm, 0), Vector2(second.position.x - 0.75 * mm, second.end.y), Color(UiTheme.GOLD, 0.3), maxf(0.08 * mm, 1.0))
-		_column(second, tr("Worn: %s") % worn.get("name", ""), colour_of(worn).lerp(DIM, 0.4), _worn_lines, _worn_colours, [])
+		_column(beside[1], tr("Worn: %s") % worn.get("name", ""), colour_of(worn).lerp(DIM, 0.4), [])
 	if message != "":
 		write(message, Vector2(room.position.x, room.end.y - TEXT * LINE * mm / 2.0), TEXT, WORSE, room.size.x)
 
 
-func _column(room: Rect2, head: String, head_colour: Color, text: Array, colours: Array, against: Array) -> void:
+func _column(column: Dictionary, head: String, head_colour: Color, against: Array) -> void:
+	var room: Rect2 = column["rect"]
 	write(head, room.position + Vector2(0, HEAD * LINE * mm / 2.0), HEAD, head_colour, room.size.x)
 	var high := line_px()
 	var at := room.position + Vector2(0, (HEAD * LINE * mm) + high * LINE / 2.0)
+	var text := rows(column, high)
 	for i in text.size():
-		var line := said(text[i])
+		var line: String = text[i][0]
 		var width := room.size.x
 		if i == 0 and not against.is_empty():
 			var more: String = "  " + against[0]
 			var wide := UiTheme.font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, text_px(line, high / mm)).x
 			write(more, at + Vector2(wide, 0), high / mm, [WORSE, DIM, BETTER][int(against[1]) + 1], room.size.x - wide)
 			width = wide + 1.0
-		write(line, at, high / mm, colours[i], width)
+		write(line, at, high / mm, text[i][1], width)
 		at.y += high * LINE

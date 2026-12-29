@@ -12411,11 +12411,40 @@ msgstr "Somente para Bruxo"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "O demônio próprio do Bruxo não tolera um golem ao seu lado"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Subjuga um demônio enfraquecido. Em chão vazio: chama seu próprio demônio. Em um subjugado: liberta-o. Você pode ter 1 subjugado, 2 a partir do nível 15 e 3 a partir do nível 30. Enquanto vivem, seu próprio demônio bloqueia {:d}% da sua vida e cada subjugado {:d}%. Você recupera como vida {:d}% do dano dos seus golpes e {:d}% do dano dos seus demônios. Você só empunha cajados e armas únicas de duas mãos; metade da sua vitalidade (agora +{:d}) conta para os requisitos das armas, mas não para os das armaduras."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Subjuga um demônio enfraquecido. Em chão vazio: chama seu próprio demônio. Em um subjugado: liberta-o. Você pode ter 1 subjugado, 2 a partir do nível 15 e 3 a partir do nível 30. Enquanto vivem, seu próprio demônio bloqueia {:d}% da sua vida e cada subjugado {:d}%. Você recupera como vida {:d}% do dano dos seus golpes e {:d}% do dano dos seus demônios. Você só empunha cajados, manguais e armas únicas de duas mãos; metade da sua vitalidade (agora +{:d}) conta para os requisitos das armas, mas não para os das armaduras."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Por {:d} segundos seus demônios ficam mais rápidos e causam {:d}% a mais de dano, e em vez de {:d}% você recupera {:d}% dele como vida."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr ""
+"Atinge também os dois espaços ao lado do inimigo, com {:d}% do dano"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} de dano pela sua vitalidade"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% do dano volta como vida"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Fúria Demoníaca também age em você: golpes mais rápidos, {:d}% a mais de dano, {:d}% volta como vida"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Fúria Demoníaca também age em você"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Você pode subjugar um demônio com {:d}% da vida dele"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Você e seu próprio demônio trocam de lugar. O preço diminui conforme o nível do feitiço sobe: 5% da sua vida, 4% a partir do nível 4, 3% do 8, 2% do 12. Não devolve vida."

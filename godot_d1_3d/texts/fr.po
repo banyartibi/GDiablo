@@ -1381,8 +1381,8 @@ msgstr "Maître des démons qui paie de sa vie"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "Homme aux pactes interdits, venu dans les profondeurs non pour combattre mais pour trouver des serviteurs. Tout ce qu'il fait lui coûte de la vie, qu'il reprend à ses ennemis."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Armes : bâtons et armes uniques à deux mains, ni bouclier ni arc. La moitié de sa Vitalité compte pour les exigences des armes, non de l'armure."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Armes : bâtons, fléaux et armes uniques à deux mains, ni bouclier ni arc. La moitié de sa Vitalité compte pour les exigences des armes, non de l'armure."
 
 msgid "Town portal"
 msgstr "Portail de ville"

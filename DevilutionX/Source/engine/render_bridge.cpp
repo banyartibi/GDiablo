@@ -2148,6 +2148,7 @@ D1PactState GetPactState()
 	state.demonMaxDamage = FuryActive(player) ? FuriousDamage(numbers.mostDamage) : numbers.mostDamage;
 	state.demonArmor = numbers.armour;
 	state.fury = FuryLeft();
+	state.furyOnHim = FuryOnHim(player);
 	state.bound = BoundDemons();
 	for (const int id : state.bound) {
 		const Monster &monster = Monsters[id];
@@ -2604,8 +2605,8 @@ static std::string SanitizeUtf8(std::string_view sv)
 	return out;
 }
 
-/** `powers` gets the lines that are its magic. */
-static std::string FormatItemStats(const Item &item, std::vector<std::string> &powers)
+/** `powers` gets the lines that are its magic, `classLines` those of what it does for this hero alone. */
+static std::string FormatItemStats(const Item &item, std::vector<std::string> &powers, std::vector<std::string> &classLines)
 {
 	std::string res;
 	auto addLine = [&](const std::string &line) {
@@ -2664,6 +2665,13 @@ static std::string FormatItemStats(const Item &item, std::vector<std::string> &p
 		}
 	}
 
+	if (MyPlayer != nullptr) {
+		for (const std::string &line : ClassLines(*MyPlayer, item)) {
+			classLines.push_back(SanitizeUtf8(line));
+			addLine(classLines.back());
+		}
+	}
+
 	if (item._iMinStr > 0) addLine(fmt::format("Required Strength: {:d}", item._iMinStr));
 	if (item._iMinMag > 0) addLine(fmt::format(fmt::runtime(NeedsVitality(*MyPlayer, item) ? "Required Vitality: {:d}" : "Required Magic: {:d}"), item._iMinMag));
 	if (item._iMinDex > 0) addLine(fmt::format("Required Dexterity: {:d}", item._iMinDex));
@@ -2687,7 +2695,7 @@ static D1InvItemData ConvertItemToInvData(const Item &item, int slotId, int cell
 	std::memcpy(data.name, cleanName.data(), nameLen);
 	data.name[nameLen] = '\0';
 
-	data.stats = FormatItemStats(item, data.powers);
+	data.stats = FormatItemStats(item, data.powers, data.classLines);
 
 	data.cellX = cellX;
 	data.cellY = cellY;
@@ -2697,6 +2705,9 @@ static D1InvItemData ConvertItemToInvData(const Item &item, int slotId, int cell
 
 	if (MyPlayer != nullptr) {
 		data.canUse = MyPlayer->CanUseItem(item);
+		data.needsMet = MeetsNeeds(*MyPlayer, item, MyPlayer->_pStrength, MyPlayer->_pMagic, MyPlayer->_pDexterity, MyPlayer->_pVitality);
+		if (!data.canUse)
+			data.refused = WhyNot(*MyPlayer, item);
 	} else {
 		data.canUse = true;
 	}

@@ -1381,8 +1381,8 @@ msgstr "목숨으로 대가를 치르는 악마의 주인"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "금지된 계약을 맺은 사람. 싸우기 위해서가 아니라 하수인을 찾아 깊은 곳에 왔습니다. 그가 하는 모든 일은 생명을 깎고, 그는 그 생명을 적에게서 되빼앗습니다."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "무기: 지팡이와 양손 고유 무기만 가능, 방패와 활은 불가. 활력의 절반은 방어구가 아닌 무기 요구치로 계산됩니다."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "무기: 지팡이, 도리깨, 양손 고유 무기만 가능, 방패와 활은 불가. 활력의 절반은 방어구가 아닌 무기 요구치로 계산됩니다."
 
 msgid "Town portal"
 msgstr "마을 차원문"

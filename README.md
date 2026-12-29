@@ -40,7 +40,8 @@ class to play, the **Warlock**.
 * **His spells cost life, not mana:** Blood Arrow from the start; Drain Life, Demonic Fury, Trade Places, Blood Ritual and Doom Serpents from
   his own five books. He pays for Blood Star with life too. He gets life back from his blows, from his own spells and from the hits of his demons.
 * **Everything about him**, with all numbers and what changed in which version: [WARLOCK.md](WARLOCK.md).
-* **He holds** staves and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs, but not towards what armor needs.
+* **With a flail he fights hand to hand:** it hangs on a chain, he swings it with both hands and strikes three enemies at once. His Vitality adds to the blow, more of it comes back as life, and *Demonic Fury* applies to him too.
+* **He holds** staves, flails (with both hands) and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs, but not towards what armor needs.
 * **He cannot bind** animals and undead, the Butcher, Diablo, Na-Krul, or any monster that has a name or talks. A monster weak enough wears a
   red ring that beats. On leaving the level the bound ones stay behind. He can have one bound, two from level 15 and three from level 30.
 * Single player, with Diablo alone or with Hellfire. *Warlock Class* in the settings takes him out of the list of new heroes.

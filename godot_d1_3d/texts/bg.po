@@ -1381,8 +1381,8 @@ msgstr "Владетел на демоните, който плаща с жив�
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "Човек на забранени договори, дошъл в дълбините не да се бие, а да намери слуги. Всичко, което прави, му струва живот, но той го взима обратно от враговете си."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Оръжия: жезли и двуръчни уникални оръжия, без щит и без лък. Половината от жизнеността му се брои за изискванията на оръжията, не на бронята."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Оръжия: жезли, млатила и двуръчни уникални оръжия, без щит и без лък. Половината от жизнеността му се брои за изискванията на оръжията, не на бронята."
 
 msgid "Town portal"
 msgstr "Градски портал"

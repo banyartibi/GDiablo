@@ -1381,8 +1381,8 @@ msgstr "Mistr démonů, který platí svým životem"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "Muž zakázaných paktů, který přišel do hlubin ne bojovat, ale hledat služebníky. Vše, co dělá, ho stojí život, a bere si ho zpět od svých nepřátel."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Zbraně: hole a dvouruční jedinečné zbraně, žádný štít, žádný luk. Polovina jeho vitality se počítá k tomu, co zbraně potřebují, ne k brnění."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Zbraně: hole, řemdihy a dvouruční jedinečné zbraně, žádný štít, žádný luk. Polovina jeho vitality se počítá k tomu, co zbraně potřebují, ne k brnění."
 
 msgid "Town portal"
 msgstr "Městský portál"

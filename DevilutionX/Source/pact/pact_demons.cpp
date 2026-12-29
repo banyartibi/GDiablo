@@ -629,7 +629,7 @@ BindResult CanBind(const Player &player, const Monster &monster)
 		return BindResult::NotNow;
 	if (BoundCount() >= BindLimit(player._pLevel))
 		return BindResult::NoPlace; // first: weakening it would be for nothing
-	if (monster.hitPoints > WeakLife(monster.maxHitPoints, player._pVitality))
+	if (monster.hitPoints > WeakLife(monster.maxHitPoints, player._pVitality, HoldsFlail(player)))
 		return BindResult::TooStrong;
 	return BindResult::Ok;
 }

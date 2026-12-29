@@ -1381,8 +1381,8 @@ msgstr "以生命為代價的惡魔之主"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "一個簽下禁忌契約的人，來到深淵不是為了戰鬥，而是為了尋找僕從。他做的每件事都會耗損生命，而他會從敵人身上奪回生命。"
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "武器：法杖與雙手獨特武器，不能用盾，也不能用弓。他體力的一半計入武器的需求，而不計入護甲。"
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "武器：法杖、連枷與雙手獨特武器，不能用盾，也不能用弓。他體力的一半計入武器的需求，而不計入護甲。"
 
 msgid "Town portal"
 msgstr "城鎮傳送門"

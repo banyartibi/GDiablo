@@ -1381,8 +1381,8 @@ msgstr "Hayatıyla ödeyen iblislerin efendisi"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "Yasak anlaşmaların adamı; derinliklere savaşmak için değil, hizmetkâr bulmak için gelmiş. Yaptığı her şey ona can mal olur, o da canı düşmanlarından geri alır."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Silahlar: asalar ve iki elli eşsiz silahlar; kalkan ve yay yok. Çevikliğinin yarısı zırh için değil, silahların gereksinimlerine sayılır."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Silahlar: asalar, harmandövenleri ve iki elli eşsiz silahlar; kalkan ve yay yok. Çevikliğinin yarısı zırh için değil, silahların gereksinimlerine sayılır."
 
 msgid "Town portal"
 msgstr "Kasaba Portalı"

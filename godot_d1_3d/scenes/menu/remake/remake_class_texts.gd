@@ -47,7 +47,7 @@ const CLASS_DATA = [
 		"name": "Warlock",
 		"role": "Master of Demons who pays with his Life",
 		"lore": "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies.",
-		"perk": "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+		"perk": "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
 	}
 ]
 

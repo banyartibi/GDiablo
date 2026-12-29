@@ -182,6 +182,12 @@ def warlock():
            put(W, chest=(-14, 8, 0), rhp=(.9, .2, .2), lhp=(-.8, .3, -.3), **pole((.18, 1.12, -.52), (.62, 1.72, .22), .52, .14)),
            put(H, at=(.02, .68, -.20), hips=(6, -30, 0), spine=(4, -14, 0), rhp=(.9, .2, .2), lhp=(-.9, .2, .2), **pole((.10, .86, -.24), (-.10, .62, -1.12), .54, .16)),
            put(H, at=(.02, .67, -.20), hips=(22, -30, 0), spine=(8, -14, 0), rhp=(.9, .3, .1), lhp=(-.9, .2, .2), **pole((.14, .80, -.26), (-.52, .46, -.86), .52, .16))]
+    # a flail (plan item 152): across him in both hands, the ball hanging off its end; whirled up behind the head and swept round
+    # in front of him from right to left. The chain and the ball follow by themselves (scripts/remake/figures/flail.gd).
+    flail = [put(S, hips=(-20, -10, 0), chest=(-4, -14, 0), head=(24, 26, 0), rhp=(.9, -.4, .4), lhp=(-.9, -.3, .4), **pole((-.24, .74, -.34), (.42, 1.12, -.40), .74, .22)),
+             put(W, hips=(-34, 2, 0), chest=(-16, 10, 0), rhp=(.9, .2, .1), lhp=(-.8, .3, -.4), **pole((.02, 1.34, -.42), (.50, 1.74, .06), .72, .20)),
+             put(H, at=(.02, .70, -.18), hips=(8, -26, 0), spine=(4, -14, 0), rhp=(.9, .1, .3), lhp=(-.9, .1, .3), **pole((.18, .92, -.22), (.00, .98, -.96), .74, .22)),
+             put(H, at=(.02, .69, -.18), hips=(26, -26, 0), spine=(10, -14, 0), rhp=(.9, .3, .1), lhp=(-.9, .2, .2), **pole((.20, .86, -.32), (-.50, .80, -.60), .74, .22))]
     # a staff: its head high before him, brought down on what he means
     staff = [put(S, hips=(-20, -6, 0), head=(24, 20, 0), rhp=(.9, -.3, .4), lhp=(-.9, -.3, .4), **pole((-.30, .42, -.02), (.50, 1.50, -.62), .60, .34)),
              put(W, rhp=(.9, -.1, .4), lhp=(-.8, -.2, -.3), **pole((-.02, .92, -.70), (.52, 1.62, .44), .56, .24)),
@@ -191,9 +197,9 @@ def warlock():
     # a spell: the right hand grips the air before him and tears it back, the left at his side
     cast = dict(put(walk_, at=(.0, .77, -.02), hips=(14, -8, 0), chest=(8, -8, 0), head=(-18, 18, 0), lf=(-.12, .085, -.24), rf=(.15, .085, .14), rfr=(-30, 0, 0)), rg=(.10, 1.30, -.62), rhd=(0, 1, -.15), rhp=(.9, -.6, .2),
                 lg=(-.40, .92, .02), sd=(-.7, 0, -.7, 0, 1, 0), lhp=(-.8, -.2, .9))
-    st = dict(base['stances'], unarmed=fists, sword=sword, axe=axe, staff=staff)
+    st = dict(base['stances'], unarmed=fists, sword=sword, axe=axe, staff=staff, flail=flail)
     town = dict(base['town'], at=(0, .800, .01), spine=(0, -6, 0), chest=(0, -9, 0), head=(0, 14, 0), rg=(.31, .75, -.10), lg=(-.31, .75, -.10), lf=(-.10, .085, -.06), rf=(.11, .085, .04))
-    return dict(base, stances=st, walk=walk_, cast=cast, town=town, long=('sword',))
+    return dict(base, stances=st, walk=walk_, cast=cast, town=town, long=('sword', 'flail'))
 
 
 # the key at which the blow lands in the baked table; RemakeAnimator stretches the engine's own frame to it
@@ -255,4 +261,5 @@ def town_holds(cls, k):
     staff = {'warrior': (post, put(post, lhd=(.02, 1, -.38))), 'rogue': (post, dict(lg=(-.28, .72, -.06), lhd=(0, .03, -1))),
              'sorcerer': (dict(rg=(.34, .76, -.12), rhd=(0, -.42, -1)), dict(rg=(.34, .78, -.12), rhd=(0, .12, -1))),
              'monk': (dict(lg=(-.34, .78, -.10), lhd=(0, .5, -1)),) * 2}[{'barbarian': 'warrior', 'bard': 'rogue', 'warlock': 'sorcerer'}.get(cls, cls)]
-    return {'': ({}, {}), 'unarmed_shield': (sh, sh), 'mace': (club, club), 'mace_shield': (dict(sh, **club),) * 2, 'bow': (bow, bow), 'axe': (axe, axe), 'staff': staff}
+    flail = {'flail': (dict(rg=(.34, .80, -.14), rhd=(.10, 1, -.26)),) * 2} if cls == 'warlock' else {}
+    return {**flail, '': ({}, {}), 'unarmed_shield': (sh, sh), 'mace': (club, club), 'mace_shield': (dict(sh, **club),) * 2, 'bow': (bow, bow), 'axe': (axe, axe), 'staff': staff}

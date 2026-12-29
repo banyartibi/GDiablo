@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "engine/point.hpp"
 #include "spelldat.h"
@@ -53,6 +54,9 @@ bool MayCast(const Player &player, SpellID spell);
 
 /** Why this hero cannot hold or use the item, in his language; empty if nothing forbids it. */
 std::string WhyNot(const Player &player, const Item &item);
+
+/** What this thing does in this hero's hands alone, for its card: a Warlock's flail (item 152). Empty for everything else. */
+std::vector<std::string> ClassLines(const Player &player, const Item &item);
 
 /** What a Warlock's skill or spell does and what of its damage comes back to him as life; empty for other heroes and for spells that do neither. */
 std::string SpellCard(const Player &player, SpellID spell);

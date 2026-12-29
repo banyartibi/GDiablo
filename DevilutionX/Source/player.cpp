@@ -248,10 +248,7 @@ void StartAttack(Player &player, Direction d, bool includesFirstFrame)
 		}
 	}
 
-	// A Warlock may hold little but a staff, so he strikes with it as fast as the Monk (plan item 116). The swing is the
-	// Sorcerer's, longer up to the hit: he skips what it has more, as with a faster weapon, and the hit stays in its picture.
-	if (player._pClass == HeroClass::Warlock && static_cast<PlayerWeaponGraphic>(player._pgfxnum & 0xF) == PlayerWeaponGraphic::Staff)
-		skippedAnimationFrames += player._pAFNum - PlayersAnimData[static_cast<size_t>(HeroClass::Monk)].staffActionFrame;
+	skippedAnimationFrames = static_cast<int8_t>(SkippedBySwing(player, skippedAnimationFrames));
 
 	auto animationFlags = AnimationDistributionFlags::ProcessAnimationPending;
 	if (player._pmode == PM_ATTACK)
@@ -604,7 +601,8 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 	if (!monster.isPossibleToHit() || IsPactMinion(monster))
 		return false;
 
-	if (adjacentDamage) {
+	const bool flail = HoldsFlail(player); // its ball sweeps through all three (item 152)
+	if (adjacentDamage && !flail) {
 		if (player._pLevel > 20)
 			hper -= 30;
 		else
@@ -694,6 +692,10 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 		AddDoppelganger(monster);
 	}
 
+	const bool furious = FuryOnHim(player);
+	if (furious)
+		dam = FuriousDamage(dam);
+
 	dam <<= 6;
 	if (HasAnyOf(player.pDamAcFlags, ItemSpecialEffectHf::Jesters)) {
 		int r = GenerateRnd(201);
@@ -703,7 +705,7 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 	}
 
 	if (adjacentDamage)
-		dam >>= 2;
+		dam = flail ? BesideWithFlail(dam) : dam >> 2;
 
 	if (&player == MyPlayer) {
 		if (HasAnyOf(player.pDamAcFlags, ItemSpecialEffectHf::Peril)) {
@@ -769,7 +771,7 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 		RedrawComponent(PanelDrawComponent::Health);
 	}
 	if (player._pClass == HeroClass::Warlock)
-		GiveLife(player, StolenByHero(dam));
+		GiveLife(player, StolenByHero(dam, flail, furious));
 	if ((monster.hitPoints >> 6) <= 0) {
 		M_StartKill(monster, player);
 	} else {
@@ -894,7 +896,8 @@ bool DoAttack(Player &player)
 				didhit = PlrHitObj(player, *object);
 			}
 		}
-		if ((player._pClass == HeroClass::Monk
+		if (HoldsFlail(player)
+		    || (player._pClass == HeroClass::Monk
 		        && (player.InvBody[INVLOC_HAND_LEFT]._itype == ItemType::Staff || player.InvBody[INVLOC_HAND_RIGHT]._itype == ItemType::Staff))
 		    || (player._pClass == HeroClass::Bard
 		        && player.InvBody[INVLOC_HAND_LEFT]._itype == ItemType::Sword && player.InvBody[INVLOC_HAND_RIGHT]._itype == ItemType::Sword)
@@ -3617,6 +3620,14 @@ void PlayDungMsgs()
 bool DevHitMonster(Player &player, Monster &monster) // engine/dev_class_rules.cpp
 {
 	return PlrHitMonst(player, monster);
+}
+
+/** The moment of a blow in which it hits. */
+void DevStrike(Player &player, Direction direction)
+{
+	player._pdir = direction;
+	player.AnimInfo.currentFrame = player._pAFNum - 1;
+	DoAttack(player);
 }
 #endif
 

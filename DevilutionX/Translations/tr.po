@@ -12128,11 +12128,39 @@ msgstr "Yalnızca Karabüyücü"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Karabüyücünün kendi iblisi yanında Golem istemez"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Zayıflamış bir iblisi bağlar. Boş zeminde: kendi iblisini çağırır. Bağlı birinde: onu serbest bırakır. 1 bağlı iblisin olabilir, 15. seviyeden itibaren 2, 30. seviyeden itibaren 3. Yaşadıkları sürece kendi iblisin canının %{:d} kadarını, bağlı her iblis %{:d} kadarını kilitler. Kendi vuruşlarının hasarının %{:d} kadarı, iblislerinin hasarının %{:d} kadarı can olarak geri döner. Yalnızca asa ve çift elli eşsiz silah taşırsın; yaşamının yarısı (şu an +{:d}) silahların gereksinimlerine sayılır, zırhlarınkine sayılmaz."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Zayıflamış bir iblisi bağlar. Boş zeminde: kendi iblisini çağırır. Bağlı birinde: onu serbest bırakır. 1 bağlı iblisin olabilir, 15. seviyeden itibaren 2, 30. seviyeden itibaren 3. Yaşadıkları sürece kendi iblisin canının %{:d} kadarını, bağlı her iblis %{:d} kadarını kilitler. Kendi vuruşlarının hasarının %{:d} kadarı, iblislerinin hasarının %{:d} kadarı can olarak geri döner. Yalnızca asa, harmandöveni ve çift elli eşsiz silah taşırsın; yaşamının yarısı (şu an +{:d}) silahların gereksinimlerine sayılır, zırhlarınkine sayılmaz."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} saniye boyunca iblislerin daha hızlıdır ve %{:d} daha fazla hasar verir; bu hasarın %{:d} yerine %{:d} kadarı can olarak geri döner."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Düşmanın iki yanındaki kareye de %{:d} hasarla vurur"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "Yaşamından +{:d} hasar"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "Hasarının %{:d} kadarı can olarak geri döner"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"İblis Öfkesi sana da etki eder: daha hızlı vuruşlar, %{:d} daha fazla hasar, %{:d} kadarı can olarak geri"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "İblis Öfkesi sana da etki eder"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Bir iblisi canının %{:d} kadarındayken bağlayabilirsin"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Sen ve kendi iblisin yer değiştirirsiniz. Bedeli büyü seviyesi yükseldikçe düşer: canının %5 kadarı, 4. seviyeden %4, 8. seviyeden %3, 12. seviyeden %2. Can geri vermez."

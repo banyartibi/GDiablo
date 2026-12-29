@@ -10527,11 +10527,39 @@ msgstr "Doar pentru Ocultist"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Demonul propriu al Ocultistului nu suportă un golem lângă el"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Leagă un demon slăbit. Pe pământ gol: îți cheamă propriul demon. Pe unul legat: îl eliberează. Poți avea 1 legat, 2 de la nivelul 15, 3 de la nivelul 30. Cât trăiesc, propriul tău demon îți blochează {:d}% din viață, iar fiecare demon legat {:d}%. Primești înapoi ca viață {:d}% din daunele loviturilor tale și {:d}% din cele ale demonilor tăi. Ții doar toiege și arme unice de două mâini; jumătate din vitalitatea ta (acum +{:d}) contează la cerințele armelor, dar nu și la cele ale armurilor."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Leagă un demon slăbit. Pe pământ gol: îți cheamă propriul demon. Pe unul legat: îl eliberează. Poți avea 1 legat, 2 de la nivelul 15, 3 de la nivelul 30. Cât trăiesc, propriul tău demon îți blochează {:d}% din viață, iar fiecare demon legat {:d}%. Primești înapoi ca viață {:d}% din daunele loviturilor tale și {:d}% din cele ale demonilor tăi. Ții doar toiege, îmblăcie și arme unice de două mâini; jumătate din vitalitatea ta (acum +{:d}) contează la cerințele armelor, dar nu și la cele ale armurilor."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Timp de {:d} secunde demonii tăi sunt mai rapizi și fac cu {:d}% mai multe daune, iar în loc de {:d}% primești înapoi {:d}% din ele ca viață."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Lovește și cele două pătrate de lângă inamic, cu {:d}% din daune"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} daune din vitalitatea ta"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% din daunele lui se întorc ca viață"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Furie demonică lucrează și asupra ta: lovituri mai rapide, cu {:d}% mai multe daune, {:d}% înapoi ca viață"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Furie demonică lucrează și asupra ta"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Poți lega un demon la {:d}% din viața lui"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Tu și propriul tău demon faceți schimb de locuri. Prețul scade când crește nivelul vrăjii: 5% din viața ta, 4% de la nivelul 4, 3% de la 8, 2% de la 12. Nu dă viață înapoi."

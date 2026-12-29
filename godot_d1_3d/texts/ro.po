@@ -1381,8 +1381,8 @@ msgstr "Stăpânul demonilor care plătește cu viața"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "Un om al pactelor interzise, venit în adâncuri nu ca să lupte, ci ca să-și găsească slujitori. Tot ce face îi costă viață, iar el o ia înapoi de la dușmani."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Arme: toiage și arme unice cu două mâini, fără scut, fără arc. Jumătate din vitalitatea lui se socotește la cerințele armelor, nu ale armurii."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Arme: toiage, îmblăcie și arme unice cu două mâini, fără scut, fără arc. Jumătate din vitalitatea lui se socotește la cerințele armelor, nu ale armurii."
 
 msgid "Town portal"
 msgstr "Portal oraș"

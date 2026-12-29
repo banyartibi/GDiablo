@@ -10,6 +10,8 @@ const BLOOD_RITUAL := 17
 const DRAIN_LIFE := 54
 const DEMONIC_FURY := 55
 const TRADE_PLACES := 56
+const FLAIL := 141 # in the engine's item table
+const MACE_TYPE := 4
 
 
 func _init() -> void:
@@ -216,6 +218,16 @@ func _rages() -> void:
 	dev(NO_DEMON, 0)
 	_check(_cast_with(100, hero() + Vector2i(1, 0)) == 6400 and _fury() == 0, "without a demon: no price")
 	_check(message() in ["You have no demon here", "Nincs itt démonod"], "he is told why: %s" % message())
+	# with a flail in his hands it is on him too, so he needs no demon for it (item 152)
+	dev(GIVE, FLAIL)
+	_check(_until(func(): return bridge.get_player_backpack().any(func(i): return int(i["type"]) == MACE_TYPE), 2000), "a flail in his bag")
+	for it in bridge.get_player_backpack():
+		if int(it["type"]) == MACE_TYPE:
+			act(func(): bridge.equip_item(int(it["cell_y"]) * 10 + int(it["cell_x"])))
+	_check(int(worn(HAND_LEFT).get("type", 0)) == MACE_TYPE, "and in his hands")
+	_check(not pact()["fury_on_him"], "calm")
+	_cast_with(100, hero() + Vector2i(1, 0))
+	_check(_until(func(): return _fury() > 0 and pact()["fury_on_him"], 1500), "with a flail he rages without a demon too: %d" % _fury())
 
 
 ## Both sides of it: where he is, and where it is.

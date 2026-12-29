@@ -11618,11 +11618,39 @@ msgstr "Само за чернокнижник"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Собственият демон на чернокнижника не търпи голем до себе си"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Подчинява отслабен демон. На празно място: призовава собствения ти демон. Върху подчинен: освобождава го. Можеш да имаш 1 подчинен, от ниво 15 двама, от ниво 30 трима. Докато са живи, собственият ти демон заключва {:d}% от живота ти, а всеки подчинен {:d}%. Връщат ти се като живот {:d}% от щетите на ударите ти и {:d}% от щетите на демоните ти. Държиш само жезли и двуръчни уникални оръжия; половината от жизнеността ти (сега +{:d}) се брои към изискванията на оръжията, но не и на броните."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Подчинява отслабен демон. На празно място: призовава собствения ти демон. Върху подчинен: освобождава го. Можеш да имаш 1 подчинен, от ниво 15 двама, от ниво 30 трима. Докато са живи, собственият ти демон заключва {:d}% от живота ти, а всеки подчинен {:d}%. Връщат ти се като живот {:d}% от щетите на ударите ти и {:d}% от щетите на демоните ти. Държиш само жезли, млатила и двуръчни уникални оръжия; половината от жизнеността ти (сега +{:d}) се брои към изискванията на оръжията, но не и на броните."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "За {:d} секунди демоните ти са по-бързи и нанасят {:d}% повече щети, а вместо {:d}% от тях ти се връщат {:d}% като живот."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Удря и двете полета до врага, с {:d}% щети"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} щети от жизнеността ти"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% от щетите му се връщат като живот"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Демонична ярост важи и за теб: по-бързи удари, {:d}% повече щети, {:d}% се връщат като живот"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Демонична ярост важи и за теб"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Можеш да подчиниш демон още при {:d}% от живота му"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Ти и собственият ти демон си разменяте местата. Цената намалява с нивото на заклинанието: 5% от живота ти, 4% от 4 ниво, 3% от 8, 2% от 12. Не връща живот."

@@ -3,6 +3,8 @@ extends "res://touch_test_kit.gd"
 # Plan item 88, stage 3, task 4: the bag under the thumb. A tap only selects; the buttons act; a drag moves.
 
 const TouchBag = preload("res://scripts/ui/touch/touch_bag.gd")
+const HIS := ["Strikes both cells beside the enemy too, for 50% damage", "+70 damage from your Vitality", "15% of its damage comes back as life",
+	"Demonic Fury applies to you too", "You can bind a demon at 50% of its life"]
 const TouchItemCard = preload("res://scripts/ui/touch/touch_item_card.gd")
 
 var bag
@@ -224,6 +226,7 @@ func _test_compare() -> void:
 	await _tap(_at(BODY, 4))
 	_check(card.worn.is_empty(), "the worn one is not compared with itself")
 	_check(TouchItemCard.lines_of(sword(0)) == ["Damage: 2-6", "Durability: 24/24", "Required: 18 str"], "the lines as in the sketch (%s)" % [TouchItemCard.lines_of(sword(0))])
+	_check(TouchItemCard.colours_of(sword(0, {"stats": "Damage: 2-12\nhis alone", "class_lines": ["his alone"]}), TouchItemCard.UiTheme.TEXT) == [TouchItemCard.UiTheme.TEXT, TouchItemCard.Tooltip.COLOR_CLASS], "what a thing does for this hero alone is orange")
 	_check(TouchItemCard.colours_of(sword(0, {"stats": "Damage: 2-6\nquick attack", "powers": ["quick attack"]}), TouchItemCard.UiTheme.TEXT) == [TouchItemCard.UiTheme.TEXT, TouchItemCard.Tooltip.COLOR_MAGIC],
 		"what its magic adds is blue")
 	_check(TouchItemCard.lines_of(potion(0)).size() == 1 and not "Click" in TouchItemCard.lines_of(potion(0))[0], "a potion says what it does, not what to click")
@@ -280,6 +283,11 @@ func _test_unusable_red() -> void:
 	_check(bag.grids[BAG].is_red(0), "what he cannot use is red in the bag")
 	await _tap(_at(BAG, 0))
 	_check(not _button(bag.card, "Equip").enabled and bag.card.red_lines == ["Required: 75 str"], "Equip is grey, the reason is red (%s)" % [bag.card.red_lines])
+	# Item 152: the attributes are there, only the class is in the way. The red line is that one.
+	var refused := sword(0, {"can_use": false, "needs_met": true, "refused": "The Warlock cannot hold this", "stats": "The Warlock cannot hold this\nDamage: 2-6\nRequired Strength: 18"})
+	_check(TouchItemCard.red_lines_of(refused) == ["The Warlock cannot hold this"], "red is what is in the way (%s)" % [TouchItemCard.red_lines_of(refused)])
+	refused["needs_met"] = false
+	_check(TouchItemCard.red_lines_of(refused) == ["The Warlock cannot hold this", "Required: 18 str"], "both, if both are (%s)" % [TouchItemCard.red_lines_of(refused)])
 	await _tap(_button(bag.card, "Equip").get_global_rect().get_center())
 	_check(bridge.take().is_empty(), "and does nothing")
 
@@ -326,3 +334,15 @@ func _test_shapes() -> void:
 		var buttons := _buttons(bag.card)
 		_check(buttons.size() == 2 and buttons.all(func(b): return b.size.y >= 8.4 * mm and bag.card.get_global_rect().encloses(b.get_global_rect())), "%s: both buttons whole, 8.5 mm high" % shape[0])
 		_check(bag.card.line_px() >= 1.35 * mm, "%s: the lines are %.1f mm high" % [shape[0], bag.card.line_px() / mm])
+		# a Warlock's flail (item 152) has long lines: each on as many rows as it needs, none written smaller than the rest
+		var short: Dictionary = bag.card.item
+		var flail := sword(0, {"name": "Flail", "stats": "Damage: 2-12  Dur: 36/36\n%s\nRequired Strength: 30" % "\n".join(HIS), "class_lines": HIS})
+		var card: Object = bag.card
+		card.show_item(flail, short, [["move", "Equip", true], ["drop", "Drop", true]])
+		var high: float = card.line_px()
+		var column: Dictionary = card.columns()[0]
+		var rows: Array = card.rows(column, high)
+		_check(" ".join(rows.map(func(r): return r[0])).contains(" ".join(HIS)) and rows.all(func(r): return card.text_px(r[0], high / mm, column["rect"].size.x) == card.text_px(r[0], high / mm)), "%s: no line of the flail is made smaller %s" % [shape[0], rows])
+		_check(high >= 1.35 * mm, "%s: and they are %.2f mm high" % [shape[0], high / mm])
+		card.show_item(short, flail, [["move", "Equip", true], ["drop", "Drop", true]])
+		_check(card.columns().all(func(c): return not c["lines"].any(func(l): return l in HIS)), "%s: worn, beside another thing, it has only what can be compared" % shape[0])

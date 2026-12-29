@@ -615,6 +615,7 @@ struct D1PactState {
 	int demonArmor = 0;
 	std::vector<D1BoundDemon> boundOnes; // in the order of `bound`
 	int fury = 0; // Demonic Fury: ticks left
+	bool furyOnHim = false; // and on himself: he holds a flail
 };
 D1PactState GetPactState();
 void AddAttributePoint(int attrIdx);
@@ -648,11 +649,14 @@ struct D1InvItemData {
 	char name[64] = { 0 };
 	std::string stats;
 	std::vector<std::string> powers; // those lines of `stats` that its prefix, suffix or unique nature adds
+	std::vector<std::string> classLines; // and those that say what it does for this hero alone (a Warlock's flail)
 	int cellX = 0;
 	int cellY = 0;
 	int cellW = 1;
 	int cellH = 1;
 	bool canUse = true;
+	bool needsMet = true;  // his attributes are enough; what else is in the way says `refused`, a line of `stats`
+	std::string refused;
 	bool isIdentified = true;
 	int durability = 0;
 	int maxDurability = 0;

@@ -1,6 +1,6 @@
 # The Warlock
 
-*As of version 0.2.11. Every number here is the game's own. When something about the class changes, this page changes with it: see
+*As of version 0.4.0. Every number here is the game's own. When something about the class changes, this page changes with it: see
 [Changes by version](#changes-by-version).*
 
 The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
@@ -21,13 +21,15 @@ demons and pays with life.** In every fight he chooses: kill the demon in front 
 - life: 2 points each, and 2 more with every hero level (90 at the start, 398 at level 50 with 140 Vitality);
 - damage for *Blood Arrow*, *Drain Life*, *Doom Serpents* and *Blood Star*;
 - chance to hit with *Blood Arrow*, *Doom Serpents* and *Blood Star*: half of it in percent points;
+- chance to hit **in close combat, with every weapon he may hold**: half of it in percent points too;
+- **damage with a flail:** hero level x Vitality / 100 for each blow, on top of what Strength gives (the Barbarian's rule);
 - half of it towards what a **weapon** needs;
 - stronger demons to bind: see *Bind*.
 
 **Mana** hardly matters: half a point for each point of Magic and for each level. Only the common spells use it.
 
 **Other things of his:** +10% chance to hit in close combat; a staff as fast as the Monk's; healing potions work as for the Warrior, mana potions as
-for the Barbarian; blows gain damage from Strength as usual, not from Vitality.
+for the Barbarian; blows gain damage from Strength as usual, from Vitality only with a flail.
 
 **He starts with** a short staff, two healing potions, the skill *Bind* and the spell *Blood Arrow*.
 
@@ -36,15 +38,39 @@ for the Barbarian; blows gain damage from Strength as usual, not from Vitality.
 | | |
 |---|---|
 | Staves | all of them |
+| Flails | all of them: common, magic and The Celestial Star. **He holds a flail with both hands**, so it takes both places |
 | Unique two-handed swords | The Grizzly, The Grandfather, Shirotachi, Eater of Souls |
 | Unique axes | The Butcher's Cleaver, The Mangler, Sharp Beak, BloodSlayer, The Celestial Axe, Wicked Axe, Stonecleaver, Aguinara's Hatchet, Hellslayer, Messerschmidt's Reaver |
 | Unique mauls | Hammer of Jholm, The Cranium Basher |
-| Not | shields, bows, one-handed weapons, common and magic two-handed weapons |
+| Not | shields, bows, other one-handed weapons, common and magic two-handed weapons |
 
 Armor, helms, rings and amulets are as for everybody.
 
+### Staff or flail
+
+The staff is for the one who casts, **the flail is his weapon for close combat**. While he holds a flail that he can use:
+
+- **Each blow strikes three cells:** the enemy, and what stands on both sides of it, for 50% damage and with the full chance to hit. A flail in
+  another hero's hand strikes one cell.
+- **His Vitality adds damage** (see [Attributes](#attributes)).
+- **15% of the damage comes back as life** instead of 5%, under *Demonic Fury* 20%.
+- ***Demonic Fury* applies to him too:** his blows come half as fast again and do 50% more damage. He needs no demon beside him to cast it, and he glows
+  while it lasts.
+- **He can bind a demon at 50% of its life** instead of a third.
+
+The flail's card says so, to a Warlock only.
+
+| Damage in a second, common weapons | Staff | Flail, one enemy | Flail, three enemies | in *Demonic Fury* |
+|---|---|---|---|---|
+| Normal difficulty, armor 75 | 160 | 217 | 434 | 488 and 976 |
+| Hell difficulty, armor 155 | 93 | 126 | 251 | 283 and 565 |
+
+*Hero level 50, 120 Strength, 60 Dexterity, 140 Vitality, no magic on the weapon, an enemy without resistance.* A blow with the staff comes every
+0.4 seconds, one with the flail every 0.6, in the fury every 0.4 (at normal game speed). A flail is a mace: half as much again against the undead,
+half against animals. It carries no spell, and with both hands on it there is no shield either.
+
 **Half of his Vitality counts towards the Strength, Magic and Dexterity that a weapon needs.** With 100 Vitality and 20 Strength he may hold what
-needs 70. It does not count for armor, books and scrolls, and it adds no damage.
+needs 70. It does not count for armor, books and scrolls.
 
 ## His demons
 
@@ -69,7 +95,7 @@ With *Bind* he takes a weakened demon of the level into his service. It keeps it
 experience. The bond ends when it dies, when he lets it go, or when he leaves the level.
 
 - **How many:** 1, from hero level 15 on 2, from level 30 on 3.
-- **Weak enough:** a third of its life left, or a quarter of his Vitality if that is more. It wears a red ring then, and his own demons
+- **Weak enough:** a third of its life left (50% with a flail in his hands), or a quarter of his Vitality if that is more. It wears a red ring then, and his own demons
   leave it alone for three seconds.
 - **What can be bound:** demons. In a Warlock's game that includes the Fallen, the Horned Demon, the Mud Runner, the Frost Charger, the Obsidian Lord
   and, in Hellfire, the Necromorb and the Firebat.
@@ -92,7 +118,7 @@ the orb is dark. It comes free when the demon goes, but is not filled.
 
 | From | Share of the damage |
 |---|---|
-| Blows with his weapon, and the fire or lightning on it | 5% |
+| Blows with his weapon, and the fire or lightning on it | 5%; with a flail 15%, under *Demonic Fury* 20% |
 | Hits of his demons | 10%, under *Demonic Fury* 15% |
 | *Blood Arrow* | 15% at spell level 1, falling to 4% at level 20 |
 | *Drain Life* | 30% at spell level 1, falling to 6% at level 20 |
@@ -129,7 +155,7 @@ His five books drop only in a Warlock's game, where one book in three is one of 
 | **Bind** (skill) | start | nothing; 10% to call back a dead demon | On a weakened demon: binds it. On empty ground: calls his own demon. On a bound one: lets it go. |
 | **Blood Arrow** | start | 2%, from spell level 11 on 3% | A shot at one enemy. |
 | **Drain Life** | book, dungeon level 2 | 3%, from spell level 6 on 4%, from 16 on 5% | Strikes one enemy in sight and never misses. As strong as *Flash*. |
-| **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. |
+| **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. With a flail in his hands he is too, and then he needs no demon for it. |
 | **Trade Places** | book, dungeon level 7 | 5%, from spell level 4 on 4%, 8 on 3%, 12 on 2% | He and his own demon change places. |
 | **Blood Ritual** | book, dungeon level 8 | 3% | Kills a bound demon. Every enemy around it loses a third of the life it has: within 2 cells, from spell level 7 on 3, from 15 on 4. |
 | **Doom Serpents** | book, dungeon level 13 | 4%, from spell level 4 on 6%, 8 on 8%, 12 on 10% | Serpents rush out in a circle through all enemies up to the next wall: 8, from spell level 4 on 16, 8 on 24, 12 on 32. |
@@ -177,6 +203,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.4.0** | **The flail, his weapon for close combat.** He may hold flails, with both hands. With one his blows strike the enemy and both cells beside it (50% there), his Vitality adds damage, 15% comes back as life (20% in the fury), *Demonic Fury* applies to him too, and a demon can be bound at 50% of its life. With every weapon half of his Vitality adds to his chance to hit in close combat (before: nothing, and in Hell difficulty he hardly ever hit). |
 | **0.3.3** | He can be played in Blizzard's free demo too, down to level 2. In Legacy he looks like a Warrior in blood red steel and black cloth, no longer like a Sorcerer, and in both looks he speaks with the Warrior's voice; his spells, prices and speed are the same. |
 | **0.3.1** | *Doom Serpents* grow earlier: 16 from spell level 4, 24 from 8, 32 from 12 (before: 6, 11, 16), each step at its old price. *Trade Places* gets cheaper with its level, 5% down to 2% (before: always 5%). |
 | **0.2.11** | *Doom Serpents* go out in a circle, 8 to 32 of them, and fly through their enemies (before: 1 to 5 that sought one each); they always give back 10%. *Drain Life* is as strong as *Flash*, *Blood Arrow* about half as strong; what they give back falls with the spell level. *Blood Ritual* takes a third of each enemy's life and reaches farther with its level. *Blood Star* is paid with life and grows with Vitality. One cast gives back at most half of his life. Common spells give no life back any more (before: 5%). |

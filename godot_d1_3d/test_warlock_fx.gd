@@ -8,6 +8,7 @@ const Host = preload("res://scripts/remake/fx/fx_host.gd")
 const Fx = preload("res://scripts/remake/fx/missile_fx.gd")
 const Parts = preload("res://scripts/remake/fx/fx_parts.gd")
 const Marks = preload("res://scripts/remake/pact_marks.gd")
+const Character = preload("res://scripts/remake/character/remake_character.gd")
 const Icons = preload("res://scripts/ui/icon_provider.gd")
 const Models = preload("res://scripts/remake/items/item_models.gd")
 const Floor = preload("res://scripts/remake/items/item_floor.gd")
@@ -171,6 +172,21 @@ func _rage() -> void:
 	marks.update(state, monsters)
 	marks.update({}, monsters)
 	_check(glows.call() == [], "nor when the hero is gone")
+	# item 152: with a flail in his hands the fury is on himself too
+	var him := Character.new(6)
+	root.add_child(him)
+	marks.himself = func() -> Node: return him
+	var own_glow := func() -> bool: return him.mesh.material_overlay != null
+	state.merge({"fury": 100, "fury_on_him": false}, true)
+	marks.update(state, monsters)
+	_check(not own_glow.call(), "in fury with a staff he himself does not glow")
+	state["fury_on_him"] = true
+	marks.update(state, monsters)
+	_check(own_glow.call() and float(him.mesh.material_overlay.get_shader_parameter("strength")) < 0.6, "with a flail he does, less than his demons: his clothes must stay seen")
+	state.merge({"fury": 0, "fury_on_him": false}, true)
+	marks.update(state, monsters)
+	_check(not own_glow.call(), "over: he does not")
+	him.free()
 	living.free()
 
 

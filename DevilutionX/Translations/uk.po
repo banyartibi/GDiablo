@@ -12023,11 +12023,39 @@ msgstr "Лише для чорнокнижника"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Власний демон чорнокнижника не терпить поруч голема"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Підкорює ослабленого демона. На порожній землі: викликає вашого власного демона. На підкореному: відпускає його. Можна підкорити 1, з 15 рівня 2, з 30 рівня 3. Доки вони живі, власний демон блокує {:d}% вашого життя, а кожен підкорений {:d}%. Вам повертається як життя {:d}% шкоди ваших ударів і {:d}% шкоди ваших демонів. Ви тримаєте лише посохи та унікальну дворучну зброю; половина вашої живучості (зараз +{:d}) зараховується до вимог зброї, але не обладунків."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Підкорює ослабленого демона. На порожній землі: викликає вашого власного демона. На підкореному: відпускає його. Можна підкорити 1, з 15 рівня 2, з 30 рівня 3. Доки вони живі, власний демон блокує {:d}% вашого життя, а кожен підкорений {:d}%. Вам повертається як життя {:d}% шкоди ваших ударів і {:d}% шкоди ваших демонів. Ви тримаєте лише посохи, ціпи та унікальну дворучну зброю; половина вашої живучості (зараз +{:d}) зараховується до вимог зброї, але не обладунків."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "На {:d} с ваші демони швидші й завдають на {:d}% більше шкоди, а замість {:d}% вам повертається {:d}% її як життя."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Б'є і по обох клітинках поруч із ворогом, з {:d}% шкоди"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} шкоди від вашої живучості"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% його шкоди повертається як життя"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Демонічна лють діє і на вас: удари швидші, на {:d}% більше шкоди, {:d}% повертається життям"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Демонічна лють діє і на вас"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Демона можна підкорити вже при {:d}% його життя"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Ви і ваш власний демон міняєтеся місцями. Ціна меншає з рівнем чар: 5% вашого життя, 4% з рівня 4, 3% з 8, 2% з 12. Життя не повертається."

@@ -5,7 +5,7 @@ extends "res://touch_test_kit.gd"
 const Icons = preload("res://scripts/ui/icon_provider.gd")
 
 
-const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks 20% of your life and each bound one 10%. You get 5% of the damage of your blows back as life, and 10% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need, but not towards what armor needs."
+const CARD := "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks 20% of your life and each bound one 10%. You get 5% of the damage of your blows back as life, and 10% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +17) counts towards what they need, but not towards what armor needs. Flail: You can bind a demon at 50% of its life."
 
 
 func _tests() -> void:

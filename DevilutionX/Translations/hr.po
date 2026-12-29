@@ -10829,11 +10829,39 @@ msgstr "Samo za vješca"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Vješčev vlastiti demon ne trpi golema pokraj sebe"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Veže oslabljenog demona. Na praznom tlu: doziva tvog vlastitog demona. Na vezanom: pušta ga. Možeš imati 1 vezanog, od razine 15 dva, od razine 30 tri. Dok žive, tvoj vlastiti demon zaključava {:d}% tvog života, a svaki vezani {:d}%. Kao život ti se vraća {:d}% štete tvojih udaraca i {:d}% štete tvojih demona. Držiš samo štapove i dvoručna jedinstvena oružja; pola tvoje vitalnosti (sada +{:d}) računa se u zahtjeve oružja, ali ne i oklopa."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Veže oslabljenog demona. Na praznom tlu: doziva tvog vlastitog demona. Na vezanom: pušta ga. Možeš imati 1 vezanog, od razine 15 dva, od razine 30 tri. Dok žive, tvoj vlastiti demon zaključava {:d}% tvog života, a svaki vezani {:d}%. Kao život ti se vraća {:d}% štete tvojih udaraca i {:d}% štete tvojih demona. Držiš samo štapove, mlatove i dvoručna jedinstvena oružja; pola tvoje vitalnosti (sada +{:d}) računa se u zahtjeve oružja, ali ne i oklopa."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Tijekom {:d} sekundi tvoji su demoni brži i nanose {:d}% više štete, a umjesto {:d}% vraća ti se {:d}% kao život."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Udara i oba polja pokraj neprijatelja, s {:d}% štete"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} štete od tvoje vitalnosti"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% njegove štete vraća se kao život"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Demonski bijes djeluje i na tebe: brži udarci, {:d}% više štete, {:d}% natrag kao život"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Demonski bijes djeluje i na tebe"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Demona možeš vezati već na {:d}% njegova života"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Ti i tvoj vlastiti demon zamjenjujete mjesta. Cijena pada kako raste razina čarolije: 5% tvog života, 4% od razine 4, 3% od 8, 2% od 12. Ne vraća život."

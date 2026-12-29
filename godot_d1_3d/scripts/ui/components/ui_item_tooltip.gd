@@ -10,8 +10,11 @@ const COLOR_NORMAL := Color(0.92, 0.90, 0.85)
 const COLOR_MAGIC := Color(0.38, 0.68, 1.0)
 const COLOR_UNIQUE := Color(1.0, 0.84, 0.30)
 const COLOR_UNUSABLE := Color(1.0, 0.32, 0.32)
+const COLOR_CLASS := Color(0.98, 0.62, 0.36)     # what a thing does for this hero alone: a Warlock's flail
 const KEEP_OFF_PX := 6.0
 const LINES := 18
+const WIDEST := 440.0           # px of a line; a longer one is broken
+const LINE_PX := 13
 ## What the engine's text leaves out, by the engine's _iMiscId.
 const ABOUT := {
 	2: "Restores all life", 3: "Restores part of your life", 6: "Restores part of your mana", 7: "Restores all mana", 10: "Raises strength for good",
@@ -59,7 +62,7 @@ func _init() -> void:
 	for i in LINES:
 		var line := Label.new()
 		line.add_theme_font_override("font", UiTheme.font())
-		line.add_theme_font_size_override("font_size", 13)
+		line.add_theme_font_size_override("font_size", LINE_PX)
 		line.add_theme_color_override("font_color", UiTheme.TEXT)
 		line.autowrap_mode = TextServer.AUTOWRAP_OFF
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -173,7 +176,7 @@ func show_item(item: Dictionary, at: Vector2) -> void:
 		col = COLOR_UNUSABLE
 	title_label.text = item_name
 	title_label.add_theme_color_override("font_color", col)
-	_show_lines(stats, item.get("powers", []))
+	_show_lines(stats, item.get("powers", []), item.get("class_lines", []))
 	divider.visible = stats != ""
 	divider.color = Color(col.r, col.g, col.b, 0.6)
 	if _style != null:
@@ -190,17 +193,32 @@ func show_item(item: Dictionary, at: Vector2) -> void:
 	_stand(Vector2(x, y))
 
 # What a prefix, a suffix or a unique item's nature adds is blue (owner, 2026-12-27): it did not stand out from the rest.
-func _show_lines(stats: String, powers: Array) -> void:
+func _show_lines(stats: String, powers: Array, class_lines: Array = []) -> void:
 	var lines := stats.split("\n", false)
 	if lines.size() > LINES:
 		lines = lines.slice(0, LINES - 1) + PackedStringArray(["\n".join(lines.slice(LINES - 1))])
 	for i in LINES:
 		var label := stat_labels[i]
 		label.visible = i < lines.size()
-		label.text = GameLanguage.line(lines[i]) if label.visible else ""
-		var colour := COLOR_MAGIC if label.visible and is_power(lines[i], powers) else UiTheme.TEXT
+		label.text = broken(GameLanguage.line(lines[i])) if label.visible else ""
+		var colour := UiTheme.TEXT
+		if label.visible:
+			colour = COLOR_MAGIC if is_power(lines[i], powers) else COLOR_CLASS if lines[i] in class_lines else UiTheme.TEXT
 		if label.get_theme_color("font_color") != colour:
 			label.add_theme_color_override("font_color", colour)
+
+## The text with a line break wherever it would grow wider than WIDEST.
+static func broken(text: String) -> String:
+	if UiTheme.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, LINE_PX).x <= WIDEST:
+		return text
+	var paragraph := TextParagraph.new()
+	paragraph.width = WIDEST
+	paragraph.add_string(text, UiTheme.font(), LINE_PX)
+	var out := PackedStringArray()
+	for i in paragraph.get_line_count():
+		var part := paragraph.get_line_range(i)
+		out.append(text.substr(part.x, part.y - part.x).strip_edges())
+	return "\n".join(out)
 
 static func is_power(line: String, powers: Array) -> bool:
 	return line.trim_prefix(FLOOR_MARK) in powers

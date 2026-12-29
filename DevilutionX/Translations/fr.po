@@ -11744,11 +11744,40 @@ msgstr "Démoniste uniquement"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Le démon personnel du Démoniste ne tolère aucun golem à ses côtés"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Asservit un démon affaibli. Sur un sol vide : appelle votre propre démon. Sur un démon asservi : le libère. Vous pouvez en avoir 1, 2 dès le niveau 15, 3 dès le niveau 30. Tant qu'ils vivent, votre propre démon verrouille {:d}% de votre vie et chaque démon asservi {:d}%. Vous récupérez en vie {:d}% des dégâts de vos coups et {:d}% de ceux de vos démons. Vous ne maniez que des bâtons et des armes uniques à deux mains ; la moitié de votre vitalité (actuellement +{:d}) compte pour les prérequis des armes, mais pas pour ceux des armures."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Asservit un démon affaibli. Sur un sol vide : appelle votre propre démon. Sur un démon asservi : le libère. Vous pouvez en avoir 1, 2 dès le niveau 15, 3 dès le niveau 30. Tant qu'ils vivent, votre propre démon verrouille {:d}% de votre vie et chaque démon asservi {:d}%. Vous récupérez en vie {:d}% des dégâts de vos coups et {:d}% de ceux de vos démons. Vous ne maniez que des bâtons, des fléaux et des armes uniques à deux mains ; la moitié de votre vitalité (actuellement +{:d}) compte pour les prérequis des armes, mais pas pour ceux des armures."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Pendant {:d} secondes, vos démons sont plus rapides et infligent {:d}% de dégâts en plus, et au lieu de {:d}% vous en récupérez {:d}% en vie."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr ""
+"Frappe aussi les deux cases à côté de l'ennemi, pour {:d}% des dégâts"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} dégâts grâce à votre vitalité"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% de ses dégâts reviennent en vie"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Fureur démoniaque agit aussi sur vous : coups plus rapides, {:d}% de dégâts en plus, {:d}% rendus en vie"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Fureur démoniaque agit aussi sur vous"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Vous pouvez asservir un démon à {:d}% de sa vie"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Vous et votre propre démon échangez vos places. Le prix baisse quand le niveau du sort monte : 5% de votre vie, 4% dès le niveau 4, 3% dès le 8, 2% dès le 12. Ne rend pas de vie."

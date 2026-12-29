@@ -2982,22 +2982,9 @@ msgstr "A boszorkánymester démonja nem tűr meg maga mellett gólemet"
 
 #: Source/pact/pact_spells.cpp
 msgid ""
-"Binds a weakened demon. On empty ground: calls your own demon. On a bound "
-"one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. "
-"While they live, your own demon locks {:d}% of your life and each bound one "
-"{:d}%. You "
-"get {:d}% of the damage of your blows back as life, and {:d}% of your "
-"demons'. You hold only staves and two-handed unique weapons; half of your "
-"Vitality (now +{:d}) counts towards what they need, but not towards what "
-"armor needs."
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
 msgstr ""
-"Leigázza a legyengített démont. Üres földön a saját démonodat hívja, "
-"leigázott démonodat elengedi. Egyszerre 1 leigázottad lehet, a 15. szinttől "
-"2, a 30. szinttől 3. Amíg élnek, saját démonod az életed {:d}%-át, minden "
-"leigázott {:d}%-át zárolja. Ütéseid sebzésének {:d}%-át, démonaid sebzésének "
-"{:d}%-át életként visszakapod. Csak botot és kétkezes egyedi fegyvert "
-"forgatsz; Egészséged fele (most +{:d}) beleszámít a fegyverek "
-"követelményeibe, a páncélokéba nem."
+"Leigázza a legyengített démont. Üres földön a saját démonodat hívja, leigázott démonodat elengedi. Egyszerre 1 leigázottad lehet, a 15. szinttől 2, a 30. szinttől 3. Amíg élnek, saját démonod az életed {:d}%-át, minden leigázott {:d}%-át zárolja. Ütéseid sebzésének {:d}%-át, démonaid sebzésének {:d}%-át életként visszakapod. Csak botot, láncos buzogányt és kétkezes egyedi fegyvert forgatsz; Egészséged fele (most +{:d}) beleszámít a fegyverek követelményeibe, a páncélokéba nem."
 
 #: Source/pact/pact_spells.cpp
 msgid ""
@@ -3006,6 +2993,32 @@ msgid ""
 msgstr ""
 "Démonaid {:d} másodpercig gyorsabbak, {:d}%-kal többet sebeznek, és a "
 "sebzésük {:d}% helyett {:d}%-át kapod vissza életként."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Az ellenfél melletti két mezőt is éri, {:d}% sebzéssel"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} sebzés az Egészségedből"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "A sebzése {:d}%-át életként visszakapod"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"A Démoni düh rád is hat: gyorsabb ütések, {:d}%-kal több sebzés, {:d}%-a életként vissza"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "A Démoni düh rád is hat"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Már {:d}% életénél leigázhatsz egy démont"
 
 #: Source/pact/pact_spells.cpp
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."

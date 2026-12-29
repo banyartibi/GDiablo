@@ -79,10 +79,56 @@ func _initialize() -> void:
 	await _test_town_and_death()
 	await _test_floor()
 	await _test_bow_beside_body()
+	await _test_flail()
 	await _test_host_seam()
 	await _test_light_map_sync()
 	print("ALL PASS: test_remake_character" if not _failed else "RESULT: FAIL")
 	quit(1 if _failed else 0)
+
+# Plan item 152: a flail is a shaft in the hand and a ball that hangs off its end; the Warlock holds it with both hands, in a stance of
+# his own. The bag's model, a chain in a loop, is not what he holds.
+func _test_flail() -> void:
+	const Flail := preload("res://scripts/remake/figures/flail.gd")
+	for cls: int in [0, 6]:
+		var c := RemakeCharacter.new(cls)
+		root.add_child(c)
+		await process_frame
+		var s := _bridge_state()
+		s.merge({"hand_l_type": RemakeEngineTables.ITEM_TYPE_MACE, "hand_l_idx": 141, "hand_l_curs": 131, "hand_r_type": -1, "hand_r_idx": -1, "hand_r_curs": -1,
+				"gfx_num": 6, "action": "STAND", "anim_frame": 0, "num_frames": 8, "town": false}, true)
+		for i in 240:
+			c.drive(1.0 / 60.0, s)
+		var head: Flail = c.get_node_or_null("FlailHead")
+		if head == null or _bone_of(c.hand_item("grip.R")) != "grip.R":
+			_fail("class %d: no flail in the hand" % cls)
+			continue
+		if head.global_basis.y.y < 0.97:
+			_fail("class %d: at rest the chain hangs down, not to %s" % [cls, -head.global_basis.y])
+		var hands := [c.skeleton.get_bone_global_pose(c.skeleton.find_bone("grip.R")), c.skeleton.get_bone_global_pose(c.skeleton.find_bone("grip.L"))]
+		var along: Vector3 = (hands[0] as Transform3D).affine_inverse() * (hands[1] as Transform3D).origin
+		var both := along.z > 0.2 and Vector2(along.x, along.y).length() < 0.06 and along.z < -Flail.BOTH_HANDS.x
+		if both != (cls == 6):
+			_fail("class %d: the left hand is at %s from the right one along the shaft, both hands on it: %s" % [cls, along, both])
+		var far := 0.0
+		var low := 9.0
+		s.merge({"action": "ATTACK", "num_frames": 16, "action_frame": 12 if cls == 6 else 9}, true)
+		for f in 48:
+			s["anim_frame"] = f / 3
+			c.drive(1.0 / 60.0, s)
+			var ball := head.global_transform * Vector3(0, -head.chain, 0)
+			far = maxf(far, 1.0 - head.global_basis.y.y)
+			low = minf(low, ball.y - c.global_position.y)
+		if far < 0.5 or low < 0.05:
+			_fail("class %d: in a blow the ball swings (%.2f) and stays over the floor (%.2f)" % [cls, far, low])
+		s.merge({"hand_l_idx": 136, "hand_l_curs": 59}, true)
+		RemakeCharacter.ItemModels.mesh(59)
+		c.drive(1.0 / 60.0, s)
+		await process_frame
+		if c.get_node_or_null("FlailHead") != null:
+			_fail("class %d: the ball is still there with a mace in the hand" % cls)
+		c.queue_free()
+		await process_frame
+	_pass("a flail: its ball hangs and swings, the Warlock has both hands on the shaft")
 
 func _test_default_warrior() -> void:
 	var c := RemakeCharacter.new(0)

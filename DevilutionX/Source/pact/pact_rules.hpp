@@ -33,11 +33,11 @@ int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel = 1);
 bool CanPay(int life, int cost);
 
 /**
- * What his blows give back to him, what Blood Arrow and Doom Serpents, which he pays with life, and what the hits of his
+ * What his blows give back to him, three times as much with a flail and more still in the fury, what Blood Arrow and Doom Serpents, which he pays with life, and what the hits of his
  * demons, more in their fury. A common spell gives nothing. The share of Blood Arrow and of Drain Life falls with the
  * spell's level as its damage grows, so what comes back stays about the same.
  */
-int StolenByHero(int damage);
+int StolenByHero(int damage, bool flail = false, bool furious = false);
 int StolenByBloodArrow(int damage, int spellLevel);
 int StolenBySerpent(int damage);
 int StolenByDemon(int damage, bool furious);
@@ -75,8 +75,17 @@ std::pair<int, int> SerpentCardDamage(int vitality, int heroLevel, int spellLeve
 /** How many demons he can have bound at once; the card of Bind says the levels too (SpellCard()). */
 int BindLimit(int heroLevel);
 
-/** At this life or below a demon is weak enough to be bound: a third of its own, or a quarter of his Vitality if that is more. */
-int WeakLife(int monsterMaxLife, int vitality);
+/**
+ * At this life or below a demon is weak enough to be bound: a third of its own, half of it with a flail in his hands, or a quarter
+ * of his Vitality if that is more.
+ */
+int WeakLife(int monsterMaxLife, int vitality, bool flail = false);
+
+/** What his Vitality adds to a blow with a flail, in whole points: as much as to one of the Barbarian's (owner, 2026-12-29, item 152). */
+int FlailDamage(int heroLevel, int vitality);
+
+/** Of the damage of a blow with a flail, what the two cells beside the enemy get. */
+int BesideWithFlail(int damage);
 
 /** What his own demon is worth beside a hero of this level: a little more than the common monster he meets then. */
 struct DemonNumbers {
@@ -106,7 +115,7 @@ int PactBookInstead(uint32_t seed, int level);
 /** What his Vitality adds to his Strength, Magic and Dexterity when a weapon asks for them. */
 int WeaponNeedBonus(int vitality);
 
-/** What his Vitality adds to the chance to hit of Blood Arrow, Doom Serpents and Blood Star, in percent points. */
-int SpellHitBonus(int vitality);
+/** What his Vitality adds to the chance to hit of his blows (item 152), of Blood Arrow, Doom Serpents and Blood Star, in percent points. */
+int VitalityToHit(int vitality);
 
 } // namespace devilution

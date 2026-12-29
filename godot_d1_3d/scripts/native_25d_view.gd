@@ -2553,6 +2553,10 @@ const PactMarks = preload("res://scripts/remake/pact_marks.gd")
 var pact_marks := PactMarks.new()
 var _pact_state := {}            # get_pact_state(), empty for any other hero
 
+## The hero's 3D figure while a layer draws it, or null.
+func _hero_figure() -> Node:
+	return _remake_host_hero if _remake_hero_host() != null and is_instance_valid(_remake_host_hero) else null
+
 func _shown_monster(id: int) -> Variant:
 	return remake_dungeon_layer.monster_host.figures.get(id) if _monsters_in_3d.has(id) and _remake_dungeon_layer_live() else monster_nodes.get(id)
 
@@ -2704,6 +2708,7 @@ func update_monsters(delta: float, light_grid: PackedByteArray):
 			_monster_left = _monster_left or monster_nodes[m_id].visible
 			monster_nodes[m_id].visible = false
 	pact_marks.host_of = _shown_monster
+	pact_marks.himself = _hero_figure
 	pact_marks.update(_pact_state, monsters, delta)
 
 func get_or_create_monster_node(m_id: int) -> Node2D:

@@ -12151,11 +12151,39 @@ msgstr "Nur für Hexenmeister"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Der eigene Dämon des Hexenmeisters duldet keinen Golem neben sich"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Bindet einen geschwächten Dämon. Auf leerem Boden: ruft deinen eigenen Dämon. Auf einem gebundenen: lässt ihn frei. Du kannst 1 gebundenen haben, ab Level 15 zwei, ab Level 30 drei. Solange sie leben, sperrt dein eigener Dämon {:d}% deines Lebens und jeder gebundene {:d}%. Du erhältst {:d}% des Schadens deiner Schläge als Leben zurück und {:d}% des Schadens deiner Dämonen. Du trägst nur Stäbe und einzigartige Zweihandwaffen; die Hälfte deiner Vitalität (jetzt +{:d}) zählt für die Anforderungen von Waffen, nicht aber für die von Rüstungen."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Bindet einen geschwächten Dämon. Auf leerem Boden: ruft deinen eigenen Dämon. Auf einem gebundenen: lässt ihn frei. Du kannst 1 gebundenen haben, ab Level 15 zwei, ab Level 30 drei. Solange sie leben, sperrt dein eigener Dämon {:d}% deines Lebens und jeder gebundene {:d}%. Du erhältst {:d}% des Schadens deiner Schläge als Leben zurück und {:d}% des Schadens deiner Dämonen. Du trägst nur Stäbe, Dreschflegel und einzigartige Zweihandwaffen; die Hälfte deiner Vitalität (jetzt +{:d}) zählt für die Anforderungen von Waffen, nicht aber für die von Rüstungen."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d} Sekunden lang sind deine Dämonen schneller und richten {:d}% mehr Schaden an, und statt {:d}% erhältst du {:d}% davon als Leben zurück."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Trifft auch beide Felder neben dem Gegner, mit {:d}% Schaden"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} Schaden durch deine Vitalität"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% seines Schadens kommen als Leben zurück"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Dämonische Raserei wirkt auch auf dich: schnellere Schläge, {:d}% mehr Schaden, {:d}% als Leben zurück"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Dämonische Raserei wirkt auch auf dich"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Du kannst einen Dämon schon bei {:d}% seines Lebens binden"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Du und dein eigener Dämon tauscht die Plätze. Der Preis sinkt mit steigendem Zauberlevel: 5% deines Lebens, 4% ab Level 4, 3% ab 8, 2% ab 12. Gibt kein Leben zurück."

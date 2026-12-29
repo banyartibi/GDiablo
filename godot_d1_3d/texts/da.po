@@ -1381,8 +1381,8 @@ msgstr "Dæmonernes mester, der betaler med sit liv"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "En mand af forbudte pagter, kommet ned i dybet ikke for at kæmpe, men for at finde tjenere. Alt, han gør, koster ham liv, og han henter det tilbage fra sine fjender."
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "Våben: stave og unikke tohåndsvåben, intet skjold, ingen bue. Halvdelen af hans vitalitet tæller mod det, våben kræver, ikke rustning."
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "Våben: stave, plejle og unikke tohåndsvåben, intet skjold, ingen bue. Halvdelen af hans vitalitet tæller mod det, våben kræver, ikke rustning."
 
 msgid "Town portal"
 msgstr "Byportal"

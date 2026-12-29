@@ -24,6 +24,8 @@
 #include "items/validation.h"
 #include "levels/gendung.h"
 #include "multi.h"
+#include "pact/pact_rules.hpp"
+#include "pact/pact_weapons.hpp"
 #include "spelldat.h"
 #include "utils/attributes.h"
 #include "utils/enum_traits.h"
@@ -491,12 +493,15 @@ struct Player {
 	bool isWalking() const;
 
 	/**
-	 * @brief Returns item location taking into consideration barbarian's ability to hold two-handed maces and clubs in one hand.
+	 * @brief Returns item location taking into consideration barbarian's ability to hold two-handed maces and clubs in one hand,
+	 * and the Warlock's flail, which takes both his hands.
 	 */
 	item_equip_type GetItemLocation(const Item &item) const
 	{
 		if (_pClass == HeroClass::Barbarian && item._iLoc == ILOC_TWOHAND && IsAnyOf(item._itype, ItemType::Sword, ItemType::Mace))
 			return ILOC_ONEHAND;
+		if (_pClass == HeroClass::Warlock && IsFlail(item))
+			return ILOC_TWOHAND;
 		return item._iLoc;
 	}
 
@@ -515,6 +520,8 @@ struct Player {
 	{
 		int hper = _pLevel + _pDexterity / 2 + _pIBonusToHit + BaseHitChance;
 		hper += TraitsOf(_pClass).meleeToHit;
+		if (_pClass == HeroClass::Warlock)
+			hper += VitalityToHit(_pVitality); // without it he hardly ever hits in Hell difficulty (owner, 2026-12-29, item 152)
 		return hper;
 	}
 

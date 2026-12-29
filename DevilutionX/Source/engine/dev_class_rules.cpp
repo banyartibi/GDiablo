@@ -12,6 +12,7 @@
 #include <cstring>
 #include <initializer_list>
 #include <optional>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -53,6 +54,7 @@ namespace devilution {
 // Places that nothing outside their files reaches (monster.cpp, player.cpp, missiles.cpp).
 int DevSwapMonsterBudget(int value);
 bool DevHitMonster(Player &player, Monster &monster);
+void DevStrike(Player &player, Direction direction);
 void DevMonsterStrikes(Monster &monster, Player &player, int hit, int damage);
 void DevMissileHits(Missile &missile, int damage, Point cell);
 
@@ -515,6 +517,18 @@ void WarlockRules(Json &json)
 	}
 	json.put("warlock/holds/common", held);
 	json.put("warlock/common_staves", staves);
+	Item flail;
+	for (int i = IDI_GOLD; i <= IDI_LAST; i++) {
+		if (AllItemsList[i].iItemId == UITYPE_FLAIL)
+			InitializeItem(flail, static_cast<_item_indexes>(i));
+	}
+	Numbers hands;
+	for (int c = 0; c <= static_cast<int>(HeroClass::Warlock); c++) {
+		player._pClass = static_cast<HeroClass>(c);
+		hands.push_back(player.GetItemLocation(flail) == ILOC_TWOHAND ? 2 : 1);
+	}
+	player._pClass = HeroClass::Warlock;
+	json.put("warlock/flail_hands", hands);
 
 	held.clear();
 	staves.clear();
@@ -948,6 +962,82 @@ Numbers CellsOfHisAndIts()
 		itsCells, dMonster[its.x][its.y] == static_cast<int>(MyPlayerId) + 1 ? 1 : 0 };
 }
 
+/** What a flail does in his hands (item 152), beside his staff and beside another hero's flail. */
+void FlailRules(Json &json)
+{
+	Player &player = *MyPlayer;
+	const int before = DevPretendBound(0);
+	Item flail;
+	for (int i = IDI_GOLD; i <= IDI_LAST; i++) {
+		if (AllItemsList[i].iItemId == UITYPE_FLAIL)
+			InitializeItem(flail, static_cast<_item_indexes>(i));
+	}
+	flail._iStatFlag = true;
+	const auto hero = [&](HeroClass heroClass, bool withFlail) {
+		MakeHero(static_cast<int>(heroClass), 30);
+		SetDemonState({ false, 0 });
+		player._pBaseVit = 100;
+		for (Item &item : player.InvBody)
+			item.clear();
+		if (withFlail)
+			player.InvBody[INVLOC_HAND_LEFT] = flail;
+		else
+			Hold(INVLOC_HAND_LEFT, ItemType::Staff, ILOC_TWOHAND);
+		CalcPlrInv(player, false);
+	};
+	const std::tuple<HeroClass, bool, bool, const char *> cases[] {
+		{ HeroClass::Warlock, false, false, "staff" },
+		{ HeroClass::Warlock, false, true, "staff_fury" },
+		{ HeroClass::Warlock, true, false, "flail" },
+		{ HeroClass::Warlock, true, true, "flail_fury" },
+		{ HeroClass::Warrior, true, false, "warrior" },
+	};
+	SetRndSeed(1);
+	for (const auto &[heroClass, withFlail, furious, key] : cases) {
+		hero(heroClass, withFlail);
+		StartFury(player, furious ? 1000 : 0);
+		json.put(StrCat("warlock/flail/", key, "/hero"), { player._pDamageMod, player.GetMeleeToHit(), player._pAFNum, SkippedBySwing(player, 0), SkippedBySwing(player, 2) });
+
+		UseMonsterType(MT_NGOATMC); // a demon: the mace does no more to it and no less
+		Monster &monster = Monsters[MonsterSlot];
+		monster.goal = MonsterGoal::Normal;
+		monster.maxHitPoints = 1000000 << 6;
+		player._pIMinDam = player._pIMaxDam = 200;
+		Direction ahead = Direction::South;
+		const auto cellFree = [&](Direction direction) {
+			const Point cell = player.position.tile + direction;
+			return FindObjectAtPosition(cell, false) == nullptr && dMonster[cell.x][cell.y] == 0;
+		};
+		while (!cellFree(ahead) || !cellFree(Left(ahead)) || !cellFree(Right(ahead)))
+			ahead = Right(ahead);
+		Numbers struck;
+		for (const Direction side : { ahead, Left(ahead), Right(ahead), Left(Left(ahead)), Opposite(ahead) }) {
+			const Point cell = player.position.tile + side;
+			dMonster[cell.x][cell.y] = static_cast<int16_t>(MonsterSlot) + 1;
+			monster.position.tile = monster.position.future = monster.position.old = cell;
+			monster.hitPoints = monster.maxHitPoints;
+			SetPlayerHitPoints(player, 1 << 6);
+			for (int n = 0; n < 40 && monster.hitPoints == monster.maxHitPoints; n++)
+				DevStrike(player, ahead);
+			struck.push_back(monster.maxHitPoints - monster.hitPoints);
+			if (side == ahead)
+				struck.push_back(player._pHitPoints - (1 << 6)); // what it gave him
+			dMonster[cell.x][cell.y] = 0;
+		}
+		json.put(StrCat("warlock/flail/", key, "/struck"), struck);
+
+		Numbers bindable;
+		monster.maxHitPoints = 1000 << 6;
+		for (const int life : { 333, 334, 500, 501 }) {
+			monster.hitPoints = life << 6;
+			bindable.push_back(CanBind(player, monster) == BindResult::Ok ? 1 : 0);
+		}
+		json.put(StrCat("warlock/flail/", key, "/bind"), bindable);
+	}
+	StartFury(player, 0);
+	DevPretendBound(before);
+}
+
 /** Which kinds he can bind, and when never. */
 void BindRules(Json &json)
 {
@@ -1276,6 +1366,7 @@ std::string DumpClassRules()
 	json.put("voices", voices);
 	WarlockRules(json);
 	WarlockLife(json);
+	FlailRules(json);
 	WarlockBook(json);
 	WarlockBooks(json);
 	GolemRules(json);

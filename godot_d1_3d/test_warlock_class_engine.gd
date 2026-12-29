@@ -6,6 +6,8 @@ extends "res://warlock_play.gd"
 
 const SHORT_BOW := 143 # numbers in the engine's item table
 const BUCKLER := 71
+const FLAIL := 141
+const MACE_TYPE := 4
 const STAFF_TYPE := 10
 const SORCERER_SAVE := 50 # BitiAutoTest_1
 const OPTION := "Warlock Class"
@@ -63,6 +65,10 @@ func _new_hero(at: String, hellfire: bool) -> void:
 	_is_he("new")
 	_looks()
 	_holds()
+	_flail()
+	_check(save_and_load(), "saved with the flail and loaded")
+	_check(int(worn(HAND_LEFT).get("type", -1)) == MACE_TYPE and worn(HAND_LEFT).get("place") == "hands", "it is still in both his hands")
+	_wear(STAFF_TYPE)
 	_check(save_and_load(), "saved and loaded")
 	_is_he("loaded")
 
@@ -129,8 +135,32 @@ func _holds() -> void:
 			continue
 		var it: Dictionary = given[0]
 		_check(not it["can_use"] and str(it["stats"]).begins_with(_refusal()), "%s: its text says that he cannot hold it (%s)" % [it["name"], str(it["stats"]).get_slice("\n", 0)])
+		_check(it["refused"] == _refusal() and it["needs_met"], "%s: he has the attributes, only the class is in the way" % it["name"])
 		act(func(): bridge.equip_item(int(it["cell_y"]) * 10 + int(it["cell_x"])))
 		_check(int(worn(HAND_LEFT).get("type", -1)) == STAFF_TYPE and worn(HAND_RIGHT).is_empty() and bridge.get_player_backpack().any(func(i): return i["name"] == it["name"]), "%s stays in the bag, the staff in his hands" % it["name"])
+
+
+func _wear(type: int) -> void:
+	for it in bridge.get_player_backpack():
+		if int(it["type"]) == type:
+			act(func(): bridge.equip_item(int(it["cell_y"]) * 10 + int(it["cell_x"])))
+			return
+
+
+## Item 152 (owner, 2026-12-29): he may hold a flail, and it takes both his hands.
+func _flail() -> void:
+	dev(GIVE, FLAIL)
+	var given: Array = bridge.get_player_backpack().filter(func(i): return int(i["type"]) == MACE_TYPE)
+	_check(given.size() == 1, "a flail is in the bag")
+	if given.is_empty():
+		return
+	var it: Dictionary = given[0]
+	_check(it["can_use"] and it["needs_met"] and it["refused"] == "" and it["place"] == "hands", "a new Warlock can use it, with two hands (%s)" % [it])
+	_check(it.get("class_lines", []).size() == 5 and Array(it["class_lines"]).all(func(l): return str(it["stats"]).contains(l)), "its card says what it does in his hands %s" % [it.get("class_lines")])
+	_wear(MACE_TYPE)
+	_check(int(worn(HAND_LEFT).get("type", -1)) == MACE_TYPE and worn(HAND_LEFT)["place"] == "hands" and worn(HAND_RIGHT).is_empty(), "the flail is in his hands, no second thing beside it")
+	_check(bridge.get_player_backpack().any(func(i): return int(i["type"]) == STAFF_TYPE), "the staff went to the bag")
+	_check(bridge.get_player_backpack().all(func(i): return i.get("class_lines", ["?"]).is_empty()), "other things have no such lines")
 
 
 ## What cannot be tried with single items: every weapon of the game, and needs that only his Vitality meets.
@@ -140,8 +170,8 @@ func _rules() -> void:
 	_check(now.has("warlock/holds/uniques"), "the engine tells his rules")
 	if not now.has("warlock/holds/uniques"):
 		return
-	_check(now["warlock/unique_staves"].size() >= 6 and now["warlock/holds/uniques"].size() == 16 + now["warlock/unique_staves"].size(), "16 two-handed uniques and the %d unique staves" % now["warlock/unique_staves"].size())
-	_check(now["warlock/common_staves"].size() >= 6 and now["warlock/holds/common"] == now["warlock/common_staves"], "of the common and magic weapons only the %d staves; no shield" % now["warlock/common_staves"].size())
+	_check(now["warlock/unique_staves"].size() >= 6 and now["warlock/holds/uniques"].size() == 17 + now["warlock/unique_staves"].size(), "16 two-handed uniques, the Celestial Star and the %d unique staves" % now["warlock/unique_staves"].size())
+	_check(now["warlock/common_staves"].size() >= 6 and now["warlock/holds/common"].filter(func(i): return not now["warlock/common_staves"].has(i)) == [float(FLAIL)], "of the common and magic weapons only the %d staves and the flail; no shield" % now["warlock/common_staves"].size())
 	_check(now["warlock/needs/start"] == [1.0, 0.0], "10 Magic, 35 Vitality: a staff that needs 27 yes, 28 no")
 	_check(now["warlock/needs/end"] == [1.0], "50 Magic, 200 Vitality: the staff of Apocalypse")
 	_check(now.get("warlock/spell_hit/start") == [77.0, 77.0, 60.0], "Blood Arrow and Doom Serpents: 50 + 10 Magic + half of 35 Vitality; a Firebolt from a staff without it %s" % [now.get("warlock/spell_hit/start")])
@@ -149,7 +179,27 @@ func _rules() -> void:
 	_check(now.get("sorcerer/spell_hit") == [0.0, 0.0], "a Sorcerer's Vitality helps no spell %s" % [now.get("sorcerer/spell_hit")])
 	_check(now["warlock/needs/armour"] == [0.0], "Vitality does not help with armour")
 	_check(now["warlock/needs/ring"] == [1.0, 0.0, 1.0], "a staff that needs 30: with a ring of +6 Vitality, without it, with it again")
+	_check(now.get("warlock/flail_hands") == [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0], "a flail takes two hands of his and one of the six others %s" % [now.get("warlock/flail_hands")])
+	_flail_rules(now)
 	_check(now["warlock/others"] == [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "the six others hold everything")
+
+
+## Item 152 (owner, 2026-12-29): the flail is his weapon for close combat. A hero of level 30, 100 Vitality, 20 Strength, 20 Dexterity; blows of 200.
+func _flail_rules(now: Dictionary) -> void:
+	var of := func(who: String, what: String) -> Array: return Array(now.get("warlock/flail/%s/%s" % [who, what], [])).map(func(v): return int(v))
+	var to_hit := 30 + 20 / 2 + 50 + 10 + 100 / 2
+	_check(of.call("staff", "hero") == [6, to_hit, 12, 4, 6], "a staff: Strength alone adds damage, half of his Vitality to the chance to hit, as fast as the Monk's %s" % [of.call("staff", "hero")])
+	_check(of.call("flail", "hero") == [6 + 30, to_hit, 12, 0, 2], "a flail: Vitality adds 30 damage %s" % [of.call("flail", "hero")])
+	_check(of.call("staff_fury", "hero") == of.call("staff", "hero"), "Demonic Fury does nothing for him with a staff")
+	_check(of.call("flail_fury", "hero") == [36, to_hit, 12, 4, 5], "with a flail a third of the way to the hit is gone %s" % [of.call("flail_fury", "hero")])
+	_check(of.call("warrior", "hero").slice(3) == [0, 2] and of.call("warrior", "hero")[0] < 36, "a Warrior's flail is as it was %s" % [of.call("warrior", "hero")])
+	var points := func(who: String) -> Array: return of.call(who, "struck").map(func(v): return v / 64)
+	_check(points.call("staff") == [206, 10, 0, 0, 0, 0], "a staff strikes one, 5%% back %s" % [points.call("staff")])
+	_check(points.call("flail") == [236, 35, 118, 118, 0, 0], "a flail strikes one and half as hard both beside it, 15%% back %s" % [points.call("flail")])
+	_check(points.call("flail_fury") == [354, 70, 177, 177, 0, 0], "in the fury half as hard again, 20%% back %s" % [points.call("flail_fury")])
+	_check(points.call("staff_fury") == points.call("staff"), "not with a staff")
+	_check(points.call("warrior").slice(1) == [0, 0, 0, 0, 0], "a Warrior's flail strikes one cell and gives nothing back %s" % [points.call("warrior")])
+	_check(of.call("staff", "bind") == [1, 0, 0, 0] and of.call("flail", "bind") == [1, 1, 1, 0], "a demon can be bound at a third of its life, with a flail at half %s %s" % [of.call("staff", "bind"), of.call("flail", "bind")])
 
 
 func _others() -> void:
@@ -159,3 +209,5 @@ func _others() -> void:
 	dev(GIVE, SHORT_BOW)
 	var bag: Array = bridge.get_player_backpack()
 	_check(bag.size() == 1 and bag[0]["can_use"] and not str(bag[0]["stats"]).contains(_refusal()), "his bow has no such line")
+	dev(GIVE, FLAIL)
+	_check(bridge.get_player_backpack().all(func(i): return i.get("class_lines", ["?"]).is_empty()), "nor has a flail in his bag one of the Warlock's")

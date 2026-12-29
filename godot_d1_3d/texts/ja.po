@@ -1381,8 +1381,8 @@ msgstr "命を代償とする悪魔の支配者"
 msgid "A man of forbidden pacts, come to the depths not to fight but to find servants. Everything he does costs him life, and he takes it back from his enemies."
 msgstr "禁断の契約を結ぶ男。戦うためではなく、従者を探しに深淵へ来ました。すべての行動が命を削り、敵からその命を奪い返します。"
 
-msgid "Weapons: staves and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
-msgstr "武器: スタッフと両手ユニーク武器のみ。盾も弓も使えません。バイタリティの半分は、防具ではなく武器の要求に数えられます。"
+msgid "Weapons: staves, flails and two-handed unique weapons, no shield, no bow. Half of his Vitality counts towards what weapons need, not armor."
+msgstr "武器: スタッフ、フレイル、両手ユニーク武器のみ。盾も弓も使えません。バイタリティの半分は、防具ではなく武器の要求に数えられます。"
 
 msgid "Town portal"
 msgstr "タウンポータル"

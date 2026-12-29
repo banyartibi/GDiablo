@@ -12101,11 +12101,40 @@ msgstr "Solo per Warlock"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Il demone personale del Warlock non tollera un golem accanto a sé"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Soggioga un demone indebolito. Su terreno vuoto: chiama il tuo demone personale. Su uno soggiogato: lo libera. Puoi averne 1 soggiogato, 2 dal livello 15, 3 dal livello 30. Finché vivono, il tuo demone personale blocca il {:d}% della tua vita e ogni soggiogato il {:d}%. Recuperi come vita il {:d}% del danno dei tuoi colpi e il {:d}% di quello dei tuoi demoni. Impugni solo verghe e armi uniche a due mani; metà della tua vitalità (ora +{:d}) conta per i requisiti delle armi, ma non per quelli delle armature."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Soggioga un demone indebolito. Su terreno vuoto: chiama il tuo demone personale. Su uno soggiogato: lo libera. Puoi averne 1 soggiogato, 2 dal livello 15, 3 dal livello 30. Finché vivono, il tuo demone personale blocca il {:d}% della tua vita e ogni soggiogato il {:d}%. Recuperi come vita il {:d}% del danno dei tuoi colpi e il {:d}% di quello dei tuoi demoni. Impugni solo verghe, flagelli e armi uniche a due mani; metà della tua vitalità (ora +{:d}) conta per i requisiti delle armi, ma non per quelli delle armature."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "Per {:d} secondi i tuoi demoni sono più veloci e fanno il {:d}% di danno in più, e invece del {:d}% ne recuperi il {:d}% come vita."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr ""
+"Colpisce anche le due caselle accanto al nemico, con il {:d}% del danno"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} danno dalla tua vitalità"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "Il {:d}% del suo danno torna come vita"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Furia demoniaca agisce anche su di te: colpi più rapidi, {:d}% di danno in più, il {:d}% torna come vita"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Furia demoniaca agisce anche su di te"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Puoi soggiogare un demone già al {:d}% della sua vita"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Tu e il tuo demone personale vi scambiate di posto. Il prezzo cala al crescere del livello della magia: 5% della tua vita, 4% dal livello 4, 3% dall'8, 2% dal 12. Non restituisce vita."

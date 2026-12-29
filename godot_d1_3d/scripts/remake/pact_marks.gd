@@ -12,13 +12,17 @@ const OWN := 0.4
 const WEAK := Vector2(0.4, 1.0)  # least and most
 const BEAT_S := 1.4
 const FURY := preload("res://shaders/remake/remake_fury.gdshader")
+const ON_HIMSELF := 0.45         # of his demons' glow: his clothes must stay seen
 
 ## Callable(id) -> what is drawn for this monster: a Node2D, a Node3D, or null when it is not in the picture.
 var host_of: Callable
+## Callable() -> the hero's own figure (RemakeCharacter) or null: with a flail in his hands Demonic Fury is on him too (item 152).
+var himself: Callable
 
 var _marks := {}                 # id -> &"weak" or &"own"
 var _rings := {}                 # id -> its ring
 var _raging := {}                # id -> the mesh that glows in Demonic Fury
+var _his_glow: Node = null       # the hero's figure while it glows
 var _clock := 0.0
 static var _picture: GradientTexture2D
 static var _materials := {}      # mark -> what all its rings in 3D share
@@ -31,6 +35,7 @@ func mark_of(id: int) -> StringName:
 ## Every frame. `state`: get_pact_state(), empty for any other hero. `monsters`: get_active_monsters_data().
 func update(state: Dictionary, monsters: Array, delta := 0.0) -> void:
 	_rage(state)
+	_rage_himself(bool(state.get("fury_on_him", false)))
 	if state.is_empty() and _rings.is_empty():
 		_marks.clear()
 		return
@@ -53,6 +58,15 @@ func update(state: Dictionary, monsters: Array, delta := 0.0) -> void:
 		_show(_rings[id], _marks[id], strength[_marks[id]])
 
 
+func _rage_himself(on: bool) -> void:
+	var him: Node = himself.call() if on and himself.is_valid() else null
+	if is_instance_valid(_his_glow) and _his_glow != him:
+		_his_glow.set_glow(null)
+	_his_glow = him
+	if him != null:
+		him.set_glow(_fury_glow(ON_HIMSELF))
+
+
 ## Demonic Fury: his own glow, those that have a figure; in the first look only their rings are brighter.
 func _rage(state: Dictionary) -> void:
 	var own: Array = state.get("bound", []) + [state.get("demon_id", -1)] if int(state.get("fury", 0)) > 0 else []
@@ -70,12 +84,14 @@ func _rage(state: Dictionary) -> void:
 			_raging[id] = host
 
 
-static func _fury_glow() -> ShaderMaterial:
-	if not _materials.has(&"fury"):
+static func _fury_glow(strength := 1.0) -> ShaderMaterial:
+	var key := StringName("fury %.2f" % strength)
+	if not _materials.has(key):
 		var mat := ShaderMaterial.new()
 		mat.shader = FURY
-		_materials[&"fury"] = mat
-	return _materials[&"fury"]
+		mat.set_shader_parameter("strength", strength)
+		_materials[key] = mat
+	return _materials[key]
 
 
 static func _marks_in(state: Dictionary, monsters: Array) -> Dictionary:

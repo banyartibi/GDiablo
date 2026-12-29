@@ -22,6 +22,7 @@
 #include "player.h"
 #include "spells.h"
 #include "utils/language.h"
+#include "utils/str_cat.hpp"
 
 namespace devilution {
 
@@ -173,18 +174,52 @@ std::string WhyNot(const Player &player, const Item &item)
 	return {};
 }
 
+namespace {
+
+std::string BindsEarlier()
+{
+	return fmt::format(fmt::runtime(_("You can bind a demon at {:d}% of its life")), WeakLife(100, 0, true));
+}
+
+std::string FuryWithFlail()
+{
+	return fmt::format(fmt::runtime(_("Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life")), FuriousDamage(100) - 100, StolenByHero(100, true, true));
+}
+
+/** What a skill's card adds for the hero with a flail, whatever he holds now. */
+std::string WithFlail(string_view line)
+{
+	return StrCat(" ", _("Flail"), ": ", line, ".");
+}
+
+} // namespace
+
+std::vector<std::string> ClassLines(const Player &player, const Item &item)
+{
+	if (player._pClass != HeroClass::Warlock || !IsFlail(item))
+		return {};
+	return {
+		fmt::format(fmt::runtime(_("Strikes both cells beside the enemy too, for {:d}% damage")), BesideWithFlail(100)),
+		fmt::format(fmt::runtime(_("+{:d} damage from your Vitality")), FlailDamage(player._pLevel, player._pVitality)),
+		fmt::format(fmt::runtime(_("{:d}% of its damage comes back as life")), StolenByHero(100, true)),
+		std::string(_("Demonic Fury applies to you too")), // how much, its own card says
+		BindsEarlier(),
+	};
+}
+
 std::string SpellCard(const Player &player, SpellID spell)
 {
 	if (player._pClass != HeroClass::Warlock)
 		return {};
 	const int level = player.GetSpellLevel(spell);
-	const int back = StolenByHero(100); // percent
+	const int back = StolenByHero(100, HoldsFlail(player)); // percent
 	const int demonsBack = StolenByDemon(100, false);
 	const std::string most = " " + fmt::format(fmt::runtime(_("One cast gives at most {:d}% of the life your demons leave you.")), MostFromOneCast(100));
 	switch (spell) {
 	case SpellID::Bind:
-		return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs.")),
-		    HeldLife(100, true, 0), HeldLife(100, false, 1), back, demonsBack, WeaponNeedBonus(player._pVitality));
+		return fmt::format(fmt::runtime(_("Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs.")),
+		    HeldLife(100, true, 0), HeldLife(100, false, 1), back, demonsBack, WeaponNeedBonus(player._pVitality))
+		    + WithFlail(BindsEarlier());
 	case SpellID::DrainLife:
 		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), DrainedByHero(100, level)) + most;
 	case SpellID::DoomSerpents:
@@ -193,7 +228,8 @@ std::string SpellCard(const Player &player, SpellID spell)
 		    + most;
 	case SpellID::DemonicFury:
 		return fmt::format(fmt::runtime(_("For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life.")),
-		    FuryTicks(level) / 20, FuriousDamage(100) - 100, demonsBack, StolenByDemon(100, true));
+		           FuryTicks(level) / 20, FuriousDamage(100) - 100, demonsBack, StolenByDemon(100, true))
+		    + WithFlail(FuryWithFlail());
 	case SpellID::TradePlaces:
 		return std::string(_("You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."));
 	case SpellID::BloodRitual:
@@ -222,8 +258,8 @@ void StealByMissile(Player &player, MissileID missile, int damage)
 		GiveLifeOfCast(player, StolenByBloodArrow(damage, player.GetSpellLevel(SpellID::BloodArrow)));
 	else if (missile == MissileID::DoomSerpents)
 		GiveLifeOfCast(player, StolenBySerpent(damage));
-	else if (missile == MissileID::WeaponExplosion) // the fire or lightning of a blow with his staff; no common spell (owner, 2026-12-28)
-		GiveLife(player, StolenByHero(damage));
+	else if (missile == MissileID::WeaponExplosion) // the fire or lightning of a blow with his weapon; no common spell (owner, 2026-12-28)
+		GiveLife(player, StolenByHero(damage, HoldsFlail(player), FuryOnHim(player)));
 }
 
 bool PiercesImmunity(MissileID missile)
@@ -234,7 +270,7 @@ bool PiercesImmunity(MissileID missile)
 int SpellToHit(const Player &player, MissileID missile)
 {
 	const bool his = player._pClass == HeroClass::Warlock && (IsPactMissile(missile) || missile == MissileID::BloodStar);
-	return player.GetMagicToHit() + (his ? SpellHitBonus(player._pVitality) : 0);
+	return player.GetMagicToHit() + (his ? VitalityToHit(player._pVitality) : 0);
 }
 
 void AddBind(Missile &missile, AddMissileParameter &parameter)
@@ -303,12 +339,14 @@ void ProcessGainedLife(Missile &missile)
 void AddDemonicFury(Missile &missile, AddMissileParameter &parameter)
 {
 	Player &player = *missile.sourcePlayer();
-	if (!HasMinionHere(player)) {
+	if (!HasMinionHere(player) && !HoldsFlail(player)) { // with a flail it is on him too, he needs no demon for it
 		Refuse(missile, parameter, _("You have no demon here"));
 		return;
 	}
 	missile._miDelFlag = true;
 	StartFury(player, FuryTicks(missile._mispllvl));
+	if (FuryOnHim(player))
+		Burst(missile, player.position.tile, PactLook::Raged);
 	for (size_t i = 0; i < ActiveMonsterCount; i++) {
 		const Monster &monster = Monsters[ActiveMonsters[i]];
 		if (IsPactMinion(monster) && monster.position.tile != GolemHoldingCell)

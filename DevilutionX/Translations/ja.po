@@ -11674,11 +11674,38 @@ msgstr "ウォーロック専用"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "ウォーロック自身の悪魔はゴーレムと並び立たない"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "弱った悪魔を束縛する。何もない地面では自分の悪魔を呼び、束縛した悪魔に使うと解放する。束縛できるのは1体、レベル15から2体、レベル30から3体。生きている間、自分の悪魔はライフの{:d}%、束縛した悪魔は1体につき{:d}%を封じる。自分の攻撃ダメージの{:d}%、悪魔のダメージの{:d}%がライフとして戻る。持てるのはスタッフと両手持ちのユニーク武器のみ。VITの半分（現在+{:d}）が武器の必要能力に加算されるが、防具には加算されない。"
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"弱った悪魔を束縛する。何もない地面では自分の悪魔を呼び、束縛した悪魔に使うと解放する。束縛できるのは1体、レベル15から2体、レベル30から3体。生きている間、自分の悪魔はライフの{:d}%、束縛した悪魔は1体につき{:d}%を封じる。自分の攻撃ダメージの{:d}%、悪魔のダメージの{:d}%がライフとして戻る。持てるのはスタッフ、フレイル、両手持ちのユニーク武器のみ。VITの半分（現在+{:d}）が武器の必要能力に加算されるが、防具には加算されない。"
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒間、悪魔が速くなり、ダメージが{:d}%増える。その{:d}%ではなく{:d}%がライフとして戻る。"
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "敵の両隣のマスにも{:d}%のダメージで当たる"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "VITによるダメージ +{:d}"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "ダメージの{:d}%がライフとして戻る"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr "「悪魔の激怒」が自分にも効く：攻撃が速くなり、ダメージ+{:d}%、{:d}%がライフに戻る"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "「悪魔の激怒」が自分にも効く"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "ライフが{:d}%以下の悪魔を束縛できる"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "自分の悪魔と場所を入れ替わる。コストはスペルレベルが上がるほど下がる：ライフの5%、レベル4から4%、8から3%、12から2%。ライフは戻らない。"

@@ -11687,11 +11687,38 @@ msgstr "흑마법사 전용"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "흑마법사의 악마는 곁에 골렘을 두지 않습니다"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "약해진 악마를 속박합니다. 빈 땅에 쓰면 자신의 악마를 부르고, 속박한 악마에게 쓰면 놓아줍니다. 속박은 1마리, 레벨 15부터 2마리, 레벨 30부터 3마리까지 가능합니다. 살아 있는 동안 자신의 악마는 생명력의 {:d}%를, 속박한 악마는 마리당 {:d}%를 묶어 둡니다. 자신의 공격 피해의 {:d}%와 악마가 준 피해의 {:d}%를 생명력으로 돌려받습니다. 지팡이와 양손 고유 무기만 들 수 있으며, 활력의 절반(현재 +{:d})이 무기 요구치에는 더해지지만 방어구에는 더해지지 않습니다."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"약해진 악마를 속박합니다. 빈 땅에 쓰면 자신의 악마를 부르고, 속박한 악마에게 쓰면 놓아줍니다. 속박은 1마리, 레벨 15부터 2마리, 레벨 30부터 3마리까지 가능합니다. 살아 있는 동안 자신의 악마는 생명력의 {:d}%를, 속박한 악마는 마리당 {:d}%를 묶어 둡니다. 자신의 공격 피해의 {:d}%와 악마가 준 피해의 {:d}%를 생명력으로 돌려받습니다. 지팡이, 도리깨, 양손 고유 무기만 들 수 있으며, 활력의 절반(현재 +{:d})이 무기 요구치에는 더해지지만 방어구에는 더해지지 않습니다."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}초 동안 악마가 더 빨라지고 피해를 {:d}% 더 주며, 그 피해의 {:d}% 대신 {:d}%를 생명력으로 돌려받습니다."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "적의 양옆 칸도 {:d}%의 피해로 타격"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "활력에 의한 피해 +{:d}"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "피해의 {:d}%를 생명력으로 돌려받음"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr "악마의 격노가 자신에게도 적용됨: 더 빠른 공격, 피해 +{:d}%, {:d}%를 생명력으로 돌려받음"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "악마의 격노가 자신에게도 적용됨"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "생명력이 {:d}% 이하인 악마를 속박할 수 있음"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "자신의 악마와 자리를 바꿉니다. 대가는 주문 레벨이 오를수록 낮아집니다: 생명력의 5%, 레벨 4부터 4%, 8부터 3%, 12부터 2%. 생명력은 돌아오지 않습니다."

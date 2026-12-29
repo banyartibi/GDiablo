@@ -10,7 +10,7 @@ int WeaponNeedBonus(int vitality)
 	return vitality / 2;
 }
 
-int SpellHitBonus(int vitality)
+int VitalityToHit(int vitality)
 {
 	return vitality / 2;
 }
@@ -21,6 +21,7 @@ namespace {
 constexpr int OwnDemonHolds = 20;
 constexpr int BoundDemonHolds = 10;
 constexpr int HeroSteals = 5;
+constexpr int FlailSteals = 15; // instead, with a flail in his hands (owner, 2026-12-29)
 constexpr int DemonSteals = 10;
 constexpr int FurySteals = 5; // more, while Demonic Fury lasts
 constexpr int SerpentSteals = 10;
@@ -120,9 +121,9 @@ bool CanPay(int life, int cost)
 	return life - cost >= OnePoint;
 }
 
-int StolenByHero(int damage)
+int StolenByHero(int damage, bool flail, bool furious)
 {
-	return Share(damage, HeroSteals);
+	return Share(damage, flail ? FlailSteals + (furious ? FurySteals : 0) : HeroSteals);
 }
 
 int StolenByBloodArrow(int damage, int spellLevel)
@@ -216,9 +217,19 @@ int BindLimit(int heroLevel)
 	return heroLevel >= 30 ? 3 : heroLevel >= 15 ? 2 : 1;
 }
 
-int WeakLife(int monsterMaxLife, int vitality)
+int WeakLife(int monsterMaxLife, int vitality, bool flail)
 {
-	return std::max(monsterMaxLife / 3, vitality / 4 * OnePoint);
+	return std::max(monsterMaxLife / (flail ? 2 : 3), vitality / 4 * OnePoint);
+}
+
+int FlailDamage(int heroLevel, int vitality)
+{
+	return heroLevel * vitality / 100;
+}
+
+int BesideWithFlail(int damage)
+{
+	return damage / 2;
 }
 
 DemonNumbers OwnDemon(int heroLevel)

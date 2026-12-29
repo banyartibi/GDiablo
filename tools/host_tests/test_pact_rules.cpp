@@ -17,9 +17,9 @@ HOST_TEST(pact_half_of_the_vitality_helps_with_weapons)
 
 HOST_TEST(pact_half_of_the_vitality_helps_his_two_missiles_to_hit)
 {
-	CHECK(SpellHitBonus(35) == 17);
-	CHECK(SpellHitBonus(200) == 100);
-	CHECK(SpellHitBonus(0) == 0);
+	CHECK(VitalityToHit(35) == 17);
+	CHECK(VitalityToHit(200) == 100);
+	CHECK(VitalityToHit(0) == 0);
 }
 
 HOST_TEST(pact_books_by_the_level_and_the_seed)
@@ -80,6 +80,8 @@ HOST_TEST(pact_life_that_is_stolen)
 	CHECK(DrainedByHero(100 * 64, 1) == 30 * 64 && DrainedByHero(100 * 64, 6) == 21 * 64 && DrainedByHero(100 * 64, 16) == 10 * 64);
 	CHECK(StolenByBloodArrow(100 * 64, 0) == 15 * 64 && StolenByBloodArrow(100 * 64, 99) == StolenByBloodArrow(100 * 64, 20));
 	CHECK(DrainedByHero(100 * 64, 0) == 30 * 64 && DrainedByHero(100 * 64, 99) == DrainedByHero(100 * 64, 20));
+	// with a flail in his hands, and in the fury (owner, 2026-12-29, item 152)
+	CHECK(StolenByHero(100 * 64, true) == 15 * 64 && StolenByHero(100 * 64, true, true) == 20 * 64 && StolenByHero(100 * 64, false, true) == 5 * 64);
 	CHECK(StolenByHero(-64) == 0 && StolenByDemon(-64, true) == 0 && StolenByBloodArrow(-64, 1) == 0 && StolenBySerpent(-64) == 0 && DrainedByHero(-64, 1) == 0);
 	CHECK(MostFromOneCast(259 * 64) == 259 * 32); // half of what his demons leave him
 }
@@ -88,6 +90,13 @@ HOST_TEST(pact_a_weak_demon)
 {
 	CHECK(WeakLife(90 * 64, 35) == 30 * 64); // a third of its life
 	CHECK(WeakLife(5 * 64, 35) == 8 * 64);   // or a quarter of his Vitality
+	CHECK(WeakLife(90 * 64, 35, true) == 45 * 64 && WeakLife(5 * 64, 35, true) == 8 * 64); // with a flail in his hands half of it
+}
+
+HOST_TEST(pact_vitality_in_a_blow_with_the_flail)
+{
+	CHECK(BesideWithFlail(100) == 50 && BesideWithFlail(64 + 1) == 32); // what stands beside the enemy gets
+	CHECK(FlailDamage(1, 35) == 0 && FlailDamage(30, 100) == 30 && FlailDamage(50, 140) == 70 && FlailDamage(50, 200) == 100);
 }
 
 HOST_TEST(pact_blood_arrow_grows)

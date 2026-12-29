@@ -11908,11 +11908,38 @@ msgstr "術士專用"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "術士自己的惡魔不容魔像在旁"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "束縛一隻虛弱的惡魔。對空地使用：召喚自己的惡魔。對已束縛的惡魔使用：將其釋放。可束縛1隻，15級起2隻，30級起3隻。牠們存活時，自己的惡魔鎖定你{:d}%的生命，每隻被束縛的惡魔鎖定{:d}%。你自身攻擊傷害的{:d}%和惡魔傷害的{:d}%會轉為生命返還。你只能持有法杖和雙手獨特武器；活力的一半（現在+{:d}）計入武器的需求，但不計入護甲的需求。"
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"束縛一隻虛弱的惡魔。對空地使用：召喚自己的惡魔。對已束縛的惡魔使用：將其釋放。可束縛1隻，15級起2隻，30級起3隻。牠們存活時，自己的惡魔鎖定你{:d}%的生命，每隻被束縛的惡魔鎖定{:d}%。你自身攻擊傷害的{:d}%和惡魔傷害的{:d}%會轉為生命返還。你只能持有法杖、連枷和雙手獨特武器；活力的一半（現在+{:d}）計入武器的需求，但不計入護甲的需求。"
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "{:d}秒內，你的惡魔速度更快，傷害提高{:d}%，且其中轉為生命返還的比例由{:d}%變為{:d}%。"
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "同時擊中敵人兩側的格子，造成{:d}%傷害"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "活力帶來的傷害 +{:d}"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "其傷害的{:d}%轉為生命返還"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr "惡魔之怒也對你生效：攻擊更快，傷害提高{:d}%，{:d}%轉為生命返還"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "惡魔之怒也對你生效"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "惡魔生命降至{:d}%即可束縛"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "你與自己的惡魔交換位置。消耗隨法術等級提高而降低：生命的5%，等級4起4%，8起3%，12起2%。不返還生命。"

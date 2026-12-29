@@ -11569,11 +11569,39 @@ msgstr "Endast för häxmästare"
 msgid "The Warlock's own demon bears no Golem beside it"
 msgstr "Häxmästarens egen demon tål ingen golem vid sin sida"
 
-msgid "Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
-msgstr "Binder en försvagad demon. På tom mark: kallar på din egen demon. På en bunden: släpper den fri. Du kan ha 1 bunden, 2 från nivå 15, 3 från nivå 30. Medan de lever låser din egen demon {:d}% av ditt liv och varje bunden {:d}%. Du får tillbaka {:d}% av dina slags skada som liv och {:d}% av dina demoners. Du bär bara stavar och unika tvåhandsvapen; hälften av din kropp (nu +{:d}) räknas in i vapnens krav, men inte i rustningars."
+msgid ""
+"Binds a weakened demon. On empty ground: calls your own demon. On a bound one: lets it go. You can have 1 bound, 2 from level 15, 3 from level 30. While they live, your own demon locks {:d}% of your life and each bound one {:d}%. You get {:d}% of the damage of your blows back as life, and {:d}% of your demons'. You hold only staves, flails and two-handed unique weapons; half of your Vitality (now +{:d}) counts towards what they need, but not towards what armor needs."
+msgstr ""
+"Binder en försvagad demon. På tom mark: kallar på din egen demon. På en bunden: släpper den fri. Du kan ha 1 bunden, 2 från nivå 15, 3 från nivå 30. Medan de lever låser din egen demon {:d}% av ditt liv och varje bunden {:d}%. Du får tillbaka {:d}% av dina slags skada som liv och {:d}% av dina demoners. Du bär bara stavar, stridsgissel och unika tvåhandsvapen; hälften av din kropp (nu +{:d}) räknas in i vapnens krav, men inte i rustningars."
 
 msgid "For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life."
 msgstr "I {:d} sekunder är dina demoner snabbare och gör {:d}% mer skada, och i stället för {:d}% får du tillbaka {:d}% av den som liv."
+
+#: Source/pact/pact_spells.cpp
+msgid "Strikes both cells beside the enemy too, for {:d}% damage"
+msgstr "Träffar även båda rutorna bredvid fienden, för {:d}% skada"
+
+#: Source/pact/pact_spells.cpp
+msgid "+{:d} damage from your Vitality"
+msgstr "+{:d} skada från din kropp"
+
+#: Source/pact/pact_spells.cpp
+msgid "{:d}% of its damage comes back as life"
+msgstr "{:d}% av dess skada kommer tillbaka som liv"
+
+#: Source/pact/pact_spells.cpp
+msgid ""
+"Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life"
+msgstr ""
+"Demoniskt raseri gäller även dig: snabbare slag, {:d}% mer skada, {:d}% tillbaka som liv"
+
+#: Source/pact/pact_spells.cpp
+msgid "Demonic Fury applies to you too"
+msgstr "Demoniskt raseri gäller även dig"
+
+#: Source/pact/pact_spells.cpp
+msgid "You can bind a demon at {:d}% of its life"
+msgstr "Du kan binda en demon redan vid {:d}% av dess liv"
 
 msgid "You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."
 msgstr "Du och din egen demon byter plats. Priset sjunker när trollformelsnivån stiger: 5% av ditt liv, 4% från nivå 4, 3% från 8, 2% från 12. Det ger inget liv tillbaka."
