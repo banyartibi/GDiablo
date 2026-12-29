@@ -740,6 +740,66 @@ func _test_church_and_entrances() -> void:
 	if not _failed:
 		print("  PASS: entrance states, church grouping, churchyard, zone clearing")
 
+# Item 151: the river, its plank bridges, the rocks and the dry-stone walls of the engine's Town go by their numbers too. The
+# reader's guesses made the river end in a pond at the bridge to the Caves, put a boulder on that bridge and walls among the rocks.
+func _check_river_and_rocks(town: PackedInt32Array, town_solid: PackedByteArray, lay: Dictionary) -> void:
+	const N := 112
+	var g := town.duplicate()
+	var s := town_solid.duplicate()
+	var put := func(x: int, y: int, id: int, sol := 2) -> void:
+		g[y * N + x] = id
+		s[y * N + x] = sol
+	# the ford as it is on cells 22..27 x 66..72: river above and below, two planks (walkable) at y 69, rocks round it
+	for row in [[66, 24, [285, 286]], [67, 24, [287, 288]], [68, 24, [309, 310]], [70, 24, [281, 282]], [71, 24, [283, 284, 291]]]:
+		for i in row[2].size():
+			put.call(row[1] + i, row[0], row[2][i])
+	put.call(24, 69, 311, 1)
+	put.call(25, 69, 312, 1)
+	put.call(22, 69, 218)
+	for c in [[21, 70, 220], [22, 70, 230], [23, 70, 231], [22, 71, 232], [23, 71, 233]]:
+		put.call(c[0], c[1], c[2])
+	# a column of two with its walkable side, and three in a corner
+	for c in [[10, 60, 226], [10, 61, 228], [14, 60, 223], [14, 61, 224], [15, 61, 225]]:
+		put.call(c[0], c[1], c[2])
+	put.call(11, 60, 227, 1)
+	put.call(11, 61, 229, 1)
+	for x in range(90, 94):
+		put.call(x, 30, 1060)
+	var read := lay.duplicate(true)
+	var ground := PackedByteArray()
+	ground.resize(N * N)
+	ground[5 * N + 5] = RemakeGround.Ground.WATER                        # a blue rock the reader took for water
+	read["ground"] = ground
+	read["bridges"] = [Rect2i(3, 3, 2, 1)] as Array[Rect2i]
+	read["boulders"] = [Rect2i(21, 68, 5, 3)] as Array[Rect2i]           # as the reader had it: over the bridge
+	read["stone_walls"] = [Rect2i(10, 61, 1, 5)] as Array[Rect2i]        # and a wall among the rocks
+	var out := RemakeTownLayout.place_town_pieces(read, g, s)
+	for c in [[24, 66], [25, 68], [24, 70], [26, 71], [24, 69], [25, 69]]:
+		if out.ground[c[1] * N + c[0]] != RemakeGround.Ground.WATER:
+			_fail("the river runs on under the bridge: no water at %s" % str(c))
+	if out.ground[5 * N + 5] == RemakeGround.Ground.WATER:
+		_fail("only the river's pieces are water")
+	if out.bridges != [Rect2i(23, 69, 4, 1)]:
+		_fail("the planks at 24..25, 69 are a bridge that reaches both banks: %s" % str(out.bridges))
+	if out.stone_walls != [Rect2i(90, 30, 4, 1)]:
+		_fail("walls are where the wall pieces are, none among the rocks: %s" % str(out.stone_walls))
+	var over := {}
+	for r: Rect2i in out.boulders:
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				if s[y * N + x] != 2:
+					_fail("a boulder stands on the walkable cell %d,%d: %s" % [x, y, str(r)])
+				if over.has(Vector2i(x, y)):
+					_fail("two boulders on %d,%d" % [x, y])
+				over[Vector2i(x, y)] = true
+	for c in [Vector2i(22, 69), Vector2i(21, 70), Vector2i(23, 71), Vector2i(10, 61), Vector2i(14, 60), Vector2i(15, 61)]:
+		if not over.has(c):
+			_fail("no boulder on the rock piece at %s" % str(c))
+	if not Rect2i(22, 70, 2, 2) in out.boulders or not Rect2i(10, 60, 1, 2) in out.boulders:
+		_fail("the pieces of one rock make one boulder: %s" % str(out.boulders))
+	if not out.rocks.is_empty():
+		_fail("no guessed pebble heaps in the engine's Town: %s" % str(out.rocks))
+
 # Item 92: with the nine buildings on their known cells it is the engine's Town, and trees, boulders and buildings go by
 # the engine's piece numbers; a grid without them keeps what the reader found.
 func _test_engine_town() -> void:
@@ -766,8 +826,9 @@ func _test_engine_town() -> void:
 		_fail("the engine's Town has its nine buildings and nothing guessed: %s %s %s %s" % [str(out.buildings), str(out.houses), str(out.fences), str(out.props)])
 	if out.trees != [Vector2i(20, 50), Vector2i(30, 52)] or out.tree_kinds.size() != 2:
 		_fail("trees go by their numbers; the witch's kettle is none: %s" % str(out.trees))
-	if out.boulders != [Rect2i(5, 5, 3, 3), Rect2i(32, 12, 2, 2)]:
-		_fail("a block of boulder pieces is one boulder: %s" % str(out.boulders))
+	if out.boulders != [Rect2i(32, 12, 2, 2), Rect2i(20, 20, 1, 1)]:
+		_fail("a block of boulder pieces is one boulder, and nothing guessed stays: %s" % str(out.boulders))
+	_check_river_and_rocks(g, s, lay)
 	# plan item 142: who may hide somebody is a building or a wall, on its solid cells; no tree, no boulder, no open yard
 	var walled := out.duplicate(true)
 	walled["stone_walls"] = [Rect2i(90, 40, 3, 1)] as Array[Rect2i]

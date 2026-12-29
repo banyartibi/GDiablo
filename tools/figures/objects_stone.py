@@ -8,7 +8,7 @@ from thing import Shape, Thing, arc, cracks, worn
 
 OBJECTS = {}
 GREY, PALE, DARK = (.42, .42, .425), (.52, .52, .53), (.27, .27, .28)
-CRYPT, CRYPT_LIT, CRYPT_DARK = (.29, .30, .255), (.40, .41, .35), (.12, .135, .12)
+CRYPT, CRYPT_LIT, CRYPT_DARK = (.285, .276, .296), (.400, .390, .412), (.125, .120, .130)      # the Crypt's grey (item 151)
 GOLD, OLIVE = (.52, .42, .17), (.40, .36, .20)
 BLOOD, WET = (.26, .028, .024), (.34, .05, .045)
 BONE = (.72, .66, .46)
@@ -182,6 +182,7 @@ def king_tomb():
 @thing
 def crypt_sarcophagus():
     T = Thing('crypt_sarcophagus', 'none', .0125, 6000)
+    CRYPT, CRYPT_LIT, CRYPT_DARK = (.205, .198, .212), (.315, .305, .325), (.080, .076, .084)      # nearly black, as the original's
     z = -.46
     S = Shape('stone', 'stone', .7)
     S.prism([(-.52, 0), (.52, 0), (.46, .19), (-.46, .19)], (0, 0, z), .98, CRYPT, rnd=.006)
@@ -211,7 +212,7 @@ def crypt_sarcophagus():
                 a = np.radians(30 + 30 * i)
                 S.rc((dx + .035 * np.cos(a), .32, z + s * .918), (dx + .16 * np.cos(a), .32 + .24 * np.sin(a), z + s * .918), .010, .020, CRYPT_LIT, .004)
     S.cut = worn(.004, 10, 3)
-    S.paint = lambda v, n, c, a: stain(v, c, (.06, .11, .10), .52, .72, 6, 8, .55)
+    S.paint = lambda v, n, c, a: stain(v, c, (.06, .058, .064), .52, .72, 6, 8, .55)
     T.bake(S)
     # who lies in it: bones in old blood
     B = Shape('blood', 'plain', .14).bx((0, .315, z), (.33, .012, .80), BLOOD, rnd=.004)
@@ -622,7 +623,7 @@ def crypt_lamp():
         for t in (-1, 1):
             S.bx((s * .165, .62, t * .165), (.022, .36, .022), CRYPT_LIT, rnd=.006)
     S.cut = worn(.003, 12, 6)
-    S.paint = lambda v, n, c, a: stain(v, c, (.06, .11, .10), .54, .74, 7, 3, .5)
+    S.paint = lambda v, n, c, a: stain(v, c, (.07, .068, .075), .54, .74, 7, 3, .5)
     T.bake(S)
     E = Shape('embers', 'stone', .8, glow=1.0, res=.9)
     r = np.random.RandomState(4)
@@ -738,7 +739,7 @@ def circle_rings():
 
 
 # ---- broken walls, the Crypt's stones and its lava (plan item 114) ------------------------------------------------------------------
-VAULT, VAULT_DARK = (.270, .260, .282), (.122, .114, .127)        # the Crypt's walls and what lies in their shadow
+VAULT, VAULT_DARK = (.400, .388, .418), (.165, .156, .172)        # the Crypt's walls and what lies in their shadow
 LAVA = (1.0, .40, .06)
 
 
@@ -774,47 +775,31 @@ def crypt_rocks():
     return T
 
 
-@thing
-def throne_demon():
-    """A horned lord of stone on his throne, hands on its arms, his feet on a step."""
-    T = Thing('throne_demon', 'left', .0135, 7600)
-    S = Shape('throne', 'stone', .78)
-    S.bx((0, .065, -.02), (.50, .065, .58), VAULT, rnd=.012).bx((0, .33, .10), (.40, .24, .36), VAULT, rnd=.012)
-    S.prism([(-.40, .10), (.40, .10), (.40, 1.30), (.27, 1.56), (0, 1.70), (-.27, 1.56), (-.40, 1.30)], (0, 0, .42), .070, VAULT, rnd=.012)
-    for s in (-1, 1):
-        S.bx((s * .385, .72, .06), (.065, .050, .36), VAULT, rnd=.014, k=.010).bx((s * .385, .44, -.26), (.055, .26, .050), VAULT, rnd=.012)
-        S.el((s * .385, .745, -.32), (.078, .066, .066), VAULT, .02)
-        S.rc((s * .345, 1.30, .40), (s * .400, 1.62, .40), .050, .008, VAULT, .02)
-    S.bx((0, .125, -.70), (.30, .125, .19), VAULT, rnd=.014).bx((0, .16, -.892), (.20, .055, .010), VAULT_DARK, rnd=.004, op='-')
-    S.cut = worn(.006, 12, 6)
-    S.paint = panel_wear(17, .4)
-    T.bake(S)
-    D = Shape('lord', 'stone', .74)
-    C = tuple(np.array(VAULT) * 1.10)
-    D.el((0, .70, .10), (.235, .150, .190), C, .06).el((0, .93, .13), (.200, .200, .150), C, .07).el((0, 1.13, .11), (.270, .165, .165), C, .07)
-    for s in (-1, 1):
-        D.el((s * .105, 1.16, -.015), (.125, .085, .055), C, .035)                                       # the chest
-        D.el((s * .285, 1.20, .10), (.105, .100, .105), C, .04)
-        D.rc((s * .305, 1.17, .09), (s * .375, .90, .03), .078, .062, C, .035).rc((s * .375, .90, .03), (s * .378, .800, -.24), .062, .046, C, .025)
-        D.el((s * .378, .800, -.30), (.055, .035, .070), C, .02)
-        D.rc((s * .125, .68, .02), (s * .185, .67, -.42), .118, .092, C, .04).el((s * .188, .665, -.45), (.090, .088, .085), C, .03)
-        D.rc((s * .188, .62, -.46), (s * .170, .30, -.60), .082, .052, C, .03).el((s * .172, .285, -.70), (.070, .042, .120), C, .025)
-        D.chain([[s * .070, 1.500, .03, .046], [s * .165, 1.585, .06, .042], [s * .245, 1.545, .05, .034], [s * .270, 1.440, .00, .024], [s * .235, 1.360, -.06, .010]], C, .015)
-        D.el((s * .042, 1.440, -.118), (.020, .013, .030), VAULT_DARK, .004, op='-')
-    D.rc((0, 1.22, .08), (0, 1.36, .03), .085, .075, C, .04).el((0, 1.430, .00), (.098, .110, .108), C, .03).el((0, 1.375, -.085), (.056, .060, .072), C, .03)
-    D.el((0, 1.470, -.075), (.078, .018, .035), C, .015).rc((0, 1.33, -.120), (0, 1.235, -.115), .026, .006, C, .015)      # brow and beard
-    D.el((0, .60, -.13), (.120, .090, .180), C, .05)                                                                     # the cloth over his lap
-    D.cut = worn(.004, 15, 9)
-    D.paint = panel_wear(23, .3)
-    T.bake(D)
-    return T
+def pier(top):
+    """The Crypt's carved pier up to `top`: it widens on its way up, two strands wound round bosses run up its four sides."""
+    def f(p):
+        y = p[..., 1]
+        w = .24 + .09 * np.clip((y - .42) / 1.28, 0, 1)
+        out = np.zeros(y.shape)
+        for u, v in ((p[..., 0], p[..., 2]), (p[..., 2], p[..., 0])):
+            turn = (y - .42) / 1.28 * 9.4248 + .4
+            a = (w - .105) * .92
+            strand = np.minimum(np.abs(u - a * np.sin(turn)), np.abs(u + a * np.sin(turn))) * .75
+            boss = np.hypot(u, (np.mod(turn / np.pi, 1) - .5) * np.pi / 9.4248 * 1.28 * .72) - .045
+            raised = step(.036, .014, np.minimum(strand, boss)) + step(w - .050, w - .036, np.abs(u))
+            out = np.maximum(out, (1 - np.clip(raised, 0, 1)) * step(w - .05, w - .02, np.abs(v)) * step(w - .02, w - .05, np.abs(u)))
+        return np.maximum.reduce([np.abs(p[..., 0]) - w, np.abs(p[..., 2]) - w, y - top, .40 - y]) * .95 + .020 * out
+    return f, np.array([-.36, .38, -.36]), np.array([.36, top + .02, .36])
 
 
 def pillar_foot(S, top, tilt=0):
-    S.bx((0, .15, 0), (.31, .15, .31), VAULT, rnd=.014).bx((0, top / 2, 0), (.24, top / 2, .24), VAULT, rnd=.012)
-    for y in (.36, .74):
-        S.bx((0, y, 0), (.265, .030, .265), VAULT, rnd=.008)
-    for x, z, r, d in ((.17, .10, .17, .16), (-.14, .19, .15, .10), (.02, -.19, .14, .22)):                 # its broken top
+    S.bx((0, .18, 0), (.33, .18, .33), VAULT, rnd=.010).bx((0, .39, 0), (.36, .030, .36), VAULT, rnd=.012)
+    f, lo, hi = pier(top)
+    S.fn(f, VAULT, lo, hi)
+    for i in range(4):                                                                                       # the foot's small arches
+        for s in (-1, 1):
+            S.bx((-.225 + i * .15, .15, s * .33), (.028, .085, .030), VAULT_DARK, op='-', rnd=.010).bx((s * .33, .15, -.225 + i * .15), (.030, .085, .028), VAULT_DARK, op='-', rnd=.010)
+    for x, z, r, d in ((.19, .12, .19, .16), (-.16, .21, .17, .10), (.02, -.21, .16, .22)):                 # its broken top
         S.el((x, top + .02, z), (r, d, r), VAULT_DARK, .015, op='-')
     S.cut = worn(.010, 11, 3)
     S.paint = panel_wear(31, .4)
@@ -845,7 +830,7 @@ def lava_stump():
     T.bake(pillar_foot(Shape('stump', 'stone', .8), 1.12))
     L = Shape('lava', 'rock', .55, glow=1.0)
     L.el((.02, 1.03, .02), (.200, .060, .200), LAVA, .02)
-    L.chain([[.17, 1.04, .17, .075], [.255, .92, .255, .070], [.268, .50, .268, .058], [.325, .24, .325, .070], [.345, .03, .345, .090]], LAVA, .03)
+    L.chain([[.19, 1.04, .19, .078], [.285, .92, .285, .072], [.262, .52, .262, .060], [.365, .38, .365, .060], [.350, .24, .350, .068], [.375, .03, .375, .090]], LAVA, .03)
     T.bake(lava(pool(L, [(.40, .40, .24), (.24, .52, .16), (.55, .26, .17)])))
     block_heap(T, [(.54, .055, -.30, (.11, .055, .08), (30, 6, 9)), (-.40, .045, .42, (.08, .045, .07), (-20, 0, 12))], VAULT, 2)
     return T
@@ -856,7 +841,7 @@ def pillar_stump():
     """A pillar that broke; its upper half leans on it."""
     T = Thing('pillar_stump', 'none', .0135, 2400)
     T.bake(pillar_foot(Shape('stump', 'stone', .8), .98))
-    F = Shape('fallen', 'stone', .8).bx((.35, .44, .04), (.17, .49, .17), VAULT, rot=(8, 0, 36), rnd=.014).bx((.29, .53, .04), (.193, .030, .193), VAULT, rot=(8, 0, 36), rnd=.008)
+    F = Shape('fallen', 'stone', .8).bx((.40, .44, .04), (.20, .47, .20), VAULT, rot=(8, 0, 36), rnd=.014).bx((.22, .72, .04), (.255, .075, .255), VAULT, rot=(8, 0, 36), rnd=.010).bx((.17, .79, .04), (.285, .024, .285), VAULT, rot=(8, 0, 36), rnd=.010)
     F.cut = worn(.012, 10, 8)
     F.paint = panel_wear(37, .4)
     T.bake(F)
@@ -869,7 +854,7 @@ def lava_pour():
     """Lava down one face of a standing pillar and round its foot; the pillar's own middle is x = z = 0."""
     T = Thing('lava_pour', 'none', .013, 2600)
     L = Shape('lava', 'rock', .55, glow=1.0)
-    L.chain([[.255, 1.92, .06, .020], [.262, 1.55, .09, .046], [.262, 1.10, .04, .052], [.268, .62, .08, .056], [.320, .26, .05, .066], [.360, .03, .06, .080]], LAVA, .03)
-    L.chain([[.262, 1.62, .09, .030], [.258, 1.18, .17, .026], [.262, .80, .15, .010]], LAVA, .03)
+    L.chain([[.335, 1.68, .06, .022], [.322, 1.50, .09, .046], [.296, 1.10, .04, .052], [.268, .56, .08, .056], [.372, .40, .06, .056], [.352, .24, .05, .064], [.385, .03, .06, .080]], LAVA, .03)
+    L.chain([[.326, 1.56, .09, .030], [.300, 1.18, .17, .026], [.272, .80, .15, .010]], LAVA, .03)
     T.bake(lava(pool(L, [(.50, .08, .26), (.42, .36, .20), (.16, .46, .20), (.70, -.06, .16), (-.12, .48, .13)])))
     return T

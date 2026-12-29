@@ -79,6 +79,7 @@ const ROCK_SHAPES := 4
 const ROCK_SHADES: Array[float] = [1.0, 0.88, 1.12]
 static var _rock_meshes: Array[ArrayMesh] = []
 static var _pebble_meshes: Array[ArrayMesh] = []
+static var _boulder_meshes: Array[ArrayMesh] = []
 static var _rock_mats: Array[ShaderMaterial] = []
 
 static func make_rocks() -> void:
@@ -101,6 +102,21 @@ static func pebble_mesh(k: int) -> ArrayMesh:
 	while _pebble_meshes.size() < ROCK_SHAPES:
 		_pebble_meshes.append(_rock_cluster(_pebble_meshes.size(), 1))
 	return _pebble_meshes[k % ROCK_SHAPES]
+
+# A boulder for the Town's rock field, about the origin and inside a circle of half a cell: scaled to its cells it fills them and
+# never lies on the way beside it (item 151). One great stone with one or two smaller ones against it.
+static func boulder_mesh(k: int) -> ArrayMesh:
+	while _boulder_meshes.size() < ROCK_SHAPES:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(Vector2i(_boulder_meshes.size(), 61417))
+		var st := _new_st()
+		_cut_stone(st, Vector3.ZERO, Vector3(0.49, rng.randf_range(0.46, 0.62), rng.randf_range(0.42, 0.48)), rng, 2)
+		for i in rng.randi_range(1, 2):
+			var r := rng.randf_range(0.15, 0.21)
+			var a := rng.randf_range(0.0, PI) + PI * i
+			_cut_stone(st, Vector3(cos(a) * (0.49 - r), 0, sin(a) * (0.49 - r)), Vector3(r, r * rng.randf_range(1.0, 1.6), r), rng, 1)
+		_boulder_meshes.append(st.commit())
+	return _boulder_meshes[k % ROCK_SHAPES]
 
 static func rock_material(i: int) -> ShaderMaterial:
 	make_rocks()

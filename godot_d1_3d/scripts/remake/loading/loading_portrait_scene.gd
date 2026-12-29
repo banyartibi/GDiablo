@@ -268,6 +268,11 @@ func _acid_shore() -> void:
 
 
 func _crypt() -> void:
+	var pieces := PackedInt32Array()
+	pieces.resize(112 * 112)
+	for c: Vector2i in [Vector2i(-1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 2), Vector2i(3, -1), Vector2i(-3, 0), Vector2i(-4, 2)]:
+		pieces[(AT.y + c.y) * 112 + AT.x + c.x] = 285          # a lava flower
+	Kit.Blood.lay(pieces, Kit.THEME_CRYPT)
 	_floor()
 	_walls(-4, 4)
 	_put(Kit.build_column(5), -2.8, -2.0)

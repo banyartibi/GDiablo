@@ -20,6 +20,7 @@ const RemakeMeshKit = preload("res://scripts/remake/procgen/mesh_kit.gd")
 const SH_STONE := preload("res://shaders/remake/remake_crypt_stone.gdshader")
 const LevelPalette := preload("res://scripts/remake/dungeon/level_palette.gd")
 const SH_FLOOR := preload("res://shaders/remake/remake_crypt_floor.gdshader")
+const SH_RING_FLOOR := preload("res://shaders/remake/remake_ring_floor.gdshader")   # the Crypt's own
 const SH_WOOD := preload("res://shaders/remake/remake_wood.gdshader")
 const SH_METAL := preload("res://shaders/remake/remake_metal.gdshader")
 const SH_PROP := preload("res://shaders/remake/remake_crypt_prop.gdshader")
@@ -106,10 +107,10 @@ const THEME_STONE := {
 	&"hive": {"moss_amount": 0.25, "wetness": 0.7, "course_height": 40.0, "block_width": 40.0,
 		"stone_light": Vector3(0.225, 0.325, 0.325), "stone_dark": Vector3(0.080, 0.128, 0.135),
 		"mortar_color": Vector3(0.04, 0.05, 0.06), "mould_color": Vector3(0.10, 0.22, 0.12)},
-	# Crypt (after the original): cool grey dressed stone in tall courses, dark joints
-	&"crypt": {"moss_amount": 0.1, "wetness": 0.2, "course_height": COURSE_HEIGHT, "block_width": 0.7,
-		"stone_light": Vector3(0.350, 0.335, 0.375), "stone_dark": Vector3(0.190, 0.180, 0.208),
-		"mortar_color": Vector3(0.05, 0.05, 0.06), "mould_color": Vector3(0.12, 0.12, 0.10)},
+	# Crypt (after the original): cool grey dressed stone in great blocks, carved (item 151), warm above the lava in the floor
+	&"crypt": {"moss_amount": 0.05, "wetness": 0.12, "streaks": 0.6, "course_height": COURSE_HEIGHT, "block_width": 1.0, "joint_width": 0.7, "warm_foot": 1.0, "cracks": 0.7, "sheen": 1.0,
+		"stone_light": Vector3(0.560, 0.545, 0.610), "stone_dark": Vector3(0.372, 0.362, 0.412),
+		"mortar_color": Vector3(0.068, 0.068, 0.078), "hollow_color": Vector3(0.310, 0.135, 0.045), "mould_color": Vector3(0.14, 0.13, 0.12)},
 	# Hell (owner 2026-12-13: "bones, in the walls too, lava and blood, not bricks"): a dark, blood-wet organic mass,
 	# no courses; embers in its cracks
 	&"hell": {"moss_amount": 0.0, "wetness": 0.6, "course_height": 40.0, "block_width": 40.0,
@@ -132,11 +133,10 @@ const THEME_FLOOR := {
 	&"hive": {"moss_amount": 0.2, "wetness": 0.5, "natural": 1.0, "normal_strength": 2.2, "scales": 1.0,
 		"slab_light": Vector3(0.360, 0.450, 0.345), "slab_dark": Vector3(0.150, 0.202, 0.165), "dust_color": Vector3(0.25, 0.31, 0.25),
 		"joint_color": Vector3(0.025, 0.045, 0.045), "rubble_color": Vector3(0.25, 0.31, 0.27)},
-	# Crypt: dark patterned stone tiles with embers glowing in some joints (the original's orange rosette inlays)
+	# Crypt: rings of blue-grey stone round brown insets (dust_color), lava flowers in some (SH_RING_FLOOR, item 151)
 	&"crypt": {"moss_amount": 0.0, "wetness": 0.2, "slab_size": 0.5, "slab_length_jitter": 0.0, "row_stagger": 0.0,
-		"slab_light": Vector3(0.420, 0.345, 0.335), "slab_dark": Vector3(0.235, 0.190, 0.185),
-		"joint_color": Vector3(0.05, 0.04, 0.04), "rubble_color": Vector3(0.22, 0.22, 0.25), "vein_glow": 1.4,
-		"vein_color": Vector3(0.95, 0.33, 0.08), "rosettes": 1.0},
+		"slab_light": Vector3(0.336, 0.330, 0.372), "slab_dark": Vector3(0.200, 0.197, 0.228), "dust_color": Vector3(0.236, 0.132, 0.090),
+		"joint_color": Vector3(0.070, 0.052, 0.052), "rubble_color": Vector3(0.30, 0.29, 0.32)},
 	# the original's Hell floor: grainy ash-grey rock with a mauve cast (owner: "look at the original")
 	&"hell": {"moss_amount": 0.0, "wetness": 0.1, "natural": 1.0, "normal_strength": 1.8,
 		"slab_light": Vector3(0.400, 0.360, 0.350), "slab_dark": Vector3(0.205, 0.183, 0.180), "dust_color": Vector3(0.345, 0.315, 0.305),
@@ -174,8 +174,9 @@ const BONE_COLOR := Color(0.48, 0.46, 0.35)
 const DRESS_FACE := Vector2(100.5, 1.16)
 const DRESS_TRIM := Vector2(100.0, 1.38)
 const DRESS_BACK := Vector2(100.45, 0.90)
+const CRYPT_DRESS := Vector2(1.0, 0.74)         # the Crypt's trims are of the wall's own grey
 static func _dress(kind := Vector2.INF) -> void:
-	RemakeMeshKit.flat_uv = kind if theme == THEME_CATHEDRAL else Vector2.INF
+	RemakeMeshKit.flat_uv = kind if theme == THEME_CATHEDRAL else (kind * CRYPT_DRESS if theme == THEME_CRYPT else Vector2.INF)
 
 # look: RemakeLevelPalette.factors(), how far this level's palette is from the one the theme was painted after.
 static func set_theme(t: StringName, look := {}) -> void:
@@ -222,6 +223,8 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 		return _hive_wall(edge, seed, tall)
 	if theme == THEME_HELL:
 		return _spine_wall(edge, seed, tall, (at.y if edge == Edge.NW else at.x) % 2 == 0)
+	if theme == THEME_CRYPT:
+		return _crypt_wall(edge, tall, (at.y if edge == Edge.NW else at.x) % 2 != 0)
 	if variant == &"door_bay":
 		return _church_bay(edge, seed, false)
 	if variant in ARCADE_HALVES:
@@ -229,8 +232,6 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 	var root := Node3D.new()
 	root.name = "CathedralWall"
 	var st := new_st()
-	if theme == THEME_CRYPT and variant == &"" and not tall and seeded_rng(seed, edge, 30).randf() < CRYPT_STATUE_CHANCE:
-		variant = &"statue"
 	var catacombs := theme == THEME_CATACOMBS
 	if variant == &"plain":   # what stands before it needs no company (piece_structure.gd THINGS)
 		variant = &""
@@ -317,8 +318,6 @@ static func build_wall(edge: int, seed: int, tall: bool = false, variant: String
 		_hell_spikes(root, edge, rng, h, t)
 	if niche and catacombs:
 		_niche_remains(root, edge, rng, (na0 + na1) * 0.5, ny0, t - nd * 0.5)
-	if theme == THEME_CRYPT:
-		_crypt_dress(root, edge, rng, h, t, variant == &"statue")
 
 	if variant == &"chains":
 		_add_chains(root, edge, rng, h, t)
@@ -505,7 +504,7 @@ static func _apse(st: SurfaceTool, edge: int, al: Callable, t: float) -> void:
 		RemakeMeshKit.add_polygon(st, PackedVector3Array([heart + up, at.call(i, ARCADE_RADIUS, up.y), at.call(i + 1, ARCADE_RADIUS, up.y)]), Vector3.UP)
 
 # The pier that closes a corner of the Cathedral's walls, after the original: a round shaft on a square foot, its capital,
-# and the wall's stone above (the Crypt's: square and banded). It fills the square between a wall that comes along x and one along y, both from behind.
+# and the wall's stone above (the Crypt's: _crypt_pier()). It fills the square between a wall that comes along x and one along y, both from behind.
 static func build_corner(seed: int) -> Node3D:
 	var rng := seeded_rng(seed, 0, 5)
 	var root := Node3D.new()
@@ -514,12 +513,8 @@ static func build_corner(seed: int) -> Node3D:
 	var t := WALL_THICKNESS
 	var foot := PLINTH_HEIGHT * 0.55
 	var block := func(y0: float, y1: float, proud: float, bevel: float) -> void: _prism(st, Edge.NE, 0.0, t + proud, y0, y1, 0.0, t + proud, bevel)
-	if theme == THEME_CRYPT:   # a square pier, banded like the ones that stand free there
-		block.call(0.0, PLINTH_HEIGHT, PLINTH_PROUD + 0.03, 0.03)
-		block.call(PLINTH_HEIGHT, WALL_HEIGHT - CORNICE_HEIGHT, 0.04, COURSE_BEVEL)
-		for y: float in [1.05, 1.55]:
-			block.call(y, y + 0.07, 0.065, 0.01)
-		block.call(WALL_HEIGHT - CORNICE_HEIGHT * 1.6, WALL_HEIGHT + 0.03, CORNICE_PROUD + 0.05, 0.03)
+	if theme == THEME_CRYPT:   # the pillar that stands free there, its faces in line with the piers'
+		_crypt_pier(st, Vector2.ONE * (t + CRYPT_PIER - CRYPT_SHAFT_WIDE.y))
 		add_part(root, "Stone", st, stone_material(0.0))
 		return root
 	_dress(DRESS_TRIM * Vector2(1.0, 0.92))
@@ -672,6 +667,8 @@ static func build_arcade(edge: int, part: int, seed: int) -> Node3D:
 static func build_door_frame(edge: int, seed: int) -> Node3D:
 	if theme == THEME_CATHEDRAL:
 		return _church_bay(edge, seed, true)
+	if theme == THEME_CRYPT:
+		return _crypt_door_frame(edge)
 	var rng := seeded_rng(seed, edge, 4)
 	var h := WALL_HEIGHT
 	var t := WALL_THICKNESS
@@ -707,6 +704,8 @@ static func build_door_frame(edge: int, seed: int) -> Node3D:
 static func build_door_leaf(edge: int, seed: int) -> Node3D:
 	if theme == THEME_CATHEDRAL:
 		return _church_leaf(edge, seed)
+	if theme == THEME_CRYPT:
+		return _crypt_leaf(edge)
 	var rng := seeded_rng(seed, edge, 5)
 	var t := WALL_THICKNESS
 	var w := DOOR_A1 - DOOR_A0 - 0.02
@@ -1489,44 +1488,213 @@ static func _hive_pillar(seed: int) -> Node3D:
 	add_part(root, "Mouths", holes, cached_material("kit_socket", SH_PROP, {"base_color": Color(0.02, 0.015, 0.012), "roughness": 1.0}))
 	return root
 
-# Crypt: every wall cell gets a carved pilaster at its start (a proud strip with a base and a capital), and some carry
-# a niche with a seated, horned and winged demon statue, as the original's crypt walls do.
-const CRYPT_STATUE_CHANCE := 0.3
-static func _crypt_dress(root: Node3D, edge: int, rng: RandomNumberGenerator, h: float, t: float, statue: bool) -> void:
-	var st := new_st()
-	for p0 in ([0.0] if statue else [0.0, 0.5]):   # two pilasters a cell (one beside a statue niche)
-		var a0: float = p0
-		_box(st, edge, a0, a0 + 0.2, 0.0, h - 0.18, t, t + 0.15, 0.02)                     # pilaster shaft
-		_box(st, edge, a0 - 0.03, a0 + 0.23, 0.0, 0.26, t, t + 0.19, 0.02)                 # base
-		_box(st, edge, a0 - 0.03, a0 + 0.23, h - 0.42, h - 0.18, t, t + 0.2, 0.02)         # capital
-		_box(st, edge, a0 + 0.04, a0 + 0.16, 0.45, h - 0.6, t + 0.15, t + 0.17, 0.01)      # sunk carved panel
-		for k in 3:   # carved bands across the shaft
-			var y := 0.55 + float(k) * 0.5
-			_box(st, edge, a0 - 0.01, a0 + 0.21, y, y + 0.06, t + 0.14, t + 0.18, 0.01)
-	if statue:
-		var a := 0.55
-		var sy := 0.25
-		_box(st, edge, a - 0.24, a + 0.24, 0.0, sy, t, t + 0.34, 0.02)              # plinth
-		RemakeMeshKit.add_blob(st, _p(edge, a, sy + 0.32, t + 0.16), _p(edge, 0.17, 0.3, 0.13), rng, 1, 0.15)   # body
-		RemakeMeshKit.add_blob(st, _p(edge, a, sy + 0.72, t + 0.2), _p(edge, 0.09, 0.1, 0.09), rng, 1, 0.12)    # head
-		for e in [-1.0, 1.0]:
-			var ex: float = e
-			_box(st, edge, a + ex * 0.14, a + ex * 0.34, sy + 0.35, sy + 0.9, t + 0.02, t + 0.06, 0.01)          # wings
-			RemakeMeshKit.add_cylinder(st, _p(edge, a + ex * 0.05, sy + 0.78, t + 0.2), 0.025, 0.006, 0.16, 5)  # horns
-			RemakeMeshKit.add_blob(st, _p(edge, a + ex * 0.1, sy + 0.12, t + 0.28), _p(edge, 0.06, 0.12, 0.07), rng, 1, 0.1)   # legs
-	add_part(root, "Carving", st, stone_material(0.0))
+# The Crypt (item 151), after the original: a wall of great smooth blocks between a foot with small arches and a frieze of leaves under a
+# broad cap; where two of the engine's tiles meet, every second cell, a carved pier that widens towards its top. The heights are remake_crypt_stone.gdshader's too.
+const CRYPT_FOOT := 0.36
+const CRYPT_SHAFT := Vector2(0.42, 1.70)          # from where to where a pier's shaft goes
+const CRYPT_SHAFT_WIDE := Vector2(0.240, 0.330)   # half its width, at the bottom and at the top
+const CRYPT_NOTCHES := Vector2(1.76, 1.96)
+const CRYPT_FRIEZE := Vector2(2.02, 2.25)
+const CRYPT_PIER := 0.20                          # how far a pier stands out of the wall
+const CRYPT_CAP_BACK := -0.34                     # the cap lies on the rock behind the wall
+const CARVED_SHAFT := 1
+const CARVED_LEAVES := 2
+const CARVED_NOTCHES := 3
+const CARVED_ARCHES := 4
+const CARVED_BLOCKS := 5
+static var backed := false      # there is rock behind the wall that is built (the level builder says so)
+enum Seam { BARE, HALF, WHOLE }
+static var cut_end := false     # the wall's cell has a neighbour along it that is no wall: its ends are closed
+static var seam: int = Seam.HALF   # the pier at that end of the wall's cell: none in a corner, its half (the next wall brings the other), or all of it
 
-# Crypt: a tall square pier with carved bands and a heavy cap, like the original's free-standing crypt pillars.
-static func _crypt_pillar(seed: int) -> Node3D:
+static func _carve(what: int, middle := 0.0, tone := 1.0) -> void:
+	RemakeMeshKit.flat_uv = Vector2(200.0 + 10.0 * float(what) + middle, tone)
+
+static func _crypt_wall(edge: int, tall: bool, ends: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "CryptWall"
+	var st := new_st()
+	var t := WALL_THICKNESS
+	var up := TALL_WALL_HEIGHT - WALL_HEIGHT if tall else 0.0
+	_carve(CARVED_ARCHES, 0.0, 0.95)
+	_prism(st, edge, 0.0, 1.0, 0.0, CRYPT_FOOT, 0.0, t + 0.10, 0.0, cut_end)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	_prism(st, edge, 0.0, 1.0, CRYPT_FOOT, CRYPT_SHAFT.x, 0.0, t + 0.08, 0.025, cut_end)
+	_carve(CARVED_BLOCKS)
+	_prism(st, edge, 0.0, 1.0, CRYPT_SHAFT.x, CRYPT_FRIEZE.x + up, 0.0, t, 0.0, cut_end)
+	_crypt_top(st, edge, 0.0, 1.0, up, cut_end)
+	if seam != Seam.BARE:
+		_seam_pier(st, edge, 1.0 if ends else 0.0, seam == Seam.WHOLE or not ends, seam == Seam.WHOLE or ends, up)
+	RemakeMeshKit.flat_uv = Vector2.INF
+	add_part(root, "Stone", st, stone_material(0.0))
+	return root
+
+# The frieze of leaves and the broad cap over it.
+static func _crypt_top(st: SurfaceTool, edge: int, a0: float, a1: float, up := 0.0, caps := false, ledge := true) -> void:
+	var t := WALL_THICKNESS
+	var h := WALL_HEIGHT + up
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	if ledge:
+		_prism(st, edge, a0, a1, CRYPT_FRIEZE.x - 0.05 + up, CRYPT_FRIEZE.x + up, 0.0, t + 0.08, 0.02, caps)
+	if up == 0.0:            # the carvings are worked out for a wall of the usual height
+		_carve(CARVED_LEAVES)
+	_prism(st, edge, a0, a1, CRYPT_FRIEZE.x + up, CRYPT_FRIEZE.y + up, 0.0, t + 0.05, 0.0, caps)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	_prism(st, edge, a0, a1, CRYPT_FRIEZE.y + up, h - 0.10, 0.0, t + 0.10, 0.02, caps)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.80))
+	_prism(st, edge, a0, a1, h - 0.10, h, CRYPT_CAP_BACK if backed else 0.0, t + 0.15, 0.025, caps)
+
+# A pier before the wall round `at` along it; `after` and `before`: the half on that side of it is built.
+static func _seam_pier(st: SurfaceTool, edge: int, at: float, after: bool, before: bool, up := 0.0) -> void:
+	var t := WALL_THICKNESS
+	var far := t + CRYPT_PIER
+	var back := CRYPT_CAP_BACK - 0.04 if backed else 0.0
+	var middle := fposmod(at, 1.0)
+	var block := func(half: float, y0: float, y1: float, d0: float, d1: float, bevel: float) -> void:
+		_prism(st, edge, at - (half if before else 0.0), at + (half if after else 0.0), y0, y1, d0, d1, bevel)
+	_carve(CARVED_ARCHES, 0.0, 0.95)
+	block.call(0.33, 0.0, CRYPT_FOOT, t, far + 0.06, 0.0)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	block.call(0.36, CRYPT_FOOT, CRYPT_SHAFT.x, t, far + 0.08, 0.02)
+	block.call(0.40, CRYPT_SHAFT.y + up, CRYPT_NOTCHES.x + up, t, far + 0.07, 0.02)
+	block.call(0.40, CRYPT_NOTCHES.y + up, CRYPT_FRIEZE.x + up, t, far + 0.07, 0.02)
+	if up == 0.0:
+		_carve(CARVED_NOTCHES, middle)
+	block.call(0.36, CRYPT_NOTCHES.x + up, CRYPT_NOTCHES.y + up, t, far + 0.03, 0.0)
+	if up == 0.0:
+		_carve(CARVED_LEAVES)
+	block.call(0.36, CRYPT_FRIEZE.x + up, CRYPT_FRIEZE.y + up, t, far + 0.02, 0.0)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.80))
+	block.call(0.44, CRYPT_FRIEZE.y + up, WALL_HEIGHT + up + 0.015, back, far + 0.10, 0.03)
+	# the shaft leans out to the front and to its sides
+	var y0 := CRYPT_SHAFT.x
+	var y1 := CRYPT_SHAFT.y + up
+	var a := CRYPT_SHAFT_WIDE
+	var d0 := t - 0.02
+	var d1 := far - a.y + a.x
+	for side: float in [-1.0, 1.0]:
+		if not (after if side > 0.0 else before):
+			continue
+		_carve(CARVED_SHAFT, middle, 1.10)
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, at, y0, d1), _p(edge, at + side * a.x, y0, d1), _p(edge, at + side * a.y, y1, far), _p(edge, at, y1, far)]),
+			_p(edge, 0.0, -(far - d1) / (y1 - y0), 1.0))
+		_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, at + side * a.x, y0, d0), _p(edge, at + side * a.x, y0, d1), _p(edge, at + side * a.y, y1, far), _p(edge, at + side * a.y, y1, d0)]),
+			_p(edge, side, -(a.y - a.x) / (y1 - y0), 0.0))
+
+# A doorway in that wall: a smooth surround that breaks the frieze, since the tallest hero walks under it (DOOR_HEIGHT, item 77).
+static func _crypt_door_frame(edge: int) -> Node3D:
+	var root := Node3D.new()
+	root.name = "CathedralDoorFrame"
+	var st := new_st()
+	var t := WALL_THICKNESS
+	var jamb := Vector2(DOOR_A0 - 0.10, DOOR_A1 + 0.10)
+	_carve(CARVED_BLOCKS, 0.0, 0.9)
+	_box(st, edge, 0.0, DOOR_A0, 0.0, CRYPT_FRIEZE.x, 0.0, t, 0.0)
+	_box(st, edge, DOOR_A1, 1.0, 0.0, CRYPT_FRIEZE.x, 0.0, t, 0.0)
+	_crypt_top(st, edge, 0.0, jamb.x, 0.0, true)
+	_crypt_top(st, edge, jamb.y, 1.0, 0.0, true)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	_box(st, edge, jamb.x, DOOR_A0, 0.0, CRYPT_FRIEZE.y, 0.0, t + 0.09, 0.02)
+	_box(st, edge, DOOR_A1, jamb.y, 0.0, CRYPT_FRIEZE.y, 0.0, t + 0.09, 0.02)
+	_box(st, edge, DOOR_A0, DOOR_A1, DOOR_HEIGHT, CRYPT_FRIEZE.y, 0.0, t + 0.09, 0.0)
+	_box(st, edge, jamb.x, jamb.y, CRYPT_FRIEZE.y, WALL_HEIGHT - 0.10, 0.0, t + 0.12, 0.02)
+	_box(st, edge, jamb.x, jamb.y, WALL_HEIGHT - 0.10, WALL_HEIGHT, CRYPT_CAP_BACK if backed else 0.0, t + 0.17, 0.025)
+	_box(st, edge, DOOR_A0, DOOR_A1, 0.0, 0.035, 0.0, t, 0.01)
+	RemakeMeshKit.flat_uv = Vector2.INF
+	add_part(root, "Stone", st, stone_material(0.0))
+	return root
+
+# Its door, after the original: one slab of dark stone in a raised rim, on it a horned demon's head with a ring in its jaws.
+static func _crypt_leaf(edge: int) -> Node3D:
+	var w := DOOR_A1 - DOOR_A0 - 0.02
+	var h := DOOR_HEIGHT - 0.02
+	var ht := LEAF_THICKNESS * 0.5
+	var root := Node3D.new()
+	root.name = "CathedralDoorLeaf"
+	var hinge := Node3D.new()
+	hinge.name = "Hinge"
+	hinge.position = _p(edge, DOOR_A0 + 0.01, 0.0, WALL_THICKNESS * 0.5)
+	hinge.set_meta("open_sign", -1.0 if edge == Edge.NE else 1.0)
+	root.add_child(hinge)
+	var st := new_st()
+	_dress(Vector2(DRESS_TRIM.x, 0.20))          # smooth, nearly black
+	_box(st, edge, 0.0, w, 0.03, h, -ht * 0.7, ht * 0.7, 0.0)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.40))
+	for rim: Array in [[0.0, 0.075, 0.03, h], [w - 0.075, w, 0.03, h], [0.075, w - 0.075, 0.03, 0.15], [0.075, w - 0.075, h - 0.09, h]]:
+		_box(st, edge, rim[0], rim[1], rim[2], rim[3], -ht * 1.25, ht * 1.25, 0.012)
+	_dress()
+	add_part(hinge, "Slab", st, stone_material(0.0))
+	var head := RemakeCathedralProps.build(&"crypt_door_head", 0)
+	if head != null:
+		head.position = _p(edge, w * 0.5, 1.22, ht * 0.7)
+		head.rotation.y = 0.0 if edge == Edge.NE else PI * 0.5
+		hinge.add_child(head)
+	return root
+
+# One cell of the Crypt's colonnade, as the original has it: whole pillars where its tiles meet, the frieze and the cap over them, and nothing
+# between. `first`, `last`: a pillar at the cell's start, at its end. The demon's mask in the middle is an object (crypt_mask).
+static func build_crypt_bay(edge: int, first: bool, last: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "CryptBay"
+	var st := new_st()
+	var deep := WALL_THICKNESS + CRYPT_PIER - CRYPT_SHAFT_WIDE.y
+	_crypt_top(st, edge, 0.0, 1.0, 0.0, true, false)          # no ledge: the tallest hero walks under it
+	for at: float in [0.0, 1.0]:
+		if first if at == 0.0 else last:
+			_crypt_pier(st, Vector2(at, deep) if edge == Edge.NE else Vector2(deep, at))
+	RemakeMeshKit.flat_uv = Vector2.INF
+	add_part(root, "Stone", st, stone_material(0.0))
+	return root
+
+# The Crypt's gate, along x: two whole piers round `x0` and `x1` and the wall's top from one to the other.
+static func build_crypt_gate(x0: float, x1: float) -> Node3D:
+	var root := Node3D.new()
+	root.name = "CryptGate"
+	var st := new_st()
+	backed = true
+	for x: float in [x0, x1]:
+		_seam_pier(st, Edge.NE, x, true, true)
+	_crypt_top(st, Edge.NE, x0, x1, 0.0, true)
+	backed = false
+	RemakeMeshKit.flat_uv = Vector2.INF
+	add_part(root, "Stone", st, stone_material(0.0))
+	return root
+
+# The same pier standing by itself round `at` (x, z), carved on its four sides.
+static func _crypt_pier(st: SurfaceTool, at: Vector2) -> void:
+	var middle := fposmod(at.x, 1.0)
+	var block := func(half: float, y0: float, y1: float, bevel: float) -> void:
+		RemakeMeshKit.add_bevel_box(st, Vector3(at.x, (y0 + y1) * 0.5, at.y), Vector3(half * 2.0, y1 - y0, half * 2.0), bevel)
+	_carve(CARVED_ARCHES, 0.0, 0.95)
+	block.call(0.33, 0.0, CRYPT_FOOT, 0.0)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	block.call(0.36, CRYPT_FOOT, CRYPT_SHAFT.x, 0.02)
+	_carve(CARVED_SHAFT, middle, 1.10)
+	var a := CRYPT_SHAFT_WIDE
+	for k in 4:
+		var turn := Basis(Vector3.UP, PI * 0.5 * float(k))
+		var q := PackedVector3Array()
+		for c: Vector3 in [Vector3(-a.x, CRYPT_SHAFT.x, a.x), Vector3(a.x, CRYPT_SHAFT.x, a.x), Vector3(a.y, CRYPT_SHAFT.y, a.y), Vector3(-a.y, CRYPT_SHAFT.y, a.y)]:
+			q.append(turn * c + Vector3(at.x, 0.0, at.y))
+		RemakeMeshKit.add_polygon(st, q, turn * Vector3(0.0, -(a.y - a.x) / (CRYPT_SHAFT.y - CRYPT_SHAFT.x), 1.0))
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	block.call(0.40, CRYPT_SHAFT.y, CRYPT_NOTCHES.x, 0.02)
+	_carve(CARVED_NOTCHES, middle)
+	block.call(0.36, CRYPT_NOTCHES.x, CRYPT_NOTCHES.y, 0.0)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.86))
+	block.call(0.40, CRYPT_NOTCHES.y, CRYPT_FRIEZE.x, 0.02)
+	_carve(CARVED_LEAVES)
+	block.call(0.35, CRYPT_FRIEZE.x, CRYPT_FRIEZE.y, 0.0)
+	_dress(DRESS_TRIM * Vector2(1.0, 0.80))
+	block.call(0.44, CRYPT_FRIEZE.y, WALL_HEIGHT + 0.03, 0.03)
+	RemakeMeshKit.flat_uv = Vector2.INF
+
+static func _crypt_pillar(_seed: int) -> Node3D:
 	var root := Node3D.new()
 	root.name = "CryptPillar"
 	var st := new_st()
-	var h := WALL_HEIGHT * 1.05
-	RemakeMeshKit.add_bevel_box(st, Vector3(0, 0.15, 0), Vector3(0.62, 0.3, 0.62), 0.03)
-	RemakeMeshKit.add_bevel_box(st, Vector3(0, h * 0.5, 0), Vector3(0.48, h - 0.5, 0.48), 0.03)
-	for k in 3:
-		RemakeMeshKit.add_bevel_box(st, Vector3(0, 0.7 + float(k) * 0.55, 0), Vector3(0.53, 0.07, 0.53), 0.01)
-	RemakeMeshKit.add_bevel_box(st, Vector3(0, h - 0.15, 0), Vector3(0.66, 0.3, 0.66), 0.03)
+	_crypt_pier(st, Vector2.ZERO)
 	add_part(root, "Stone", st, stone_material(0.0))
 	return root
 
@@ -1985,6 +2153,8 @@ static func stone_material(blood: float) -> ShaderMaterial:
 	var b := snappedf(clampf(blood, 0.0, 1.0), 0.05)
 	var params: Dictionary = with_look(THEME_STONE[theme], &"wall")
 	params["blood_amount"] = b
+	if theme == THEME_CRYPT:
+		params["inlay_map"] = Blood.map()
 	var key := "stone_%.2f" % b if theme == THEME_CATHEDRAL else "stone_%s_%.2f" % [theme, b]
 	return cached_material(key + _gore(params) + look_key(&"wall"), SH_STONE, params)
 
@@ -2003,6 +2173,9 @@ static func floor_material(blood: float) -> ShaderMaterial:
 		b = 0.1   # a little old blood everywhere (per-cell values would make square patches)
 	var params: Dictionary = with_look(THEME_FLOOR[theme], &"floor")
 	params["blood_amount"] = b
+	if theme == THEME_CRYPT:
+		params["inlay_map"] = Blood.map()
+		return cached_material("floor_crypt" + look_key(&"floor"), SH_RING_FLOOR, params)
 	var key := "floor_%.2f" % b if theme == THEME_CATHEDRAL else "floor_%s_%.2f" % [theme, b]
 	return cached_material(key + _gore(params) + look_key(&"floor"), SH_FLOOR, params)
 

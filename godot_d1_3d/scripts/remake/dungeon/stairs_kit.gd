@@ -23,6 +23,7 @@ extends RefCounted
 const Kit = preload("res://scripts/remake/dungeon/cathedral_kit.gd")
 const RemakeMeshKit = preload("res://scripts/remake/procgen/mesh_kit.gd")
 const Terrain = preload("res://scripts/remake/dungeon/caves_terrain.gd")
+const Props = preload("res://scripts/remake/dungeon/cathedral_props.gd")
 
 const GRID := 112
 const MEGA := 40
@@ -668,7 +669,9 @@ static func _wall_run(root: Node3D, xs: Array, seed: int) -> void:   # the wall 
 		var variant: StringName = &"plain"
 		if Kit.theme == Kit.THEME_CATHEDRAL:
 			variant = &"arcade_a" if x % 2 == 0 else &"arcade_b"
-		var w := Kit.build_wall(Kit.Edge.NE, seed + x * 31, false, variant)
+		Kit.seam = Kit.Seam.BARE if x in [1, 4] else Kit.Seam.HALF          # the Crypt's gate has its own piers there
+		var w := Kit.build_wall(Kit.Edge.NE, seed + x * 31, false, variant, Vector2i(x, 0))
+		Kit.seam = Kit.Seam.HALF
 		w.position = Vector3(x, 0.0, 2.0)
 		root.add_child(w)
 
@@ -706,6 +709,7 @@ static func _capped(st: SurfaceTool, lo: Vector2, hi: Vector2, h: float, cap: fl
 	RemakeMeshKit.add_bevel_box(st, Vector3(c.x, h - cap * 0.5, c.y), Vector3(d.x + proud * 2.0, cap, d.y + proud * 2.0), 0.025)
 	Kit._dress(Kit.DRESS_FACE)
 
+const GATE := Vector2(2.10, 4.10)      # where the two piers of the Crypt's gate stand, along x
 static func _cathedral_up(seed: int, crypt: bool) -> Node3D:
 	var rng := _rng(seed, 3)
 	var root := Node3D.new()
@@ -714,17 +718,20 @@ static func _cathedral_up(seed: int, crypt: bool) -> Node3D:
 	var back := -2.0 if crypt else 0.0
 	var h := Kit.WALL_HEIGHT + 0.006
 	_wall_run(root, [0, 1, 4, 5], seed)
-	if crypt:   # the wall's top runs on over the gap, and its joints are quiet
-		_tone(0.3, 1.0)
-		RemakeMeshKit.add_bevel_box(stone, Vector3(3.1, 2.20, 2.18), Vector3(1.90, 0.52, 0.40), 0.02)
-		RemakeMeshKit.add_bevel_box(stone, Vector3(3.1, 2.38, 2.18), Vector3(1.90, 0.16, 0.50), 0.02)
-		for x in [2.26, 3.94]:
-			RemakeMeshKit.add_bevel_box(stone, Vector3(x, 0.98, 2.28), Vector3(0.26, 1.96, 0.36), 0.02)
-			RemakeMeshKit.add_bevel_box(stone, Vector3(x, 1.80, 2.30), Vector3(0.34, 0.24, 0.42), 0.02)
+	if crypt:
+		var gate := Kit.build_crypt_gate(GATE.x, GATE.y)
+		gate.position.z = 2.0
+		root.add_child(gate)
+		var mask := RemakeCathedralProps.build(&"crypt_mask", 0)
+		if mask != null:
+			mask.position = Vector3((GATE.x + GATE.y) * 0.5, 2.08, 2.38)
+			root.add_child(mask)
 	_capped(stone, Vector2(1.80, back), Vector2(2.20, 2.36), h, Kit.CORNICE_HEIGHT, 0.03)
 	_capped(stone, Vector2(4.00, back), Vector2(4.40, 2.36), h, Kit.CORNICE_HEIGHT, 0.03)
 	_capped(stone, Vector2(1.80, back), Vector2(4.40, back + 0.30), h + 0.004, Kit.CORNICE_HEIGHT, 0.03)
 	var foot := 2.30
+	if crypt:
+		_tone(0.3, 0.72)
 	_fan(steps, Vector3(3.1, 0.0, foot), 1.95, 5, 0.20, 0.10, rng)
 	Kit._dress(Kit.DRESS_TRIM * Vector2(1.0, 0.94))
 	if crypt:
@@ -737,39 +744,20 @@ static func _cathedral_up(seed: int, crypt: bool) -> Node3D:
 		RemakeMeshKit.flat_uv = RISER
 		RemakeMeshKit.add_polygon(steps, PackedVector3Array([Vector3(2.20, h - 0.20, land + 0.008), Vector3(4.00, h - 0.20, land + 0.008), Vector3(4.00, h - 0.05, land + 0.008), Vector3(2.20, h - 0.05, land + 0.008)]), Vector3(0, 0, 1))
 	if crypt:
-		var statue := Kit.new_st()
 		for sx in [1.15, 5.25]:
-			_seated(stone, statue, Vector3(sx, 0.0, 2.92), rng)
-		Kit.add_part(root, "Statues", statue, Kit.cached_material("crypt_stair_statue", Kit.SH_PROP, {"base_color": Color(0.285, 0.280, 0.320), "roughness": 0.8, "mottle": 0.35}))
-		var lamps := Kit.new_st()   # two square lamps let into the wall's top beside the gap
-		for x: float in [2.10, 4.10]:
-			RemakeMeshKit.add_polygon(lamps, PackedVector3Array([Vector3(x - 0.13, h + 0.012, 2.05), Vector3(x + 0.13, h + 0.012, 2.05), Vector3(x + 0.13, h + 0.012, 2.31), Vector3(x - 0.13, h + 0.012, 2.31)]), Vector3.UP)
+			var lord := Props.build(&"throne_demon", 0)
+			lord.position = Vector3(sx, 0.0, 2.96)
+			root.add_child(lord)
+		var lamps := Kit.new_st()   # a square lamp let into the top of each of the gate's piers
+		for x: float in [GATE.x, GATE.y]:
+			RemakeMeshKit.add_polygon(lamps, PackedVector3Array([Vector3(x - 0.15, h + 0.016, 1.96), Vector3(x + 0.15, h + 0.016, 1.96), Vector3(x + 0.15, h + 0.016, 2.26), Vector3(x - 0.15, h + 0.016, 2.26)]), Vector3.UP)
 		Kit.add_part(root, "Lamps", lamps, Kit.channel_lava())
-		_glow(root, Vector3(1.75, 0.55, 3.75), Color(1.0, 0.42, 0.12), 1.7, 2.0)
-		_glow(root, Vector3(4.65, 0.55, 3.75), Color(1.0, 0.42, 0.12), 1.7, 2.0)
+		_glow(root, Vector3(1.75, 0.55, 3.75), Color(1.0, 0.36, 0.05), 1.7, 2.0)
+		_glow(root, Vector3(4.65, 0.55, 3.75), Color(1.0, 0.36, 0.05), 1.7, 2.0)
 	_tone()
 	Kit.add_part(root, "Stone", stone, Kit.stone_material(0.0 if crypt else Kit.BASE_BLOOD))
 	Kit.add_part(root, "Steps", steps, Kit.stone_material(0.0))
 	return root
-
-# A crowned figure on a throne (the Crypt's stair guardians), facing +z; `base` is the floor under the seat.
-static func _seated(throne: SurfaceTool, st: SurfaceTool, base: Vector3, rng: RandomNumberGenerator) -> void:
-	for b in [[Vector3(0, 0.20, 0.55), Vector3(0.84, 0.40, 0.42)], [Vector3(0, 0.39, 0.0), Vector3(0.84, 0.78, 0.76)],
-			[Vector3(0, 1.22, -0.30), Vector3(0.66, 0.95, 0.16)], [Vector3(-0.35, 0.92, 0.0), Vector3(0.13, 0.30, 0.62)], [Vector3(0.35, 0.92, 0.0), Vector3(0.13, 0.30, 0.62)]]:
-		RemakeMeshKit.add_bevel_box(throne, base + b[0], b[1], 0.025)
-	RemakeMeshKit.add_cylinder(st, base + Vector3(0, 0.80, -0.08), 0.26, 0.31, 0.58, 10)
-	RemakeMeshKit.add_blob(st, base + Vector3(0, 1.40, -0.08), Vector3(0.36, 0.15, 0.20), rng, 1, 0.08)   # shoulders
-	RemakeMeshKit.add_blob(st, base + Vector3(0, 1.66, 0.0), Vector3(0.15, 0.18, 0.17), rng, 1, 0.08)
-	RemakeMeshKit.add_blob(st, base + Vector3(0, 1.52, 0.10), Vector3(0.10, 0.13, 0.09), rng, 1, 0.15)   # beard
-	RemakeMeshKit.add_blob(st, base + Vector3(0, 1.66, -0.12), Vector3(0.27, 0.30, 0.10), rng, 1, 0.10)   # the headdress falls on the shoulders
-	RemakeMeshKit.add_cylinder(st, base + Vector3(0, 1.78, -0.04), 0.17, 0.12, 0.16, 8)
-	RemakeMeshKit.add_blob(st, base + Vector3(0, 0.94, 0.20), Vector3(0.24, 0.12, 0.26), rng, 1, 0.1)   # the robe over the lap
-	for e: float in [-1.0, 1.0]:
-		var hip := base + Vector3(0.13 * e, 0.88, -0.02)
-		var knee := base + Vector3(0.16 * e, 0.90, 0.40)
-		Kit._limb(st, [hip, knee, base + Vector3(0.16 * e, 0.44, 0.46)], [0.15, 0.14, 0.11], 7)
-		RemakeMeshKit.add_blob(st, base + Vector3(0.16 * e, 0.45, 0.54), Vector3(0.07, 0.06, 0.13), rng, 1, 0.1)
-		Kit._limb(st, [base + Vector3(0.29 * e, 1.38, -0.08), base + Vector3(0.34 * e, 1.12, 0.05), base + Vector3(0.18 * e, 1.02, 0.36)], [0.11, 0.10, 0.075], 7)
 
 # Down: a well between walls on the left, at the back and on the right; the steps go down from the open front (+z) to
 # the back. The floor round the hole is the set's own: the builder leaves the opening's cells without one.
@@ -830,7 +818,7 @@ static func _crypt_down(seed: int) -> Node3D:
 	var dark := Kit.new_st()
 	var lava := Kit.new_st()
 	var hole := Rect2(2.45, -2.0, 1.50, 4.60)
-	_tone(0.25, 1.12)
+	_tone(0.25, 0.74)
 	for w in [Rect2(1.75, -2.6, 0.70, 5.2), Rect2(3.95, -2.6, 0.70, 5.2), Rect2(2.45, -2.6, 1.50, 0.60)]:
 		var r: Rect2 = w
 		var c := r.get_center()
@@ -874,7 +862,7 @@ static func _crypt_down(seed: int) -> Node3D:
 	RemakeMeshKit.add_blob(stone, m + Vector3(0, 0.24, 0.20), Vector3(0.20, 0.21, 0.13), rng, 2, 0.12)
 	RemakeMeshKit.add_blob(stone, m + Vector3(0, 0.17, 0.33), Vector3(0.11, 0.09, 0.08), rng, 1, 0.1)
 	RemakeMeshKit.add_polygon(lava, PackedVector3Array([m + Vector3(-0.09, 0.10, 0.36), m + Vector3(0.09, 0.10, 0.36), m + Vector3(0.12, -0.015, 0.41), m + Vector3(-0.12, -0.015, 0.41)]), Vector3(0, 0.3, 1).normalized())
-	_tone(0.35, 1.0)
+	_tone(0.35, 0.70)
 	_pit(walls, dark, _corners(hole), -1.60)
 	_flight(steps, Vector3(3.2, 0.02, 2.60), Vector3(0, 0, -1), 12, 0.36, -0.128, 1.50, -1.60, rng)
 	_tone()
@@ -884,8 +872,8 @@ static func _crypt_down(seed: int) -> Node3D:
 	Kit.add_part(root, "WellWall", walls, Kit.stone_material(0.0))
 	Kit.add_part(root, "Lava", lava, Kit.channel_lava())
 	Kit.add_part(root, "Dark", dark, _dark())
-	_glow(root, Vector3(3.2, 1.75, -1.7), Color(1.0, 0.45, 0.13), 1.2, 3.0)
-	_glow(root, Vector3(3.2, 1.55, 1.4), Color(1.0, 0.45, 0.13), 0.8, 2.6)
+	_glow(root, Vector3(3.2, 1.75, -1.7), Color(1.0, 0.38, 0.06), 1.1, 3.0)
+	_glow(root, Vector3(3.2, 1.55, 1.4), Color(1.0, 0.38, 0.06), 0.8, 2.6)
 	return root
 
 # ---- Catacombs -----------------------------------------------------------------------------------------------

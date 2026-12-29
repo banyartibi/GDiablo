@@ -385,6 +385,14 @@ func _test_props() -> void:
 		print("  PASS: props stay in the cell, stand on the ground, <= 1.2 tall, deterministic, varied")
 
 func _test_rock_color() -> void:
+	# item 151: a boulder scaled to its cells fills them and never reaches the way beside it
+	for k in RemakePropGenerator.ROCK_SHAPES:
+		var far := 0.0
+		var box := RemakePropGenerator.boulder_mesh(k).get_aabb()
+		for v: Vector3 in RemakePropGenerator.boulder_mesh(k).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			far = maxf(far, Vector2(v.x, v.z).length())
+		if far > 0.5 or box.size.x < 0.72 or box.size.z < 0.66 or box.position.y < -0.01 or box.size.y < 0.4:
+			_fail("boulder %d fills half a cell round the origin and no more: reach %.2f, %s" % [k, far, str(box)])
 	# R-6 (plan item 5): the town's rock clusters read pale brown-grey; the original's rocks are the
 	# dark indigo. Blue must dominate.
 	for seed in range(1, 13):

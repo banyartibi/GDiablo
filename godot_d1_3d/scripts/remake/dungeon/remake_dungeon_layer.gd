@@ -360,6 +360,7 @@ func _stand(built: Dictionary, level: Dictionary) -> void:
 	_blocked = level.get("blocked", PackedByteArray())
 	_place_furniture(built["furniture"])
 	_place_wall_things(built["wall_things"])
+	_place_masks(built["masks"])
 	_dress_set_pieces(level.get("set_pieces", []), int(level.get("seed", 0)))
 	_fade_stale = true   # the mask seen while building met no walls yet: read it again now they exist
 
@@ -913,7 +914,8 @@ func _place_furniture(furniture: Dictionary) -> void:
 # From there, along the wall and out of it: a slab on the arch's stone, a scaffold on the floor a step before the wall (over the cells it
 # blocks, piece_structure.gd THINGS), all others a little before the niche.
 const WALL_THING_AT := {&"burial_slabs": Vector2(0.0, 0.18), &"scaffold": Vector2(0.6, 1.3), &"broken_scaffold": Vector2(0.6, 1.3),
-	&"tapestry": Vector2(0.0, 0.34), &"dead_torch": Vector2(0.0, 0.24), &"wall_breach": Vector2(0.0, 0.215), &"shoring": Vector2(0.0, 0.36), &"throne_demon": Vector2(0.0, 0.92)}
+	&"tapestry": Vector2(0.0, 0.34), &"dead_torch": Vector2(0.0, 0.24), &"wall_breach": Vector2(0.0, 0.215), &"shoring": Vector2(0.0, 0.36), &"throne_demon": Vector2(0.0, 0.95),
+	&"winged_demon": Vector2(0.0, 0.74), &"winged_demon_left": Vector2(0.0, 0.74)}
 func _place_wall_things(things: Dictionary) -> void:
 	if things.is_empty():
 		return
@@ -926,6 +928,22 @@ func _place_wall_things(things: Dictionary) -> void:
 		var at: Vector2 = WALL_THING_AT.get(kind, Vector2(0.0, 0.40))
 		var ne: bool = things[cell][1] == &"ne"
 		node.position = Vector3(cell.x, 0.0, cell.y) + (Vector3(1.0 + at.x, 0.0, at.y) if ne else Vector3(at.y, 0.0, 1.0 + at.x))
+		node.rotation.y = 0.0 if ne else PI * 0.5
+		set_piece_root.add_child(node, true)
+		if walls.has(cell):
+			(walls[cell] as Array).append_array(node.find_children("*", "MeshInstance3D", true, false))
+
+# The demon's masks in the middle of the Crypt's bays (item 151).
+const MASK_AT := Vector2(2.08, 0.38)          # over the floor, before the edge
+func _place_masks(masks: Array) -> void:
+	for m: Array in masks:
+		_make_set_piece_root()
+		var node := Props.build(&"crypt_mask", 0)
+		if node == null:
+			return
+		var cell: Vector2i = m[0]
+		var ne: bool = m[1] == &"ne"
+		node.position = Vector3(cell.x, MASK_AT.x, cell.y) + (Vector3(1.0, 0.0, MASK_AT.y) if ne else Vector3(MASK_AT.y, 0.0, 1.0))
 		node.rotation.y = 0.0 if ne else PI * 0.5
 		set_piece_root.add_child(node, true)
 		if walls.has(cell):

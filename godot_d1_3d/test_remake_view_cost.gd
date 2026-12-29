@@ -13,8 +13,8 @@ const DIR := "res://shaders/remake/"
 const VIEW_INC := DIR + "remake_view.gdshaderinc"
 const LIGHT_INC := DIR + "remake_lightmap.gdshaderinc"
 # the materials that cover the screen in a dungeon
-const DEPTH_CHEAP := ["remake_crypt_stone", "remake_crypt_floor", "remake_solid_rock", "remake_water", "remake_lava"]
-const DARK_CHEAP := ["remake_crypt_stone", "remake_crypt_floor", "remake_solid_rock", "remake_water"]
+const DEPTH_CHEAP := ["remake_ring_floor", "remake_crypt_stone", "remake_crypt_floor", "remake_solid_rock", "remake_water", "remake_lava"]
+const DARK_CHEAP := ["remake_ring_floor", "remake_crypt_stone", "remake_crypt_floor", "remake_solid_rock", "remake_water"]
 
 var _fails := 0
 

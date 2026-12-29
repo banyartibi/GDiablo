@@ -244,7 +244,7 @@ func _build_walls() -> void:
 			7:
 				_place(RemakeCathedralKit.build_wall(NE, seed, false, &"blood"), lx, 2)
 			5:
-				_place(RemakeCathedralKit.build_wall(NE, seed, false, &"statue" if RemakeCathedralKit.theme == RemakeCathedralKit.THEME_CRYPT else &"cracked"), lx, 2)
+				_place(RemakeCathedralKit.build_wall(NE, seed, false, &"cracked"), lx, 2)
 			_:
 				_place(RemakeCathedralKit.build_wall(NE, seed), lx, 2)
 	# west wall (NW edges of column 2): the closed door at y 4, chains at y 7
@@ -258,7 +258,7 @@ func _build_walls() -> void:
 				_place(RemakeCathedralKit.build_door_frame(NW, seed), 2, ly)
 				_place(RemakeCathedralKit.build_door_leaf(NW, seed), 2, ly)
 			3:
-				_place(RemakeCathedralKit.build_wall(NW, seed, false, &"statue" if RemakeCathedralKit.theme == RemakeCathedralKit.THEME_CRYPT else &"niche"), 2, ly)
+				_place(RemakeCathedralKit.build_wall(NW, seed, false, &"niche"), 2, ly)
 			7:
 				_place(RemakeCathedralKit.build_wall(NW, seed, false, &"chains"), 2, ly)
 			_:

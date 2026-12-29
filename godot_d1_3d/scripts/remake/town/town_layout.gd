@@ -877,40 +877,78 @@ static func _buildings(out: Dictionary, grid: PackedInt32Array, solid: PackedByt
 	out["buildings"] = found
 	if found.size() < RemakeCottageGenerator.SPOTS.size():
 		return   # not the engine's Town (a test's grid)
-	var boulders := _rects_of(out, "boulders")
 	out["houses"] = [] as Array[Rect2i]
 	out["fences"] = [] as Array[Rect2i]
 	out["props"] = [] as Array[Vector2i]
-	# trees and boulders have their own piece numbers: what the reader took for a tree beside the witch's kettle is none
+	out["rocks"] = [] as Array[Vector2i]
+	# trees have their own piece numbers: what the reader took for a tree beside the witch's kettle is none
 	var trees: Array[Vector2i] = []
 	var kinds := {}
-	var covered := {}
-	for r in boulders:
-		for y in range(r.position.y, r.end.y):
-			for x in range(r.position.x, r.end.x):
-				covered[Vector2i(x, y)] = true
-	for c in _cells_of(out, "rocks"):
-		covered[c] = true
-	var loose := PackedByteArray()
-	loose.resize(SIZE * SIZE)
-	for y in SIZE:
-		for x in SIZE:
-			var id := grid[y * SIZE + x]
-			if solid[y * SIZE + x] == 2 and TREE_PIECES.has(id):
-				trees.append(Vector2i(x, y))
-				kinds[Vector2i(x, y)] = TREE_PIECES[id]
-			elif solid[y * SIZE + x] == 2 and id >= BOULDER_PIECES.x and id <= BOULDER_PIECES.y and not covered.has(Vector2i(x, y)) \
-					and not found.any(func(k: String) -> bool: return (RemakeCottageGenerator.SPOTS[k] as Rect2i).has_point(Vector2i(x, y))):
-				loose[y * SIZE + x] = 1
-	for group in _groups(loose):
-		boulders.append(_bbox(group))
-	out["boulders"] = boulders
+	for i in SIZE * SIZE:
+		if solid[i] == 2 and TREE_PIECES.has(grid[i]):
+			var c := Vector2i(i % SIZE, i / SIZE)
+			trees.append(c)
+			kinds[c] = TREE_PIECES[grid[i]]
 	out["trees"] = trees
 	out["tree_kinds"] = kinds
+	_river_and_rocks(out, grid, solid)
+
+# The river with its banks and planks, the boulders and the dry-stone walls, by their numbers (item 151). By colour and shape
+# the river ended in a pond at the bridge to the Caves, a boulder stood on that bridge, and thin rows of rocks were walls.
+static func _river_and_rocks(out: Dictionary, grid: PackedInt32Array, solid: PackedByteArray) -> void:
+	var built: Array[Rect2i] = [out.get("church", Rect2i())]   # there the pieces are the building's: 218 lies hidden under roofs
+	built.append_array(RemakeCottageGenerator.SPOTS.values())
+	var free := func(c: Vector2i) -> bool: return not built.any(func(r: Rect2i) -> bool: return r.has_point(c))
+	var ground: PackedByteArray = out.get("ground", PackedByteArray()).duplicate()
+	var has_ground := ground.size() == SIZE * SIZE
+	var water := PackedByteArray()
+	water.resize(SIZE * SIZE)
+	var boulders: Array[Rect2i] = []
+	for i in SIZE * SIZE:
+		var id := grid[i]
+		if _is_river(id) and free.call(Vector2i(i % SIZE, i / SIZE)):
+			water[i] = 1 if solid[i] == 2 else 0
+			if has_ground:
+				ground[i] = RemakeGround.Ground.WATER
+		else:
+			if has_ground and ground[i] == RemakeGround.Ground.WATER:
+				ground[i] = RemakeGround.Ground.GRASS
+			if solid[i] == 2 and BOULDERS.has(id) and free.call(Vector2i(i % SIZE, i / SIZE)):
+				boulders.append(Rect2i(Vector2i(i % SIZE, i / SIZE), BOULDERS[id]))
+	var bridges := _bridges(solid, water)
+	for b: Rect2i in bridges:
+		if has_ground:
+			for y in range(b.position.y, b.end.y):
+				for x in range(b.position.x, b.end.x):
+					ground[y * SIZE + x] = RemakeGround.Ground.WATER   # the stream runs on under the deck
+	if has_ground:
+		out["ground"] = ground
+	out["bridges"] = bridges
+	out["boulders"] = boulders
+	var walls: Array[Rect2i] = []
+	for r in _rects_of(out, "stone_walls"):
+		var id := grid[r.position.y * SIZE + r.position.x]
+		if id >= WALL_PIECES.x and id <= WALL_PIECES.y:
+			walls.append(r)
+	out["stone_walls"] = walls
+
+static func _is_river(id: int) -> bool:
+	for r in RIVER_PIECES:
+		if id >= r.x and id <= r.y:
+			return true
+	return false
+
+# Every piece with water in it, from the first to the last of a run; 311, 312, 1261 and 1262 are the planks one walks on.
+const RIVER_PIECES: Array[Vector2i] = [Vector2i(261, 276), Vector2i(278, 278), Vector2i(281, 288), Vector2i(291, 291), Vector2i(293, 296),
+	Vector2i(300, 301), Vector2i(305, 312), Vector2i(329, 333), Vector2i(337, 340), Vector2i(346, 346), Vector2i(349, 350), Vector2i(352, 352),
+	Vector2i(355, 355), Vector2i(360, 364), Vector2i(1159, 1161), Vector2i(1258, 1268)]
+# The first solid piece of each rock -> the cells of its stone; the rest of a rock (225, 228, 231 to 233) belongs to that. The
+# three of 223 to 225 are two stones, for the fourth cell of that square is free to walk on.
+const BOULDERS := {218: Vector2i(1, 1), 220: Vector2i(1, 1), 221: Vector2i(1, 1), 222: Vector2i(1, 1), 223: Vector2i(1, 1),
+	224: Vector2i(2, 1), 226: Vector2i(1, 2), 230: Vector2i(2, 2), 1166: Vector2i(1, 1)}
 
 # The trunks' piece numbers: [RemakeTreeGenerator's shape, height]. 783 is the tree that leans over the church's south aisle.
 const TREE_PIECES := {130: [5, 3.1], 156: [0, 4.0], 167: [5, 2.7], 179: [4, 2.6], 212: [1, 4.0], 358: [3, 4.0], 783: [2, 4.0]}
-const BOULDER_PIECES := Vector2i(219, 233)   # 218 is what lies hidden under roofs
 
 # The dry-stone walls and the headstones have piece numbers of their own (item 92, read off the engine's Town): what the
 # reader guessed on those cells goes, every run of wall cells is one wall, and a headstone two cells wide is one stone

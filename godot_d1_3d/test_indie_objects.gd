@@ -16,6 +16,7 @@ const DOORS := [1, 2, 42, 43, 74, 75, 105, 106]
 const CROWDED := [&"barrel", &"pod", &"urn"]
 # how far an object may reach from its cell's middle, when it is wider than its cell in the original too
 # (the king's tomb: the edge of the 2 x 4 cells it stands on)
+const HANGING := [&"crypt_door_head", &"crypt_mask"]     # set at their own height on a door or a wall
 const REACH := {&"sarcophagus": 1.5, &"sealed_sarcophagus": 1.5, &"king_tomb": 2.5, &"crypt_sarcophagus": 1.6, &"blood_fountain": 1.6, &"pure_fountain": 2.1, &"murky_fountain": 2.0, &"tear_fountain": 1.2,
 	&"goat_shrine": 1.2, &"circle_star": 1.7, &"circle_rings": 1.7, &"altar_boy": 1.5, &"weapon_rack": 1.4, &"angel_statue": 1.5, &"beheaded_body": 1.1,
 	&"crucifix": 1.2, &"mushroom_patch": 1.4, &"burning_cross": 1.0, &"shrine": 1.1, &"cauldron": 1.0, &"pod": 1.4, &"barrel": 1.2, &"urn": 1.2, &"bookcase": 1.0,
@@ -161,7 +162,7 @@ func _test_models() -> void:
 			var r: float = REACH.get(kind, 0.75)
 			if box.position.x < -r or box.end.x > r or box.position.z < -r or box.end.z > r:
 				_fail("%s state %d reaches %s, more than %.2f from its cell's middle" % [kind, st, box, r])
-			if box.position.y < -0.06:
+			if box.position.y < -0.06 and kind not in HANGING:
 				_fail("%s state %d reaches %.2f under the floor" % [kind, st, box.position.y])
 			n.free()
 		if looks.size() != d.states:

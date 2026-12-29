@@ -1376,6 +1376,40 @@ bool IsPathBlocked(Point position, Direction dir)
 	return !PosOkPlayer(myPlayer, leftStep) && !PosOkPlayer(myPlayer, rightStep);
 }
 
+bool CanWalkStep(const Player &player, Point from, Direction dir)
+{
+	return PosOkPlayer(player, from + dir) && !IsPathBlocked(from, dir);
+}
+
+/**
+ * @brief The step to take with the stick held one way: that way, or round what the level puts there (a rock, water, the end of a
+ * wall). An eighth of a turn to the side if that is free, else a step sideways if the way on is free from there. In front of a door,
+ * a chest, a monster or a towner he stays: the player goes up to those.
+ */
+Direction StepRound(const Player &player, Point from, Direction wish)
+{
+	const Point ahead = from + wish;
+	if (CanWalkStep(player, from, wish) || !InDungeonBounds(ahead) || dObject[ahead.x][ahead.y] != 0 || dMonster[ahead.x][ahead.y] != 0)
+		return wish;
+	if (IsTileNotSolid(ahead) && !PosOkPlayer(player, ahead))
+		return wish; // another player, or something that lies there
+
+	// the side the stick leans to comes first; both as seen on the screen, y up
+	const Displacement way { wish };
+	const bool leansLeft = (way.deltaX - way.deltaY) * leftStickY + (way.deltaX + way.deltaY) * leftStickX > 0;
+	for (const bool left : { leansLeft, !leansLeft }) {
+		const Direction half = left ? Left(wish) : Right(wish);
+		if (CanWalkStep(player, from, half))
+			return half;
+	}
+	for (const bool left : { leansLeft, !leansLeft }) {
+		const Direction side = left ? Left(Left(wish)) : Right(Right(wish));
+		if (CanWalkStep(player, from, side) && CanWalkStep(player, from + side, wish))
+			return side;
+	}
+	return wish;
+}
+
 void WalkInDir(size_t playerId, AxisDirection dir)
 {
 	Player &player = Players[playerId];
@@ -1400,6 +1434,12 @@ void WalkInDir(size_t playerId, AxisDirection dir)
 	if (IsStandingGround()) {
 		if (player._pmode == PM_STAND)
 			StartStand(player, pdir);
+		return;
+	}
+
+	const Direction step = StepRound(player, player.position.future, pdir);
+	if (step != pdir) {
+		NetSendCmdLoc(playerId, true, CMD_WALKXY, player.position.future + step);
 		return;
 	}
 

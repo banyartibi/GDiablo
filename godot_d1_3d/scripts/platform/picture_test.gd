@@ -25,7 +25,7 @@ const CELLS := Vector2i(16, 16)
 ## One material of the houses each: whose piece it is. A Mali-G57 ended the app at the first two (2026-12-24, repaired since).
 const HOUSE := {"thatch": "Thatch", "shingles": "Roof", "plaster": "Walls", "house stone": "Plinth", "house window": "WindowGlow", "forge fire": "ForgeGlow"}
 ## The programs of the levels, objects and spells (shaders/remake/remake_*.gdshader), each on a box.
-const PROGRAMS := {"crypt floor": "crypt_floor", "crypt stone": "crypt_stone", "crypt things": "crypt_prop", "mist": "crypt_mist", "cave rock": "solid_rock",
+const PROGRAMS := {"crypt floor": "crypt_floor", "ring floor": "ring_floor", "crypt stone": "crypt_stone", "crypt things": "crypt_prop", "mist": "crypt_mist", "cave rock": "solid_rock",
 	"lava": "lava", "water": "water", "metal": "metal", "objects": "object", "fire": "fire", "smoke": "smoke", "puddle": "puddle", "gold": "monster_metal",
 	"spell glow": "fx_glow", "spell parts": "fx_parts", "spell bodies": "fx_solid", "portal": "portal", "demon glow": "fury", "depth picture": "depth_pack",
 	"still piece": "still_piece", "still shape": "still_shape"}

@@ -41,6 +41,13 @@ varying vec3 world_normal;
 // dressed stone (item 92, the Cathedral's arcade): a face whose UV.x is 100 or more shows only UV.x - 100 of the joints
 // and takes its tone from UV.y; every other face has its planar UV, a few units at most
 varying flat vec2 dressed;
+// carved stone (item 151, the Crypt): UV.x = 200 + 10 * what is carved + where its middle lies along the wall (0 to 1 of a cell)
+varying flat vec2 cut;
+uniform sampler2D inlay_map : filter_linear, repeat_disable, hint_default_black;   // r: lava flowers in the floor (cathedral_blood.gd)
+uniform float sheen = 0.0;          // polished: its light breaks into cold glints, as on metal
+uniform vec3 hollow_color = vec3(0.0);   // what lies in the carvings' ground (sRGB)
+uniform float cracks = 0.0;         // of the plain stones: how dark their hairlines are
+uniform float warm_foot = 0.0;      // how much of their light a wall's foot takes
 uniform float joint_width = 1.0;    // of the mortar joints, against the Cathedral's
 uniform float streaks = 1.0;        // how much of the vertical drip stains the theme shows
 
@@ -104,10 +111,81 @@ vec3 ashlar(vec2 uv) {
 	return vec3(block * (0.55 + 0.45 * crown - pits), hash12(vec2(row, col) + seed), 1.0 - block);
 }
 
+// The Crypt's carvings, after the original, worked out from the place in the world. The heights are the kit's (cathedral_kit.gd
+// CRYPT_*). kind 1: a shaft with two strands wound round bosses, wider at the top; 2: the frieze's slanted leaves; 3: the
+// notches under it; 4: the foot's small arches; 5: the wall's great blocks. x: height, y: shade, z: how deep in shadow
+const float SHAFT_Y0 = 0.42;
+const float SHAFT_Y1 = 1.70;
+const float SHAFT_W0 = 0.240;
+const float SHAFT_W1 = 0.330;
+const float NOTCH_Y0 = 1.76;
+const float NOTCH_Y1 = 1.96;
+const float LEAF_Y0 = 2.02;
+const float LEAF_Y1 = 2.25;
+const float PANEL_COURSE = 0.40;
+
+vec3 carving(vec2 what, vec2 p) {
+	float d = fract(p.x - what.y + 0.5) - 0.5;
+	if (what.x < 1.5) {
+		float v = (p.y - SHAFT_Y0) / (SHAFT_Y1 - SHAFT_Y0);
+		float hw = mix(SHAFT_W0, SHAFT_W1, v);
+		float in_edge = min(hw - abs(d), min(p.y - SHAFT_Y0, SHAFT_Y1 - p.y));
+		float frame = 1.0 - smoothstep(0.034, 0.048, in_edge);
+		float a = (hw - 0.105) * 0.92;
+		float turn = v * 9.4248 + 0.4;
+		float lean = a * 9.4248 / (SHAFT_Y1 - SHAFT_Y0) * cos(turn);
+		float even = 1.0 / sqrt(1.0 + lean * lean);
+		float s1 = abs(d - a * sin(turn)) * even;
+		float s2 = abs(d + a * sin(turn)) * even;
+		float over = step(0.0, cos(turn));
+		float strand = max((1.0 - smoothstep(0.014, 0.034, s1)) * mix(0.80, 1.0, over), (1.0 - smoothstep(0.014, 0.034, s2)) * mix(1.0, 0.80, over));
+		float eye = (fract(turn / 3.14159) - 0.5) * 3.14159 / 9.4248 * (SHAFT_Y1 - SHAFT_Y0);
+		float boss = length(vec2(d, eye * 0.72));
+		strand = max(strand, (1.0 - smoothstep(0.036, 0.056, boss)) * 0.95);
+		// a leaf in each corner the strands leave free
+		float gap = (fract(turn / 3.14159 + 0.5) - 0.5) * 3.14159 / 9.4248 * (SHAFT_Y1 - SHAFT_Y0);
+		float leaf = length(vec2(abs(d) - a * 0.86, gap * 0.55)) ;
+		strand = max(strand, (1.0 - smoothstep(0.020, 0.040, leaf)) * 0.75);
+		float h = max(frame, strand);
+		return vec3(h, 0.55, 0.72 * (1.0 - smoothstep(0.05, 0.75, h)));
+	}
+	if (what.x < 2.5) {
+		float x = p.x / 0.235;
+		float side = mod(floor(x), 2.0) < 0.5 ? 1.0 : -1.0;
+		vec2 q = vec2((fract(x) - 0.5) * 0.235, p.y - (LEAF_Y0 + LEAF_Y1) * 0.5);
+		q = vec2(q.x * 0.82 - side * q.y * 0.57, q.y * 0.82 + side * q.x * 0.57);
+		float r = length(q / vec2(0.062, 0.112));
+		float h = max(1.0 - smoothstep(0.10, 0.30, abs(r - 0.88)), (1.0 - smoothstep(0.30, 0.56, r)) * 0.8);
+		float rim = min(p.y - LEAF_Y0, LEAF_Y1 - p.y);
+		h = max(h, 1.0 - smoothstep(0.012, 0.026, rim));
+		return vec3(h, 0.6, 0.75 * (1.0 - smoothstep(0.05, 0.7, h)));
+	}
+	if (what.x < 3.5) {
+		float x = d / 0.155 + 0.5;
+		float f = abs(fract(x) - 0.5) * 0.155;
+		float v = (p.y - NOTCH_Y0) / (NOTCH_Y1 - NOTCH_Y0);
+		float slot = (1.0 - smoothstep(0.022, 0.036, f - 0.012 * v)) * smoothstep(0.10, 0.18, v) * (1.0 - smoothstep(0.80, 0.90, v)) * step(abs(d), 0.31);
+		return vec3(1.0 - slot, 0.65, slot * 0.85);
+	}
+	if (what.x < 4.5) {
+		float f = abs(fract(p.x / 0.20) - 0.5) * 0.20;
+		float top = 0.24 - f * f * 26.0;
+		float arch = (1.0 - smoothstep(0.044, 0.058, f)) * smoothstep(0.045, 0.06, p.y) * (1.0 - smoothstep(top - 0.012, top, p.y));
+		return vec3(1.0 - arch, 0.45, arch * 0.85);
+	}
+	float row = floor((p.y - SHAFT_Y0) / PANEL_COURSE);
+	float x = p.x + mod(row, 2.0) * 0.5 + 0.18 * hash12(vec2(row, 5.0));
+	vec2 f = vec2(fract(x), fract((p.y - SHAFT_Y0) / PANEL_COURSE) * PANEL_COURSE);
+	float edge = min(min(f.x, 1.0 - f.x), min(f.y, PANEL_COURSE - f.y)) + (vnoise(p * 13.0) - 0.5) * 0.010;
+	float block = smoothstep(0.004, 0.026, edge);
+	return vec3(block * (0.92 + 0.08 * vnoise(p * 9.0)), hash12(vec2(row, floor(x))), (1.0 - block) * 0.85);
+}
+
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
-	dressed = UV.x > 99.0 ? vec2(UV.x - 100.0, UV.y) : vec2(1.0);
+	dressed = UV.x > 199.0 ? vec2(1.0, UV.y) : (UV.x > 99.0 ? vec2(UV.x - 100.0, UV.y) : vec2(1.0));
+	cut = UV.x > 199.0 ? vec2(floor((UV.x - 199.99) * 0.1), mod(UV.x - 200.0, 10.0)) : vec2(0.0);
 #ifdef REMAKE_CELL_FADE
 	cell_fade_cell = UV2;
 #endif
@@ -139,14 +217,25 @@ void fragment() {
 	float light = remake_light_sample_wall(world_pos, n0, 0.6);
 	if (light > REMAKE_LIGHT_DARK || vein_glow > 0.0) {
 
-	bool joints = dressed.x > 0.0;   // a trim stone shows none: no courses, no relief
-	vec3 b = joints ? ashlar(uv) : vec3(0.0);
+	bool carved = cut.x > 0.5 && a.y < 0.6;   // the top of a carved stone is plain
+	float shows = cut.x > 0.5 && !carved ? 0.0 : dressed.x;
+	bool joints = shows > 0.0;   // a trim stone shows none: no courses, no relief
+	vec3 b = carved ? carving(cut, vec2(uv.x, h_above)) : (joints ? ashlar(uv) : vec3(0.0));
 	float crown = b.x;
-	b = vec3(mix(0.8, b.x, dressed.x), mix(0.6, b.y, dressed.x), b.z * dressed.x);
+	b = vec3(mix(0.8, b.x, shows), mix(0.6, b.y, shows), b.z * shows);
 	vec3 c = mix(STONE_DARK, STONE_LIGHT, b.y * 0.7 + fbm(uv * 3.0 + seed) * 0.3);
 	c *= 0.82 + 0.3 * fbm(uv * 7.0 + 5.0 + seed);
-	c = mix(c, MORTAR, b.z) * dressed.y;
+	if (carved) {   // worn, pale edges, as the original's
+		float worn = smoothstep(0.45, 0.72, b.x) * (1.0 - smoothstep(0.80, 0.99, b.x));
+		c = mix(c, STONE_LIGHT * 1.30, worn * 0.65);
+	}
+	c = mix(c, carved && cut.x < 3.5 ? hollow_color * (0.55 + 0.7 * fbm(uv * 9.0)) : MORTAR, b.z) * dressed.y;
 
+	if (cracks > 0.0 && !carved) {
+		vec3 v = voronoi(uv * 1.7 + 3.0);
+		float gone = smoothstep(0.40, 0.62, fbm(uv * 1.1 + 9.0));
+		c = mix(c, MORTAR, (1.0 - smoothstep(0.004, 0.020, v.y + (vnoise(uv * 17.0) - 0.5) * 0.02)) * gone * cracks);
+	}
 	float pore = 0.0;
 	if (pores > 0.0) {
 		// honeycomb: every Voronoi cell is a deep hollow, the thin walls between them stay at the surface and catch light
@@ -200,6 +289,11 @@ void fragment() {
 	ALBEDO = lit * light;
 	ROUGHNESS = rough;
 	SPECULAR = 0.5 * light;   // no torch glints where the engine says it is dark
+	if (sheen > 0.0) {
+		float bare = sheen * (1.0 - b.z) * (1.0 - mould);
+		ROUGHNESS = mix(rough, 0.34 + 0.22 * fbm(uv * 5.0 + 17.0), bare);
+		METALLIC = 0.38 * bare * light;
+	}
 	AO = mix(1.0, 0.45, b.z);
 	AO_LIGHT_AFFECT = 0.6;
 	if (vein_glow > 0.0) {
@@ -210,13 +304,20 @@ void fragment() {
 		float flick = 0.75 + 0.25 * sin(TIME * 1.7 + fbm(world_pos.xz * 3.0) * 6.28);
 		EMISSION = pow(vein_color, vec3(2.2)) * vein_glow * b.z * ember * flick;
 	}
+	if (warm_foot > 0.0) {
+		// the light of the lava flowers at the foot of the wall, and what glows in its carvings above them
+		float near = texture(inlay_map, (world_pos.xz + n0.xz * 0.8) / REMAKE_LIGHT_CELLS).r;
+		ALBEDO *= mix(vec3(1.0), vec3(1.0, 0.50, 0.32), clamp(near * 1.5 * exp(-h_above * 0.8), 0.0, 1.0));
+		EMISSION += (c * exp(-h_above * 1.9) + vec3(0.20) * b.z * (carved && cut.x < 3.5 ? 1.0 : 0.25)) * vec3(1.0, 0.20, 0.015) * near * warm_foot * smoothstep(0.0, 0.5, light);
+	}
 	// relief: the block height, tilted in world space along the face's own axes
 	vec3 nw = n0;
 	if (joints) {
 		float e = 0.006;
-		float hu = ashlar(uv + vec2(e, 0.0)).x;
-		float hv = ashlar(uv + vec2(0.0, e)).x;
-		float s = 0.025 * normal_strength * dressed.x;
+		vec2 at = vec2(uv.x, h_above);
+		float hu = carved ? carving(cut, at + vec2(e, 0.0)).x : ashlar(uv + vec2(e, 0.0)).x;
+		float hv = carved ? carving(cut, at + vec2(0.0, e)).x : ashlar(uv + vec2(0.0, e)).x;
+		float s = 0.025 * normal_strength * shows;
 		nw = normalize(n0 - (t_axis * (hu - crown) + b_axis * (hv - crown)) / e * s);
 	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);

@@ -306,8 +306,6 @@ func _add_window_light(r: Rect2i, door_side: Vector2i = Vector2i.ZERO) -> void:
 	world.add_child(l)
 	_window_lights.append(l)
 
-# R-6 (plan item 5): the boulder fields are ~350 groups; MultiMeshes (scatter.gd) of the shared rock clusters (item 92: the cut stones of
-# RemakePropGenerator) draws them all, each with its own place, size and turn.
 # True for a tree that stands between the camera (in the south-east) and an entrance's trigger.
 static func _hides_entrance(c: Vector2i, layout: Dictionary) -> bool:
 	var ents: Dictionary = layout.get("entrances", {})
@@ -317,6 +315,8 @@ static func _hides_entrance(c: Vector2i, layout: Dictionary) -> bool:
 			return true
 	return false
 
+# R-6 (plan item 5): some 500 boulders; MultiMeshes (scatter.gd) of a few shared stones (RemakePropGenerator.boulder_mesh) draw them
+# all, each with its own place, size and turn.
 func _build_boulders_multimesh(parent: Node3D, groups: Array) -> void:
 	if groups.is_empty():
 		return
@@ -328,15 +328,14 @@ func _build_boulders_multimesh(parent: Node3D, groups: Array) -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = _seed("boulder", bo.position)   # the same seed the per-group prop used: the choice is deterministic
 		var k := rng.randi() % RemakePropGenerator.ROCK_SHAPES
-		var sx := float(bo.size.x) * 1.42
-		var sy := clampf(1.15 + 0.45 * float(mini(bo.size.x, bo.size.y)), 1.5, 2.5)
-		var sz := float(bo.size.y) * 1.42
-		# scale about the origin, then turn the cluster: the footprint still covers its cells
-		var b := Basis(Vector3.UP, rng.randf_range(0.0, TAU)) * Basis(Vector3(sx, 0, 0), Vector3(0, sy, 0), Vector3(0, 0, sz))
+		# scale about the origin, then turn: a square one anyhow, a long one only end for end, or it lies across the way beside it
+		var turn := rng.randf_range(0.0, TAU) if bo.size.x == bo.size.y else PI * float(rng.randi() % 2) + rng.randf_range(-0.12, 0.12)
+		var tall := 0.98 * sqrt(float(bo.get_area())) * rng.randf_range(0.85, 1.2)
+		var b := Basis(Vector3.UP, turn) * Basis(Vector3(bo.size.x, 0, 0), Vector3(0, tall, 0), Vector3(0, 0, bo.size.y))
 		var center := Vector3(float(bo.position.x) + bo.size.x * 0.5, 0.0, float(bo.position.y) + bo.size.y * 0.5)
 		per_variant[k].append(Transform3D(b, center))
 	for k in RemakePropGenerator.ROCK_SHAPES:
-		Scatter.build(parent, "Remake_boulders_mm_%d" % k, RemakePropGenerator.rock_mesh(k), RemakePropGenerator.rock_material(k), per_variant[k], true)
+		Scatter.build(parent, "Remake_boulders_mm_%d" % k, RemakePropGenerator.boulder_mesh(k), RemakePropGenerator.rock_material(k), per_variant[k], true)
 
 # What the phone's quality level leaves out (quality_level.gd), when built and when it changes.
 func take_quality() -> void:

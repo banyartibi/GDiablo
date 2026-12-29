@@ -18,10 +18,6 @@ uniform float wetness : hint_range(0.0, 1.0) = 0.4;
 uniform float palette_gamma = 1.0;
 // Hell (spec 2026-12-13-remake-hell-design.md): embers glowing in the joints and cracks, as if the rock sat on fire.
 // 0 everywhere else. Emission, so it blooms and ignores the engine's darkness (it is its own light).
-uniform float vein_glow = 0.0;
-// Crypt (after the original): instead of glowing joints, a few tiles carry a glowing four-petal rosette inlay
-uniform float rosettes = 0.0;
-uniform vec3 vein_color = vec3(1.0, 0.30, 0.05);
 uniform float seed = 0.0;
 uniform float slab_size = 0.5;
 uniform float normal_strength = 1.0;
@@ -124,24 +120,6 @@ float natural_h(vec2 p) {
 	return 0.55 + 0.35 * fbm(p * 2.2 + seed) - crack * 0.45;
 }
 
-// The Crypt's inlay, after the original: a flower of four round petals and a round heart, spanning a 2 x 2 block of tiles,
-// on a few blocks only; it smoulders and fades where the engine says it is dark (owner 2026-12-13: the first version
-// read as "strange yellow crosses")
-float rosette(vec2 p) {
-	float blk = slab_size * 2.0;
-	if (hash12(floor(p / blk) + 7.0 + seed) > 0.10) {
-		return 0.0;
-	}
-	vec2 q = (fract(p / blk) - 0.5) * 2.0;
-	float flower = 1.0 - smoothstep(0.16, 0.22, length(q));
-	for (int k = 0; k < 4; k++) {
-		float a = float(k) * 1.5708 + 0.7854;
-		flower = max(flower, 1.0 - smoothstep(0.24, 0.30, length(q - vec2(cos(a), sin(a)) * 0.38)));
-	}
-	// inner ring of each petal stays darker, like the inlay's stone rim
-	return flower > 0.0 ? flower * (0.65 + 0.35 * fbm(p * 3.0 + seed)) : 0.0;
-}
-
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	bank_n = NORMAL;   // pools are never turned
@@ -156,7 +134,7 @@ void fragment() {
 	} else {
 	float light = remake_light_sample(world_pos);
 	// item 92: most of a level lies in the engine's full dark: no pattern is worked out for it
-	if (light > REMAKE_LIGHT_DARK || (vein_glow > 0.0 && rosettes < 0.5) || shore > 0.5) {
+	if (light > REMAKE_LIGHT_DARK || shore > 0.5) {
 	Slab s;
 	if (scales > 0.5) {
 		vec2 k = scale_skin(p);
@@ -260,23 +238,6 @@ void fragment() {
 	SPECULAR = 0.5 * light;   // no torch glints where the engine says it is dark
 	AO = ao;
 	AO_LIGHT_AFFECT = 0.6;
-	if (vein_glow > 0.0) {
-		// only some joints smoulder (sparse patches), and they fade to a faint ember where the engine says it is dark,
-		// so the level's darkness still reads (style frame 1 lit every joint like a neon grid)
-		if (rosettes > 0.5) {
-			float mask = rosette(p);
-			// owner 2026-12-13: only a faint orange tint in the stone, no glow at all
-			// second pass: a clear orange cast plus the faintest ember, fading in the dark ("too weak" at 0.55 tint)
-			ALBEDO = mix(ALBEDO, ALBEDO * vec3(2.1, 1.05, 0.40), mask * 0.72);   // owner: "a tiny bit less orange"
-			EMISSION = pow(vein_color, vec3(2.2)) * 0.13 * mask * mix(0.1, 1.0, light);
-		} else {
-			float ember = smoothstep(0.54, 0.82, fbm(world_pos.xz * 0.55 + world_pos.y * 0.5 + TIME * 0.03 + seed));
-			ember *= mix(0.2, 1.0, light);
-			float flick = 0.75 + 0.25 * sin(TIME * 1.7 + fbm(world_pos.xz * 3.0) * 6.28);
-			EMISSION = pow(vein_color, vec3(2.2)) * vein_glow * max(s.joint, s.crack) * ember * flick;
-		}
-	}
-
 	if (shore > 0.5) {
 		EMISSION += pow(shore_glow, vec3(2.2)) * (0.30 * sunk * sunk + 0.025 * smoothstep(0.55, 1.0, UV.x)) * (0.55 + 0.45 * s.h);
 	}
@@ -299,11 +260,7 @@ void fragment() {
 		ALBEDO = pow(pow(mean, vec3(palette_gamma)), vec3(2.2)) * light;
 		ROUGHNESS = 0.9;
 		SPECULAR = 0.5 * light;
-		if (vein_glow > 0.0) {   // the Crypt's inlay can still be made out
-			float mask = rosette(p);
-			ALBEDO = mix(ALBEDO, ALBEDO * vec3(2.1, 1.05, 0.40), mask * 0.72);
-			EMISSION = pow(vein_color, vec3(2.2)) * 0.13 * mask * mix(0.1, 1.0, light);
-		}
+
 	}
 	}
 }

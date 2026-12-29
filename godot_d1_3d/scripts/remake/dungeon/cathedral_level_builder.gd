@@ -50,6 +50,49 @@ static func _edge_kind(c: Dictionary, key: String) -> StringName:
 	var v: StringName = c.get(key, &"")
 	return v
 
+# Where a wall of the Crypt ends in the open after the first of a tile's two cells, the original has only a pillar, carved on all sides.
+static func crypt_end(cells: Array, x: int, y: int, nw: bool) -> bool:
+	if (y if nw else x) % 2 != 0:
+		return false
+	var next := _cell(cells, x + int(not nw), y + int(nw))
+	return _edge_kind(next, "nw" if nw else "ne") == &"" and not next.has("stair_part")
+
+# Whether the tile this cell is a half of is a bay of the Crypt's colonnade. Its first cell is solid to the engine, for the pillar, and its
+# second one is the way through.
+static func crypt_open(cells: Array, x: int, y: int, nw: bool) -> bool:
+	var key := "nw" if nw else "ne"
+	var first := Vector2i(x, y - y % 2) if nw else Vector2i(x - x % 2, y)
+	for k in 2:
+		if _edge_kind(_cell(cells, first.x + (0 if nw else k), first.y + (k if nw else 0)), key) == &"arch":
+			return true
+	return false
+
+# The pillars a cell of the colonnade brings: (at its start, at its end). One at a start always; at an end only where no other bay goes on.
+static func crypt_pillars(cells: Array, x: int, y: int, nw: bool) -> Vector2i:
+	var other := "ne" if nw else "nw"
+	var stands := func(c: Dictionary) -> bool: return _is_wall(_edge_kind(c, other)) or c.has("post") or bool(c.get("column", false))
+	if (y if nw else x) % 2 == 0:
+		return Vector2i(int(not stands.call(_cell(cells, x, y))), 0)
+	var next := Vector2i(x + int(not nw), y + int(nw))
+	return Vector2i(0, int(not stands.call(_cell(cells, next.x, next.y)) and not crypt_open(cells, next.x, next.y, nw)))
+
+# The Crypt's piers (item 151) stand where two of the engine's tiles meet: at the start of an even cell, at the end of an odd one. Every
+# wall brings the half on its own side; where it ends in the open it brings the whole pier, and there is none in the inside of a corner
+# or where the corner's own pillar stands.
+static func crypt_seam(cells: Array, x: int, y: int, nw: bool) -> int:
+	var along := Vector2i(0, 1) if nw else Vector2i(1, 0)
+	var own := "nw" if nw else "ne"
+	var other := "ne" if nw else "nw"
+	var ends := (y if nw else x) % 2 != 0
+	var next := _cell(cells, x + along.x, y + along.y) if ends else _cell(cells, x - along.x, y - along.y)
+	var at := next if ends else _cell(cells, x, y)          # the cell whose corner the pier would stand on
+	if _is_wall(_edge_kind(at, other)) or at.has("post") or bool(at.get("column", false)):
+		return Kit.Seam.BARE
+	var over := Vector2i(x, y) + along * (1 if ends else -1)
+	if crypt_open(cells, over.x, over.y, nw):          # the colonnade beside it has whole pillars
+		return Kit.Seam.BARE
+	return Kit.Seam.HALF if next.has("stair_part") or _edge_kind(next, own) != &"" else Kit.Seam.WHOLE
+
 # Item 92: the Cathedral's arches span a megatile, two cells along the wall, the first one even: blind ones in a wall, open
 # ones, and ones with bars (&"fence"). &"" where the partner is not of the same kind and height: that wall stays plain.
 const ARCADES := {&"wall": "arcade", &"arch": "arch", &"fence": "fence"}
@@ -154,6 +197,7 @@ static func build_state(cells: Array, solidity: PackedByteArray, level_seed: int
 		"root": root, "struct_root": struct_root, "floor_root": floor_root, "door_root": door_root,
 		"doors": {}, "door_leaves": {}, "walls": {},
 		"furniture": {},   # Vector2i cell -> [kind (cathedral_props.gd), where on the cell]: what stands in the level's own pieces
+		"masks": [],       # [Vector2i, &"nw" | &"ne"]: the first cell of a wall's or a colonnade's bay with a demon's mask over it (Crypt)
 		"wall_things": {}, # Vector2i wall cell -> [kind, &"nw" | &"ne"]: what stands in its niche or hangs on it (Cathedral)
 		"chunks": {},   # Vector2i chunk -> bin (Material -> arrays, _bin_add): floors, liquids, merged flights
 		"struct_chunks": {},   # Hell: merged fence structure, same layout; its bins carry each vertex's cell (UV2)
@@ -379,6 +423,30 @@ static func _build_row(state: Dictionary, y: int) -> void:
 			var kind := _edge_kind(c, "nw" if e == 0 else "ne")
 			var edge: int = Kit.Edge.NW if e == 0 else Kit.Edge.NE
 			var es := cseed + e * 7919
+			var behind := y * GRID + x - (1 if e == 0 else GRID)
+			Kit.backed = behind >= 0 and (state["mass"] as PackedByteArray)[behind] != 0
+			if Kit.theme == Kit.THEME_CRYPT:
+				Kit.seam = crypt_seam(cells, x, y, e == 0)
+				Kit.cut_end = false
+				for step: int in [-1, 1]:
+					Kit.cut_end = Kit.cut_end or not _is_wall(_edge_kind(_cell(cells, x + step * int(e == 1), y + step * int(e == 0)), "nw" if e == 0 else "ne"))
+				var even := (y if e == 0 else x) % 2 == 0
+				if even and kind != &"" and (c.has("mask") or crypt_open(cells, x, y, e == 0)):
+					(state["masks"] as Array).append([cell, &"nw" if e == 0 else &"ne"])
+				if kind != &"" and crypt_open(cells, x, y, e == 0):
+					var stand := crypt_pillars(cells, x, y, e == 0)
+					pieces.append(Kit.build_crypt_bay(edge, stand.x == 1, stand.y == 1))
+					xfs.append(Transform3D.IDENTITY)
+					if even and stand.x == 0 and not c.has("post") and e == 0 or (even and stand.x == 0 and not c.has("post") and not crypt_open(cells, x, y, true)):
+						pieces.append(Kit.build_corner(es))          # the pillar in the inside of a corner
+						xfs.append(Transform3D.IDENTITY)
+					counts["arches"] += int(kind == &"arch")
+					continue
+				if kind == &"wall" and crypt_end(cells, x, y, e == 0):
+					if pieces.is_empty():
+						pieces.append(Kit.build_corner(es))
+						xfs.append(Transform3D.IDENTITY)
+					continue
 			var half := arcade_half(cells, tall_cells, bad, x, y, "nw" if e == 0 else "ne") if Kit.theme == Kit.THEME_CATHEDRAL else &""
 			match kind:
 				&"wall":
@@ -466,6 +534,9 @@ static func _build_row(state: Dictionary, y: int) -> void:
 		if profile:
 			t = _lap(prof, "doors_other", t)
 	Kit.gory = false
+	Kit.backed = false
+	Kit.seam = Kit.Seam.HALF
+	Kit.cut_end = false
 	Kit.capture = false
 
 # A wall that fell: with the fallen ones beside it, it is one hole (Kit.FALLEN).
@@ -519,6 +590,7 @@ static func finish(state: Dictionary) -> Dictionary:
 	stats["fade_cells"] = (state.get("fade_cells", {}) as Dictionary).size()
 	return {"root": root, "doors": state["doors"], "door_leaves": state["door_leaves"], "walls": walls, "furniture": state["furniture"],
 		"wall_things": state["wall_things"],
+		"masks": state["masks"],
 		"fade_cells": state.get("fade_cells", {}), "mismatches": mismatches, "stats": stats}
 
 # ---------------------------------------------------------------------------------------------------------

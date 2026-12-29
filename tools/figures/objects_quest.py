@@ -126,7 +126,7 @@ def book_crypt():
         u = np.where(side, v[:, 2], v[:, 0])
         q = np.hypot((np.mod(u / .125 + .5, 1) - .5) * 1.15, np.mod(v[:, 1] / .14, 1) - .5)
         m = (step(.10, .05, np.abs(q - .30)) + step(.11, .06, q) + step(.05, .02, np.abs(np.mod(v[:, 1] / .14, 1) - .02)))[:, None] * (v[:, 1:2] < .60) * (np.abs(n[:, 1:2]) < .6)
-        c = stain(v, c * 1.12, (.06, .11, .10), .52, .72, 8, 6, .5)
+        c = stain(v, c * 1.12, (.07, .068, .075), .52, .72, 8, 6, .5)
         return c * (1 - .72 * np.clip(m, 0, 1))
     S.paint = carved
     T.bake(S)

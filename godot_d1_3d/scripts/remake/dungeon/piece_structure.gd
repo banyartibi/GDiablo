@@ -26,6 +26,9 @@ const SOLID_BIT := 1
 const STANDS := {"floor": &"stone", "object": true}
 const THRONE := {"wall_thing": &"throne_demon", "wall_variant": &"plain"}
 const PLAIN := {"wall_variant": &"plain"}
+const MASK := {"mask": true}                   # a demon's mask hangs under the frieze
+const WINGED := {"wall_thing": &"winged_demon", "wall_variant": &"plain"}           # the raised arm is at the pier
+const WINGED_LEFT := {"wall_thing": &"winged_demon_left", "wall_variant": &"plain"}
 const ROCKS := {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"crypt_rocks", "stands_at": Vector2(1.1, 0.95)}
 const POUR := {"stands": &"lava_pour", "stands_at": Vector2.ZERO}   # on the pillar, which stands on the cell's corner
 const BONES := {"nw": &"", "ne": &"", "floor": &"stone", "tusks": 2}
@@ -36,7 +39,7 @@ const THINGS := {&"catacombs": {
 	# The Crypt (plan item 114): thrones and winged statues at the walls (megatiles 199 to 202), a throne's step (605, 609), stones that came
 	# down (155, 160, 169 to 171), pillars lava runs down (148, 161) and broken ones (160, 192). Without this the solid floor pieces,
 	# which have the lava's own flags, were drawn as one-cell pools of it.
-	&"crypt": {602: THRONE, 604: PLAIN, 605: STANDS, 606: THRONE, 607: PLAIN, 609: STANDS, 610: {"wall_variant": &"statue"}, 614: {"wall_variant": &"statue"},
+	&"crypt": {251: MASK, 263: MASK, 532: MASK, 549: MASK, 551: MASK, 602: THRONE, 604: PLAIN, 605: STANDS, 606: THRONE, 607: PLAIN, 609: STANDS, 610: WINGED_LEFT, 614: WINGED,
 	464: STANDS, 480: STANDS, 512: ROCKS, 513: STANDS, 515: STANDS, 516: ROCKS, 517: STANDS, 519: STANDS, 520: ROCKS, 523: STANDS,
 	434: POUR, 483: POUR, 479: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"lava_stump"},
 	575: {"nw": &"", "ne": &"", "floor": &"stone", "object": true, "stands": &"pillar_stump"}},

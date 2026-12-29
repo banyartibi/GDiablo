@@ -116,12 +116,12 @@ func _test_fallen_wall() -> void:
 		whole.free()
 		broken.free()
 	Kit.set_theme(Kit.THEME_CRYPT)
-	var plain := 0
+	var stands := 0
 	for s in 40:
-		var w := Kit.build_wall(Kit.Edge.NW, s, false, &"plain")
-		plain += int(_box(w).end.x > Kit.WALL_THICKNESS + 0.3)
+		var w := Kit.build_wall(Kit.Edge.NW, s, false, &"")
+		stands += int(_box(w).end.x > Kit.WALL_THICKNESS + 0.32)
 		w.free()
-	_check(plain == 0, "a wall behind a throne never has a statue of its own")
+	_check(stands == 0, "no wall of the Crypt brings a statue of its own: they stand where the level's pieces have them")
 	Kit.set_theme(Kit.THEME_CATHEDRAL)
 
 # how far behind the face the wall's middle lies, at most

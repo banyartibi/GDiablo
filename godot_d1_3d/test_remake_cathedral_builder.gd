@@ -475,7 +475,71 @@ func _test_corner_closes() -> void:
 	if not _failed:
 		print("  PASS: two walls close their corner, nothing hangs over")
 
+# The Crypt after the original (item 151): its tiles are two cells wide, with a pier where two of them meet.
+func _test_crypt_bays() -> void:
+	const Kit := preload("res://scripts/remake/dungeon/cathedral_kit.gd")
+	const GRID := 112
+	var was := Kit.theme
+	Kit.set_theme(Kit.THEME_CRYPT)
+	var cells: Array = []
+	for i in GRID * GRID:
+		cells.append({"nw": &"", "ne": &"", "column": false, "floor": &"stone"})
+	var put := func(x: int, y: int, d: Dictionary) -> void: (cells[y * GRID + x] as Dictionary).merge(d, true)
+	for x in range(20, 24):                        # two tiles of wall, the first with a mask, then three open bays, then nothing
+		put.call(x, 30, {"ne": &"wall"})
+	put.call(20, 30, {"mask": true})
+	for x in range(24, 30):
+		put.call(x, 30, {"ne": &"wall" if x % 2 == 0 else &"arch"})
+	put.call(40, 40, {"nw": &"wall", "ne": &"wall"})   # an inside corner: a wall one way, a bay the other
+	put.call(40, 41, {"nw": &"wall"})
+	put.call(41, 40, {"ne": &"arch"})
+	put.call(50, 50, {"ne": &"wall"})                  # a wall of two tiles and a half
+	put.call(51, 50, {"ne": &"wall"})
+	put.call(52, 50, {"ne": &"wall"})
+	for q: Array in [[20, Kit.Seam.WHOLE], [21, Kit.Seam.HALF], [22, Kit.Seam.HALF], [23, Kit.Seam.BARE]]:
+		if Builder.crypt_seam(cells, q[0], 30, false) != q[1]:
+			_fail("crypt: the wall's cell %d brings pier %d, not %d" % [q[0], Builder.crypt_seam(cells, q[0], 30, false), q[1]])
+	for q: Array in [[24, Vector2i(1, 0)], [25, Vector2i(0, 0)], [26, Vector2i(1, 0)], [27, Vector2i(0, 0)], [28, Vector2i(1, 0)], [29, Vector2i(0, 1)]]:
+		if not Builder.crypt_open(cells, q[0], 30, false) or Builder.crypt_pillars(cells, q[0], 30, false) != q[1]:
+			_fail("crypt: the colonnade's cell %d brings the pillars %s, not %s" % [q[0], Builder.crypt_pillars(cells, q[0], 30, false), q[1]])
+	if Builder.crypt_open(cells, 22, 30, false) or Builder.crypt_open(cells, 40, 40, true) or not Builder.crypt_open(cells, 40, 40, false):
+		_fail("crypt: a wall was taken for a colonnade, or the other way round")
+	if Builder.crypt_seam(cells, 40, 40, true) != Kit.Seam.BARE or Builder.crypt_pillars(cells, 40, 40, false) != Vector2i.ZERO:
+		_fail("crypt: a pier in the inside of a corner")
+	if not Builder.crypt_end(cells, 52, 50, false) or Builder.crypt_end(cells, 50, 50, false) or Builder.crypt_end(cells, 51, 50, false):
+		_fail("crypt: only a wall that ends in the first half of a tile is a pillar alone")
+	var solidity := PackedByteArray()
+	solidity.resize(GRID * GRID)
+	for i in cells.size():
+		solidity[i] = int(Builder.blocks(cells[i]))
+	var res := Builder.build(cells, solidity, 7)
+	var masks: Array = res["masks"]
+	for m: Array in [[Vector2i(20, 30), &"ne"], [Vector2i(24, 30), &"ne"], [Vector2i(26, 30), &"ne"], [Vector2i(28, 30), &"ne"], [Vector2i(40, 40), &"ne"]]:
+		if not masks.has(m):
+			_fail("crypt: no mask over the bay at %s" % [m[0]])
+	if masks.size() != 5:
+		_fail("crypt: %d masks for five bays" % masks.size())
+	(res["root"] as Node).free()
+	var bay := Kit.build_crypt_bay(Kit.Edge.NE, true, false)
+	for n: MeshInstance3D in bay.find_children("*", "MeshInstance3D", true, false):
+		for v: Vector3 in n.mesh.get_faces():
+			if v.y < 2.0 and v.x > 0.45:
+				_fail("crypt: a colonnade's way through is walled up at %s" % v)
+				break
+	bay.free()
+	var mask := RemakeCathedralProps.build(&"crypt_mask", 0)
+	for n: MeshInstance3D in mask.find_children("*", "MeshInstance3D", true, false):
+		for v: Vector3 in n.mesh.get_faces():          # the tallest hero (1.98) goes through half a cell beside it
+			if absf(v.x) > 0.40 and v.y + RemakeDungeonLayer.MASK_AT.x < 1.98:
+				_fail("crypt: the mask hangs into the way through at %s" % v)
+				break
+	mask.free()
+	Kit.set_theme(was)
+	if not _failed:
+		print("  PASS: the Crypt's walls, colonnades, piers and masks stand as in the original")
+
 func _initialize() -> void:
+	_test_crypt_bays()
 	_test_arcade_pairs()
 	_test_corner_closes()
 	_test_room()
