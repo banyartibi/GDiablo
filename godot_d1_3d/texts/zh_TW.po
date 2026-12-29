@@ -1735,3 +1735,30 @@ msgstr "完整遊戲需要您自己那份遊戲的 DIABDAT.MPQ,例如來自 gog.
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "檔案留在原處;遊戲只記住它們的位置。"
+
+msgid "Continue: %s"
+msgstr "繼續：%s"
+
+msgid "NEW ROUND"
+msgstr "新一輪"
+
+msgid "Defeat Diablo on %s first."
+msgstr "請先在%s難度擊敗迪亞波羅。"
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "以%s難度開始新一輪？\n%s保留等級、法術、物品和金幣。\n地牢和任務將重新開始，\n存檔會被取代。"
+
+msgid "Yes, start"
+msgstr "是，開始"
+
+msgid "Lever"
+msgstr "控制桿"
+
+msgid "To Diablo: closed"
+msgstr "通往迪亞波羅：關閉"
+
+msgid "Staff of Lazarus"
+msgstr "拉撒雷茲之杖"
+
+msgid "Red Portal"
+msgstr "紅色傳送門"

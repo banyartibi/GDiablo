@@ -286,6 +286,20 @@ The class is the engine's (Rule #8); Godot only shows what it says.
 - **Godot:** `scripts/remake/pact_marks.gd` (rings, the glow of Demonic Fury), `fx/missile_fx.gd` + `fx/fx_parts.gd` (his effects), figures `tools/figures/heroes.py` `warlock()` and the monster kinds 138 to 140, icons `tools/hud_icon_art/spells.py` 16, 17 and 52 to 56.
 - **Tests:** `test_warlock_*_engine.gd` on `warlock_play.gd` / `warlock_binding.gd` (engine without a picture), `test_warlock_fx.gd`, `test_pact_marks.gd`; `test_class_rules_engine.gd` holds the six older classes to their old values.
 
+### 3.7 Diablo's end (`DevilutionX/Source/diablo_end.cpp`, plan item 153, 2026-12-30)
+
+Single player only; in multiplayer everything is as in 1996.
+
+* **Course.** `DiabloDeath()` (`monster.cpp`) kills the monsters of the level (not a Warlock's demons), holds the hero still and calls `DiabloHasFallen()`: the hero's rank (`pDiabloKillLevel`) goes into his file at once. When the death animation is over, `EndDiabloScene()`
+  drops `EndLootFor()` and says where the portal stands (`Quests[Q_DIABLO]._qvar1`, `_qvar2`, so a saved game knows it). `CheckRedPortal()` in every quest tick puts the portal there and, when the hero stands in it, saves the victory and begins the films (`PrepDoEnding()`).
+  A game loaded in the portal does not end again at once. A hero who died with Diablo gets the end of 1996.
+* **Numbers** (`diablo_end_rules`, host tests): item level, number of rolls, range of the unique items, elixirs and gold by difficulty; `OpenDifficulty()`: which difficulty a hero may choose. Every thing is made by the engine's own item dice from a seed, so his file
+  and a new game build it again (`RecreateItem()`).
+* **Places.** Things and portal lie where the hero can walk to in a few steps without crossing the stairs; the things a cell apart, so that their names can be read. The body stays (`dead.cpp`), in both looks, over saves too.
+* **Choice of heroes.** `get_hero_list()` has `saved_difficulty` (read in the saved game itself, `SavedDifficulty()`; -1: none) and `open_difficulty`. Both menus take their rules from `scripts/ui/hero_rounds.gd`: closed difficulties wear a padlock, a new round asks first.
+* **The way to him.** `get_map_level()` has `marks`: levers, the closed gate of level 15, Lazarus's staff, the red portal (`scripts/ui/map/map_marks.gd`). `SayWhatLeverDid()` (`objects.cpp`) tells what a lever opened.
+* **Tests:** `test_diablo_end_engine.gd` (the whole way, on fixed level dice), `test_class_rules_engine.gd` (`end_loot/`, all classes, difficulties and both games), `test_map_drawing.gd`, `test_remake_menu.gd`, `test_touch_menu.gd`. Dev command 26 fixes a level's dice, 37 pulls a lever from afar.
+
 ## 4. 📁 Detailed Directory and File Map
 
 ```

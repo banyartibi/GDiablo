@@ -22,9 +22,9 @@ if [ "${1:-}" = "--windows" ]; then
   [ -d "$FMT" ] || { echo "ERROR: $FMT missing; run ./build_gdextension.sh first" >&2; exit 2; }
   mkdir -p "$WIN"
   srcs=("$REPO/tools/host_tests/main.cpp" "$CORE/utils/file_util.cpp" "$CORE/utils/str_cat.cpp")
-  for f in environment files thread time frame_beat pact_rules; do srcs+=("$REPO/tools/host_tests/test_$f.cpp"); done
+  for f in environment files thread time frame_beat pact_rules diablo_end_rules; do srcs+=("$REPO/tools/host_tests/test_$f.cpp"); done
   for f in environment log paths stream thread time; do srcs+=("$CORE/host/$f.cpp"); done
-  srcs+=("$CORE/pact/pact_rules.cpp")
+  srcs+=("$CORE/pact/pact_rules.cpp" "$CORE/diablo_end_rules.cpp")
   x86_64-w64-mingw32-g++-posix -std=c++20 -O1 -g -Wall -Wno-deprecated-declarations -static -DFMT_HEADER_ONLY -isystem "$FMT" -I "$CORE" \
     -isystem "$REPO/DevilutionX/3rdParty/tl" -I "$REPO/tools/host_tests" -o "$WIN/host_tests.exe" "${srcs[@]}" -lshlwapi
   cd "$WIN"
@@ -52,7 +52,7 @@ mkdir -p "$OUT"
 
 shopt -s nullglob
 CORE="$REPO/DevilutionX/Source"
-HOST_SRCS=("$CORE"/host/*.cpp "$CORE/controls/devices/game_controller.cpp" "$CORE/DiabloUI/text_input.cpp" "$CORE/engine/light_maps.cpp" "$CORE/engine/message_queue.cpp" "$CORE/pact/pact_rules.cpp" "$CORE/pact/recolour.cpp" "$CORE/utils/file_util.cpp" "$CORE/utils/str_cat.cpp" "$CORE/utils/utf8.cpp")
+HOST_SRCS=("$CORE"/host/*.cpp "$CORE/controls/devices/game_controller.cpp" "$CORE/DiabloUI/text_input.cpp" "$CORE/engine/light_maps.cpp" "$CORE/engine/message_queue.cpp" "$CORE/diablo_end_rules.cpp" "$CORE/pact/pact_rules.cpp" "$CORE/pact/recolour.cpp" "$CORE/utils/file_util.cpp" "$CORE/utils/str_cat.cpp" "$CORE/utils/utf8.cpp")
 SMK_OBJS=()
 for src in "$SMK"/src/*.cpp; do
   obj="$OUT/smk_$(basename "$src" .cpp).o"

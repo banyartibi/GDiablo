@@ -11703,3 +11703,27 @@ msgstr "Dödar en bunden demon. Alla fiender inom {:d} rutor från den förlorar
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Du betalar med liv i stället för mana. Skadan, chansen att träffa och bokens krav beror på din kropp i stället för magi. Den ger inget liv tillbaka."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo är död! Den röda portalen avslutar ditt uppdrag."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "En spak till öppnar rummet."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Diablos rum har öppnats!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Ett annat rum har öppnats."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Röd portal"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Slutet på ditt uppdrag"

@@ -8,13 +8,17 @@ signal create_hero_requested()
 signal back_requested()
 signal delete_asked(hero: Dictionary)          # touch_menus.gd asks, then calls delete_hero()
 signal own_save_asked(hero: Dictionary)        # and take_back()
+signal round_asked(hero: Dictionary, difficulty: int)      # and start_round()
+signal closed_told(difficulty: int)            # a difficulty he may not choose yet
 
 const HeroSaves = preload("res://scenes/menu/remake/hero_saves.gd")
 const List = preload("res://scripts/ui/touch/touch_list.gd")
 const HeroFiles = preload("res://scripts/platform/hero_files.gd")
+const Rounds = preload("res://scripts/ui/hero_rounds.gd")
 
 const PLAY := 10.0                 # mm
 const FILE := 32.0                 # a button for a hero's file, at most
+const WORD := 3.2                  # the line over the difficulties
 
 var list := List.new()
 var hero_list: Array = []
@@ -42,7 +46,7 @@ func _init() -> void:
 	list.tapped.connect(select_hero)
 	add_child(list)
 	for d in 3:
-		levels.append(add_button(_set_difficulty.bind(d)))
+		levels.append(add_button(_on_level.bind(d)))
 	play = add_button(_on_play, MENU_HEAD)
 	create = add_button(create_hero_requested.emit)
 	delete = add_button(_on_delete)
@@ -51,7 +55,6 @@ func _init() -> void:
 	import = add_button(func(): files.take_in(hero_list))
 	files.came_in.connect(refresh_hero_list)
 	add_child(files)
-	_set_difficulty(0)
 	apply_localization()
 	set_heroes([])
 
@@ -64,8 +67,7 @@ func set_bridge(p_bridge: Object) -> void:
 func apply_localization() -> void:
 	title = tr("Select Hero")
 	for d in 3:
-		levels[d].text = tr(["Normal", "Nightmare", "Hell"][d])
-	play.text = tr("Play")
+		levels[d].text = Rounds.name_of(d)
 	create.text = tr("New Hero")
 	delete.text = tr("Delete")
 	own_save.text = tr("Back to My Save")
@@ -119,7 +121,7 @@ func _show_rows() -> void:
 	export.enabled = some
 	play.lit = some
 	create.lit = not some
-	queue_redraw()
+	_show_rounds()
 
 
 func select_hero(i: int) -> void:
@@ -127,21 +129,49 @@ func select_hero(i: int) -> void:
 		return
 	selected_index = i
 	list.chosen = i
+	difficulty = Rounds.first(hero_list[i])
+	_show_rounds()
 	own_save.visible = bridge != null and bridge.has_method("has_leave_copy") and bridge.has_leave_copy(int(hero_list[i].get("save_num", -1)))
 	hero_focused.emit(int(hero_list[i].get("class_id", 0)))
 	queue_redraw()
 
 
-func _set_difficulty(d: int) -> void:
-	difficulty = d
-	for i in 3:
-		levels[i].lit = i == d
+func _hero() -> Dictionary:
+	return hero_list[selected_index] if selected_index >= 0 else {}
+
+
+func _show_rounds() -> void:
+	var h := _hero()
+	play.text = Rounds.play_text(h)
+	play.text_mm = 3.0 if Rounds.has_game(h) else MENU_HEAD      # the longer words get some room
+	for d in 3:
+		levels[d].lit = d == difficulty and not h.is_empty()
+		levels[d].locked = not Rounds.is_open(h, d)
+	queue_redraw()
+
+
+# With a saved game a difficulty begins a new round, else it is chosen for Play.
+func _on_level(d: int) -> void:
+	var h := _hero()
+	if h.is_empty():
+		return
+	if not Rounds.is_open(h, d):
+		closed_told.emit(d)
+	elif Rounds.has_game(h):
+		round_asked.emit(h, d)
+	else:
+		difficulty = d
+		_show_rounds()
+
+
+func start_round(hero: Dictionary, d: int) -> void:
+	play_requested.emit(int(hero.get("save_num", 0)), d, false)
 
 
 func _on_play() -> void:
-	if selected_index >= 0:
-		var h: Dictionary = hero_list[selected_index]
-		play_requested.emit(int(h.get("save_num", 0)), difficulty, bool(h.get("has_saved", false)))
+	var h := _hero()
+	if not h.is_empty():
+		play_requested.emit(int(h.get("save_num", 0)), difficulty, Rounds.has_game(h))
 
 
 func _on_delete() -> void:
@@ -169,9 +199,10 @@ func _arrange() -> void:
 	import.put(Rect2(free.position + Vector2(wide + GAP * mm, 0), Vector2(wide, BUTTON * mm)), mm)
 	own_save.put(Rect2(free.position.x, free.end.y - BUTTON * mm, minf(free.size.x, 44.0 * mm), BUTTON * mm), mm)
 	var bottom := panel.end.y - PLAY * mm
-	row([play, create, delete], bottom, PLAY, [1.7, 1.1, 0.9])
+	row([play, create, delete], bottom, PLAY, [1.8, 1.12, 0.85])
 	bottom -= (BUTTON + GAP) * mm
 	row(levels, bottom, BUTTON, [1.0, 1.0, 1.0])
+	bottom -= WORD * mm
 	var top := panel.position.y + (HEADER + GAP) * mm
 	list.put(Rect2(panel.position.x, top, panel.size.x, bottom - GAP * mm - top), mm)
 
@@ -183,4 +214,5 @@ func _draw() -> void:
 		write(text, list.get_rect().get_center(), MENU_TEXT, DIM, panel.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	elif selected_index >= 0:
 		var h: Dictionary = hero_list[selected_index]
+		write(Rounds.heading(h), Vector2(panel.get_center().x, levels[0].position.y - WORD * 0.5 * mm), 2.2, DIM, panel.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 		_draw_caption([[str(h.get("name", "?")), 5.0, UiTheme.GOLD_ACTIVE, true], [level_text(h), MENU_TEXT, UiTheme.TEXT, true], [stats_text(h), 2.2, UiTheme.TEXT, true]], (BUTTON + GAP) * mm if own_save.visible else 0.0)

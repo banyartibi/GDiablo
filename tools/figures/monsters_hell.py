@@ -2,6 +2,7 @@
 import numpy as np
 
 import kit
+import pose
 from kit import SIDES, joints, lerp
 from mob import lizard_head, standard
 from pose import breathe, put, table, walk
@@ -105,10 +106,25 @@ def diablo():
     table(F, 'ATTACK', [(0, S), (k * .60, up), (k * .80, up), (k, out), (k + .16, out), (1, S)], sub=2, action=k)
     table(F, 'GOTHIT', [(0, S), (.4, hurt), (1, S)], sub=2)
     gone = put(hurt, at=(0, 1.13, .10), spine=(0, 14, 0), chest=(0, 16, 0), head=(0, 34, 0), rh=(1.02, 1.80, -.10), lh=(-1.02, 1.74, -.10))
-    table(F, 'DEATH', [(0, S), (.15, hurt), (.35, put(S, at=(0, 1.02, .06), chest=(0, -20, 6), head=(0, 26, 0), rh=(.40, 1.20, -.52), lh=(-.40, 1.10, -.50))), (.55, gone), (.70, put(gone, chest_=(5, 3, 0), head_=(8, 0, 0))), (.85, put(gone, chest_=(-5, 0, 0), head_=(-8, 4, 0))), (1, gone)], sub=2)
     kneel = put(S, at=(0, .74, .02), hips=(0, -26, 0), spine=(0, -12, 0), chest=(0, -14, 0), head=(0, 38, 0), rh=(.64, .26, -.46), rhp=(1, .3, .6), lh=(-.60, .26, -.46), lhp=(-1, .3, .6), rf=(.26, .125, .44), rfr=(-20, -36, 0), lf=(-.26, .125, -.22))
+    # His end (plan item 153): 140 frames, 7 s. As in the original he stands with his head thrown back, his right hand flies up
+    # to it and down again, eight times in 1996, here slower and weaker each time; then, what 1996 never showed, his knees
+    # give way and he falls.
+    high = put(gone, chest_=(8, 0, -4), rh=(.60, 2.16, -.10), rhp=(1, -.5, .1), lh=(-.98, 1.52, -.16), lhp=(-.3, -.6, 1))
+    low = put(gone, at_=(0, -.05, 0), chest_=(-8, -6, 4), head_=(-6, -8, 0), rh=(.92, 1.10, -.18), rhp=(.6, -.1, 1), lh=(-.92, 1.10, -.16), lhp=(-.6, -.1, 1))
+    beats = [(0, S), (.02, hurt), (.05, gone)]
+    t = .10
+    for i, wait in enumerate((.055, .055, .06, .065, .07)):
+        weak = i * .11
+        beats += [(t, pose.mix(high, low, weak)), (t + wait, pose.mix(low, high, weak * .5))]
+        t += 2 * wait
+    down = put(kneel, at=(0, .60, .06), hips=(0, -10, 0), chest=(0, -10, 0), head=(6, 10, 0), rf=(.26, .10, .52), rfr=(-20, -60, 0), lf=(-.26, .10, .48), lfr=(20, -60, 0), rh=(.62, .60, -.18), lh=(-.60, .56, -.18))
+    lies = put(S, at=(0, .235, -.10), lie=(12, -86, 0), hips=(0, 0, 0), spine=(0, 0, 0), chest=(0, 4, 0), head=(30, 28, 0), rh=(.66, .98, -.16), rhp=(1, 0, .2), lh=(-.74, .52, -.14), lhp=(-1, 0, .2),
+               rf=(.24, -.72, -.20), rfr=(-20, -60, 0), lf=(-.30, -.66, -.22), lfr=(20, -60, 0))
+    beats += [(.80, put(down, lie=(0, 0, 0))), (.845, put(down, head=(0, -14, 0), chest=(0, -16, 0), lie=(2, -8, 0))), (.905, lies), (.925, put(lies, at_=(0, .03, 0), chest_=(0, 4, 0))), (.945, lies), (1, lies)]
+    table(F, 'DEATH', beats, sub=3, length=7.0)
     table(F, 'SPECIAL', [(0, S), (.30, put(up, rh=(.66, 1.95, -.10), lh=(-.66, 1.95, -.10))), (.62, kneel), (.80, kneel), (1, S)], sub=2, action=.62)
-    F.meta = {'raw': 'diablo_diablo', 'frames': [16, 6, 16, 6, 16, 16], 'strike': 8, 'limit': 14500, 'ramps': [['red'], ['yellow'], ['beige', 'gray']]}
+    F.meta = {'raw': 'diablo_diablo', 'frames': [16, 6, 16, 6, 16, 16], 'strike': 8, 'dying': 140, 'limit': 14500, 'ramps': [['red'], ['yellow'], ['beige', 'gray']]}
     return F
 
 

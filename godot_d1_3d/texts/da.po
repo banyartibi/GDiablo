@@ -1735,3 +1735,30 @@ msgstr "Til hele spillet: DIABDAT.MPQ fra din egen kopi, for eksempel fra gog.co
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Filerne bliver, hvor de er; spillet husker kun stedet."
+
+msgid "Continue: %s"
+msgstr "Fortsæt: %s"
+
+msgid "NEW ROUND"
+msgstr "NY RUNDE"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Besejr først Diablo på %s."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Begynd en ny runde på %s?\n%s beholder niveau, magi, genstande og guld.\nDybet og opgaverne begynder forfra,\nog det gemte spil erstattes."
+
+msgid "Yes, start"
+msgstr "Ja, begynd"
+
+msgid "Lever"
+msgstr "Håndtag"
+
+msgid "To Diablo: closed"
+msgstr "Til Diablo: lukket"
+
+msgid "Staff of Lazarus"
+msgstr "Lazarus' stav"
+
+msgid "Red Portal"
+msgstr "Rød portal"

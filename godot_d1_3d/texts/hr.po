@@ -1735,3 +1735,30 @@ msgstr "Za cijelu igru: DIABDAT.MPQ vaše vlastite kopije, na primjer s gog.com/
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Datoteke ostaju gdje jesu; igra pamti samo mjesto."
+
+msgid "Continue: %s"
+msgstr "Nastavi: %s"
+
+msgid "NEW ROUND"
+msgstr "NOVI KRUG"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Prvo pobijedi Diabla na težini %s."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Započeti novi krug na težini %s?\n%s zadržava razinu, čarolije, predmete i zlato.\nTamnica i zadaci počinju ispočetka,\na spremljena igra se zamjenjuje."
+
+msgid "Yes, start"
+msgstr "Da, započni"
+
+msgid "Lever"
+msgstr "Poluga"
+
+msgid "To Diablo: closed"
+msgstr "Do Diabla: zatvoreno"
+
+msgid "Staff of Lazarus"
+msgstr "Lazarov štap"
+
+msgid "Red Portal"
+msgstr "Crveni portal"

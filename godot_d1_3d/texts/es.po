@@ -1735,3 +1735,30 @@ msgstr "Para el juego completo: el DIABDAT.MPQ de tu propia copia, por ejemplo d
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Los archivos se quedan donde están; el juego solo recuerda el lugar."
+
+msgid "Continue: %s"
+msgstr "Continuar: %s"
+
+msgid "NEW ROUND"
+msgstr "NUEVA RONDA"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Primero derrota a Diablo en %s."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "¿Empezar una nueva ronda en %s?\n%s conserva nivel, hechizos, objetos y oro.\nLa mazmorra y las misiones empiezan de nuevo,\ny la partida guardada se reemplaza."
+
+msgid "Yes, start"
+msgstr "Sí, empezar"
+
+msgid "Lever"
+msgstr "Palanca"
+
+msgid "To Diablo: closed"
+msgstr "A Diablo: cerrado"
+
+msgid "Staff of Lazarus"
+msgstr "Bastón de Lazarus"
+
+msgid "Red Portal"
+msgstr "Portal rojo"

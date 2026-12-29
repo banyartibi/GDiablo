@@ -15,6 +15,8 @@ const Style = preload("res://scenes/menu/remake/remake_menu_style.gd")
 const GameLanguage = preload("res://scripts/ui/game_language.gd")
 const HeroSaves = preload("res://scenes/menu/remake/hero_saves.gd")
 const HeroFiles = preload("res://scripts/platform/hero_files.gd")
+const Rounds = preload("res://scripts/ui/hero_rounds.gd")
+const Glyphs = preload("res://scripts/ui/touch/touch_glyphs.gd")
 
 const CLASS_NAMES = ["Warrior", "Rogue", "Sorcerer", "Monk", "Bard", "Barbarian", "Warlock"]
 const STAT_KEYS = ["strength", "magic", "dexterity", "vitality"]
@@ -43,6 +45,8 @@ var back_button: Button
 var export_button: Button
 var import_button: Button
 var delete_confirm_dialog: ConfirmationDialog
+var round_dialog := ConfirmationDialog.new()      # a new round of a hero who has a game (plan item 153)
+var _round := 0
 var files := HeroFiles.new()           # a hero out as a file and in again (plan item 143)
 var note_dialog := AcceptDialog.new()
 var twin_dialog := ConfirmationDialog.new()
@@ -145,7 +149,10 @@ func _build() -> void:
 		b.button_group = group
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_stylebox_override("pressed", Style.row_style(true))
-		b.pressed.connect(_set_difficulty.bind(d))
+		b.pressed.connect(_on_difficulty_pressed.bind(d))
+		b.draw.connect(func() -> void:
+			if not _is_open(d):
+				Glyphs.draw(b, "lock", Vector2(13.0, b.size.y / 2.0), 6.5, 0.9))
 		dh.add_child(b)
 		diff_buttons.append(b)
 
@@ -190,6 +197,9 @@ func _build() -> void:
 		files.settle(-1))
 	add_child(twin_dialog)
 
+	round_dialog.name = "RoundDialog"
+	round_dialog.confirmed.connect(_on_round_confirmed)
+	add_child(round_dialog)
 	delete_confirm_dialog = ConfirmationDialog.new()
 	delete_confirm_dialog.name = "DeleteConfirmDialog"
 	delete_confirm_dialog.confirmed.connect(_on_delete_confirmed)
@@ -225,10 +235,11 @@ func apply_localization() -> void:
 	attributes_title.text = tr("ATTRIBUTES")
 	for i in 4:
 		stat_names[i].text = tr(STAT_NAMES[i])
-	difficulty_title.text = tr("DIFFICULTY")
 	for d in 3:
-		diff_buttons[d].text = tr(["Normal", "Nightmare", "Hell"][d])
-	play_button.text = tr("PLAY")
+		diff_buttons[d].text = Rounds.name_of(d)
+	round_dialog.ok_button_text = tr("Yes, start")
+	round_dialog.cancel_button_text = tr("Cancel")
+	_show_rounds()
 	create_button.text = tr("NEW HERO")
 	delete_button.text = tr("DELETE")
 	back_button.text = tr("BACK")
@@ -296,7 +307,47 @@ func _paint_rows() -> void:
 		b.add_theme_color_override("font_color", Style.GOLD_ACTIVE if sel else Style.TEXT)
 
 
+func _hero() -> Dictionary:
+	return hero_list[selected_index] if selected_index >= 0 and selected_index < hero_list.size() else {}
+
+
+func _is_open(d: int) -> bool:
+	return Rounds.is_open(_hero(), d)
+
+
+func _show_rounds() -> void:
+	var h := _hero()
+	play_button.text = Rounds.play_text(h) if Rounds.has_game(h) else tr("PLAY")
+	difficulty_title.text = Rounds.heading(h)
+	for d in 3:
+		var b := diff_buttons[d]
+		b.modulate.a = 1.0 if _is_open(d) else 0.55
+		b.set_pressed_no_signal(d == selected_difficulty)
+		b.queue_redraw()
+
+
+# With a saved game a difficulty begins a new round, else it is chosen for Play.
+func _on_difficulty_pressed(d: int) -> void:
+	var h := _hero()
+	if not h.is_empty() and not _is_open(d):
+		_on_files_said(Rounds.name_of(d), Rounds.why_closed(d))
+	elif Rounds.has_game(h):
+		_round = d
+		round_dialog.title = Rounds.name_of(d)
+		round_dialog.dialog_text = Rounds.question(h, d)
+		round_dialog.popup_centered()
+	else:
+		selected_difficulty = d
+	_show_rounds()
+
+
+func _on_round_confirmed() -> void:
+	if not _hero().is_empty():
+		play_requested.emit(int(_hero().get("save_num", 0)), _round, false)
+
+
 func _show_empty() -> void:
+	_show_rounds()
 	play_button.disabled = true
 	delete_button.disabled = true
 	export_button.disabled = true
@@ -315,6 +366,8 @@ func select_hero(idx: int) -> void:
 	caption_class.text = class_level_text(h)
 	for i in 4:
 		stat_values[i].text = str(int(h.get(STAT_KEYS[i], 0)))
+	selected_difficulty = Rounds.first(h)
+	_show_rounds()
 	play_button.disabled = false
 	delete_button.disabled = false
 	export_button.disabled = false
@@ -327,12 +380,11 @@ func select_hero(idx: int) -> void:
 
 func _set_difficulty(diff: int) -> void:
 	selected_difficulty = diff
-	for d in 3:
-		diff_buttons[d].set_pressed_no_signal(d == diff)
+	_show_rounds()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or delete_confirm_dialog.visible or note_dialog.visible or twin_dialog.visible:
+	if not is_visible_in_tree() or delete_confirm_dialog.visible or round_dialog.visible or note_dialog.visible or twin_dialog.visible:
 		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
@@ -356,7 +408,7 @@ func _on_play_pressed() -> void:
 	if selected_index < 0 or selected_index >= hero_list.size():
 		return
 	var h: Dictionary = hero_list[selected_index]
-	play_requested.emit(int(h.get("save_num", 0)), selected_difficulty, bool(h.get("has_saved", false)))
+	play_requested.emit(int(h.get("save_num", 0)), selected_difficulty, Rounds.has_game(h))
 
 
 func _on_create_pressed() -> void:
@@ -379,6 +431,7 @@ func _on_delete_confirmed() -> void:
 	refresh_hero_list()
 
 
+# What a dialog with one button says: files, and a difficulty that is closed.
 func _on_files_said(title: String, text: String) -> void:
 	if is_visible_in_tree():
 		note_dialog.title = title

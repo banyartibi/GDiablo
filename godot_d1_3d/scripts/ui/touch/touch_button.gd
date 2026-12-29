@@ -23,6 +23,11 @@ var enabled := true:
 		if v != enabled:
 			enabled = v
 			queue_redraw()
+var locked := false:           # grey, with a padlock; a tap still acts, to say why
+	set(v):
+		if v != locked:
+			locked = v
+			queue_redraw()
 var round_one := false
 var text_mm := 2.4
 
@@ -72,7 +77,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	var dim := 1.0 if enabled else 0.4
+	var dim := 1.0 if enabled and not locked else 0.4
 	var all := Rect2(Vector2.ZERO, size)
 	var fill := HELD_FILL if _held else (LIT_FILL if lit else FILL)
 	if round_one:
@@ -85,5 +90,10 @@ func _draw() -> void:
 		draw_fitted(picture, room, Color(1, 1, 1, dim))
 	elif glyph != "":
 		Glyphs.draw(self, glyph, all.get_center(), minf(size.x, size.y) * 0.29, dim)
-	if text != "":
+	if locked:
+		var lock := 1.7 * mm
+		Glyphs.draw(self, "lock", Vector2(room.position.x + lock * 0.6, all.get_center().y), lock * 0.62, 0.9)
+		room = room.grow_side(SIDE_LEFT, -lock * 1.4)
+		write(text, room.get_center(), text_mm, Color(UiTheme.TEXT, dim), room.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	elif text != "":
 		write(text, all.get_center(), text_mm, Color(UiTheme.GOLD_ACTIVE if lit else UiTheme.TEXT, dim), room.size.x, HORIZONTAL_ALIGNMENT_CENTER)

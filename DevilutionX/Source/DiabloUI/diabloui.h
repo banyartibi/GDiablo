@@ -65,6 +65,9 @@ struct _uiheroinfo {
 	uint16_t dexterity;
 	uint16_t vitality;
 	bool hassaved;
+	/** The difficulty of his saved game, -1 without one, and the highest one that he may choose (plan item 153). */
+	int savedDifficulty;
+	int openDifficulty;
 	bool spawned;
 };
 

@@ -12117,3 +12117,27 @@ msgstr "Σκοτώνει έναν δεσμευμένο δαίμονα. Όλοι 
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Πληρώνεις με ζωή αντί για μάνα. Η ζημιά, η πιθανότητα χτυπήματος και η απαίτηση του βιβλίου εξαρτώνται από τη ζωτικότητά σου αντί για τη μαγεία. Δεν δίνει πίσω ζωή."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Ο Diablo είναι νεκρός! Η κόκκινη πύλη τελειώνει την αποστολή σου."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Ένας ακόμη μοχλός ανοίγει το δωμάτιο."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Το δωμάτιο του Diablo άνοιξε!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Άνοιξε ακόμη ένα δωμάτιο."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Κόκκινη πύλη"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Το τέλος της αποστολής σου"

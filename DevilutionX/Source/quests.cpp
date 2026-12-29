@@ -12,6 +12,7 @@
 #include "DiabloUI/ui_flags.hpp"
 #include "control.h"
 #include "cursor.h"
+#include "diablo_end.hpp"
 #include "engine/load_file.hpp"
 #include "engine/random.hpp"
 #include "engine/render/text_render.hpp"
@@ -293,6 +294,8 @@ void CheckQuests()
 {
 	if (gbIsSpawn)
 		return;
+
+	CheckRedPortal();
 
 	auto &quest = Quests[Q_BETRAYER];
 	if (quest.IsAvailable() && UseMultiplayerQuests() && quest._qvar1 == 2) {

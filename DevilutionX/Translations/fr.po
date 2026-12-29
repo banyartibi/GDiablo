@@ -11868,3 +11868,27 @@ msgstr "Tue un démon asservi. Tous les ennemis à {:d} cases ou moins perdent u
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Vous le payez en vie et non en mana. Ses dégâts, ses chances de toucher et l'exigence de son livre dépendent de votre vitalité et non de la magie. Il ne rend pas de vie."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo est mort ! Le portail rouge met fin à votre quête."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Encore un levier pour ouvrir la salle."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "La salle de Diablo s'est ouverte !"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Une autre salle s'est ouverte."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Portail rouge"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "La fin de votre quête"

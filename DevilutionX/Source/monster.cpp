@@ -18,6 +18,7 @@
 #include "control.h"
 #include "cursor.h"
 #include "dead.h"
+#include "diablo_end.hpp"
 #include "engine/load_cl2.hpp"
 #include "engine/load_file.hpp"
 #include "engine/points_in_rectangle_range.hpp"
@@ -845,6 +846,8 @@ void DiabloDeath(Monster &diablo, bool sendmsg)
 		Monster &monster = Monsters[monsterId];
 		if (monster.type().type == MT_DIABLO || diablo.activeForTicks == 0)
 			continue;
+		if (!gbIsMultiplayer && IsPactMinion(monster)) // the game goes on, and the Warlock's demons are his, not Diablo's
+			continue;
 
 		NewMonsterAnim(monster, MonsterGraphic::Death, monster.direction);
 		monster.mode = MonsterMode::Death;
@@ -865,6 +868,7 @@ void DiabloDeath(Monster &diablo, bool sendmsg)
 	if (!gbIsMultiplayer) {
 		Player &myPlayer = *MyPlayer;
 		myPlayer.pDiabloKillLevel = std::max(myPlayer.pDiabloKillLevel, static_cast<uint8_t>(sgGameInitInfo.nDifficulty + 1));
+		DiabloHasFallen();
 	}
 }
 
@@ -1505,8 +1509,18 @@ void MonsterDeath(Monster &monster)
 			ViewPosition.y++;
 		}
 
-		if (monster.var1 == 140)
+		if (monster.var1 != 140)
+			return;
+		if (gbIsMultiplayer) {
 			PrepDoEnding();
+			return;
+		}
+		const Point position = monster.position.tile;
+		AddCorpse(position, monster.type().corpseId, monster.direction);
+		dMonster[position.x][position.y] = 0;
+		monster.isInvalid = true;
+		M_UpdateRelations(monster);
+		EndDiabloScene(position);
 	} else if (monster.animInfo.isLastFrame()) {
 		if (IsOwnDemon(monster)) {
 			PutDemonAway();
@@ -3776,7 +3790,7 @@ void MonsterDeath(Monster &monster, Direction md, bool sendmsg)
 	monster.flags &= ~MFLAG_HIDDEN;
 	SetRndSeed(monster.rndItemSeed);
 
-	if ((monster.flags & MFLAG_BOUND) == 0)
+	if ((monster.flags & MFLAG_BOUND) == 0 && (monster.type().type != MT_DIABLO || gbIsMultiplayer)) // Diablo's own: diablo_end.cpp
 		SpawnLoot(monster, sendmsg);
 
 	if (monster.type().type == MT_DIABLO)

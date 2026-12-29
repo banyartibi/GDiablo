@@ -1925,6 +1925,20 @@ void UpdateLeverState(Object &object)
 	ObjChangeMap(object._oVar1, object._oVar2, object._oVar3, object._oVar4);
 }
 
+/** On Diablo's level a lever opens a room far away (plan item 153): what the hero does not see is said to him. */
+void SayWhatLeverDid(const Object &lever)
+{
+	constexpr int DiabloRoom = 3; // its lever stands beside another one, and both are needed
+	if (currlevel != 16 || setlevel || lever._otype != OBJ_SWITCHSKL)
+		return;
+	if (!AreAllLeversActivated(lever._oVar8))
+		InitDiabloMsg(_("One more lever opens the room."), 6000);
+	else if (lever._oVar8 == DiabloRoom)
+		InitDiabloMsg(_("Diablo's room has opened!"), 6000);
+	else
+		InitDiabloMsg(_("Another room has opened."), 6000);
+}
+
 void OperateLever(Object &object, bool sendmsg)
 {
 	if (object._oSelFlag == 0) {
@@ -1934,6 +1948,7 @@ void OperateLever(Object &object, bool sendmsg)
 	PlaySfxLoc(IS_LEVER, object.position);
 
 	UpdateLeverState(object);
+	SayWhatLeverDid(object);
 
 	if (currlevel == 24) {
 		PlaySfxLoc(IS_CROPEN, { UberRow, UberCol });

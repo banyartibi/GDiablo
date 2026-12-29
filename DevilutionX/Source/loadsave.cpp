@@ -2335,6 +2335,24 @@ void RemoveEmptyInventory(Player &player)
 	}
 }
 
+int SavedDifficulty(std::optional<SaveReader> archive)
+{
+	const bool wasHellfire = gbIsHellfireSaveGame;
+	LoadHelper file(std::move(archive), "game");
+	if (!file.IsValid() || !IsHeaderValid(file.NextLE<uint32_t>()))
+		return -1;
+	const size_t levels = gbIsHellfireSaveGame ? 25 : 17;
+	const size_t PlayerToDifficulty = gbIsHellfireSaveGame ? 21892 : 21652; // LoadPlayer(): 56 items and the levels he has seen are longer in Hellfire
+	gbIsHellfireSaveGame = wasHellfire;
+	constexpr size_t Flags = 3;          // setlevel, invflag, chrflag
+	constexpr size_t Numbers = 9;        // the level and its kind, the view, how many monsters, items, missiles and objects there are
+	constexpr size_t PerLevel = 8;       // its seed and kind
+	file.Skip(Flags + Numbers * sizeof(uint32_t) + levels * PerLevel + PlayerToDifficulty);
+	if (!file.IsValid(sizeof(uint32_t)))
+		return -1;
+	return std::clamp<int>(file.NextLE<int32_t>(), DIFF_NORMAL, DIFF_HELL);
+}
+
 void LoadGame(bool firstflag)
 {
 	ScopedLevelTransitionGuard transitionGuard;
@@ -2385,8 +2403,10 @@ void LoadGame(bool firstflag)
 	}
 
 	Player &myPlayer = *MyPlayer;
+	const uint8_t victories = myPlayer.pDiabloKillLevel; // in his file from the moment Diablo falls, in a saved game later or never
 
 	LoadPlayer(file, myPlayer);
+	myPlayer.pDiabloKillLevel = std::max(myPlayer.pDiabloKillLevel, victories);
 
 	if (sgGameInitInfo.nDifficulty < DIFF_NORMAL || sgGameInitInfo.nDifficulty > DIFF_HELL)
 		sgGameInitInfo.nDifficulty = DIFF_NORMAL;
@@ -2543,7 +2563,7 @@ void LoadGame(bool firstflag)
 		DemonAfterLoad();
 	}
 	NewCursor(CURSOR_HAND);
-	gbProcessPlayers = IsDiabloAlive(!firstflag);
+	gbProcessPlayers = true;
 
 	if (gbIsHellfireSaveGame != gbIsHellfire) {
 		SaveGame();

@@ -12599,3 +12599,27 @@ msgstr "Megöli egy leigázott démonodat. Minden ellenség, aki legfeljebb {:d}
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Mana helyett élettel fizetsz érte. A sebzése, a találati esélye és a könyvének igénye mágia helyett az egészségedtől függ. Életet nem ad vissza."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo halott! A vörös kapu lezárja a küldetésed."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Még egy kar kell, hogy a terem kinyíljon."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Kinyílt Diablo terme!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Kinyílt egy másik terem."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Vörös kapu"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "A küldetésed vége"

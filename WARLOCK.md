@@ -1,6 +1,6 @@
 # The Warlock
 
-*As of version 0.4.0. Every number here is the game's own. When something about the class changes, this page changes with it: see
+*As of version 0.5.0. Every number here is the game's own. When something about the class changes, this page changes with it: see
 [Changes by version](#changes-by-version).*
 
 The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
@@ -92,7 +92,8 @@ If it dies, *Bind* on empty ground calls it back for 10% of his life. He cannot 
 ### Bound demons
 
 With *Bind* he takes a weakened demon of the level into his service. It keeps its own attacks, never harms him, and its kills give him full
-experience. The bond ends when it dies, when he lets it go, or when he leaves the level.
+experience. The bond ends when it dies, when he lets it go, or when he leaves the level. With Diablo's death all monsters of his level die, but not
+the Warlock's demons: they stay with him.
 
 - **How many:** 1, from hero level 15 on 2, from level 30 on 3.
 - **Weak enough:** a third of its life left (50% with a flail in his hands), or a quarter of his Vitality if that is more. It wears a red ring then, and his own demons
@@ -189,6 +190,24 @@ level 15. *Drain Life* at level 16 compares with *Flash* (463-926).
 | Doom Serpents, each | Vitality / 8 + 1.15 x up((level + 5) / 2) | Vitality / 8 + 1.15 x up((level + 30) / 2) |
 | Blood Star | Vitality / 2 - Vitality / 8 + 3 x spell level | the same |
 
+## What Diablo leaves him
+
+When Diablo dies in single player, things fall that fit the hero's class, already identified. For the Warlock:
+
+| | What |
+|---|---|
+| Book | *Doom Serpents*, *Blood Ritual*, *Demonic Fury* or *Blood Star*: one that he can read and that still teaches him. When there is none, one more elixir |
+| Weapon | magic, of the kind he holds: a flail when he fights with one, otherwise a staff with a spell he can cast |
+| Armor | magic, the best kind he can wear now or with ten points more |
+| Ring or amulet | magic |
+| Unique item | a random one that he can use, never a quest's reward, and one he has not found yet as long as there is such a one |
+
+| Difficulty | Magic items | Unique items | Spectral elixirs | Gold |
+|---|---|---|---|---|
+| Normal | item level 30, the best of 8 | of the levels 8 to 17 | 1 | 5000 |
+| Nightmare | item level 45, the best of 16 | of the levels 13 to 22 | 2 | 10 000 |
+| Hell | item level 60, the best of 32 | from level 19 on | 3 | 15 000 |
+
 ## What this means for the other heroes
 
 Nothing changes for them.
@@ -203,6 +222,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.5.0** | Diablo leaves things made for him: a strong book of his, a staff or a flail, an armor, a ring or amulet, a unique item. His own and his bound demons survive Diablo's death (before: they died with the level's monsters). |
 | **0.4.0** | **The flail, his weapon for close combat.** He may hold flails, with both hands. With one his blows strike the enemy and both cells beside it (50% there), his Vitality adds damage, 15% comes back as life (20% in the fury), *Demonic Fury* applies to him too, and a demon can be bound at 50% of its life. With every weapon half of his Vitality adds to his chance to hit in close combat (before: nothing, and in Hell difficulty he hardly ever hit). |
 | **0.3.3** | He can be played in Blizzard's free demo too, down to level 2. In Legacy he looks like a Warrior in blood red steel and black cloth, no longer like a Sorcerer, and in both looks he speaks with the Warrior's voice; his spells, prices and speed are the same. |
 | **0.3.1** | *Doom Serpents* grow earlier: 16 from spell level 4, 24 from 8, 32 from 12 (before: 6, 11, 16), each step at its old price. *Trade Places* gets cheaper with its level, 5% down to 2% (before: always 5%). |

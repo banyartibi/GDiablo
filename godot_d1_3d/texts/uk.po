@@ -1735,3 +1735,30 @@ msgstr "Для повної гри: DIABDAT.MPQ з вашої копії, нап
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Файли лишаються на своєму місці; гра лише запам'ятовує, де вони."
+
+msgid "Continue: %s"
+msgstr "Продовжити: %s"
+
+msgid "NEW ROUND"
+msgstr "НОВЕ КОЛО"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Спершу здолайте Діабло на складності «%s»."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Почати нове коло на складності «%s»?\n%s збереже рівень, закляття, речі й золото.\nПідземелля і завдання почнуться знову,\nа збережену гру буде замінено."
+
+msgid "Yes, start"
+msgstr "Так, почати"
+
+msgid "Lever"
+msgstr "Важіль"
+
+msgid "To Diablo: closed"
+msgstr "До Діабло: зачинено"
+
+msgid "Staff of Lazarus"
+msgstr "Посох Лазаря"
+
+msgid "Red Portal"
+msgstr "Червоний портал"

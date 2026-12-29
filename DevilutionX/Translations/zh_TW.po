@@ -12044,3 +12044,27 @@ msgstr "殺死一隻被束縛的惡魔。其周圍{:d}格內的所有敵人失�
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "以生命代替法力施放。其傷害、命中率和書籍需求取決於你的活力而非魔力。不返還生命。"
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "迪亞波羅已死！紅色傳送門將結束你的征程。"
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "再拉一個控制桿即可打開房間。"
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "迪亞波羅的房間已打開！"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "另一個房間已打開。"
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "紅色傳送門"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "征程的終點"

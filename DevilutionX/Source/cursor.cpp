@@ -248,8 +248,13 @@ void CheckRportal()
 		if (missile._mitype == MissileID::RedPortal) {
 			if (EntranceBoundaryContains(missile.position.tile, cursPosition)) {
 				trigflag = true;
-				InfoString = _("Portal to");
-				AddPanelString(!setlevel ? _("The Unholy Altar") : _("level 15"));
+				if (!setlevel && currlevel == 16) { // Diablo is dead (diablo_end.cpp)
+					InfoString = _("Red Portal");
+					AddPanelString(_("The end of your quest"));
+				} else {
+					InfoString = _("Portal to");
+					AddPanelString(!setlevel ? _("The Unholy Altar") : _("level 15"));
+				}
 				cursPosition = missile.position.tile;
 			}
 		}

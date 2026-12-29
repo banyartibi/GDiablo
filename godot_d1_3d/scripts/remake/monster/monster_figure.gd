@@ -17,6 +17,7 @@ const Body = preload("res://scripts/remake/figures/figure_body.gd")
 const Poses = preload("res://scripts/remake/figures/figure_poses.gd")
 const Reach = preload("res://scripts/remake/figures/figure_reach.gd")
 const Silhouette = preload("res://scripts/remake/silhouette.gd")
+const Wound = preload("res://scripts/remake/monster/wound.gd")
 
 ## The engine's MonsterMode, as far as it matters here (DevilutionX/Source/monster.h; the test compares them).
 const MODES := {"SpecialMeleeAttack": 7, "FadeIn": 8, "FadeOut": 9, "SpecialStand": 11, "SpecialRangedAttack": 12, "Petrified": 15, "Heal": 16}
@@ -25,6 +26,9 @@ const STRIKING := [7, 12]
 const SPECIAL := [7, 8, 9, 11, 12, 16]     # these play the special sprites
 const FADE_RATE := 2.5                     # 1/s, for what goes out of sight
 const STONE_STEPS := 4                     # shades between flesh and stone, one shared material each
+const WOUND_AT := Vector3(0.0, 1.88, -0.06)   # Diablo's (plan item 153)
+const BLEEDS := Vector2(0.72, 0.84)        # of his death: when it gets less, when it ends
+const POOL_GROWS := Vector2(0.78, 1.0)     # and how his blood spreads on the floor
 const VANISHING := [&"counselor"]          # their special movement shows them going, in smoke; the Hidden's coming
 
 var family: Dictionary = {}
@@ -49,6 +53,10 @@ var _frame := 0
 var _age := 0.0
 var _interval := 0.05
 var _step := 0
+var _shown := 0             # frames since the movement began: a long death runs through the engine's frames many times
+var _wound: Wound = null
+var _pool: MeshInstance3D = null
+var _pool_size := 1.0
 
 
 ## unique_name: the engine's monster name; a named unique of the family gets its own colours. Waits for the figure's file
@@ -123,6 +131,10 @@ func drive(delta: float, state: Dictionary) -> void:
 	var count := int(frames[5 if special else int(Families.ACTION_INDEX.get(state.get("action", "STAND"), 0))])
 	var frame := int(state.get("anim_frame", 0))
 	_count_time(delta, action, frame, count)
+	var dying := int(body.data.meta.get("dying", 0)) if action == "DEATH" else 0
+	if dying > 0:
+		count = dying
+		frame = mini(_shown, dying - 1)
 	if not _started:
 		_started = true
 		_animator.idle_time = fposmod(position.x * 0.37 + position.z * 0.61, 1.0) * 4.0
@@ -136,12 +148,14 @@ func drive(delta: float, state: Dictionary) -> void:
 	_animator.advance(delta, {"action": action, "dir": _last_dir, "world": position,
 			"anim_frame": frame, "num_frames": count, "tick_in_frame": int(between * 1000.0), "ticks_per_frame": 1000,
 			"action_frame": strike}, _tables)
-	if poses == null or _animator.blending():
+	if poses == null or dying > 0 or _animator.blending():
 		body.apply_pose(_animator.pose())
 	else:
 		body.stand_on(poses.at(body.data, action, _animator.table(), _animator.time()))
 	body.set_facing(_animator.facing)
 	var at := clampf((frame + between) / maxi(count, 1), 0.0, 1.0)
+	if dying > 0 and not _lies:
+		_bleed(at)
 	if mode == MODES["Petrified"]:
 		_set_stone(1.0)
 	else:
@@ -180,10 +194,12 @@ func _count_time(delta: float, action: String, frame: int, count: int) -> void:
 		_action = action
 		_step = 0 if action == "SPECIAL" else 1
 		_interval = 0.05
+		_shown = maxi(frame, 0)
 	elif frame == _frame:
 		return
 	else:
 		var d := frame - _frame
+		_shown += posmod(d, maxi(count, 1))
 		_step = signi(d) if action == "SPECIAL" and absi(d) * 2 <= count else 1
 		_interval = clampf(_age, 0.02, 0.3)
 	_frame = frame
@@ -194,7 +210,28 @@ func _count_time(delta: float, action: String, frame: int, count: int) -> void:
 func hold_death() -> void:
 	_lies = true
 	poses = null
-	drive(0.0, {"action": "DEATH", "anim_frame": int((family["frames"] as PackedInt32Array)[4]), "dir": _last_dir, "world": position})
+	var last := maxi(int((family["frames"] as PackedInt32Array)[4]), int(body.data.meta.get("dying", 0)) if body != null else 0)
+	drive(0.0, {"action": "DEATH", "anim_frame": last, "dir": _last_dir, "world": position})
+
+
+# Diablo at `at` of his long death: the wound, and the pool he falls into.
+func _bleed(at: float) -> void:
+	if _wound == null:
+		_wound = Wound.new(_light_map)
+		_wound.position = WOUND_AT
+		body.add_child(_wound)
+	var beat := 0.75 + 0.25 * sin(at * TAU * 6.0)
+	_wound.bleed(smoothstep(0.0, 0.03, at) * (1.0 - smoothstep(BLEEDS.x, BLEEDS.y, at)) * beat)
+	if at > POOL_GROWS.x:
+		if _pool == null:
+			add_blood_pool(pool_seed(position))
+		var grown := 0.05 + 0.95 * smoothstep(POOL_GROWS.x, POOL_GROWS.y, at)
+		_pool.scale = Vector3(_pool_size * grown, 1.0, _pool_size * grown)
+
+
+## The same for the one who dies in a cell and for the body that lies there after him.
+static func pool_seed(world: Vector3) -> int:
+	return floori(world.x) * 131 + floori(world.z) * 17
 
 
 # --- coming and going ---
@@ -277,6 +314,7 @@ const POOLS := {      # family -> [colour, size]
 	&"horned": [RED, 1.1], &"acid": [YELLOW, 1.1], &"psychorb": [RED, 0.9], &"necromorb": [RED, 0.9], &"arachnon": [YELLOW, 0.8],
 	&"hork_spawn": [RED, 0.6], &"hork_demon": [RED, 0.9], &"defiler": [Color(0.75, 0.42, 0.03), 1.2], &"kin_brute": [RED, 1.0],
 	&"gravedigger": [RED, 0.8], &"nakrul": [Color(0.55, 0.08, 0.02), 1.7],
+	&"diablo": [RED, 1.8],
 }
 static var _pool_meshes: Array[Mesh] = []
 static var _extra := {}                    # Color -> the puddle's ShaderMaterial
@@ -294,6 +332,8 @@ func add_blood_pool(seed_value: int) -> void:
 		middle += bones[i].origin / float(bones.size() - 1)
 	mi.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(posmod(seed_value, 360))).scaled(Vector3(size, 1.0, size)), Vector3(middle.x, 0.015, middle.z))
 	body.add_child(mi)
+	_pool = mi
+	_pool_size = size
 
 
 static func blood_pool(colour: Color, seed_value: int) -> MeshInstance3D:

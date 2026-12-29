@@ -108,6 +108,17 @@ static func _shapes(on: CanvasItem, glyph: String, dim: float, shadow: bool) -> 
 				for i in 4:
 					fill.call([Vector2(-0.38, -0.40 + i * 0.25), Vector2(0.38 if i < 3 else 0.05, -0.40 + i * 0.25),
 							Vector2(0.38 if i < 3 else 0.05, -0.30 + i * 0.25), Vector2(-0.38, -0.30 + i * 0.25)], LEATHER_DARK)
+		"lock":
+			for i in 8:                       # the bow, a half ring in pieces: a polygon must not have a hole
+				var a := Vector2.from_angle(PI + PI / 8.0 * i)
+				var b := Vector2.from_angle(PI + PI / 8.0 * (i + 1))
+				fill.call([Vector2(0, -0.28) + a * 0.58, Vector2(0, -0.28) + b * 0.58, Vector2(0, -0.28) + b * 0.34, Vector2(0, -0.28) + a * 0.34], STEEL_DARK)
+			for x in [-0.58, 0.34]:
+				fill.call([Vector2(x, -0.30), Vector2(x + 0.24, -0.30), Vector2(x + 0.24, 0.0), Vector2(x, 0.0)], STEEL_DARK)
+			fill.call(_rounded(Rect2(-0.80, -0.10, 1.60, 1.08), 0.16), BRASS)
+			if not shadow:
+				on.draw_circle(Vector2(0, 0.32), 0.17, Color(0.12, 0.08, 0.05, dim))
+				fill.call([Vector2(-0.08, 0.36), Vector2(0.08, 0.36), Vector2(0.13, 0.76), Vector2(-0.13, 0.76)], Color(0.12, 0.08, 0.05))
 		"cross":
 			for way in [Vector2(1, 1), Vector2(1, -1)]:
 				var a: Vector2 = way.normalized()

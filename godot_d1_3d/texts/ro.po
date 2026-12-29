@@ -1735,3 +1735,30 @@ msgstr "Pentru jocul întreg: DIABDAT.MPQ din copia ta, de exemplu de pe gog.com
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Fișierele rămân unde sunt; jocul ține minte doar locul."
+
+msgid "Continue: %s"
+msgstr "Continuă: %s"
+
+msgid "NEW ROUND"
+msgstr "RUNDĂ NOUĂ"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Învinge-l mai întâi pe Diablo la %s."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Începi o rundă nouă la %s?\n%s păstrează nivelul, vrăjile, obiectele și aurul.\nTemnița și misiunile încep de la capăt,\niar jocul salvat este înlocuit."
+
+msgid "Yes, start"
+msgstr "Da, începe"
+
+msgid "Lever"
+msgstr "Pârghie"
+
+msgid "To Diablo: closed"
+msgstr "Spre Diablo: închis"
+
+msgid "Staff of Lazarus"
+msgstr "Toiagul lui Lazarus"
+
+msgid "Red Portal"
+msgstr "Portal roșu"

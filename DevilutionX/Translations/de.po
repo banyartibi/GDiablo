@@ -12274,3 +12274,27 @@ msgstr "Tötet einen gebundenen Dämon. Alle Feinde im Umkreis von {:d} Feldern 
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Du zahlst mit Leben statt mit Mana. Schaden, Trefferchance und die Anforderung des Buches richten sich nach deiner Vitalität statt nach Magie. Gibt kein Leben zurück."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo ist tot! Das rote Portal beendet deine Reise."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Ein weiterer Hebel öffnet den Raum."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Diablos Raum hat sich geöffnet!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Ein weiterer Raum hat sich geöffnet."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Rotes Portal"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Das Ende deiner Reise"

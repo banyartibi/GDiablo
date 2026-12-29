@@ -12225,3 +12225,27 @@ msgstr "Uccide un demone soggiogato. Tutti i nemici entro {:d} caselle perdono u
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Lo paghi con la vita invece che con il mana. Il danno, la probabilità di colpire e il requisito del libro dipendono dalla tua vitalità invece che dalla magia. Non restituisce vita."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo è morto! Il portale rosso conclude la tua missione."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Un'altra leva apre la stanza."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "La stanza di Diablo si è aperta!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Si è aperta un'altra stanza."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Portale rosso"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "La fine della tua missione"

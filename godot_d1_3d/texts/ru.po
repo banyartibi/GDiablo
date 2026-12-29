@@ -1735,3 +1735,30 @@ msgstr "Для полной игры: DIABDAT.MPQ из вашей копии, н
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Файлы остаются на своём месте; игра лишь запоминает, где они."
+
+msgid "Continue: %s"
+msgstr "Продолжить: %s"
+
+msgid "NEW ROUND"
+msgstr "НОВЫЙ КРУГ"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Сначала победите Диабло на сложности «%s»."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Начать новый круг на сложности «%s»?\n%s сохранит уровень, заклинания, вещи и золото.\nПодземелье и задания начнутся заново,\nа сохранённая игра будет заменена."
+
+msgid "Yes, start"
+msgstr "Да, начать"
+
+msgid "Lever"
+msgstr "Рычаг"
+
+msgid "To Diablo: closed"
+msgstr "К Диабло: закрыто"
+
+msgid "Staff of Lazarus"
+msgstr "Посох Лазаря"
+
+msgid "Red Portal"
+msgstr "Красный портал"

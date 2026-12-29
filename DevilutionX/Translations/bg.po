@@ -11741,3 +11741,27 @@ msgstr "Убива подчинен демон. Всички врагове до
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Плащаш с живот вместо с мана. Щетите, шансът за попадение и изискването на книгата зависят от жизнеността ти вместо от магията. Не връща живот."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Диабло е мъртъв! Червеният портал завършва мисията ти."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Още един лост отваря стаята."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Стаята на Диабло се отвори!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Отвори се още една стая."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Червен портал"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Краят на мисията ти"

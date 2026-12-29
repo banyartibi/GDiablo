@@ -21,6 +21,7 @@
 #include "classtraits.hpp"
 #include "cursor.h"
 #include "diablo.h"
+#include "diablo_end.hpp"
 #include "engine/random.hpp"
 #include "engine/render_bridge.hpp"
 #include "inv.h"
@@ -1323,6 +1324,59 @@ void WarlockBook(Json &json)
 	json.put("warlock/book/pages", spells);
 }
 
+/** Two fifths of the way to the most that his class can have, as a hero of level 30 about is. */
+void Grow(Player &player)
+{
+	const auto part = [&player](CharacterAttribute attribute, int now) { return now + (player.GetMaximumAttributeValue(attribute) - now) * 2 / 5; };
+	player._pStrength = player._pBaseStr = part(CharacterAttribute::Strength, player._pBaseStr);
+	player._pMagic = player._pBaseMag = part(CharacterAttribute::Magic, player._pBaseMag);
+	player._pDexterity = player._pBaseDex = part(CharacterAttribute::Dexterity, player._pBaseDex);
+	player._pVitality = player._pBaseVit = part(CharacterAttribute::Vitality, player._pBaseVit);
+}
+
+/**
+ * What Diablo leaves behind (plan item 153), three times for each class and difficulty: for each thing its number, its type, its quality,
+ * the unique item it is, its spell, its price, what the hero can do with it (1 now or soon, 2 with all the attributes his class
+ * can have, 0 never), and whether its seed gives the same again.
+ */
+void EndLoot(Json &json)
+{
+	for (const bool hellfire : { false, true }) {
+		gbIsHellfire = hellfire;
+		for (int heroClass = 0; heroClass <= static_cast<int>(HeroClass::Warlock); heroClass++) {
+			for (int difficulty = 0; difficulty < 3; difficulty++) {
+				MakeHero(heroClass, 30);
+				Player &player = *MyPlayer;
+				Grow(player);
+				for (int turn = 0; turn < 3; turn++) {
+					std::fill(std::begin(UniqueItemFlags), std::end(UniqueItemFlags), false);
+					SetRndSeed(1000 * turn + 77);
+					Numbers numbers;
+					for (Item &item : EndLootFor(player, difficulty)) {
+						Item again = {};
+						std::fill(std::begin(UniqueItemFlags), std::end(UniqueItemFlags), false);
+						RecreateItem(player, again, item.IDidx, item._iCreateInfo, item._iSeed, item._ivalue, hellfire);
+						Fingerprint one;
+						Fingerprint two;
+						one.add(item);
+						two.add(again);
+						const auto fits = [&](int more) {
+							return MeetsNeeds(player, item, player._pStrength + more, player._pMagic + more, player._pDexterity + more, player._pVitality + more);
+						};
+						const bool ever = MeetsNeeds(player, item, player.GetMaximumAttributeValue(CharacterAttribute::Strength), player.GetMaximumAttributeValue(CharacterAttribute::Magic),
+						    player.GetMaximumAttributeValue(CharacterAttribute::Dexterity), player.GetMaximumAttributeValue(CharacterAttribute::Vitality));
+						const int use = !MayHold(player, item) ? 0 : fits(10) ? 1 : ever ? 2 : 0;
+						for (const int64_t value : std::initializer_list<int64_t> { item.IDidx, static_cast<int64_t>(item._itype), item._iMagical,
+						         item._iMagical == ITEM_QUALITY_UNIQUE ? item._iUid : -1, static_cast<int64_t>(item._iSpell), item._iIvalue, use, one.value() == two.value() ? 1 : 0 })
+							numbers.push_back(value);
+					}
+					json.put(StrCat("end_loot/", hellfire ? "hellfire" : "diablo", "/class", heroClass, "/", difficulty, "/", turn), numbers);
+				}
+			}
+		}
+	}
+}
+
 } // namespace
 #endif
 
@@ -1377,6 +1431,7 @@ std::string DumpClassRules()
 	HarmlessRules(json);
 	DemonsToHim(json);
 	PackRules(json);
+	EndLoot(json);
 	return json.finish();
 #else
 	return {};

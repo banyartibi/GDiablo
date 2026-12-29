@@ -5,11 +5,14 @@ extends "res://warlock_play.gd"
 # needs-local: godot_d1_3d/bin
 
 const STARTS := {"0": true, "1": true, "2": false}     # Game= (nothing chosen yet, Hellfire, Diablo) -> Hellfire runs
+const NIGHTMARE := 1
 
 
 func _init() -> void:
 	var part := OS.get_environment("D1DE_TEST_PART")
-	if part != "":
+	if part == "listed":
+		_listed_again(OS.get_environment("D1DE_TEST_FOLDER"))
+	elif part != "":
 		_start(part)
 	else:
 		var games := STARTS.keys().map(func(value): return beside(value, ""))
@@ -32,9 +35,19 @@ func _start(value: String) -> void:
 	_check(_shown() == ("Hellfire" if hellfire else "Diablo"), "the settings say %s" % _shown())
 	_check(bridge.create_hero(HERO, 0), "a hero")
 	_until(func(): return not bridge.get_hero_list().is_empty(), 5000)
-	_check(launch(false) and save(), "he plays, and is saved")
+	bridge.launch_hero_game(int(bridge.get_hero_list()[0]["save_num"]), NIGHTMARE, false)
+	_check(_in_game() and save(), "he plays, and is saved")
 	_check(FileAccess.file_exists(at.path_join("single_0.hsv" if hellfire else "single_0.sv")), "as a hero of that game")
+	bridge.quit_engine()
+	bridge = null
+	again("listed", at)
 	remove_folder(at)
+
+
+## The next start. The list reads the difficulty in the saved game itself, whose parts are longer in Hellfire (plan item 153).
+func _listed_again(at: String) -> void:
+	_check(open_menu(at) and _until(func(): return not bridge.get_hero_list().is_empty(), 5000), "he is in the list")
+	_check(int(bridge.get_hero_list()[0]["saved_difficulty"]) == NIGHTMARE, "with a saved game of Nightmare (%s)" % bridge.get_hero_list()[0]["saved_difficulty"])
 
 
 func _classes() -> Array:

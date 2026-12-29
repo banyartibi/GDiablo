@@ -10970,3 +10970,27 @@ msgstr "Ubija vezanog demona. Svi neprijatelji do {:d} polja od njega gube treć
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Plaćaš je životom umjesto manom. Šteta, izgled za pogodak i zahtjev knjige ovise o tvojoj vitalnosti umjesto o magiji. Ne vraća život."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo je mrtav! Crveni portal završava tvoj pohod."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Još jedna poluga otvara sobu."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Diablova soba se otvorila!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Otvorila se još jedna soba."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Crveni portal"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Kraj tvog pohoda"

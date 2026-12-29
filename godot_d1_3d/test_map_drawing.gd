@@ -4,6 +4,7 @@ extends SceneTree
 # (map_drawing.gd). Engine-free.
 
 const Shape = preload("res://scripts/ui/map/map_shape.gd")
+const Marks = preload("res://scripts/ui/map/map_marks.gd")
 const Drawing = preload("res://scripts/ui/map/map_drawing.gd")
 
 const SIDE := 40
@@ -40,6 +41,7 @@ func _initialize() -> void:
 	_doors()
 	_floor()
 	_stairs()
+	_other_marks()
 	await _places()
 	print("ALL PASS" if _fails == 0 else "FAILED: %d" % _fails)
 	quit(1 if _fails > 0 else 0)
@@ -107,6 +109,17 @@ func _places() -> void:
 	_check(map.shapes_made == made + 1, "and not again while he sees nothing new")
 	map.show_level({"level": 1, "cells": _cells({Vector2i(5, 3): [T.NONE, 0], Vector2i(5, 4): [T.NONE, 0]}), "words": [], "ways": []})
 	_check(map.shapes_made == made + 2, "but when he does")
+	map.show_level({"level": 16, "cells": _cells({Vector2i(5, 3): [T.NONE, 0]}), "words": [], "ways": [], "marks": [{"at": Vector2(5, 3), "kind": Marks.Kind.LEVER}]})
+	made = map.shapes_made
+	map.show_level({"level": 16, "cells": _cells({Vector2i(5, 3): [T.NONE, 0]}), "words": [], "ways": [], "marks": [{"at": Vector2(5, 3), "kind": Marks.Kind.PULLED_LEVER}]})
+	_check(map.shapes_made == made + 1, "a lever that he pulls changes the map")
+	map.names = true
 	for i in 3:
 		await process_frame
 	map.free()
+
+
+## What else is on the map (plan item 153): every kind has its sign, and a name but the lever with which nothing is left to do.
+func _other_marks() -> void:
+	_check(Marks.Kind.values().filter(func(k): return Marks.of(k) == "") == [Marks.Kind.PULLED_LEVER], "all have a name but a pulled lever")
+	_check(Marks.colour(Marks.Kind.LEVER) != Marks.colour(Marks.Kind.PULLED_LEVER), "which also looks another way")

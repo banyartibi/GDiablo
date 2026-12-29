@@ -1735,3 +1735,30 @@ msgstr "Pro celou hru: DIABDAT.MPQ z vaší vlastní kopie, například z gog.co
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Soubory zůstanou, kde jsou; hra si jen pamatuje místo."
+
+msgid "Continue: %s"
+msgstr "Pokračovat: %s"
+
+msgid "NEW ROUND"
+msgstr "NOVÉ KOLO"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Nejdřív poraz Diabla na obtížnosti %s."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Začít nové kolo na obtížnosti %s?\n%s si nechá úroveň, kouzla, předměty i zlato.\nPodzemí a úkoly začnou znovu\na uložená hra se nahradí."
+
+msgid "Yes, start"
+msgstr "Ano, začít"
+
+msgid "Lever"
+msgstr "Páka"
+
+msgid "To Diablo: closed"
+msgstr "K Diablovi: zavřeno"
+
+msgid "Staff of Lazarus"
+msgstr "Lazarova hůl"
+
+msgid "Red Portal"
+msgstr "Rudý portál"

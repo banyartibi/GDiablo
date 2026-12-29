@@ -44,6 +44,11 @@ var btn_credits: Button
 var btn_exit: Button
 var _touch: RefCounted = null         # touch_menus.gd on a phone
 
+const HERO_CHOICE := 2                # get_menu_mode(): the engine waits for a hero
+enum Trip { NONE, STARTS, AWAY }
+var _trip: int = Trip.NONE            # a game was started from the choice of heroes
+var _played := -1                     # by this one
+
 
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -316,8 +321,24 @@ func _on_hero_focused(class_id: int) -> void:
 func _on_play_requested(save_num: int, difficulty: int, load_saved: bool) -> void:
 	if diablo_bridge and diablo_bridge.has_method("launch_hero_game"):
 		diablo_bridge.launch_hero_game(save_num, difficulty, load_saved)
+	_trip = Trip.STARTS
+	_played = save_num
 	game_launched.emit(save_num, difficulty, load_saved)
 	hide()
+
+
+## The choice of heroes comes back after a game as it was left, but the heroes in it have changed: a saved game, a level,
+## the next difficulty (plan item 153). Read them again as soon as the engine waits there, not while a film still runs.
+func _process(_delta: float) -> void:
+	if _trip == Trip.NONE or diablo_bridge == null or not diablo_bridge.has_method("get_menu_mode"):
+		return
+	var waits: bool = diablo_bridge.get_menu_mode() == HERO_CHOICE
+	if not waits:
+		_trip = Trip.AWAY
+	elif _trip == Trip.AWAY:
+		_trip = Trip.NONE
+		if current_state == MenuState.CHARACTER_SELECT:
+			character_select.refresh_hero_list(_played)
 
 
 func _on_create_hero_requested() -> void:

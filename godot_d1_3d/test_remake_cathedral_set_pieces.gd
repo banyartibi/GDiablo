@@ -288,6 +288,17 @@ func _test_recipes() -> void:
 		_check(_count_meshes(root) == _count_meshes(again), "%s: same seed, same room" % kind)
 		root.free()
 		again.free()
+	# plan item 153: Diablo's first room had a pentagram of ours round its lever, where the original has bare floor, and a
+	# candle before it; the player took it for the way on and did not see the lever
+	for seed in 8:
+		var root := Node3D.new()
+		SetPieces.dress_recipe(root, &"diablo_room", origin, seed, size, _room(origin, size))
+		var room := root.get_child(0)
+		_check(room.get_node_or_null("Pentagram") == null, "no pentagram where none leads anywhere")
+		var lever := Vector2(origin + SetPieces.CLEAR[&"diablo_room"]) + Vector2(0.5, 0.5)
+		var near := room.get_children().filter(func(n): return Vector2(n.position.x, n.position.z).distance_to(lever) < 2.0)
+		_check(near.is_empty() and room.get_child_count() >= 4, "the lever stands free (%s, %d things)" % [near, room.get_child_count()])
+		root.free()
 	_check(SetPieces.pieces_for(5, null).size() == 1 and SetPieces.pieces_for(6, null).size() == 1 and SetPieces.pieces_for(7, null).size() == 1, "levels 5, 6, 7 each have their quest room")
 
 func _test_tomb_chamber() -> void:

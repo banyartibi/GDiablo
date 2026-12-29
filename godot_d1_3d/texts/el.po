@@ -1735,3 +1735,30 @@ msgstr "Για ολόκληρο το παιχνίδι: το DIABDAT.MPQ του �
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Τα αρχεία μένουν εκεί που είναι· το παιχνίδι θυμάται μόνο τη θέση."
+
+msgid "Continue: %s"
+msgstr "Συνέχεια: %s"
+
+msgid "NEW ROUND"
+msgstr "ΝΕΟΣ ΓΥΡΟΣ"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Νίκησε πρώτα τον Diablo σε δυσκολία %s."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Νέος γύρος σε δυσκολία %s;\nΟ ήρωας %s κρατά επίπεδο, ξόρκια, αντικείμενα και χρυσό.\nΤο μπουντρούμι και οι αποστολές αρχίζουν από την αρχή\nκαι το αποθηκευμένο παιχνίδι αντικαθίσταται."
+
+msgid "Yes, start"
+msgstr "Ναι, ξεκίνα"
+
+msgid "Lever"
+msgstr "Μοχλός"
+
+msgid "To Diablo: closed"
+msgstr "Προς τον Diablo: κλειστό"
+
+msgid "Staff of Lazarus"
+msgstr "Ράβδος του Λαζάρου"
+
+msgid "Red Portal"
+msgstr "Κόκκινη πύλη"

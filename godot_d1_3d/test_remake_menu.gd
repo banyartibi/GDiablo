@@ -18,9 +18,9 @@ class MockBridge extends Node:
 	var deleted: Array[int] = []
 	var created: Array = []
 	var heroes := [
-		{"name": "Aldric", "class_id": 0, "level": 24, "strength": 112, "magic": 15, "dexterity": 60, "vitality": 85, "save_num": 4, "has_saved": true},
-		{"name": "Brann", "class_id": 5, "level": 9, "strength": 70, "magic": 0, "dexterity": 30, "vitality": 55, "save_num": 7, "has_saved": false},
-		{"name": "Vesna", "class_id": 1, "level": 17, "strength": 41, "magic": 35, "dexterity": 98, "vitality": 40, "save_num": 2, "has_saved": false},
+		{"name": "Aldric", "class_id": 0, "level": 24, "strength": 112, "magic": 15, "dexterity": 60, "vitality": 85, "save_num": 4, "has_saved": true, "saved_difficulty": 0, "open_difficulty": 1},
+		{"name": "Brann", "class_id": 5, "level": 9, "strength": 70, "magic": 0, "dexterity": 30, "vitality": 55, "save_num": 7, "has_saved": false, "saved_difficulty": -1, "open_difficulty": 2},
+		{"name": "Vesna", "class_id": 1, "level": 17, "strength": 41, "magic": 35, "dexterity": 98, "vitality": 40, "save_num": 2, "has_saved": false, "saved_difficulty": -1, "open_difficulty": 0},
 	]
 	func is_hellfire() -> bool: return hellfire
 	func get_language_code() -> String: return lang
@@ -35,8 +35,9 @@ class MockBridge extends Node:
 	func set_setting_bool(cat: int, entry: int, on: bool) -> void:
 		if cat == 3 and extra.has(entry):
 			extra[entry] = on
-	func get_menu_mode() -> int: return 2
-	func get_hero_list() -> Array: return heroes
+	var mode := 2                 # 2: the engine waits in the hero choice, 0: a game or a film
+	func get_menu_mode() -> int: return mode
+	func get_hero_list() -> Array: return heroes.duplicate(true)
 	func get_class_base_stats(c: int) -> Dictionary: return {"strength": 10 + c, "magic": 20 + c, "dexterity": 30 + c, "vitality": 40 + c}
 	func get_random_hero_name(c: int) -> String: return "Name%d" % c
 	func create_hero(n: String, c: int) -> bool:
@@ -195,6 +196,47 @@ func _run() -> void:
 	sel._set_difficulty(2)
 	sel._on_play_pressed()
 	_check(got.size() == 1 and got[0] == [7, 2, false], "play sends save, difficulty, load flag; got %s" % str(got))
+
+	# --- the difficulties open one after the other, and a hero with a game goes on with it (plan item 153)
+	got.clear()
+	menu.show()
+	_check(sel.play_button.text == "PLAY" and sel.difficulty_title.text == "DIFFICULTY", "a hero without a game chooses and plays")
+	sel.select_hero(2)
+	_check(sel.selected_difficulty == 0, "the next hero does not keep Hell")
+	sel.diff_buttons[1].pressed.emit()
+	_check(sel.selected_difficulty == 0 and sel.diff_buttons[0].button_pressed and not sel.diff_buttons[1].button_pressed, "Nightmare is closed to a new hero")
+	_check(sel.note_dialog.visible and sel.note_dialog.dialog_text == "Defeat Diablo on Normal first.", "and it says why: %s" % sel.note_dialog.dialog_text)
+	sel.note_dialog.hide()
+	sel.diff_buttons[2].pressed.emit()
+	_check(sel.note_dialog.dialog_text == "Defeat Diablo on Nightmare first.", "for Hell it is Nightmare")
+	sel.note_dialog.hide()
+	sel.select_hero(0)
+	_check(sel.play_button.text == "Continue: Normal" and sel.difficulty_title.text == "NEW ROUND", "a hero with a game goes on; got %s" % sel.play_button.text)
+	_check(not sel.round_dialog.visible and sel.diff_buttons[0].button_pressed, "his difficulty is lit")
+	sel._on_play_pressed()
+	_check(got == [[4, 0, true]], "that loads his game; got %s" % str(got))
+	menu.show()
+	sel.select_hero(2)
+	sel._on_play_pressed()
+	bridge.mode = 0
+	await process_frame
+	await process_frame
+	bridge.heroes[2]["open_difficulty"] = 1
+	bridge.mode = 2
+	await process_frame
+	await process_frame
+	_check(sel.selected_index == 2 and sel.hero_list[2]["open_difficulty"] == 1, "after a game the heroes are read again, and he who played stays chosen")
+	bridge.heroes[2]["open_difficulty"] = 0
+	await sel.refresh_hero_list(4)
+	got.clear()
+	menu.show()
+	sel.diff_buttons[1].pressed.emit()
+	_check(sel.round_dialog.visible and sel.round_dialog.dialog_text.contains("Aldric") and sel.round_dialog.dialog_text.contains("Nightmare") and got.is_empty(), "a new round asks first: %s" % sel.round_dialog.dialog_text)
+	_check(sel.diff_buttons[0].button_pressed and not sel.diff_buttons[1].button_pressed, "until then nothing is chosen")
+	sel.round_dialog.confirmed.emit()
+	sel.round_dialog.hide()
+	_check(got == [[4, 1, false]], "then he starts there anew; got %s" % str(got))
+	sel.select_hero(1)
 
 	sel._on_delete_confirmed()
 	_check(bridge.deleted == [7], "delete deletes the selected save")

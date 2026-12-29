@@ -972,12 +972,28 @@ struct D1MapWay {
 	int targetLevel = 0;
 };
 
+/** What else is worth finding again on the way to Diablo (plan item 153). The numbers are map_marks.gd's. */
+enum class D1MapMarkKind {
+	Lever,
+	PulledLever,
+	ClosedGate,  // level 15's pentagram, while Lazarus lives
+	StaffStand,  // his staff is still on it
+	RedPortal,
+};
+
+struct D1MapMark {
+	float x = 0;
+	float y = 0;
+	D1MapMarkKind kind = D1MapMarkKind::Lever;
+};
+
 struct D1MapLevel {
 	int level = 0;
 	int kind = 0; // dungeon_type
 	std::vector<AutomapPlace> places;
 	std::vector<std::string> words; // the level's name, the difficulty
 	std::vector<D1MapWay> ways;     // the stairs and portals the hero has seen
+	std::vector<D1MapMark> marks;   // the same of what else he looks for
 };
 
 struct D1MapPlayer {
@@ -1177,6 +1193,8 @@ struct D1HeroEntry {
 	uint16_t dexterity;
 	uint16_t vitality;
 	bool hasSaved;
+	int savedDifficulty; // of his saved game; -1: none
+	int openDifficulty;  // the highest one he may choose
 };
 
 struct D1ClassDefaultStats {

@@ -35,7 +35,8 @@ class MockBridge extends Node:
 	func is_hellfire() -> bool: return hellfire
 	func get_language_code() -> String: return lang
 	func is_class_allowed(c: int) -> bool: return (c < 3 or c == 6 or hellfire) and not off.has(c)
-	func get_menu_mode() -> int: return 2
+	var mode := 2                 # 2: the engine waits in the hero choice, 0: a game or a film
+	func get_menu_mode() -> int: return mode
 	func get_hero_list() -> Array: return heroes.duplicate(true)
 	func get_class_base_stats(c: int) -> Dictionary: return {"strength": 10 + c, "magic": 20 + c, "dexterity": 30 + c, "vitality": 40 + c}
 	func get_random_hero_name(c: int) -> String:
@@ -64,7 +65,7 @@ class MockBridge extends Node:
 	func launch_hero_game(s: int, d: int, l: bool) -> void: calls.append(["play", s, d, l])
 	func menu_exit_game() -> void: calls.append(["exit"])
 	static func hero(n: String, c: int, level: int, save: int) -> Dictionary:
-		return {"name": n, "class_id": c, "level": level, "strength": 30, "magic": 10, "dexterity": 20, "vitality": 25, "save_num": save, "has_saved": true}
+		return {"name": n, "class_id": c, "level": level, "strength": 30, "magic": 10, "dexterity": 20, "vitality": 25, "save_num": save, "has_saved": true, "saved_difficulty": 0, "open_difficulty": 0}
 
 
 func _check(ok: bool, what: String) -> void:
@@ -160,6 +161,8 @@ func _run() -> void:
 	await _frames()
 	await test_entries()
 	await test_choose_and_play()
+	await test_difficulties()
+	await test_after_a_game()
 	await test_own_save()
 	await test_files()
 	await test_delete_asks()
@@ -207,11 +210,68 @@ func test_choose_and_play() -> void:
 	_check(menu.backdrop.focused == 0, "the first stands at the fire")
 	await _tap(heroes.list.row_rect(1).get_center())
 	_check(heroes.selected_index == 1 and menu.backdrop.focused == 5 and _took() == [], "a tap only chooses")
-	await _press("Hell")
-	await _press("Play")
-	_check(_took() == [["play", 7, 2, true]], "Play starts him, with the difficulty")
+	await _press("Continue: Normal")
+	_check(_took() == [["play", 7, 0, true]], "he goes on with his game")
 	menu.show()
+
+
+# Plan item 153: they open one after the other, and he keeps what he has.
+func test_difficulties() -> void:
+	print("-- the difficulties")
+	var heroes = menu.character_select
+	heroes.select_hero(0)
+	await _frames()
+	_check(heroes.levels.map(func(b): return b.locked) == [false, true, true], "only Normal is open")
+	await _press("Hell")
+	_check(menus.question.visible and " ".join(menus.question.lines) == "Defeat Diablo on Nightmare first." and not menus.question.no.visible, "Hell says why not: %s" % [menus.question.lines])
+	await _tap(menus.question.yes.get_global_rect().get_center())
+	_check(not menus.question.visible and _took() == [], "and nothing starts")
+	bridge.heroes[0].merge({"open_difficulty": 1}, true)          # he has won
+	bridge.heroes[2].merge({"open_difficulty": 1, "has_saved": false, "saved_difficulty": -1}, true)
+	await heroes.refresh_hero_list()
+	heroes.select_hero(0)
+	await _frames()
+	_check(heroes.levels.map(func(b): return b.locked) == [false, false, true] and heroes.levels[0].lit and not heroes.levels[1].lit, "Nightmare is open, his game is Normal's")
+	await _press("Nightmare")
+	_check(_took() == [] and menus.question.visible and " ".join(menus.question.lines).contains("Aidan") and " ".join(menus.question.lines).contains("Nightmare"), "a new round asks first: %s" % [menus.question.lines])
+	await _tap(menus.question.no.get_global_rect().get_center())
+	_check(_took() == [] and heroes.levels[0].lit, "No: nothing happens")
+	await _press("Nightmare")
+	await _tap(menus.question.yes.get_global_rect().get_center())
+	_check(_took() == [["play", 4, 1, false]], "Yes: he starts there anew")
+	menu.show()
+	heroes.select_hero(2)
+	await _frames()
+	_check(_button("Continue: Normal") == null and heroes.levels[1].lit, "without a game the highest open one is chosen")
 	await _press("Normal")
+	_check(not menus.question.visible and heroes.levels[0].lit and _took() == [], "a tap chooses another")
+	await _press("Play")
+	_check(_took() == [["play", 2, 0, false]], "and Play starts him there")
+	menu.show()
+	bridge.heroes[0].merge({"open_difficulty": 0}, true)
+	bridge.heroes[2].merge({"open_difficulty": 0, "has_saved": true, "saved_difficulty": 0}, true)
+	await heroes.refresh_hero_list()
+
+
+# Plan item 153: the choice comes back after a game as it was left. What happened there has to be read again.
+func test_after_a_game() -> void:
+	print("-- after a game")
+	var heroes = menu.character_select
+	heroes.select_hero(2)
+	await _frames()
+	await _press("Continue: Normal")
+	bridge.mode = 0
+	bridge.heroes[2].merge({"level": 31, "open_difficulty": 1}, true)      # he has won
+	await _frames()
+	menu.show()                   # the films run: the engine is not back yet
+	await _frames()
+	_check(heroes.levels[1].locked, "while the engine is away nothing is read")
+	bridge.mode = 2
+	await _frames()
+	_check(heroes.selected_index == 2 and not heroes.levels[1].locked and heroes.hero_list[2]["level"] == 31, "back in the choice Nightmare is open to him")
+	_took()
+	bridge.heroes[2].merge({"open_difficulty": 0}, true)
+	await heroes.refresh_hero_list()
 
 
 func test_own_save() -> void:
@@ -279,7 +339,7 @@ func test_delete_asks() -> void:
 	print("-- delete")
 	var heroes = menu.character_select
 	await _tap(heroes.list.row_rect(2).get_center())
-	var play := _button("Play").get_global_rect()
+	var play := _button("Continue: Normal").get_global_rect()
 	var delete_at := _button("Delete").get_global_rect().get_center()
 	await _press("Delete")
 	_check(_took() == [] and menus.question.visible, "Delete asks first")
@@ -438,7 +498,7 @@ func test_language() -> void:
 	await _frames()
 	_check(_button("Egyjátékos") != null and _button("Beállítások") != null, "the main menu")
 	await _press("Egyjátékos")
-	_check(_button("Játék") != null and _button("Új hős") != null and _button("Rémálom") != null, "the hero choice")
+	_check(_button("Folytatás: Normál") != null and _button("Új hős") != null and _button("Rémálom") != null, "the hero choice")
 	await _press("Új hős")
 	_check(_button("Mágus") != null, "the classes, by the names the game gives them")
 	menu.back()

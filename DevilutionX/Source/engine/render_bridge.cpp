@@ -940,8 +940,12 @@ void PollGodotBridgeInput()
 			} else if (job.a == 21 && MyPlayer != nullptr) { // as if so many demons were bound
 				DevPretendBound(job.b);
 				UpdateHeldLife(*MyPlayer);
-			} else if (job.a == 23 && MyPlayer != nullptr) // the hero's life
-				SetPlayerHitPoints(*MyPlayer, std::min(job.b << 6, MyPlayer->_pMaxHP));
+			} else if (job.a == 23 && MyPlayer != nullptr) { // the hero's life; 0 kills him
+				if (job.b == 0)
+					SyncPlrKill(*MyPlayer, DeathReason::Unknown);
+				else
+					SetPlayerHitPoints(*MyPlayer, std::min(job.b << 6, MyPlayer->_pMaxHP));
+			}
 			else if (job.a == 24 && MyPlayer != nullptr && job.b / 100 < NUM_SPELLS) { // spell * 100 + its level
 				MyPlayer->_pMemSpells |= GetSpellBitmask(static_cast<SpellID>(job.b / 100));
 				MyPlayer->_pSplLvl[job.b / 100] = static_cast<uint8_t>(job.b % 100);
@@ -973,6 +977,8 @@ void PollGodotBridgeInput()
 				MyPlayer->_pMana = MyPlayer->_pMaxMana = MyPlayer->_pManaBase = MyPlayer->_pMaxManaBase = job.b << 6;
 			else if (job.a == 36) // the whole level is on the map: 4 as if he had been everywhere, 2 as from a shrine
 				std::memset(AutomapView, job.b, sizeof(AutomapView));
+			else if (job.a == 37 && MyPlayer != nullptr && job.b >= 0 && job.b < MAXOBJECTS) // works an object from afar
+				OperateObject(*MyPlayer, Objects[job.b]);
 #endif
 			break;
 		}
@@ -1198,7 +1204,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 36)
+	if (command < 1 || command > 37)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;
@@ -4930,6 +4936,26 @@ D1MapLevel GetMapLevel()
 		if (known({ (cell.x - first) / 2, (cell.y - first) / 2 }))
 			level.ways.push_back({ (cell.x - first) / 2.0F, (cell.y - first) / 2.0F, static_cast<int>(trigs[i]._tmsg), trigs[i]._tlvl });
 	}
+	const auto mark = [&](Point cell, D1MapMarkKind kind) {
+		if (known({ (cell.x - first) / 2, (cell.y - first) / 2 }))
+			level.marks.push_back({ (cell.x - first) / 2.0F, (cell.y - first) / 2.0F, kind });
+	};
+	if (leveltype == DTYPE_HELL && !setlevel) {
+		for (int i = 0; i < ActiveObjectCount; i++) {
+			const Object &object = Objects[ActiveObjects[i]];
+			if (currlevel == 16 && object._otype == OBJ_SWITCHSKL)
+				mark(object.position, object._oSelFlag != 0 ? D1MapMarkKind::Lever : D1MapMarkKind::PulledLever);
+			else if (object._otype == OBJ_LAZSTAND && object._oSelFlag != 0)
+				mark(object.position, D1MapMarkKind::StaffStand);
+		}
+		const bool isOpen = UseMultiplayerQuests() || IsAnyOf(Quests[Q_DIABLO]._qactive, QUEST_ACTIVE, QUEST_DONE);
+		if (currlevel == Quests[Q_DIABLO]._qlevel && !isOpen)
+			mark(Quests[Q_BETRAYER].position + Displacement { 2, 2 }, D1MapMarkKind::ClosedGate); // the pentagram's middle
+	}
+	for (const Missile &missile : Missiles) {
+		if (missile._mitype == MissileID::RedPortal && !missile._miDelFlag)
+			mark(missile.position.tile, D1MapMarkKind::RedPortal);
+	}
 	return level;
 }
 
@@ -5452,6 +5478,8 @@ static bool AccumulateHeroInfoBridge(_uiheroinfo *info)
 		entry.dexterity = info->dexterity;
 		entry.vitality = info->vitality;
 		entry.hasSaved = info->hassaved;
+		entry.savedDifficulty = info->savedDifficulty;
+		entry.openDifficulty = info->openDifficulty;
 		g_pTempHeroList->push_back(entry);
 	}
 	return true;

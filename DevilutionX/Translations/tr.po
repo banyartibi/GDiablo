@@ -12251,3 +12251,27 @@ msgstr "Bağlı bir iblisi öldürür. Ona en çok {:d} kare uzaktaki tüm düş
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Bedelini mana yerine canla ödersin. Hasarı, isabet şansı ve kitabının gereksinimi büyü yerine yaşam değerine bağlıdır. Can geri vermez."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo öldü! Kırmızı portal görevini bitirir."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Bir kol daha odayı açar."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Diablo'nun odası açıldı!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Başka bir oda açıldı."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Kırmızı portal"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Görevinin sonu"

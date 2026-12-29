@@ -97,7 +97,6 @@ void diablo_focus_unpause();
 bool PressEscKey();
 void DisableInputEventHandler(const host::Event &event, uint16_t modState);
 void LoadGameLevel(bool firstflag, lvl_entry lvldir);
-bool IsDiabloAlive(bool playSFX);
 void PrintScreen(host::KeyCode vkey);
 
 /**

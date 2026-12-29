@@ -860,6 +860,14 @@ Dictionary DiabloBridge::get_map_level() const {
 	d["cells"] = cells;
 	d["words"] = words;
 	d["ways"] = ways;
+	Array marks;
+	for (const devilution::D1MapMark &mark : level.marks) {
+		Dictionary m;
+		m["at"] = Vector2(mark.x, mark.y);
+		m["kind"] = static_cast<int>(mark.kind);
+		marks.push_back(m);
+	}
+	d["marks"] = marks;
 	return d;
 }
 
@@ -2800,6 +2808,8 @@ Array DiabloBridge::get_hero_list() const {
 		d["dexterity"] = static_cast<int>(h.dexterity);
 		d["vitality"] = static_cast<int>(h.vitality);
 		d["has_saved"] = h.hasSaved;
+		d["saved_difficulty"] = h.savedDifficulty;
+		d["open_difficulty"] = h.openDifficulty;
 		result.push_back(d);
 	}
 	return result;

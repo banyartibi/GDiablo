@@ -285,6 +285,7 @@ const COLOR_UNIQUE = Color(1.0, 0.85, 0.35, 1.0)
 var loot_beam_material: CanvasItemMaterial = null
 
 # Milestone 4: Corpses (Fallen monsters & skeletons)
+const DIABLO_TYPE := 110           # _monster_id in the engine's monstdat.h
 var corpse_sprites: Dictionary = {} # Vector2i -> Sprite2D
 var corpse_textures: Dictionary = {} # String ("corpseIdx_dir") -> ImageTexture
 
@@ -3597,12 +3598,40 @@ func update_corpses(light_grid: PackedByteArray):
 			_use_material(spr, entity_hd_material)
 			spr.offset = Vector2(0, -float(tex.get_height()) * 0.5)
 			spr.visible = true
+			if int(c.get("monster_type", -1)) == DIABLO_TYPE:
+				_lay_down(spr)
 		else:
 			spr.visible = false
 
 	for k in corpse_sprites:
 		if not seen_keys.has(k):
 			corpse_sprites[k].visible = false
+			corpse_sprites[k].remove_meta("fell")
+
+
+# Diablo's body (plan item 153). The original has no picture of him on the floor, its game ended while he stood: his own
+# picture falls over, into his blood.
+func _lay_down(spr: Sprite2D) -> void:
+	const TAKES := 450.0      # ms
+	if not spr.has_meta("fell"):
+		spr.set_meta("fell", Time.get_ticks_msec())
+	var down := pow(clampf((Time.get_ticks_msec() - int(spr.get_meta("fell"))) / TAKES, 0.0, 1.0), 2.0)
+	var middle := Vector2(-0.42 * spr.texture.get_height() * down, 0.0)      # he lies about the cell, not away from it
+	spr.transform = Transform2D(0.0, Vector2(1.0, lerpf(1.0, 0.8, down)), 0.0, spr.position + middle) * Transform2D(deg_to_rad(68.0) * down, Vector2.ZERO)
+	var pool := spr.get_node_or_null("Pool") as Polygon2D
+	if pool == null:
+		pool = Polygon2D.new()
+		pool.name = "Pool"
+		pool.show_behind_parent = true
+		var edge := PackedVector2Array()
+		for i in 40:
+			var a := TAU * i / 40.0
+			edge.append(Vector2(cos(a), sin(a) * 0.5) * (52.0 + 7.0 * sin(a * 3.0 + 1.0) + 5.0 * sin(a * 7.0)))
+		pool.polygon = edge
+		pool.color = Color(0.34, 0.02, 0.015)
+		spr.add_child(pool)
+	pool.transform = spr.transform.affine_inverse() * Transform2D(0.0, Vector2.ONE * down, 0.0, spr.position - middle)
+	pool.modulate = spr.self_modulate
 
 # D1DE Combat VFX: Native Godot 2.5D GPUParticles2D bursts (Blood / Bone Shards / Fireball Explosion)
 # The C++ engine queues events per hit/kill/cast; we drain them here while the view is active.

@@ -12,6 +12,8 @@ set(libdevilutionx_SRCS
   dead.cpp
   debug.cpp
   diablo.cpp
+  diablo_end.cpp
+  diablo_end_rules.cpp
   doom.cpp
   engine.cpp
   error.cpp

@@ -52,8 +52,13 @@ const RECIPES := {
 	&"anvil": {"candle_stand": 4, "wall_skull_pile": 3, "bones": 5, "blood_pool": 2},
 	# Hell: a glowing pentagram on the floor, candles round it, blood and skulls (the original's ritual chambers)
 	&"lazarus_room": {"pentagram": 1, "candle_stand": 5, "blood_pool": 4, "wall_skull_pile": 2},
-	&"diablo_room": {"pentagram": 1, "candle_stand": 8, "blood_pool": 6, "wall_skull_pile": 4, "bones": 4},
+	# the room with the first lever on Diablo's level: until 0.5.0 (plan item 153) it had a pentagram too, which the player took
+	# for the way on
+	&"diablo_room": {"candle_stand": 8, "blood_pool": 6, "wall_skull_pile": 4, "bones": 4},
 }
+# What the player looks for there, in cells of the room (the .dun's own objects): nothing of ours within FREE of it.
+const CLEAR := {&"diablo_room": Vector2i(5, 5)}
+const FREE := 2.0
 
 # Rule #3: the engine pieces that are 4-row walls (l1.til megatiles 88, 91, 92).
 const TALL_PIECES: Array[int] = [180, 185, 186, 187, 188]
@@ -583,6 +588,9 @@ static func dress_recipe(root: Node3D, kind: StringName, origin_cell: Vector2i, 
 	var open := room_cells(rect, cells)
 	if blocked.size() >= GRID * GRID:
 		open = open.filter(func(c: Vector2i) -> bool: return blocked[c.y * GRID + c.x] == 0)
+	if CLEAR.has(kind):
+		var it := Vector2(origin_cell + CLEAR[kind])
+		open = open.filter(func(c: Vector2i) -> bool: return Vector2(c).distance_to(it) > FREE + 0.5)      # half a cell for what stands off its middle
 	if open.is_empty() or recipe.is_empty():
 		return
 	var open_set := _set_of(open)

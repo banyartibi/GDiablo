@@ -726,7 +726,7 @@ void RunGameLoop(interface_mode uMsg)
 	EventHandler previousHandler = SetEventHandler(GameEventHandler);
 	run_delta_info();
 	gbRunGame = true;
-	gbProcessPlayers = IsDiabloAlive(true);
+	gbProcessPlayers = true;
 	gbRunGameResult = true;
 
 	RedrawEverything();
@@ -2887,17 +2887,6 @@ void diablo_color_cyc_logic()
 	} else if (leveltype == DTYPE_CRYPT) {
 		palette_update_crypt();
 	}
-}
-
-bool IsDiabloAlive(bool playSFX)
-{
-	if (Quests[Q_DIABLO]._qactive == QUEST_DONE && !gbIsMultiplayer) {
-		if (playSFX)
-			PlaySFX(USFX_DIABLOD);
-		return false;
-	}
-
-	return true;
 }
 
 void PrintScreen(host::KeyCode vkey)

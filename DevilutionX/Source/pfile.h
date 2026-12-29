@@ -99,6 +99,12 @@ std::optional<SaveReader> OpenStashArchive();
 const char *pfile_get_password();
 std::unique_ptr<byte[]> ReadArchive(SaveReader &archive, const char *pszName, size_t *pdwLen = nullptr);
 void pfile_write_hero(bool writeGameData = false);
+
+/**
+ * @brief Writes into the hero's file, and nothing else of it, that Diablo is dead (plan item 153).
+ * @param rank PlayerPack::pDiabloKillLevel; a higher one that stands there stays
+ */
+void pfile_write_rank(uint32_t saveNum, uint8_t rank);
 /** @brief Where a hero's save and the stash of the present kind of game (Hellfire, multiplayer) are. */
 std::string pfile_save_path(uint32_t saveNum);
 std::string pfile_stash_path();

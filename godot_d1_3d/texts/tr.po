@@ -1735,3 +1735,30 @@ msgstr "Oyunun tamamı için: kendi kopyanın DIABDAT.MPQ dosyası, örneğin go
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "Dosyalar oldukları yerde kalır; oyun yalnızca yerlerini hatırlar."
+
+msgid "Continue: %s"
+msgstr "Devam et: %s"
+
+msgid "NEW ROUND"
+msgstr "YENİ TUR"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Önce %s zorluğunda Diablo'yu yen."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "%s zorluğunda yeni bir tur başlasın mı?\n%s seviyesini, büyülerini, eşyalarını ve altınını korur.\nZindan ve görevler baştan başlar,\nkayıtlı oyunun yerini yenisi alır."
+
+msgid "Yes, start"
+msgstr "Evet, başla"
+
+msgid "Lever"
+msgstr "Kol"
+
+msgid "To Diablo: closed"
+msgstr "Diablo'ya: kapalı"
+
+msgid "Staff of Lazarus"
+msgstr "Lazarus'un Asası"
+
+msgid "Red Portal"
+msgstr "Kırmızı portal"

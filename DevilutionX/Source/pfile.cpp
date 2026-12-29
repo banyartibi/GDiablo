@@ -16,6 +16,7 @@
 #include "engine/load_file.hpp"
 #include "host/time.hpp"
 #include "init.h"
+#include "diablo_end_rules.hpp"
 #include "leave_save.h"
 #include "loadsave.h"
 #include "menu.h"
@@ -25,6 +26,7 @@
 #include "playerdat.hpp"
 #include "qol/stash.h"
 #include "utils/endian_read.hpp"
+#include "utils/endian_swap.hpp"
 #include "utils/file_util.h"
 #include "utils/language.h"
 #include "utils/paths.h"
@@ -456,6 +458,8 @@ bool pfile_ui_set_hero_infos(bool (*uiAddHeroInfo)(_uiheroinfo *))
 				CalcPlrInv(player, false);
 
 				Game2UiPlayer(player, &uihero, hasSaveGame);
+				uihero.savedDifficulty = hasSaveGame ? SavedDifficulty(OpenSaveArchive(i)) : -1;
+				uihero.openDifficulty = OpenDifficulty(uihero.herorank, uihero.savedDifficulty);
 				uiAddHeroInfo(&uihero);
 			}
 		}
@@ -522,6 +526,19 @@ bool pfile_delete_save(_uiheroinfo *heroInfo)
 		ForgetLeaveCopy(saveNum);
 	}
 	return true;
+}
+
+void pfile_write_rank(uint32_t saveNum, uint8_t rank)
+{
+	PlayerPack pack;
+	{
+		std::optional<SaveReader> archive = OpenSaveArchive(saveNum);
+		if (!archive || !ReadHero(*archive, &pack) || SwapLE32(pack.pDiabloKillLevel) >= rank)
+			return;
+	}
+	pack.pDiabloKillLevel = SwapLE32(rank);
+	SaveWriter saveWriter = GetSaveWriter(saveNum);
+	EncodeHero(saveWriter, &pack);
 }
 
 void pfile_read_player_from_save(uint32_t saveNum, Player &player)

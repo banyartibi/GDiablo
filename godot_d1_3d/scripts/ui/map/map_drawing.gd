@@ -6,6 +6,7 @@ extends Control
 
 const Shape = preload("res://scripts/ui/map/map_shape.gd")
 const WayWords = preload("res://scripts/ui/way_words.gd")
+const Marks = preload("res://scripts/ui/map/map_marks.gd")
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 
 const DARK := Color(0.03, 0.022, 0.018)
@@ -38,6 +39,7 @@ var _marks := Node2D.new()
 var _shape: Shape = null
 var _seen := {}                  # the level as last shown
 var _ways := []
+var _others := []                # levers, a closed gate and the like (map_marks.gd)
 var _players := []
 var _items := PackedVector2Array()
 
@@ -73,6 +75,7 @@ func show_level(level: Dictionary) -> void:
 	_seen = level
 	_shape = Shape.new(level["cells"], level.get("kind", 1))
 	_ways = Shape.gather(level["ways"])
+	_others = level.get("marks", [])
 	shapes_made += 1
 	_level.queue_redraw()
 
@@ -183,6 +186,9 @@ func _draw_ground(places: Array[Vector2i], colour: Color, strong: Callable) -> v
 # --- what stands on it -----------------------------------------------------------------------------------------------
 
 func _draw_marks() -> void:
+	for m: Dictionary in _others:
+		Marks.draw(_marks, m["kind"], _px(m["at"]), _plate())
+		_name(m["at"], Marks.of(m["kind"]))
 	for w: Dictionary in _ways:
 		_draw_way(w)
 	for i in _items:
@@ -216,10 +222,15 @@ func _smooth(points: PackedVector2Array, colour: Color) -> void:
 	_marks.draw_polyline(points, colour, 1.0, true)
 
 
+## The radius of a sign's plate, in px.
+func _plate() -> float:
+	return clampf(half * 0.46, letter * 0.55, letter * 1.15)
+
+
 ## The stairs: a round plate with an arrow, down or up.
 func _draw_way(w: Dictionary) -> void:
 	var at := _px(w["at"])
-	var r := clampf(half * 0.46, letter * 0.55, letter * 1.15)
+	var r := _plate()
 	var down := -1.0 if int(w["msg"]) in UP else 1.0
 	_marks.draw_circle(at, r + 1.5, Color(DARK, 0.9), true, -1.0, true)
 	_marks.draw_circle(at, r, Color(0.20, 0.13, 0.07), true, -1.0, true)
@@ -228,11 +239,15 @@ func _draw_way(w: Dictionary) -> void:
 		var tip := at + Vector2(0, (step + 0.18) * r * down)
 		var arm := Vector2(r * 0.42, -r * 0.36 * down)
 		_marks.draw_polyline(PackedVector2Array([tip + Vector2(-arm.x, arm.y), tip, tip + arm]), UiTheme.GOLD_ACTIVE, maxf(r * 0.18, 1.3), true)
-	if names and not _players.any(func(p): return p["own"] and p["at"].distance_to(w["at"]) < CLOSE):
-		var text: String = WayWords.of(int(_seen.get("level", 0)), w)
-		if text != "":
-			var font := UiTheme.font()
-			var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, letter).x
-			var from := (at + Vector2(-wide / 2.0, r + letter * 1.15)).round()
-			_marks.draw_string_outline(font, from, text, HORIZONTAL_ALIGNMENT_LEFT, -1, letter, maxi(letter / 3, 3), Color(DARK, 0.9))
-			_marks.draw_string(font, from, text, HORIZONTAL_ALIGNMENT_LEFT, -1, letter, UiTheme.TEXT)
+	_name(w["at"], WayWords.of(int(_seen.get("level", 0)), w))
+
+
+## Under its sign, unless the hero stands there.
+func _name(place: Vector2, text: String) -> void:
+	if not names or text == "" or _players.any(func(p): return p["own"] and p["at"].distance_to(place) < CLOSE):
+		return
+	var font := UiTheme.font()
+	var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, letter).x
+	var from := (_px(place) + Vector2(-wide / 2.0, _plate() + letter * 1.15)).round()
+	_marks.draw_string_outline(font, from, text, HORIZONTAL_ALIGNMENT_LEFT, -1, letter, maxi(letter / 3, 3), Color(DARK, 0.9))
+	_marks.draw_string(font, from, text, HORIZONTAL_ALIGNMENT_LEFT, -1, letter, UiTheme.TEXT)

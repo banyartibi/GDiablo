@@ -10661,3 +10661,27 @@ msgstr "Ucide un demon legat. Toți dușmanii aflați la cel mult {:d} pătrate 
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "O plătești cu viață în loc de mană. Daunele, șansa de a lovi și cerința cărții depind de vitalitatea ta în loc de magie. Nu dă viață înapoi."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo a murit! Portalul roșu îți încheie misiunea."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Încă o pârghie deschide camera."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Camera lui Diablo s-a deschis!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "S-a deschis altă cameră."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Portal roșu"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Sfârșitul misiunii tale"

@@ -11882,3 +11882,27 @@ msgstr "속박한 악마를 죽입니다. 그로부터 {:d}칸 안의 모든 적
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "마나 대신 생명력으로 대가를 치릅니다. 피해, 명중률, 책의 요구 조건이 마력 대신 활력을 따릅니다. 생명력을 돌려주지 않습니다."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "디아블로가 죽었습니다! 붉은 차원문이 여정을 끝맺습니다."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "지렛대를 하나 더 당기면 방이 열립니다."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "디아블로의 방이 열렸습니다!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "다른 방이 열렸습니다."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "붉은 차원문"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "여정의 끝"

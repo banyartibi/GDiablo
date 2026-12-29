@@ -65,7 +65,7 @@ class Bridge extends Node:
 	func get_language_code() -> String: return lang
 	func is_hellfire() -> bool: return true
 	func is_class_allowed(_c: int) -> bool: return true
-	func get_hero_list() -> Array: return [{"name": "WWWWWWWWWWWWWWW", "class_id": 6, "level": 50, "strength": 112, "magic": 15, "dexterity": 60, "vitality": 85, "save_num": 4, "has_saved": true}]
+	func get_hero_list() -> Array: return [{"name": "WWWWWWWWWWWWWWW", "class_id": 6, "level": 50, "strength": 112, "magic": 15, "dexterity": 60, "vitality": 85, "save_num": 4, "has_saved": true, "saved_difficulty": 1, "open_difficulty": 1}]
 	func get_class_base_stats(_c: int) -> Dictionary: return {"strength": 30, "magic": 20, "dexterity": 30, "vitality": 40}
 	func get_random_hero_name(_c: int) -> String: return "Hero"
 

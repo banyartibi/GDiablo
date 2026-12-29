@@ -10995,3 +10995,27 @@ msgstr "Dræber en bundet dæmon. Alle fjender inden for {:d} felter af den mist
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Du betaler med liv i stedet for mana. Skaden, chancen for at ramme og bogens krav afhænger af din vitalitet i stedet for magi. Den giver intet liv tilbage."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo er død! Den røde portal afslutter din færd."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Endnu et håndtag åbner rummet."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Diablos rum har åbnet sig!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Endnu et rum har åbnet sig."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Rød portal"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Din færds ende"

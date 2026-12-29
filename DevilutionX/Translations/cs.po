@@ -11609,3 +11609,27 @@ msgstr "Zabije spoutaného démona. Všichni nepřátelé do {:d} polí od něj 
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Platíš životy místo many. Poškození, šance na zásah a požadavek knihy závisí na tvé vitalitě místo magie. Žádné životy nevrací."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo je mrtev! Rudý portál ukončí tvou výpravu."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Místnost otevře ještě jedna páka."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Diablova místnost se otevřela!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Otevřela se další místnost."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Rudý portál"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Konec tvé výpravy"

@@ -82,4 +82,52 @@ func _compare(now: Dictionary) -> void:
 			_check(false, "unchanged: %s\n  before %s\n  now    %s" % [key, str(before[key]).left(300), str(now.get(key)).left(300)])
 	_check(same == before.size(), "%d of %d unchanged" % [same, before.size()])
 	# The Bard and the Barbarian have texts of their own: no old class speaks with another one's voice.
+	_what_diablo_leaves(now)
 	_check(now.get("voices") == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0], "each old class has its own voice (%s)" % [now.get("voices")])
+
+
+# Plan item 153 (owner, 2026-12-29): a book, a weapon and an armor for the class, a ring or amulet, a unique item that no quest gives, then
+# elixirs and gold; how good they are grows with the difficulty. A Barbarian reads nothing, he has one more elixir.
+func _what_diablo_leaves(now: Dictionary) -> void:
+	const GOLD := 11
+	const RING := 12
+	const AMULET := 13
+	const STAFF := 10
+	const HEAVY := [6, 8, 9]
+	const WEAPONS := [[1, 2, 4], [3], [STAFF], [STAFF], [1], [1, 2, 4], [STAFF, 4]]      # by class: ItemType
+	const LEVELS := [[8, 17], [13, 22], [19, 63]]
+	const BARBARIAN := 5
+	const GOLEM := 21
+	var worth := [0.0, 0.0, 0.0]
+	var bad := []
+	var uniques := {}
+	var types := {}
+	for game in ["diablo", "hellfire"]:
+		for hero in 7:
+			for difficulty in 3:
+				for turn in 3:
+					var key := "end_loot/%s/class%d/%d/%d" % [game, hero, difficulty, turn]
+					var all: Array = now.get(key, [])
+					var things := []
+					for i in range(0, all.size(), 8):
+						things.append(all.slice(i, i + 8).map(func(v): return int(v)))
+					var magic := things.filter(func(t): return t[2] == 1)
+					var unique := things.filter(func(t): return t[2] == 2)
+					var gold := things.filter(func(t): return t[1] == GOLD)
+					var rest := things.size() - magic.size() - unique.size() - gold.size()
+					var reads: bool = hero != BARBARIAN
+					var right: bool = magic.size() == 3 and unique.size() == 1 and gold.size() == difficulty + 1 and rest == difficulty + 2
+					right = right and magic.any(func(t): return t[1] in WEAPONS[hero]) and magic.any(func(t): return t[1] in HEAVY) and magic.any(func(t): return t[1] in [RING, AMULET])
+					right = right and (things[0][4] > 0) == reads
+					right = right and things.all(func(t): return t[7] == 1 and t[6] > 0)
+					right = right and magic.all(func(t): return t[6] == 1 and not (hero == 6 and t[4] == GOLEM))
+					if not right:
+						bad.append([key, things])
+						continue
+					for t in magic:
+						worth[difficulty] += t[5]
+					uniques[unique[0][3]] = true
+					types[unique[0][1]] = true
+	_check(bad.is_empty(), "what Diablo leaves is right for every class (%d wrong, the first: %s)" % [bad.size(), bad.slice(0, 1)])
+	_check(worth[0] * 1.2 < worth[1] and worth[1] * 1.2 < worth[2], "and better by the difficulty (%s)" % [worth])
+	_check(uniques.size() > 15 and types.size() > 4, "many unique items (%d of %d types)" % [uniques.size(), types.size()])

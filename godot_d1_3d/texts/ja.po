@@ -1735,3 +1735,30 @@ msgstr "製品版を遊ぶには、お持ちのゲームの DIABDAT.MPQ が必�
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "ファイルは元の場所に残ります。ゲームは場所だけを記憶します。"
+
+msgid "Continue: %s"
+msgstr "続ける：%s"
+
+msgid "NEW ROUND"
+msgstr "新しい周回"
+
+msgid "Defeat Diablo on %s first."
+msgstr "先に%sでディアブロを倒してください。"
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "%sで新しい周回を始めますか？\n%sのレベル、呪文、アイテム、ゴールドは残ります。\nダンジョンとクエストは最初からになり、\nセーブデータは置き換えられます。"
+
+msgid "Yes, start"
+msgstr "はい、始めます"
+
+msgid "Lever"
+msgstr "レバー"
+
+msgid "To Diablo: closed"
+msgstr "ディアブロへの道：閉鎖"
+
+msgid "Staff of Lazarus"
+msgstr "ラザルスの杖"
+
+msgid "Red Portal"
+msgstr "赤いポータル"

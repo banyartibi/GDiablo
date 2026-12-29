@@ -21,13 +21,17 @@ int8_t stonendx;
 namespace {
 void InitDeadAnimationFromMonster(Corpse &corpse, const CMonster &mon)
 {
-	const AnimStruct &animData = mon.getAnimData(MonsterGraphic::Death);
+	// Diablo's death shows him on his feet to the end, for with it the game of 1996 was over. His body (plan item 153) is
+	// his picture as a blow bends him, which the view lays down.
+	constexpr int BentByABlow = 3;
+	const bool isDiablo = mon.type == MT_DIABLO;
+	const AnimStruct &animData = mon.getAnimData(isDiablo ? MonsterGraphic::GotHit : MonsterGraphic::Death);
 	if (animData.sprites) {
 		corpse.sprites.emplace(*animData.sprites);
 	} else {
 		corpse.sprites = std::nullopt;
 	}
-	corpse.frame = animData.frames - 1;
+	corpse.frame = isDiablo ? BentByABlow : animData.frames - 1;
 	corpse.width = animData.width;
 }
 

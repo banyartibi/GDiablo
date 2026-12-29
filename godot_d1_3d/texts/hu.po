@@ -1735,3 +1735,30 @@ msgstr "A teljes játékhoz: a saját példányod DIABDAT.MPQ fájlja, például
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "A fájlok ott maradnak, ahol vannak; a játék csak a helyüket jegyzi meg."
+
+msgid "Continue: %s"
+msgstr "Folytatás: %s"
+
+msgid "NEW ROUND"
+msgstr "ÚJ KÖR"
+
+msgid "Defeat Diablo on %s first."
+msgstr "Előbb győzd le Diablót %s fokozaton."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "Új kört kezdesz %s fokozaton?\n%s szintje, varázslatai, tárgyai és aranya megmarad.\nA labirintus és a küldetések elölről kezdődnek,\nés a mentett játék helyére az új kerül."
+
+msgid "Yes, start"
+msgstr "Igen, kezdem"
+
+msgid "Lever"
+msgstr "Kar"
+
+msgid "To Diablo: closed"
+msgstr "Diablóhoz: zárva"
+
+msgid "Staff of Lazarus"
+msgstr "Lázár botja"
+
+msgid "Red Portal"
+msgstr "Vörös kapu"

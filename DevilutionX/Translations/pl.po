@@ -11479,3 +11479,27 @@ msgstr "Zabija zniewolonego demona. Wszyscy wrogowie w promieniu {:d} pól od ni
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "Płacisz życiem zamiast many. Obrażenia, szansa trafienia i wymaganie księgi zależą od twojej żywotności zamiast magii. Nie zwraca życia."
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "Diablo nie żyje! Czerwony portal kończy twoją wyprawę."
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "Jeszcze jedna dźwignia otworzy komnatę."
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "Komnata Diablo się otworzyła!"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "Otworzyła się kolejna komnata."
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "Czerwony portal"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "Koniec twojej wyprawy"

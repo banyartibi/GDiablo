@@ -1735,3 +1735,30 @@ msgstr "전체 게임: 보유한 게임의 DIABDAT.MPQ (예: gog.com/game/diablo
 
 msgid "The files stay where they are; the game only remembers the place."
 msgstr "파일은 제자리에 그대로 있고, 게임은 위치만 기억합니다."
+
+msgid "Continue: %s"
+msgstr "계속하기: %s"
+
+msgid "NEW ROUND"
+msgstr "새 회차"
+
+msgid "Defeat Diablo on %s first."
+msgstr "먼저 %s 난이도에서 디아블로를 처치하세요."
+
+msgid "Start a new round on %s?\n%s keeps level, spells, items and gold.\nThe dungeon and the quests begin anew,\nand the saved game is replaced."
+msgstr "%s 난이도로 새 회차를 시작할까요?\n%s의 레벨, 주문, 아이템, 금화는 유지됩니다.\n던전과 퀘스트는 처음부터 다시 시작되며,\n저장된 게임은 교체됩니다."
+
+msgid "Yes, start"
+msgstr "예, 시작합니다"
+
+msgid "Lever"
+msgstr "지렛대"
+
+msgid "To Diablo: closed"
+msgstr "디아블로에게 가는 길: 닫힘"
+
+msgid "Staff of Lazarus"
+msgstr "라자루스의 지팡이"
+
+msgid "Red Portal"
+msgstr "붉은 차원문"

@@ -10,10 +10,10 @@ const VIEW := Vector2i(1920, 1080)
 class MockBridge extends Node:
 	var lang := OS.get_environment("CAPTURE_LANG") if OS.get_environment("CAPTURE_LANG") != "" else "en"
 	var heroes := [
-		{"name": "Aldric", "class_id": 0, "level": 24, "strength": 112, "magic": 15, "dexterity": 60, "vitality": 85, "save_num": 0, "has_saved": true},
-		{"name": "Vesna", "class_id": 1, "level": 17, "strength": 41, "magic": 35, "dexterity": 98, "vitality": 40, "save_num": 1, "has_saved": false},
-		{"name": "Mordecai", "class_id": 2, "level": 30, "strength": 30, "magic": 160, "dexterity": 45, "vitality": 38, "save_num": 2, "has_saved": true},
-		{"name": "Tomas", "class_id": 5, "level": 9, "strength": 70, "magic": 0, "dexterity": 30, "vitality": 55, "save_num": 3, "has_saved": false},
+		{"name": "Aldric", "class_id": 0, "level": 24, "strength": 112, "magic": 15, "dexterity": 60, "vitality": 85, "save_num": 0, "has_saved": true, "saved_difficulty": 0, "open_difficulty": 1},
+		{"name": "Vesna", "class_id": 1, "level": 17, "strength": 41, "magic": 35, "dexterity": 98, "vitality": 40, "save_num": 1, "has_saved": false, "saved_difficulty": -1, "open_difficulty": 0},
+		{"name": "Mordecai", "class_id": 2, "level": 30, "strength": 30, "magic": 160, "dexterity": 45, "vitality": 38, "save_num": 2, "has_saved": true, "saved_difficulty": 2, "open_difficulty": 2},
+		{"name": "Tomas", "class_id": 5, "level": 9, "strength": 70, "magic": 0, "dexterity": 30, "vitality": 55, "save_num": 3, "has_saved": false, "saved_difficulty": -1, "open_difficulty": 0},
 	]
 	func is_hellfire() -> bool: return true
 	func get_language_code() -> String: return lang

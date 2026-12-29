@@ -145,7 +145,7 @@ func update_corpses(list: Array) -> void:
 		add_child(f)
 		f.drive(0.0, {"action": "STAND", "anim_frame": 0, "dir": int(c.get("dir", 0)), "world": RemakeProjection.hero_world(float(cell.x), float(cell.y))})
 		f.hold_death()
-		f.add_blood_pool(cell.x * 131 + cell.y * 17)
+		f.add_blood_pool(Figure.pool_seed(f.position))
 		corpses[cell] = f
 		_corpse_keys[cell] = key
 	for cell: Vector2i in corpses.keys():

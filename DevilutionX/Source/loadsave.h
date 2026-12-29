@@ -34,6 +34,11 @@ void RemoveEmptyInventory(Player &player);
  * @brief Load game state
  * @param firstflag Can be set to false if we are simply reloading the current game
  */
+/**
+ * @brief The difficulty of the game in a hero's save (plan item 153): nothing else says it before the game is loaded.
+ * @return 0 to 2, or -1 when there is no game in it
+ */
+int SavedDifficulty(std::optional<SaveReader> archive);
 void LoadGame(bool firstflag);
 /** One more file in the save, encoded as the others are. */
 void SavePart(SaveWriter &saveWriter, const char *name, const uint8_t *data, size_t size);

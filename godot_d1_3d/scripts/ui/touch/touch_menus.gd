@@ -8,6 +8,7 @@ const Heroes = preload("res://scripts/ui/touch/touch_heroes.gd")
 const NewHero = preload("res://scripts/ui/touch/touch_new_hero.gd")
 const Question = preload("res://scripts/ui/touch/touch_question.gd")
 const Options = preload("res://scripts/ui/touch/touch_options.gd")
+const Rounds = preload("res://scripts/ui/hero_rounds.gd")
 
 var main: MainMenu = null
 var heroes: Heroes = null
@@ -31,6 +32,8 @@ func give(menu: Control) -> void:
 	menu.use_panes(self)
 	heroes.delete_asked.connect(_ask_delete)
 	heroes.own_save_asked.connect(_ask_own_save)
+	heroes.round_asked.connect(_ask_round)
+	heroes.closed_told.connect(func(d: int): question.ask(Rounds.name_of(d), Rounds.why_closed(d), heroes.tr("OK")))
 	heroes.files.said.connect(func(title: String, text: String): question.ask(title, text, heroes.tr("OK")))
 	heroes.files.twin_found.connect(_ask_twin)
 	if not _glass.is_empty():
@@ -64,6 +67,10 @@ func _ask_own_save(hero: Dictionary) -> void:
 	question.ask(heroes.tr("Back to My Save"),
 		heroes.tr("The game saved %s by itself when you left the app.\nGo back to your own last save? What came after it is lost.") % str(hero.get("name", "?")),
 		heroes.tr("Yes, go back"), heroes.tr("Cancel"), heroes.take_back.bind(hero))
+
+
+func _ask_round(hero: Dictionary, difficulty: int) -> void:
+	question.ask(Rounds.name_of(difficulty), Rounds.question(hero, difficulty), heroes.tr("Yes, start"), heroes.tr("Cancel"), heroes.start_round.bind(hero, difficulty))
 
 
 func _ask_twin(who: Dictionary, twin: Dictionary) -> void:

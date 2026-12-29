@@ -11874,3 +11874,27 @@ msgstr "束縛した悪魔を殺す。そこから{:d}マス以内のすべて�
 
 msgid "You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."
 msgstr "マナの代わりにライフで支払う。ダメージ、命中率、本の必要条件はマジックではなくバイタリティで決まる。ライフは戻らない。"
+
+#: Source/diablo_end.cpp
+msgid "Diablo is dead! The red portal ends your quest."
+msgstr "ディアブロは死んだ！赤いポータルで旅は終わる。"
+
+#: Source/objects.cpp
+msgid "One more lever opens the room."
+msgstr "もう一つのレバーで部屋が開く。"
+
+#: Source/objects.cpp
+msgid "Diablo's room has opened!"
+msgstr "ディアブロの部屋が開いた！"
+
+#: Source/objects.cpp
+msgid "Another room has opened."
+msgstr "別の部屋が開いた。"
+
+#: Source/cursor.cpp
+msgid "Red Portal"
+msgstr "赤いポータル"
+
+#: Source/cursor.cpp
+msgid "The end of your quest"
+msgstr "旅の終わり"

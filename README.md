@@ -27,6 +27,8 @@ class to play, the **Warlock**.
   * **Legacy:** the original pixels of 1996 from your own game file, smoothed and lit by Godot.
 * **A HUD of stone, demon and angel:** life and mana in their orbs, six skills with the attack and the right mouse button among them, potions, town portal, and a button for every window; the potion belt lies in the bag. With Speedbook, stash, a small and a big map, message log and new menus. In both looks.
 * **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
+* **An end worth fighting for** (single player): Diablo leaves things made for your class, better in each difficulty, and a red portal ends the
+  quest when you are ready. The victory is saved: Nightmare opens after Normal, Hell after Nightmare, and the hero keeps everything he has.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
 * **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
   (`godot_d1_3d/texts/<language>.po`). Japanese, Korean and Chinese are written with a font of your system; a Linux without one needs a
