@@ -55,7 +55,7 @@ static func found(in_places: Array) -> PackedStringArray:
 
 
 static func _game_name(file: String) -> String:
-	for name in GamePaths.GAME_FILES:
+	for name in GamePaths.GAME_FILES + [GamePaths.DEMO]:
 		if name.to_lower() == file.to_lower():
 			return name
 	return ""
@@ -63,4 +63,4 @@ static func _game_name(file: String) -> String:
 
 static func _is(name: String, path: String) -> bool:
 	var file := FileAccess.open(path, FileAccess.READ)
-	return Archive.problem(file) == "" and Archive.kind(file) == name
+	return Archive.problem(file) == "" and GamePaths.known(file) == name

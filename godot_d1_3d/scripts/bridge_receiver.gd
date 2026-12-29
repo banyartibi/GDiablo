@@ -193,7 +193,8 @@ func _ready():
 			page.on_pc = PhoneSetup.packaged()
 			page.data_dir = GamePaths.data_dir()
 			if page.on_pc:
-				page.ready.connect(func(): page.take_found(GameFileSearch.found(GameFileSearch.places()))))
+				page.ready.connect(func(): page.take_found(GameFileSearch.found(GameFileSearch.places())))
+			page.done.connect(func(): PhoneSetup.demo_chosen = true))
 		return
 	UiFontFallbacks.install()   # explicit symbol fallbacks for the UI font; see ui_font_fallbacks.gd
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -215,6 +216,7 @@ func _ready():
 		var frame_end := FrameEnd.new()
 		frame_end.bridge = diablo_bridge
 		add_child(frame_end)
+		GamePaths.tell_engine(GamePaths.data_dir())
 		diablo_bridge.call_deferred("init_engine", GamePaths.data_dir())
 		print("[Godot-D1 Bridge] GDExtension DiabloBridge started directly in-process!")
 		

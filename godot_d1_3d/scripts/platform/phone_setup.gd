@@ -9,6 +9,7 @@ const GamePaths = preload("res://scripts/platform/game_paths.gd")
 const Import = preload("res://scripts/platform/game_file_import.gd")
 
 const LastRun = preload("res://scripts/platform/last_run.gd")
+const Search = preload("res://scripts/platform/game_file_search.gd")
 const NoiseMaps = preload("res://scripts/remake/remake_noise_maps.gd")
 
 const CORE_ZIP := "res://core_assets.zip"
@@ -26,6 +27,7 @@ func _init() -> void:
 	if not OS.has_feature("android") and dry_run == "":
 		if packaged():
 			LastRun.on_pc = true
+			take_beside(OS.get_executable_path().get_base_dir(), GamePaths.data_dir())
 			add_child(LastRun.new())
 			var err := prepare_pc(CORE_ZIP, OS.get_user_data_dir().path_join("core"), GamePaths.saves_dir())
 			if err != OK:
@@ -70,9 +72,22 @@ static func prepare_pc(zip: String, core: String, saves: String) -> Error:
 	return err
 
 
-## Nothing to start with yet. The main scene then asks for the files (touch_first_start.gd).
+## Files that the player has put beside the program need no question.
+static func take_beside(program: String, data: String) -> void:
+	if not GamePaths.missing_files(data).is_empty():
+		for path in Search.found([program]):
+			var file := GamePaths.known(FileAccess.open(path, FileAccess.READ))
+			if GamePaths.place_of(data, file) == "":
+				GamePaths.remember(file, path)
+
+
+static var demo_chosen := false        # in this run
+
+
+## Nothing to start with yet, or only the demo. The main scene then asks for the files (touch_first_start.gd).
 static func start_blocked() -> bool:
-	return (active or packaged()) and not GamePaths.can_start(GamePaths.data_dir())
+	var data := GamePaths.data_dir()
+	return (active or packaged()) and (not GamePaths.can_start(data) or GamePaths.only_demo(data) and not demo_chosen)
 
 
 ## Game files whose copying the end of the app cut off.

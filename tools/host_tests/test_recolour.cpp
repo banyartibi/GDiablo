@@ -87,32 +87,41 @@ int RampOf(int i)
 
 } // namespace
 
-HOST_TEST(recolour_makes_the_warlock_a_little_lighter_in_his_own_colours)
+HOST_TEST(recolour_dresses_the_warrior_as_the_warlock)
 {
-	const std::array<uint8_t, 256> table = WarlockTable(false);
-	for (int i = 0; i < 256; i++) {
-		const int to = table[i];
-		if (i < 128 || i == 255) {
-			CHECK(to == i);
-			continue;
-		}
-		CHECK(RampOf(to) == RampOf(i));
-		CHECK(to == RampStarts[RampOf(i)] || (to < i && i - to <= 2));
+	const std::array<uint8_t, 256> table = WarlockTable();
+	const auto to = [&table](int from) { return RampOf(table[from]); };
+	for (int i = 0; i < 128; i++)
+		CHECK(table[i] == i);
+	CHECK(table[255] == 255);
+	for (int i = 240; i < 255; i++)
+		CHECK(to(i) == RampOf(224)); // steel is red
+	for (int i = 208; i < 224; i++)
+		CHECK(to(i) == RampOf(224)); // and so is leather
+	for (int i = 176; i < 192; i++)
+		CHECK(to(i) == RampOf(240)); // blue cloth is black
+	for (int i = 160; i < 176; i++)
+		CHECK(to(i) == RampOf(160)); // skin stays skin
+	for (int ramp : { 160, 176, 192, 208, 224 }) {
+		for (int i = ramp + 1; i < ramp + 16; i++)
+			CHECK(table[i] >= table[i - 1]); // light stays light
 	}
 }
 
-HOST_TEST(recolour_makes_only_the_cloud_of_his_spells_red)
+HOST_TEST(the_warriors_pictures_keep_the_warlocks_time)
 {
-	const std::array<uint8_t, 256> calm = WarlockTable(false);
-	const std::array<uint8_t, 256> spell = WarlockTable(true);
-	for (int i = 0; i < 256; i++) {
-		if (RampOf(i) == RampOf(128) && i >= 128)
-			CHECK(RampOf(spell[i]) == RampOf(136));
-		else if (RampOf(i) == RampOf(176))
-			CHECK(RampOf(spell[i]) == RampOf(224));
-		else
-			CHECK(spell[i] == calm[i]);
+	// the Warlock's frames, their action, the Warrior's pictures, their action
+	for (const std::array<int, 4> &m : { std::array<int, 4> { 12, 8, 20, 14 }, { 16, 12, 16, 11 }, { 20, 12, 16, 9 }, { 24, 16, 20, 10 }, { 8, 0, 6, 0 }, { 6, 0, 2, 0 }, { 8, 0, 10, 0 }, { 8, 0, 8, 0 }, { 20, 0, 15, 0 } }) {
+		int last = 0;
+		for (int frame = 0; frame < m[0]; frame++) {
+			const int picture = WarriorPicture(frame, m[0], m[1], m[2], m[3]);
+			CHECK(picture >= last && picture < m[2]);
+			last = picture;
+		}
+		CHECK(WarriorPicture(0, m[0], m[1], m[2], m[3]) == 0);
+		CHECK(WarriorPicture(m[1], m[0], m[1], m[2], m[3]) == m[3]); // the blow is seen when it comes
+		CHECK(WarriorPicture(m[0], m[0], m[1], m[2], m[3]) == m[2] - 1); // never past the end
 	}
-	for (int i = 177; i < 192; i++)
-		CHECK(spell[i] >= spell[i - 1]); // light stays light
+	for (int frame = 0; frame < 8; frame++)
+		CHECK(WarriorPicture(frame, 8, 0, 8, 0) == frame);
 }

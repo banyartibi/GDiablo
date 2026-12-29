@@ -21,6 +21,7 @@
 #include "engine/dx.h"
 #include "engine/events.hpp"
 #include "engine/render_bridge.hpp"
+#include "host/environment.hpp"
 #include "host/events.hpp"
 #include "hwcursor.hpp"
 #include "options.h"
@@ -96,6 +97,16 @@ std::optional<MpqArchive> LoadMPQ(const std::vector<std::string> &paths, string_
 	std::optional<MpqArchive> archive;
 	std::string mpqAbsPath;
 	std::int32_t error = 0;
+	// The player's file may stay where it is, under any name: the host tells its place (game_paths.gd, tell_engine()).
+	std::string placeName = "D1DE_FILE_";
+	for (const char c : mpqName.substr(0, mpqName.find('.')))
+		placeName += (c >= 'a' && c <= 'z') ? static_cast<char>(c - 'a' + 'A') : c;
+	if (const std::optional<std::string> place = host::Environment(placeName.c_str()); place && !place->empty()) {
+		if ((archive = MpqArchive::Open(place->c_str(), error))) {
+			LogVerbose("  Found: {} at {}", mpqName, *place);
+			return archive;
+		}
+	}
 	for (const auto &path : paths) {
 		mpqAbsPath = path + mpqName.data();
 		if ((archive = MpqArchive::Open(mpqAbsPath.c_str(), error))) {
@@ -351,7 +362,8 @@ void LoadGameArchives()
 	hfmusic_mpq = LoadMPQ(paths, "hfmusic.mpq");
 	hfvoice_mpq = LoadMPQ(paths, "hfvoice.mpq");
 
-	if (!forceHellfire && (!hellfire_mpq || !hfmonk_mpq || !hfmusic_mpq || !hfvoice_mpq)) {
+	// The demo is plain Diablo, whatever else lies beside it.
+	if (!forceHellfire && (spawn_mpq || !hellfire_mpq || !hfmonk_mpq || !hfmusic_mpq || !hfvoice_mpq)) {
 		// A part of Hellfire is no Hellfire: plain Diablo, which must not meet the other files.
 		gbIsHellfire = gbBard = gbBarbarian = false;
 		for (std::optional<MpqArchive> *archive : { &hellfire_mpq, &hfmonk_mpq, &hfbard_mpq, &hfbarb_mpq, &hfmusic_mpq, &hfvoice_mpq })

@@ -223,7 +223,7 @@ func _row(id: String, text: String) -> Dictionary:
 		"files":
 			if not PhoneSetup.active:
 				return {}
-			var row := {"id": id, "text": text, "kind": "choice", "value": "Diablo + Hellfire" if GamePaths.has_hellfire(GamePaths.data_dir()) else "Diablo"}
+			var row := {"id": id, "text": text, "kind": "choice", "value": "Diablo + Hellfire" if GamePaths.has_hellfire(GamePaths.data_dir()) else tr("Free demo") if GamePaths.only_demo(GamePaths.data_dir()) else "Diablo"}
 			if in_game:
 				row.merge({"off": true, "note": _elsewhere()})
 			return row

@@ -65,6 +65,12 @@ inline bool HaveDiabdat()
 #endif
 }
 
+/** Nothing but Blizzard's free demo is there (item 149). */
+inline bool OnlyDemo()
+{
+	return HaveSpawn() && !HaveDiabdat();
+}
+
 inline bool HaveHellfire()
 {
 #ifdef UNPACKED_MPQS

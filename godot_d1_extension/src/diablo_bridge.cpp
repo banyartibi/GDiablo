@@ -10,10 +10,12 @@
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 #include "engine/light_maps.hpp"
 #include "engine/render_bridge.hpp"
 #include "host/keys.hpp"
+#include "mpq/mpq_reader.hpp"
 #include "leave_save.h"      // HasLeaveCopy
 #include "engine/sound.h"    // sound_get_or_set_music_volume / sound_get_or_set_sound_volume
 #include "engine/sound_defs.hpp" // VOLUME_MIN
@@ -285,6 +287,7 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("send_input", "type", "code", "state", "x", "y"), &DiabloBridge::send_input);
 	ClassDB::bind_method(D_METHOD("send_key_event", "keycode", "pressed"), &DiabloBridge::send_key_event);
 	ClassDB::bind_static_method("DiabloBridge", D_METHOD("godot_to_host_key", "godot_keycode"), &DiabloBridge::godot_to_host_key);
+	ClassDB::bind_static_method("DiabloBridge", D_METHOD("read_from_archive", "archive", "file"), &DiabloBridge::read_from_archive);
 	ClassDB::bind_static_method("DiabloBridge", D_METHOD("lit_bytes", "levels", "lut", "shown"), &DiabloBridge::lit_bytes);
 	ClassDB::bind_method(D_METHOD("send_click_to_tile", "tile_x", "tile_y", "button_mask"), &DiabloBridge::send_click_to_tile, DEFVAL(1));
 	ClassDB::bind_method(D_METHOD("interact_with_item", "item_id", "tile_x", "tile_y"), &DiabloBridge::interact_with_item, DEFVAL(-1), DEFVAL(-1));
@@ -1451,6 +1454,21 @@ PackedByteArray DiabloBridge::lit_bytes(const PackedByteArray &levels, const Pac
 	uint8_t *to = out.ptrw();
 	for (int64_t i = 0; i < count; ++i)
 		to[i] = from[i] >= entries || (i < masked && mask[i] == 0) ? 0 : table[from[i]];
+	return out;
+}
+
+PackedByteArray DiabloBridge::read_from_archive(const String &archive, const String &file) {
+	PackedByteArray out;
+	int32_t error = 0;
+	auto mpq = devilution::MpqArchive::Open(archive.utf8().get_data(), error);
+	if (!mpq)
+		return out;
+	std::size_t size = 0;
+	const auto bytes = mpq->ReadFile(file.utf8().get_data(), size, error);
+	if (error != 0 || bytes == nullptr)
+		return out;
+	out.resize(static_cast<int64_t>(size));
+	std::memcpy(out.ptrw(), bytes.get(), size);
 	return out;
 }
 

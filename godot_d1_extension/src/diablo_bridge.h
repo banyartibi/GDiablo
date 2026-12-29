@@ -379,6 +379,8 @@ public:
 	void send_key_event(int keycode, bool pressed);
 	/** The engine's code (host/keys.hpp) for one of Godot's KEY_ codes; an engine code comes back unchanged. */
 	static int32_t godot_to_host_key(int64_t godot_keycode);
+	/// One file out of an MPQ archive, also of one inside a program (Blizzard's demo installer). Empty when it is not there. Needs no engine.
+	static PackedByteArray read_from_archive(const String &archive, const String &file);
 	static PackedByteArray lit_bytes(const PackedByteArray &levels, const PackedByteArray &lut, const PackedByteArray &shown);
 	void send_click_to_tile(int tile_x, int tile_y, int button_mask = 1);
 	void interact_with_item(int item_id, int tile_x = -1, int tile_y = -1);

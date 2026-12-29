@@ -1195,9 +1195,6 @@ msgstr "A kiválasztott fájl"
 msgid "%s is none of the game's files."
 msgstr "%s nem a játék fájlja."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s az ingyenes próbaverzió. A teljes változat DIABDAT.MPQ fájlja kell."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s csonka. Másold újra a telefonra."
 
@@ -1248,9 +1245,6 @@ msgstr "A Hellfire nélkül készült hősök a Hellfire listájában nem látsz
 
 msgid "Found in %s"
 msgstr "Itt találtam: %s"
-
-msgid "They go into %s"
-msgstr "Ide kerülnek: %s"
 
 msgid "By cable they go into %s"
 msgstr "Kábellel ide másold őket: %s"
@@ -1720,3 +1714,24 @@ msgstr "Kattintás: másik választása"
 
 msgid "Game menu"
 msgstr "Játékmenü"
+
+msgid "Free demo"
+msgstr "Ingyenes demó"
+
+msgid "Download the Free Demo"
+msgstr "Ingyenes demó letöltése"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "A demót nem sikerült letölteni. Van internetkapcsolat?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Ami megjött, nem a demó. Próbáld újra később."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Az ingyenes demó kész: a harcos, a boszorkánymester és az első két szint."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "A teljes játékhoz: a saját példányod DIABDAT.MPQ fájlja, például innen: gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "A fájlok ott maradnak, ahol vannak; a játék csak a helyüket jegyzi meg."

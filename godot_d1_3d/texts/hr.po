@@ -1114,9 +1114,6 @@ msgstr "Odabrana datoteka"
 msgid "%s is none of the game's files."
 msgstr "%s nije nijedna od datoteka igre."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s je besplatna proba. Igra treba DIABDAT.MPQ pune verzije."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s je skraćena. Kopiraj je ponovo na telefon."
 
@@ -1167,9 +1164,6 @@ msgstr "Heroji napravljeni bez Hellfirea nisu na Hellfireovu popisu."
 
 msgid "Found in %s"
 msgstr "Nađeno u %s"
-
-msgid "They go into %s"
-msgstr "Idu u %s"
 
 msgid "By cable they go into %s"
 msgstr "Kabelom idu u %s"
@@ -1720,3 +1714,24 @@ msgstr "Klik: odaberi drugu"
 
 msgid "Game menu"
 msgstr "Izbornik igre"
+
+msgid "Free demo"
+msgstr "Besplatni demo"
+
+msgid "Download the Free Demo"
+msgstr "Preuzmi besplatni demo"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Demo nije moguće preuzeti. Ima li internetske veze?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Ono što je stiglo nije demo. Pokušajte ponovno kasnije."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Besplatni demo je spreman: Ratnik, Vještac i prve dvije razine."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Za cijelu igru: DIABDAT.MPQ vaše vlastite kopije, na primjer s gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Datoteke ostaju gdje jesu; igra pamti samo mjesto."

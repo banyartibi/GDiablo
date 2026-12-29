@@ -1114,9 +1114,6 @@ msgstr "Wybrany plik"
 msgid "%s is none of the game's files."
 msgstr "%s nie jest plikiem gry."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s to wersja próbna. Gra wymaga DIABDAT.MPQ z pełnej wersji."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s jest uszkodzony. Skopiuj go jeszcze raz na telefon."
 
@@ -1167,9 +1164,6 @@ msgstr "Bohaterowie stworzeni bez Hellfire nie są na liście Hellfire."
 
 msgid "Found in %s"
 msgstr "Znaleziono w %s"
-
-msgid "They go into %s"
-msgstr "Trafią do %s"
 
 msgid "By cable they go into %s"
 msgstr "Kablem trafią do %s"
@@ -1720,3 +1714,24 @@ msgstr "Kliknij: wybierz inne"
 
 msgid "Game menu"
 msgstr "Menu gry"
+
+msgid "Free demo"
+msgstr "Darmowe demo"
+
+msgid "Download the Free Demo"
+msgstr "Pobierz darmowe demo"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Nie udało się pobrać dema. Czy jest połączenie z internetem?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "To, co przyszło, nie jest demem. Spróbuj później."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Darmowe demo jest gotowe: Wojownik, Czarnoksiężnik i dwa pierwsze poziomy."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Pełna gra: DIABDAT.MPQ z własnej kopii, na przykład z gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Pliki zostają tam, gdzie są; gra zapamiętuje tylko miejsce."

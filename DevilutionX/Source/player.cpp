@@ -1580,6 +1580,8 @@ HeroClass GetPlayerSpriteClass(HeroClass cls)
 		return HeroClass::Rogue;
 	if (cls == HeroClass::Barbarian && !gbBarbarian)
 		return HeroClass::Warrior;
+	if (cls == HeroClass::Warlock)
+		return HeroClass::Warrior; // recoloured (WarlockTable); he moves at his own speed (WarriorPicture)
 	return cls;
 }
 
@@ -2182,7 +2184,7 @@ void LoadPlrGFX(Player &player, player_graphic graphic)
 		ClxApplyTrans(*animationData.sprites, trn->data());
 	}
 	if (player._pClass == HeroClass::Warlock)
-		ClxApplyTrans(*animationData.sprites, WarlockTable(graphic == player_graphic::Magic).data());
+		ClxApplyTrans(*animationData.sprites, WarlockTable().data());
 }
 
 void InitPlayerGFX(Player &player)

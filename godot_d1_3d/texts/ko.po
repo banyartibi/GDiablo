@@ -1114,9 +1114,6 @@ msgstr "선택한 파일"
 msgid "%s is none of the game's files."
 msgstr "%s은(는) 게임 파일이 아닙니다."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s은(는) 체험판입니다. 게임에는 정식판의 DIABDAT.MPQ가 필요합니다."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s이(가) 잘렸습니다. 휴대폰에 다시 복사하십시오."
 
@@ -1167,9 +1164,6 @@ msgstr "Hellfire 없이 만든 영웅은 Hellfire 목록에 없습니다."
 
 msgid "Found in %s"
 msgstr "%s에서 찾음"
-
-msgid "They go into %s"
-msgstr "%s에 들어갑니다"
 
 msgid "By cable they go into %s"
 msgstr "케이블로 연결하면 %s에 들어갑니다"
@@ -1720,3 +1714,24 @@ msgstr "클릭: 다른 것 선택"
 
 msgid "Game menu"
 msgstr "게임 메뉴"
+
+msgid "Free demo"
+msgstr "무료 체험판"
+
+msgid "Download the Free Demo"
+msgstr "무료 체험판 다운로드"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "체험판을 다운로드할 수 없습니다. 인터넷에 연결되어 있습니까?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "받은 파일이 체험판이 아닙니다. 나중에 다시 시도하십시오."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "무료 체험판이 준비되었습니다: 전사, 흑마법사, 처음 두 층."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "전체 게임: 보유한 게임의 DIABDAT.MPQ (예: gog.com/game/diablo)."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "파일은 제자리에 그대로 있고, 게임은 위치만 기억합니다."

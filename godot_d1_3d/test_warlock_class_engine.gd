@@ -11,7 +11,6 @@ const SORCERER_SAVE := 50 # BitiAutoTest_1
 const OPTION := "Warlock Class"
 
 const BLOOD_ARROW := 53
-const SORCERERS_LIGHT := 0.36     # of the plain sprite standing with a staff
 
 func _init() -> void:
 	match OS.get_environment("D1DE_TEST_PART"):
@@ -68,30 +67,24 @@ func _new_hero(at: String, hellfire: bool) -> void:
 	_is_he("loaded")
 
 
-## In Legacy he is the Sorcerer in his own colours, a little lighter (owner, 2026-12-26: a recoloured one looked bad): red cloak,
-## brown skin. The cloud of his spells is red, not blue.
+## In Legacy he is the Warrior (owner, 2026-12-29; the Sorcerer before): red leather and steel, black trousers, his own skin.
 func _looks() -> void:
 	var s: Dictionary = bridge.get_player_sprite_data()
 	var picture := Image.create_from_data(s["width"], s["height"], false, Image.FORMAT_RGBA8, s["rgba"])
 	var used := picture.get_used_rect()
 	var red := 0
 	var skin := 0
-	var light := 0.0
-	var all := 0
 	for y in range(used.position.y, used.end.y):
 		for x in range(used.position.x, used.end.x):
 			var c := picture.get_pixel(x, y)
 			if c.a == 0.0:
 				continue
-			light += c.get_luminance()
-			all += 1
 			if c.r > 2.2 * c.g and c.r > 2.2 * c.b and c.r > 0.15:
 				red += 1
 			if c.h > 0.02 and c.h < 0.14 and c.s > 0.35 and c.v > 0.3:
 				skin += 1
-	_check(red >= 200, "the Sorcerer's red cloth (%d pixels)" % red)
-	_check(skin >= 30, "and his skin (%d pixels)" % skin)
-	_check(light / all > SORCERERS_LIGHT * 1.08, "a little lighter than the Sorcerer (%.3f)" % (light / all))
+	_check(s["width"] == 96 and red >= 150, "red leather and steel (%d pixels)" % red)
+	_check(skin >= 30, "his skin stays (%d pixels)" % skin)
 	var blue := 0
 	var blood := 0
 	bridge.bind_spell_hotkey(BLOOD_ARROW, 1, 0)
@@ -105,7 +98,7 @@ func _looks() -> void:
 			var c := picture.get_pixel(x, y)
 			blue += 1 if c.a > 0.0 and c.b > 1.15 * c.r else 0
 			blood += 1 if c.a > 0.0 and c.r > 1.3 * c.b else 0
-	_check(s["width"] == 128 and blue < 40 and blood > 1500, "the cloud of his spells is red (%d red pixels, %d blue)" % [blood, blue])
+	_check(s["width"] == 96 and blue < 40 and blood > 300, "nothing of his spells is blue (%d red pixels, %d blue)" % [blood, blue])
 	OS.delay_msec(600)
 
 

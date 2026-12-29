@@ -1114,9 +1114,6 @@ msgstr "Избраният файл"
 msgid "%s is none of the game's files."
 msgstr "%s не е файл на играта."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s е безплатната пробна версия. Играта изисква DIABDAT.MPQ от пълната версия."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s е недовършен. Копирайте го на телефона пак."
 
@@ -1167,9 +1164,6 @@ msgstr "Героите, създадени без Hellfire, не са в спи�
 
 msgid "Found in %s"
 msgstr "Намерено в %s"
-
-msgid "They go into %s"
-msgstr "Ще отидат в %s"
 
 msgid "By cable they go into %s"
 msgstr "С кабел ще отидат в %s"
@@ -1720,3 +1714,24 @@ msgstr "Щракнете: изберете друго"
 
 msgid "Game menu"
 msgstr "Меню на играта"
+
+msgid "Free demo"
+msgstr "Безплатно демо"
+
+msgid "Download the Free Demo"
+msgstr "Изтегляне на безплатното демо"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Демото не можа да бъде изтеглено. Има ли връзка с интернет?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Полученият файл не е демото. Опитайте отново по-късно."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Безплатното демо е готово: Воинът, Чернокнижник и първите две нива."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "За цялата игра: DIABDAT.MPQ от вашето копие, например от gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Файловете остават, където са; играта само запомня мястото."

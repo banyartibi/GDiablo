@@ -1114,9 +1114,6 @@ msgstr "Den valgte fil"
 msgid "%s is none of the game's files."
 msgstr "%s er ingen af spillets filer."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s er den gratis prøveversion. Spillet kræver den fulde versions DIABDAT.MPQ."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s er afbrudt. Kopiér den til telefonen igen."
 
@@ -1167,9 +1164,6 @@ msgstr "Helte lavet uden Hellfire står ikke på Hellfires liste."
 
 msgid "Found in %s"
 msgstr "Fundet i %s"
-
-msgid "They go into %s"
-msgstr "De lægges i %s"
 
 msgid "By cable they go into %s"
 msgstr "Med kabel lægges de i %s"
@@ -1720,3 +1714,24 @@ msgstr "Klik: vælg en anden"
 
 msgid "Game menu"
 msgstr "Spilmenu"
+
+msgid "Free demo"
+msgstr "Gratis demo"
+
+msgid "Download the Free Demo"
+msgstr "Hent den gratis demo"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Demoen kunne ikke hentes. Er der forbindelse til internettet?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Det, der kom, er ikke demoen. Prøv igen senere."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Den gratis demo er klar: Krigeren, Heksemester og de første to niveauer."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Til hele spillet: DIABDAT.MPQ fra din egen kopi, for eksempel fra gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Filerne bliver, hvor de er; spillet husker kun stedet."

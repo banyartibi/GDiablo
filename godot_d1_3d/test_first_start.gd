@@ -103,6 +103,7 @@ func _run() -> void:
 	_tmp = OS.get_cache_dir().path_join("d1de_first_%d" % OS.get_process_id())
 	_data = _tmp.path_join("data")
 	_picked = _tmp.path_join("picked")
+	GamePaths.places_file = _tmp.path_join("places.cfg")
 	_clear()
 	_import = Import.new()
 	_import.target = _data
@@ -158,7 +159,8 @@ func _test_wrong_file() -> void:
 	await _take([_pick("other.mpq", archive(["units\\zerg.txt"]))])
 	_check(_ends == [["other.mpq", "wrong"]], "another game's archive: %s" % [_ends])
 	await _take([_pick("spawn.mpq", archive(["ui_art\\title.pcx"]))])
-	_check(_ends == [["spawn.mpq", "trial"]], "the free trial: %s" % [_ends])
+	_check(_ends == [["spawn.mpq", ""]] and _there() == ["spawn.mpq"] and GamePaths.can_start(_data) and GamePaths.only_demo(_data), "the free demo is taken, and is enough to start: %s" % [_ends])
+	_clear()
 	await _take([_picked.path_join("gone.mpq")])
 	_check(_ends == [["gone.mpq", "unreadable"]], "a file that cannot be read: %s" % [_ends])
 	_check(_there() == [], "nothing of them stays")

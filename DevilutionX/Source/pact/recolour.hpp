@@ -18,10 +18,13 @@ namespace devilution {
  */
 std::array<uint8_t, 256> DarkRedTable(const std::array<host::Color, 256> &palette);
 
+/** @brief The Warrior's sprite on a Warlock in Legacy: blood red steel and leather, black cloth, his own skin (item 149). */
+std::array<uint8_t, 256> WarlockTable();
+
 /**
- * @brief The Sorcerer's sprite on a Warlock in Legacy: his own colours, all a little lighter.
- * @param spell The movement of a spell: the blue cloud round him is blood red then.
+ * @brief Which of the Warrior's pictures shows a frame of the Warlock, whose movements have other lengths.
+ * @param action The frame in which the blow or the spell comes, 0 for a movement without one; pictureAction: the same in the pictures.
  */
-std::array<uint8_t, 256> WarlockTable(bool spell);
+int WarriorPicture(int frame, int frames, int action, int pictures, int pictureAction);
 
 } // namespace devilution

@@ -32,7 +32,7 @@ static func make_theme() -> Theme:
 	t.set_color("font_color", "LineEdit", Color("f0e2c0"))
 	t.set_color("caret_color", "LineEdit", GOLD_ACTIVE)
 	t.set_color("font_placeholder_color", "LineEdit", DIM)
-	for b in ["normal", "hover", "pressed", "disabled"]:
+	for b in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var sb := t.get_stylebox(b, "Button") as StyleBoxFlat
 		sb.content_margin_left = 14.0
 		sb.content_margin_right = 14.0

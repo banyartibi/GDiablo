@@ -1114,9 +1114,6 @@ msgstr "選んだファイル"
 msgid "%s is none of the game's files."
 msgstr "%s はゲームのファイルではありません。"
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s は体験版です。ゲームには完全版の DIABDAT.MPQ が必要です。"
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s が途中で切れています。もう一度スマホにコピーしてください。"
 
@@ -1167,9 +1164,6 @@ msgstr "Hellfire なしで作成したヒーローは Hellfire の一覧に表�
 
 msgid "Found in %s"
 msgstr "%s で見つかりました"
-
-msgid "They go into %s"
-msgstr "%s に入ります"
 
 msgid "By cable they go into %s"
 msgstr "ケーブル接続時は %s に入ります"
@@ -1720,3 +1714,24 @@ msgstr "クリック: 別のものを選ぶ"
 
 msgid "Game menu"
 msgstr "ゲームメニュー"
+
+msgid "Free demo"
+msgstr "無料体験版"
+
+msgid "Download the Free Demo"
+msgstr "無料体験版をダウンロード"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "体験版をダウンロードできませんでした。インターネットに接続していますか?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "届いたファイルは体験版ではありません。後でもう一度お試しください。"
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "無料体験版の準備ができました:ウォリアー、ウォーロック、最初の2階層です。"
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "製品版を遊ぶには、お持ちのゲームの DIABDAT.MPQ が必要です(例:gog.com/game/diablo)。"
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "ファイルは元の場所に残ります。ゲームは場所だけを記憶します。"

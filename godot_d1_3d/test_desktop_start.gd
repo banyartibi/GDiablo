@@ -30,6 +30,7 @@ func _run() -> void:
 	var before := {}
 	for s in SWITCHES:
 		before[s] = OS.get_environment(s)
+	GamePaths.places_file = _tmp.path_join("places.cfg")
 	_test_folders()
 	_test_prepare()
 	for s in SWITCHES:
@@ -40,6 +41,9 @@ func _run() -> void:
 	_test_places()
 	_test_found()
 	await _test_page()
+	_test_in_place()
+	await _test_demo_page()
+	_test_switch()
 	_remove(_tmp)
 	print("[desktop start] %d failed" % _fails)
 	quit(1 if _fails > 0 else 0)
@@ -171,7 +175,7 @@ func _test_page() -> void:
 	s.done.connect(func(): began[0] += 1)
 	_check(s.choose.visible and s.close.visible and not s.play.enabled, "nothing found: it asks, and it can be left")
 	var words := " ".join(s.lines())
-	_check(words.contains(s._shown_folder(data)) and not words.contains("cable"), "it names the folder, and no cable: %s" % words)
+	_check(words.contains("stay where they are") and not words.contains("cable"), "it says that nothing is copied, and no cable: %s" % words)
 	await _press(KEY_ENTER)
 	_check(asked[0] == 1 and began[0] == 0, "Enter opens the chooser")
 	await _press(KEY_ESCAPE)
@@ -186,9 +190,100 @@ func _test_page() -> void:
 	s = await _page(data, PackedStringArray([gog.path_join("Diabdat.mpq")]))
 	began = [0]
 	s.done.connect(func(): began[0] += 1)
-	_check(FileAccess.file_exists(data.path_join("DIABDAT.MPQ")) and s.play.enabled, "what was found is copied without a question")
+	_check(DirAccess.get_files_at(data).is_empty() and s.play.enabled, "what was found is used where it is: no copy")
 	_check(" ".join(s.lines()).contains(s._shown_folder(gog)), "and the page says from where: %s" % " ".join(s.lines()))
 	await _press(KEY_ENTER)
 	_check(began[0] == 1, "Enter plays")
 	s.queue_free()
 	await process_frame
+
+
+func _test_in_place() -> void:
+	print("-- the files stay where they are")
+	DirAccess.remove_absolute(GamePaths.places_file)
+	var data := _tmp.path_join("data2")
+	var beside := _tmp.path_join("program")
+	_store(beside.path_join("Diabdat.mpq"), _good("DIABDAT.MPQ"))
+	_check(not GamePaths.can_start(data), "nothing yet")
+	PhoneSetup.take_beside(beside, data)
+	_check(GamePaths.can_start(data) and GamePaths.place_of(data, "DIABDAT.MPQ") == beside.path_join("Diabdat.mpq"), "a file beside the program is used without a question")
+	GamePaths.tell_engine(data)
+	_check(OS.get_environment("D1DE_FILE_DIABDAT") == beside.path_join("Diabdat.mpq") and not OS.has_environment("D1DE_FILE_HELLFIRE"), "the engine is told its place, and only its")
+	for n in GamePaths.HELLFIRE:
+		GamePaths.remember(n, _store(_tmp.path_join("far/any name %s" % n), _good(n)))
+	_check(GamePaths.has_hellfire(data), "Hellfire's from another folder, under other names")
+	DirAccess.remove_absolute(_tmp.path_join("far/any name hfvoice.mpq"))
+	_check(not GamePaths.has_hellfire(data) and GamePaths.can_start(data), "one that has gone is missing again")
+	_store(beside.path_join("Diabdat.mpq"), _good("hfmonk.mpq"))
+	_check(not GamePaths.can_start(data), "and so is one that has become another file")
+	_store(data.path_join("DIABDAT.MPQ"), _good("DIABDAT.MPQ"))
+	GamePaths.tell_engine(data)
+	_check(not OS.has_environment("D1DE_FILE_DIABDAT"), "one in the game's own folder comes first")
+	DirAccess.remove_absolute(GamePaths.places_file)
+
+
+func _test_demo_page() -> void:
+	print("-- the free demo")
+	var data := _tmp.path_join("data3")
+	DirAccess.make_dir_recursive_absolute(data)
+	var s = await _page(data, PackedStringArray())
+	_check(s.get_demo.visible and s.get_demo.enabled, "without files the demo is offered")
+	var ends := []
+	s.demo.finished.connect(func(p): ends.append(p))
+	var silent := TCPServer.new()                 # it takes the call and never answers
+	_check(silent.listen(0, "127.0.0.1") == OK, "a server that says nothing")
+	var nobody := "http://127.0.0.1:%d/" % silent.get_local_port()
+	s.demo.longest_silence = 0.5
+	s.demo.sources = [[nobody + "a", ""], [nobody + "b", ""]]
+	s.get_demo.pressed.emit()
+	_check(s.close.enabled and not s.choose.enabled and not s.play.enabled, "while it comes only the X works")
+	var since := Time.get_ticks_msec()
+	while s.demo.busy():
+		await process_frame
+	since = Time.get_ticks_msec() - since
+	_check(since > 900 and since < 5000, "both are asked, none for ever: %d ms" % since)
+	_check(ends == ["net"] and s.message.contains("internet") and s.get_demo.visible, "no connection: it says so and can be tried again")
+	var left := [0]
+	s.leave_game = func(): left[0] += 1
+	s.demo.longest_silence = 20.0
+	s.get_demo.pressed.emit()
+	for n in 20:
+		await process_frame
+	since = Time.get_ticks_msec()
+	s.back()
+	since = Time.get_ticks_msec() - since
+	_check(left[0] == 0 and not s.demo.busy() and since < 500, "the X stops a download first, at once: %d ms" % since)
+	silent.stop()
+	s.back()
+	_check(left[0] == 1, "and then leaves")
+	_check(s.demo.unpack(_store(_tmp.path_join("other.exe"), PackedByteArray([1, 2, 3])), "0") == "wrong", "another file is not unpacked")
+	_store(data.path_join("spawn.mpq"), Made.archive([GamePaths.Archive.TRIAL]))
+	s.refresh()
+	_check(s.play.enabled and not s.get_demo.visible and s.choose.visible and " ".join(s.lines()).contains("Warlock"), "with the demo he can play or give the whole game: %s" % " ".join(s.lines()))
+	left[0] = 0
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = s.close.size / 2.0
+	s.close._gui_input(press)                     # the window gets the focus from this press, and Godot forgets the button
+	var release := press.duplicate()
+	release.pressed = false
+	release.position = s.close.get_global_rect().get_center()
+	root.push_input(release, true)
+	await process_frame
+	await process_frame
+	_check(left[0] == 1, "a click into a window without the focus counts, once: %d" % left[0])
+	s.queue_free()
+	await process_frame
+
+
+## A tester's find: "Restrict to Shareware" lost its frame and its word jumped while the mouse was on it.
+func _test_switch() -> void:
+	print("-- a switch that is on")
+	var box := CheckBox.new()
+	box.theme = preload("res://scenes/menu/remake/remake_menu_style.gd").make_theme()
+	root.add_child(box)
+	var on: StyleBox = box.get_theme_stylebox("pressed")
+	var under_mouse: StyleBox = box.get_theme_stylebox("hover_pressed")
+	_check(under_mouse is StyleBoxFlat and under_mouse.get_minimum_size() == on.get_minimum_size() and under_mouse.border_color == on.border_color, "it looks the same under the mouse")
+	box.queue_free()

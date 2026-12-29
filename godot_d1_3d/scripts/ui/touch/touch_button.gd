@@ -47,6 +47,20 @@ func _let_go() -> void:
 	queue_redraw()
 
 
+# Godot forgets which control the mouse was pressed on when the window gets the focus from that very press; then the release
+# never comes to the button (item 149: the first click on the X of a window without the focus did nothing).
+func _input(event: InputEvent) -> void:
+	if _held and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_late_release.call_deferred(Rect2(Vector2.ZERO, size).has_point(make_input_local(event).position))
+
+
+func _late_release(on_it: bool) -> void:
+	if _held:
+		_let_go()
+		if on_it:
+			pressed.emit()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		accept_event()

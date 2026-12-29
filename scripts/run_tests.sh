@@ -49,6 +49,7 @@ fi
 
 # Engine-driven suites need the runtime preamble the game launcher uses.
 . "$(dirname "${BASH_SOURCE[0]}")/lib/needs_engine.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/lib/test_home.sh"
 
 # Any other suite that needs something built on this machine (local art: Rule #12, never in git; or
 # the engine library) declares it with a comment line "# needs-local: <repo-relative path>". When
@@ -66,8 +67,11 @@ missing_local() {
 if [ "$MODE" = "all" ] && [ -z "${D1DE_SAVE_DIR:-}${D1DE_CONFIG_DIR:-}" ]; then
   PLAYER_DIR="${D1DE_DATA_DIR:-$HOME/.local/share/diasurgical/devilution}"
   WORK_SAVES="$(mktemp -d "${TMPDIR:-/tmp}/d1de_test_saves.XXXXXX")" || exit 2
-  trap 'rm -rf "$WORK_SAVES"' EXIT
-  cp -p "$PLAYER_DIR"/*.hsv "$PLAYER_DIR/diablo.ini" "$WORK_SAVES"/ 2>/dev/null
+  TEST_HOME="$(mktemp -d "${TMPDIR:-/tmp}/d1de_test_home.XXXXXX")" || exit 2
+  trap 'rm -rf "$WORK_SAVES" "$TEST_HOME"' EXIT
+  cp -p "$PLAYER_DIR"/*.hsv "$WORK_SAVES"/ 2>/dev/null
+  neutral_options "$PLAYER_DIR" "$WORK_SAVES"
+  make_test_home "$TEST_HOME" "$PLAYER_DIR"
   export D1DE_SAVE_DIR="$WORK_SAVES" D1DE_CONFIG_DIR="$WORK_SAVES"
 fi
 
@@ -80,6 +84,7 @@ run_one() { # $1 = path to .gd
     export LD_LIBRARY_PATH="$REPO/DevilutionX/build/3rdParty/bzip2:$PROJ/bin:${LD_LIBRARY_PATH:-}"
     export D1_ASSETS_DIR="${D1_ASSETS_DIR:-$REPO/assets}"
     export D1DE_SKIP_INTRO=1
+    [ -z "${TEST_HOME:-}" ] || runner=(env HOME="$TEST_HOME" "${runner[@]}")
     runner=(xvfb-run -a "${runner[@]}")
   fi
   timeout -s KILL "${TEST_TIMEOUT:-90}" "${runner[@]}" > "$log" 2>&1

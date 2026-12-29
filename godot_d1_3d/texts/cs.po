@@ -1114,9 +1114,6 @@ msgstr "Vybraný soubor"
 msgid "%s is none of the game's files."
 msgstr "%s není žádný ze souborů hry."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s je zkušební verze zdarma. Hra potřebuje DIABDAT.MPQ z plné verze."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s je useknutý. Zkopíruj ho do telefonu znovu."
 
@@ -1167,9 +1164,6 @@ msgstr "Hrdinové vytvoření bez Hellfire nejsou v Hellfireově seznamu."
 
 msgid "Found in %s"
 msgstr "Nalezeno v %s"
-
-msgid "They go into %s"
-msgstr "Půjdou do %s"
 
 msgid "By cable they go into %s"
 msgstr "Kabelem půjdou do %s"
@@ -1720,3 +1714,24 @@ msgstr "Kliknutí: vybrat jiné"
 
 msgid "Game menu"
 msgstr "Herní menu"
+
+msgid "Free demo"
+msgstr "Demo zdarma"
+
+msgid "Download the Free Demo"
+msgstr "Stáhnout demo zdarma"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Demo se nepodařilo stáhnout. Je k dispozici připojení k internetu?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "To, co přišlo, není demo. Zkuste to později."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Demo zdarma je připraveno: Válečník, Černokněžník a první dvě úrovně."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Pro celou hru: DIABDAT.MPQ z vaší vlastní kopie, například z gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Soubory zůstanou, kde jsou; hra si jen pamatuje místo."

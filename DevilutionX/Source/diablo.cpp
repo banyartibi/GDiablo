@@ -1169,6 +1169,9 @@ void DiabloInit()
 		gbIsHellfire = false;
 	if (forceHellfire)
 		gbIsHellfire = true;
+	// Nothing chosen yet: it is Hellfire where its files are, and the settings say so.
+	if (gbIsHellfire && *sgOptions.GameMode.gameMode == StartUpGameMode::Ask)
+		sgOptions.GameMode.gameMode.SetValue(StartUpGameMode::Hellfire);
 
 	gbIsHellfireSaveGame = gbIsHellfire;
 

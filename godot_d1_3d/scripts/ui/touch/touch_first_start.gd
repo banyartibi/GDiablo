@@ -13,6 +13,7 @@ const Button_ = preload("res://scripts/ui/touch/touch_button.gd")
 const Layout = preload("res://scripts/ui/touch/touch_layout.gd")
 const GamePaths = preload("res://scripts/platform/game_paths.gd")
 const Import = preload("res://scripts/platform/game_file_import.gd")
+const Demo = preload("res://scripts/platform/game_demo.gd")
 
 const WIDEST := 125.0              # mm
 const HEADER := 7.0
@@ -27,13 +28,19 @@ const WARN := Color("e07a4a")
 const GROUND := Color(0.02, 0.018, 0.024)
 
 var in_options := false
-var on_pc := false
+var on_pc := false:
+	set(v):
+		on_pc = v
+		import.in_place = v
 var data_dir := "":
 	set(v):
 		data_dir = v
 		import.target = v
+		demo.target = v
 var import := Import.new()
+var demo := Demo.new()
 var choose := Button_.new()
+var get_demo := Button_.new()
 var play := Button_.new()
 var close := Button_.new()
 var message := ""                  # what became of the chosen files
@@ -68,6 +75,16 @@ func _init() -> void:
 	choose.text_mm = 2.8
 	choose.pressed.connect(func(): open_chooser.call())
 	add_child(choose)
+	add_child(demo)
+	demo.progress.connect(_on_progress)
+	demo.finished.connect(_on_demo)
+	get_demo.text_mm = 2.8
+	get_demo.pressed.connect(func():
+		message = ""
+		_part = 0.0
+		demo.fetch()
+		refresh())
+	add_child(get_demo)
 	play.text_mm = 2.8
 	play.pressed.connect(func(): (exit_requested if in_options else done).emit())
 	add_child(play)
@@ -77,9 +94,13 @@ func _init() -> void:
 	add_child(close)
 
 
-## Android's Back, the cross, and Escape. In the middle of the copying it does nothing.
+## Android's Back, the cross, and Escape. In the middle of the copying it does nothing; a download it stops.
 func back() -> void:
 	if import.busy():
+		return
+	if demo.busy():
+		demo.stop()
+		refresh()
 		return
 	if in_options:
 		close_requested.emit()
@@ -123,6 +144,14 @@ func _on_progress(copied: int, all: int) -> void:
 	queue_redraw()
 
 
+func _on_demo(problem: String) -> void:
+	_part = 0.0
+	message = {"": "", "net": tr("The demo could not be downloaded. Is there a connection to the internet?"),
+		"wrong": tr("What came is not the demo. Try it again later."), "write": tr("%s could not be written. Is the disk full?") % GamePaths.DEMO}[problem]
+	changed = changed or problem == ""
+	refresh()
+
+
 func _on_finished(file: String, problem: String) -> void:
 	_part = 0.0
 	if problem == "":
@@ -131,7 +160,6 @@ func _on_finished(file: String, problem: String) -> void:
 		var called := file if file != "" else tr("The chosen file")
 		var texts := {
 			"wrong": tr("%s is none of the game's files."),
-			"trial": tr("%s is the free trial. The game needs the full version's DIABDAT.MPQ."),
 			"short": tr("%s is cut short. Copy it to the phone once more.") if not on_pc else tr("%s is cut short. Copy it once more."),
 			"unreadable": tr("%s cannot be read."),
 			"room": tr("No room for %s:") + " " + tr("%d MB more are needed.") % import.lacking_mb,
@@ -143,18 +171,20 @@ func _on_finished(file: String, problem: String) -> void:
 
 ## "missing", "copying" or "there".
 func state_of(file: String) -> String:
-	return "copying" if import.current == file else _states.get(file, "missing")
+	return "copying" if import.current == file or file == GamePaths.DEMO and demo.busy() else _states.get(file, "missing")
 
 
 ## Looks into the folder and puts the words and the buttons right.
 func refresh() -> void:
-	for file in GamePaths.GAME_FILES:
-		_states[file] = "there" if GamePaths.is_whole(data_dir.path_join(file)) else "missing"
+	for file in GamePaths.GAME_FILES + [GamePaths.DEMO]:
+		_states[file] = "there" if GamePaths.place_of(data_dir, file) != "" else "missing"
 	var diablo: bool = _states["DIABDAT.MPQ"] == "there"
 	var hellfire: bool = GamePaths.HELLFIRE.all(func(f): return _states[f] == "there")
 	close.visible = in_options or on_pc
 	choose.visible = in_options or not (diablo and hellfire)
 	choose.text = tr("Choose Files")
+	get_demo.visible = not in_options and not diablo and _states[GamePaths.DEMO] != "there"
+	get_demo.text = tr("Download the Free Demo")
 	play.visible = changed or not in_options
 	play.text = tr("Exit the Game") if in_options else tr("Play")
 	_show_busy()
@@ -163,10 +193,11 @@ func refresh() -> void:
 
 
 func _show_busy() -> void:
-	var free := not import.busy()
+	var free := not import.busy() and not demo.busy()
 	choose.enabled = free
-	close.enabled = free
-	play.enabled = free and (in_options or _states.get("DIABDAT.MPQ", "") == "there")
+	get_demo.enabled = free
+	close.enabled = not import.busy()
+	play.enabled = free and (in_options or "there" in [_states.get("DIABDAT.MPQ", ""), _states.get(GamePaths.DEMO, "")])
 	choose.lit = free and not play.enabled
 	play.lit = play.enabled
 
@@ -176,7 +207,7 @@ func _process(_delta: float) -> void:
 		_screen = get_viewport_rect().size
 		var glass := Layout.glass(_screen)
 		_put(_screen, glass[0], glass[1])
-	if choose.enabled == import.busy():
+	if choose.enabled == (import.busy() or demo.busy()):
 		_show_busy()
 		queue_redraw()
 
@@ -185,7 +216,7 @@ func _process(_delta: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and not in_options:
 		back()                         # nothing runs yet
-	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_inside_tree() and is_visible_in_tree() and not import.busy():
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_inside_tree() and is_visible_in_tree() and not import.busy() and not demo.busy():
 		refresh()
 
 
@@ -200,6 +231,9 @@ func _lines() -> Array:
 	var out := []
 	if in_options and changed:
 		out.append([tr("The new files are used from the next start of the game."), UiTheme.GOLD_ACTIVE])
+	elif not diablo and _states.get(GamePaths.DEMO, "") == "there":
+		out.append([tr("The free demo is ready: the Warrior, the Warlock and the first two levels."), UiTheme.TEXT])
+		out.append([tr("For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."), DIM])
 	elif not diablo:
 		out.append([tr("The game needs the files of your own copy of Diablo."), UiTheme.TEXT])
 		out.append([tr("DIABDAT.MPQ is on the CD and in the folder of the installed game. Hellfire's four files are not a must."), DIM])
@@ -212,7 +246,7 @@ func _lines() -> Array:
 	if _found_in != "":
 		out.append([tr("Found in %s") % _shown_folder(_found_in), DIM])
 	elif on_pc and not hellfire:
-		out.append([tr("They go into %s") % _shown_folder(data_dir), DIM])
+		out.append([tr("The files stay where they are; the game only remembers the place."), DIM])
 	elif not hellfire or in_options:
 		var at := data_dir.find("Android/data")
 		out.append([tr("By cable they go into %s") % (data_dir.substr(at) if at >= 0 else data_dir), DIM])
@@ -246,7 +280,7 @@ func _put(screen: Vector2, px_mm: float, safe: Rect2) -> void:
 
 
 func _arrange() -> void:
-	var buttons := [choose, play].filter(func(b): return b.visible)
+	var buttons := [choose, get_demo, play].filter(func(b): return b.visible)
 	var wide: float = (_box.size.x - GAP * mm * (buttons.size() - 1)) / maxi(buttons.size(), 1)
 	for i in buttons.size():
 		buttons[i].put(Rect2(_box.position.x + i * (wide + GAP * mm), _box.end.y - BUTTON * mm, wide, BUTTON * mm), mm)
@@ -275,7 +309,7 @@ func _draw() -> void:
 		write(line[0], Vector2(x, y), TEXT_MM, line[1], wide)
 		y += LINE_MM * mm
 	var half := (wide - 2.0 * mm) / 2.0
-	_draw_files("Diablo", GamePaths.NEEDED, Rect2(x, _files_top(), half, 0))
+	_draw_files("Diablo", GamePaths.NEEDED + ([GamePaths.DEMO] if state_of(GamePaths.DEMO) != "missing" else []), Rect2(x, _files_top(), half, 0))
 	_draw_files("Hellfire", GamePaths.HELLFIRE, Rect2(x + half + 2.0 * mm, _files_top(), half, 0))
 	y = _files_top() + ((GamePaths.HELLFIRE.size() + 1) * ROW + GAP * 2.0 + LINE_MM / 2.0) * mm
 	for line in message.split("\n", false).slice(-2):

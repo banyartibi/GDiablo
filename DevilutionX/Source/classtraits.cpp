@@ -23,7 +23,7 @@ const ClassTraits Traits[enum_size<HeroClass>::value] {
 	/* HeroClass::Monk */      {       150,         150,     200,        300,        75,          75,     0,      0,     0,           0, false, PlayerWeaponGraphic::Staff,       HeroClass::Monk },
 	/* HeroClass::Bard */      {       150,         150,     150,        150,        75,          75,     0,     10,    10,           8, false, PlayerWeaponGraphic::SwordShield, HeroClass::Bard },
 	/* HeroClass::Barbarian */ {       200,         100,     200,        200,       100,         100,     0,      0,     0,           0, true,  PlayerWeaponGraphic::SwordShield, HeroClass::Barbarian },
-	/* HeroClass::Warlock */   {       200,         100,     100,        100,       100,         100,    10,      0,     0,           0, false, PlayerWeaponGraphic::Staff,       HeroClass::Sorcerer },
+	/* HeroClass::Warlock */   {       200,         100,     100,        100,       100,         100,    10,      0,     0,           0, false, PlayerWeaponGraphic::Staff,       HeroClass::Warrior },
 	// clang-format on
 };
 

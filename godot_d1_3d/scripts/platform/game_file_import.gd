@@ -2,9 +2,10 @@ extends Node
 
 ## Copies the game files that the player chose into the game's own folder, one after the other, on a thread (plan item 88,
 ## stage 4). On Android a chosen file has a content:// address, which only FileAccess can open, and only while the app runs.
-## A file is written beside its place and put there when it is whole.
+## A file is written beside its place and put there when it is whole. On a PC nothing is copied: the game remembers the place.
 
 const Archive = preload("res://scripts/platform/game_archive.gd")
+const GamePaths = preload("res://scripts/platform/game_paths.gd")
 
 const PIECE := 4 << 20
 const SPARE := 100 << 20               # what stays free on the phone for saves and for Android
@@ -12,9 +13,10 @@ const PART := ".part"
 
 signal progress(done: int, all: int)
 ## `file`: the game's name for it, or, with a problem, the chosen file's own as far as it is known. `problem`: "", "unreadable",
-## "wrong", "trial", "short", "room" (see `lacking_mb`) or "write".
+## "wrong", "short", "room" (see `lacking_mb`) or "write".
 signal finished(file: String, problem: String)
 
+var in_place := false                  # a PC
 var target := ""                       # the game's folder
 var current := ""                      # the file that is being copied
 var lacking_mb := 0
@@ -61,14 +63,16 @@ func _work(uris: PackedStringArray, free: int) -> void:
 		if end[1] == "":
 			free = maxi(free - int(end[2]), 1) if free > 0 else 0
 		_set_current.call_deferred("")
-		_tell_end.call_deferred(end[0], end[1])
+		_tell_end.call_deferred(end[0], end[1], uri if in_place else "")
 
 
 func _set_current(file: String) -> void:
 	current = file
 
 
-func _tell_end(file: String, problem: String) -> void:
+func _tell_end(file: String, problem: String, stays_at: String) -> void:
+	if problem == "" and stays_at != "":
+		GamePaths.remember(file, stays_at)
 	finished.emit(file, problem)
 
 
@@ -82,9 +86,11 @@ func _one(uri: String, free: int) -> Array:
 	var problem := Archive.problem(from)
 	if problem != "":
 		return [shown, problem]
-	var file := Archive.kind(from)
-	if file == "" or file == "trial":
-		return [shown, "wrong" if file == "" else file]
+	var file := GamePaths.known(from)
+	if file == "":
+		return [shown, "wrong"]
+	if in_place:
+		return [file, "", 0]
 	var size := from.get_length()
 	if free > 0 and size + SPARE > free:
 		lacking_mb = ceili((size + SPARE - free) / float(1 << 20))

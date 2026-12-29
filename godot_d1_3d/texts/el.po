@@ -1114,9 +1114,6 @@ msgstr "Το επιλεγμένο αρχείο"
 msgid "%s is none of the game's files."
 msgstr "Το %s δεν είναι κανένα από τα αρχεία του παιχνιδιού."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "Το %s είναι η δωρεάν δοκιμή. Το παιχνίδι θέλει το DIABDAT.MPQ της πλήρους έκδοσης."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "Το %s είναι κομμένο. Αντίγραψέ το ξανά στο τηλέφωνο."
 
@@ -1167,9 +1164,6 @@ msgstr "Οι ήρωες που φτιάχτηκαν χωρίς Hellfire δεν �
 
 msgid "Found in %s"
 msgstr "Βρέθηκε στο %s"
-
-msgid "They go into %s"
-msgstr "Πάνε στο %s"
 
 msgid "By cable they go into %s"
 msgstr "Με καλώδιο πάνε στο %s"
@@ -1720,3 +1714,24 @@ msgstr "Κλικ: επίλεξε άλλο"
 
 msgid "Game menu"
 msgstr "Μενού παιχνιδιού"
+
+msgid "Free demo"
+msgstr "Δωρεάν demo"
+
+msgid "Download the Free Demo"
+msgstr "Λήψη του δωρεάν demo"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Η λήψη του demo απέτυχε. Υπάρχει σύνδεση στο διαδίκτυο;"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Αυτό που ήρθε δεν είναι το demo. Δοκιμάστε ξανά αργότερα."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Το δωρεάν demo είναι έτοιμο: ο Πολεμιστής, ο Δαιμονολόγος και τα δύο πρώτα επίπεδα."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Για ολόκληρο το παιχνίδι: το DIABDAT.MPQ του δικού σας αντιτύπου, για παράδειγμα από το gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Τα αρχεία μένουν εκεί που είναι· το παιχνίδι θυμάται μόνο τη θέση."

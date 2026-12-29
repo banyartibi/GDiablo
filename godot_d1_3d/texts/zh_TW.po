@@ -1114,9 +1114,6 @@ msgstr "所選檔案"
 msgid "%s is none of the game's files."
 msgstr "%s 不是遊戲檔案。"
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s 是免費試玩版。遊戲需要完整版的 DIABDAT.MPQ。"
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s 不完整。請重新複製到手機。"
 
@@ -1167,9 +1164,6 @@ msgstr "未使用 Hellfire 建立的英雄不會出現在 Hellfire 的列表中�
 
 msgid "Found in %s"
 msgstr "在 %s 中找到"
-
-msgid "They go into %s"
-msgstr "將放入 %s"
 
 msgid "By cable they go into %s"
 msgstr "透過傳輸線將放入 %s"
@@ -1720,3 +1714,24 @@ msgstr "點擊：選擇其他"
 
 msgid "Game menu"
 msgstr "遊戲選單"
+
+msgid "Free demo"
+msgstr "免費試玩版"
+
+msgid "Download the Free Demo"
+msgstr "下載免費試玩版"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "無法下載試玩版。是否已連上網際網路?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "收到的檔案不是試玩版。請稍後再試。"
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "免費試玩版已就緒:戰士、術士 和前兩層。"
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "完整遊戲需要您自己那份遊戲的 DIABDAT.MPQ,例如來自 gog.com/game/diablo。"
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "檔案留在原處;遊戲只記住它們的位置。"

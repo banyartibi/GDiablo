@@ -54,25 +54,34 @@ std::array<uint8_t, 256> DarkRedTable(const std::array<host::Color, 256> &palett
 	return table;
 }
 
-std::array<uint8_t, 256> WarlockTable(bool spell)
+std::array<uint8_t, 256> WarlockTable()
 {
 	std::array<uint8_t, 256> table;
 	std::iota(table.begin(), table.end(), static_cast<uint8_t>(0));
 
-	const auto lay = [&table](int from, int shades, int to, int darker) {
-		for (int i = 0; i < shades; i++)
-			table[from + i] = static_cast<uint8_t>(to + std::clamp(i + darker, 0, shades - 1));
+	// Every ramp goes from light to dark; `darker` moves it on by so many shades, and none gets lighter than `lightest`.
+	const auto lay = [&table](int from, int shades, int to, int toShades, int darker, int lightest = 0) {
+		for (int i = 0; i < shades; i++) {
+			const int shade = (2 * i * (toShades - 1) + shades - 1) / (2 * (shades - 1));
+			table[from + i] = static_cast<uint8_t>(to + std::clamp(shade + darker, lightest, toShades - 1));
+		}
 	};
-	for (int ramp : { PAL8_BLUE, PAL8_RED, PAL8_YELLOW, PAL8_ORANGE })
-		lay(ramp, 8, ramp, -1);
-	for (int ramp : { PAL16_BEIGE, PAL16_BLUE, PAL16_YELLOW, PAL16_ORANGE, PAL16_RED })
-		lay(ramp, 16, ramp, -2);
-	lay(PAL16_GRAY, 15, PAL16_GRAY, -2); // 255 is no grey of his
-	if (spell) {
-		lay(PAL8_BLUE, 8, PAL8_RED, 1);
-		lay(PAL16_BLUE, 16, PAL16_RED, 3); // the lightest reds are pink
-	}
+	lay(PAL16_GRAY, 15, PAL16_RED, 16, 3, 8); // steel without a glare (owner), and the dust of his spells; 255 is no grey of his
+	lay(PAL16_ORANGE, 16, PAL16_RED, 16, 2, 7); // leather
+	lay(PAL8_ORANGE, 8, PAL16_RED, 16, 2, 7);
+	lay(PAL16_BLUE, 16, PAL16_GRAY, 15, 4); // cloth
+	lay(PAL8_BLUE, 8, PAL16_GRAY, 15, 4);
+	lay(PAL16_BEIGE, 16, PAL16_BEIGE, 16, -1); // skin
+	lay(PAL16_YELLOW, 16, PAL16_YELLOW, 16, -1);
 	return table;
+}
+
+int WarriorPicture(int frame, int frames, int action, int pictures, int pictureAction)
+{
+	const int picture = frame < action
+	    ? frame * pictureAction / action
+	    : pictureAction + (frame - action) * (pictures - pictureAction) / std::max(frames - action, 1);
+	return std::clamp(picture, 0, pictures - 1);
 }
 
 } // namespace devilution

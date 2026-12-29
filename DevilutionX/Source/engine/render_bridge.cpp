@@ -65,6 +65,7 @@
 #include "pact/pact_save.hpp"
 #include "pact/pact_spells.hpp"
 #include "pact/pact_weapons.hpp"
+#include "pact/recolour.hpp"
 #include "panels/spell_icons.hpp"
 #include "panels/spell_book.hpp"
 #include "utils/language.h"
@@ -1063,12 +1064,8 @@ std::vector<std::string> EngineArgs(const char *basePath)
 	// never touched.
 	const std::string configDir = host::Environment("D1DE_CONFIG_DIR").value_or(base);
 	std::vector<std::string> args { "devilutionx", "--data-dir", base, "--config-dir", configDir };
-	// Hellfire is all of its four files; without them the game is plain Diablo (plan item 88, stage 4).
-	bool hellfire = true;
-	for (const char *name : { "hellfire.mpq", "hfmonk.mpq", "hfmusic.mpq", "hfvoice.mpq" })
-		hellfire = hellfire && FileExists(base + "/" + name);
-	if (hellfire)
-		args.emplace_back("--hellfire");
+	// No "--hellfire": LoadGameArchives() sees whether all four of its files are there, and the player's Game Mode decides
+	// (item 149). Until 0.3.2 it was forced here, and "Diablo" in the settings lasted only until the next start.
 	// D1DE_SAVE_DIR: where the *.hsv saves are read and written (default: the engine's own save folder, as
 	// before). The menu probe (scripts/probe_menu_paths.sh) runs on a temp copy so the player's saves are
 	// never written.
@@ -3945,6 +3942,30 @@ static void RasterizeClxSpriteRgba(const ClxSprite &sprite, int &outW, int &outH
 	}
 }
 
+/** The picture of the hero's movement now. The Warlock has his own numbers of frames and the Warrior's pictures (item 149). */
+static ClxSprite HeroPicture(const Player &player)
+{
+	if (player._pClass != HeroClass::Warlock)
+		return player.AnimInfo.currentSprite();
+	const PlayerAnimData &warrior = PlayersAnimData[static_cast<size_t>(HeroClass::Warrior)];
+	int action = 0;
+	int pictureAction = 0;
+	if (player._pmode == PM_ATTACK || player._pmode == PM_RATTACK) {
+		action = player._pAFNum;
+		switch (static_cast<PlayerWeaponGraphic>(player._pgfxnum & 0xF)) {
+		case PlayerWeaponGraphic::Bow: pictureAction = warrior.bowActionFrame; break;
+		case PlayerWeaponGraphic::Axe: pictureAction = warrior.axeActionFrame; break;
+		case PlayerWeaponGraphic::Staff: pictureAction = warrior.staffActionFrame; break;
+		default: pictureAction = warrior.swordActionFrame; break; // the same for the rest
+		}
+	} else if (player._pmode == PM_SPELL) {
+		action = player._pSFNum;
+		pictureAction = warrior.castingActionFrame;
+	}
+	const ClxSpriteList pictures = *player.AnimInfo.sprites;
+	return pictures[WarriorPicture(player.AnimInfo.getFrameToUseForRendering(), player.AnimInfo.numberOfFrames, action, static_cast<int>(pictures.numSprites()), pictureAction)];
+}
+
 D1SpriteFrameRgba GetPlayerSpriteRgba()
 {
 	ScopedBridgeStateLock lock;
@@ -3956,7 +3977,7 @@ D1SpriteFrameRgba GetPlayerSpriteRgba()
 	if (!player.AnimInfo.sprites)
 		return result;
 
-	const ClxSprite sprite = (player._pmode == PM_STAND && player.previewCelSprite) ? *player.previewCelSprite : player.AnimInfo.currentSprite();
+	const ClxSprite sprite = (player._pmode == PM_STAND && player.previewCelSprite) ? *player.previewCelSprite : HeroPicture(player);
 	result.frame = player.AnimInfo.getFrameToUseForRendering();
 	result.dir = static_cast<int>(player._pdir);
 	RasterizeClxSpriteRgba(sprite, result.width, result.height, result.rgba);
@@ -5861,6 +5882,10 @@ bool IsHellfireMode()
 
 bool IsClassAllowed(int heroClass)
 {
+	// Shareware, the demo alone or "Restrict to Shareware", in Diablo and in Hellfire: the Warrior, and the Warlock in his
+	// pictures (owner, 2026-12-29). The engine's own menu left the Monk and the Barbarian in.
+	if (gbIsSpawn && heroClass != 0 && heroClass != 6)
+		return false;
 	switch (heroClass) {
 	case 0: // Warrior
 	case 1: // Rogue

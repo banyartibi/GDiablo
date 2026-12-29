@@ -84,6 +84,8 @@ static func make_theme() -> Theme:
 	theme.set_stylebox("normal", "Button", _button_style(SLOT_FILL, GOLD))
 	theme.set_stylebox("hover", "Button", _button_style(SLOT_FILL, GOLD_ACTIVE))
 	theme.set_stylebox("pressed", "Button", _button_style(PANEL_FILL, GOLD_ACTIVE))
+	theme.set_stylebox("hover_pressed", "Button", _button_style(PANEL_FILL, GOLD_ACTIVE))      # a switch that is on, under the mouse: without it the frame went and the word jumped
+	theme.set_color("font_hover_pressed_color", "Button", GOLD_ACTIVE)
 	theme.set_stylebox("disabled", "Button", _button_style(Color(SLOT_FILL.r, SLOT_FILL.g, SLOT_FILL.b, 0.3), GOLD))
 	theme.set_color("font_color", "Button", TEXT)
 	theme.set_color("font_hover_color", "Button", GOLD_ACTIVE)

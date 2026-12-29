@@ -1114,9 +1114,6 @@ msgstr "Seçilen dosya"
 msgid "%s is none of the game's files."
 msgstr "%s oyunun dosyalarından biri değil."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s ücretsiz deneme. Oyun tam sürümün DIABDAT.MPQ dosyasını ister."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s yarım kalmış. Bir kez daha telefona kopyala."
 
@@ -1167,9 +1164,6 @@ msgstr "Hellfire olmadan yapılan kahramanlar Hellfire listesinde değil."
 
 msgid "Found in %s"
 msgstr "%s içinde bulundu"
-
-msgid "They go into %s"
-msgstr "%s içine gidecek"
 
 msgid "By cable they go into %s"
 msgstr "Kabloyla %s içine gidecek"
@@ -1720,3 +1714,24 @@ msgstr "Tıkla: başkasını seç"
 
 msgid "Game menu"
 msgstr "Oyun menüsü"
+
+msgid "Free demo"
+msgstr "Ücretsiz demo"
+
+msgid "Download the Free Demo"
+msgstr "Ücretsiz Demoyu İndir"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Demo indirilemedi. İnternet bağlantısı var mı?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Gelen dosya demo değil. Daha sonra yeniden dene."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Ücretsiz demo hazır: Savaşçı, Karabüyücü ve ilk iki seviye."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Oyunun tamamı için: kendi kopyanın DIABDAT.MPQ dosyası, örneğin gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Dosyalar oldukları yerde kalır; oyun yalnızca yerlerini hatırlar."

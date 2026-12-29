@@ -16,6 +16,7 @@ OUT="$REPO/scratch/windows_tests"
 PLAYER_DIR="${D1DE_DATA_DIR:-$HOME/.local/share/diasurgical/devilution}"
 export OUT PLAYER_DIR
 . "$REPO/scripts/lib/needs_engine.sh"
+. "$REPO/scripts/lib/test_home.sh"
 
 [ "${NO_BUILD:-0}" = 1 ] || DEBUG_FOLDER="$OUT/game" "$REPO/scripts/build_desktop.sh" windows >/dev/null || exit 1
 [ -f "$OUT/game/DiabloDefinitiveEdition.exe" ] || { echo "no test export in $OUT/game" >&2; exit 2; }
@@ -25,7 +26,10 @@ export WINEPREFIX="$REPO/scratch/wine" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,
 DATA="$WINEPREFIX/drive_c/users/Árpád/AppData/Roaming/DiabloDefinitiveEdition"
 wineboot -u >/dev/null 2>&1
 # The suites look for the game files and the heroes under HOME, which Wine does not hand on.
-wine reg add 'HKCU\Environment' /v HOME /d "Z:$HOME" /f >/dev/null 2>&1
+TEST_HOME="$(mktemp -d "${TMPDIR:-/tmp}/d1de_test_home.XXXXXX")" || exit 2
+trap 'rm -rf "$TEST_HOME"' EXIT
+make_test_home "$TEST_HOME" "$PLAYER_DIR"
+wine reg add 'HKCU\Environment' /v HOME /d "Z:$TEST_HOME" /f >/dev/null 2>&1
 mkdir -p "$DATA" "$OUT/logs"
 for file in DIABDAT.MPQ hellfire.mpq hfmonk.mpq hfmusic.mpq hfvoice.mpq; do
   [ -e "$DATA/$file" ] || ln -s "$PLAYER_DIR/$file" "$DATA/$file"
@@ -45,7 +49,8 @@ fi
 run_one() {
   local name="$1" log="$OUT/logs/$1.log" saves="$OUT/saves_$1" rc bad
   rm -rf "$saves"; mkdir -p "$saves"
-  cp -p "$PLAYER_DIR"/*.hsv "$PLAYER_DIR/diablo.ini" "$saves"/ 2>/dev/null
+  cp -p "$PLAYER_DIR"/*.hsv "$saves"/ 2>/dev/null
+  neutral_options "$PLAYER_DIR" "$saves"
   cd "$OUT/game" || return 1
   D1DE_SAVE_DIR="Z:$saves" D1DE_CONFIG_DIR="Z:$saves" D1DE_SKIP_INTRO=1 \
     timeout -s KILL "${TEST_TIMEOUT:-90}" wine DiabloDefinitiveEdition.exe --headless -s "res://$name" > "$log" 2>&1
@@ -59,7 +64,7 @@ run_one() {
   fi
   printf '  %-44s PASS (%s checks)\n' "$name" "$(grep -cE "PASS|^OK" "$log")"
 }
-export -f run_one
+export -f run_one neutral_options
 printf '%s\n' "${suites[@]}" | xargs -P "${JOBS:-4}" -I{} bash -c 'run_one {}'
 rc=$?
 wineserver -k 2>/dev/null

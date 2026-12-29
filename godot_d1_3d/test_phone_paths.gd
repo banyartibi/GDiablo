@@ -161,6 +161,7 @@ func _test_sources() -> void:
 func _initialize() -> void:
 	_tmp = OS.get_cache_dir().path_join("d1de_test_phone_%d" % OS.get_process_id())
 	DirAccess.make_dir_recursive_absolute(_tmp)
+	GamePaths.places_file = "user://no_such_places.cfg"
 	_test_data_dir()
 	_test_missing_files()
 	_test_unpack()

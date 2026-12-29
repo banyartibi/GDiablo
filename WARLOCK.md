@@ -177,6 +177,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.3.3** | He can be played in Blizzard's free demo too, down to level 2. In Legacy he looks like a Warrior in blood red steel and black cloth, no longer like a Sorcerer, and in both looks he speaks with the Warrior's voice; his spells, prices and speed are the same. |
 | **0.3.1** | *Doom Serpents* grow earlier: 16 from spell level 4, 24 from 8, 32 from 12 (before: 6, 11, 16), each step at its old price. *Trade Places* gets cheaper with its level, 5% down to 2% (before: always 5%). |
 | **0.2.11** | *Doom Serpents* go out in a circle, 8 to 32 of them, and fly through their enemies (before: 1 to 5 that sought one each); they always give back 10%. *Drain Life* is as strong as *Flash*, *Blood Arrow* about half as strong; what they give back falls with the spell level. *Blood Ritual* takes a third of each enemy's life and reaches farther with its level. *Blood Star* is paid with life and grows with Vitality. One cast gives back at most half of his life. Common spells give no life back any more (before: 5%). |
 | **0.2.9** | *Doom Serpents* in steps: 1 to 5 serpents, 4 to 11% of his life, 20 to 10% back. |

@@ -650,7 +650,10 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   `stream.cpp` and `file_util.cpp` (names in UTF-16, renaming over an existing file), `paths.cpp`, `thread.hpp` `ExitThread()`. Windows has no `SIGINT` handler: there Godot alone ends the game.
 * `godot_d1_extension/src/older_linux.c` keeps the Linux package at glibc 2.35.
 * `phone_setup.gd` `prepare_pc()` unpacks `core_assets.zip` and names the folders to the engine, only in an exported game (`packaged()`); a start from the source tree is as before.
-  `game_paths.gd` has the folders of each system. `game_file_search.gd` looks for the MPQs and `touch_first_start.gd` (`on_pc`) copies them or asks.
+  `game_paths.gd` has the folders of each system. `game_file_search.gd` looks for the MPQs and `touch_first_start.gd` (`on_pc`) remembers them or asks.
+  On a PC nothing is copied: `game_paths.gd` keeps the places in `user://game_files.cfg` and `tell_engine()` hands them over as `D1DE_FILE_<NAME>`, which `LoadMPQ()` (`init.cpp`) tries first.
+* **The free demo** (item 149): `game_demo.gd` downloads it (Blizzard's installer, then two copies of `spawn.mpq`), checks the SHA-256 and takes `spawn.mpq` out with `read_from_archive()`. `OnlyDemo()` (`init.h`) says that nothing else is
+  there: then only the Warrior and the Warlock are allowed. The Warlock always has the Warrior's pictures and voice (`GetPlayerSpriteClass()`, `classtraits.cpp`), recoloured by `WarlockTable()`; his numbers of frames stay his own and `WarriorPicture()` finds the picture for each. `test_shareware_engine.gd` plays both (needs the installer in `scratch/shareware/dl/`).
 * An exported game does not take Godot's `-s <script>`: the preset "Windows test" (feature `suites`) starts `scripts/tools/suite_runner.tscn`, which hands the SceneTree over to the suite.
 * Under Wine Godot's `--write-movie` ends the program; pictures come from a suite or the screenshot file.
 
@@ -665,7 +668,8 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   graphics memory and the frame rate. Each line is flushed at once (item 116).
 * `scripts/platform/last_run.gd` (item 104): a mark while the game is in front, `LastRun.step()` in the log during a load, and after a crash `touch_crash_note.gd` before the engine starts. In a dry run
 * `scripts/platform/picture_test.gd` (item 104): the parts of the Indie Town drawn one at a time, for a phone whose graphics driver ends the app; the course is kept in a file beside the mark. Page: `scripts/ui/touch/touch_picture_test.gd`, from the crash note.
-* `tools/make_app_icon.py`: the app's icon (whole and Android's two layers), a devil's head traced from simple bodies, no picture read.
+* `scripts/render_brand.sh`: GDiablo's own emblem (a horn, a wing, a gold G before a steel D in a ring), traced by `tools/brand/emblem.cpp` with the HUD's tracer (`tools/hud/`), no picture read,
+  and the app's icon made of it (whole and Android's two layers, `tools/brand/icons.py`).
   on the PC only with `D1DE_LAST_RUN=1`.
 * `scripts/platform/phone_setup.gd` is the first autoload. On Android it unpacks `core_assets.zip` (the core's own files, made by
   `tools/pack_core_assets.py` from git) and sets the engine's folders; the player's MPQs and the saves are in the app's shared folder. On the PC
@@ -708,9 +712,9 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
     `test_touch_menu_play_engine.gd` the way through the menus with fingers only. Pictures: `scripts/capture_touch.sh [folder] [phone|small|wide|tablet]`, with `SHEETS=bag,hero,book,quests,talk,stash,gold,target,death,menu,options,video` the full screens, with
     `MENU=main,options,files,heroes,delete,new,keyboard` the menus.
 * **The game's files.** `game_paths.gd` knows what is needed (`NEEDED`, `HELLFIRE`), `game_archive.gd` tells by the MPQ's table of names which file one is and whether its end is
-  there, `game_file_import.gd` copies the chosen ones on a thread (`<name>.part`, renamed when whole), `touch_first_start.gd` is the screen: instead of the engine while DIABDAT.MPQ is
-  missing, and in the options. `EngineArgs()` passes `--hellfire` only when all four files are there; `LoadGameArchives()` drops a part of them, and the
-  game is plain Diablo.
+  there, `game_file_import.gd` copies the chosen ones (on a phone) on a thread (`<name>.part`, renamed when whole), `touch_first_start.gd` is the screen: instead of the engine while DIABDAT.MPQ is
+  missing, and in the options. With all four of Hellfire's files *Game Mode* (`[GameMode] Game` in `diablo.ini`) decides at the start; `LoadGameArchives()`
+  drops a part of them, and the game is plain Diablo.
 * **Leaving the app.** `leave_saver.gd` gets Android's pause, asks `save_on_leave()` and waits up to 1.5 s for `get_leave_save()`. The engine's half is `leave_save.cpp`: it refuses while a
   hero is dead, a level loads or a video plays, writes into a copy beside the save and renames it. The first leaving after the player's own save keeps that one, with
   the stash, in `saves/before_leave/`; `take_back_leave_copy()` puts both back, unless another hero has used the stash since.

@@ -1114,9 +1114,6 @@ msgstr "Fișierul ales"
 msgid "%s is none of the game's files."
 msgstr "%s nu este niciunul dintre fișierele jocului."
 
-msgid "%s is the free trial. The game needs the full version's DIABDAT.MPQ."
-msgstr "%s este versiunea de probă gratuită. Jocul are nevoie de DIABDAT.MPQ din versiunea completă."
-
 msgid "%s is cut short. Copy it to the phone once more."
 msgstr "%s este trunchiat. Copiază-l din nou pe telefon."
 
@@ -1167,9 +1164,6 @@ msgstr "Eroii făcuți fără Hellfire nu sunt în lista Hellfire."
 
 msgid "Found in %s"
 msgstr "Găsit în %s"
-
-msgid "They go into %s"
-msgstr "Merg în %s"
 
 msgid "By cable they go into %s"
 msgstr "Prin cablu merg în %s"
@@ -1720,3 +1714,24 @@ msgstr "Clic: alege alta"
 
 msgid "Game menu"
 msgstr "Meniul jocului"
+
+msgid "Free demo"
+msgstr "Demo gratuit"
+
+msgid "Download the Free Demo"
+msgstr "Descarcă demoul gratuit"
+
+msgid "The demo could not be downloaded. Is there a connection to the internet?"
+msgstr "Demoul nu a putut fi descărcat. Există conexiune la internet?"
+
+msgid "What came is not the demo. Try it again later."
+msgstr "Ce a sosit nu este demoul. Încearcă din nou mai târziu."
+
+msgid "The free demo is ready: the Warrior, the Warlock and the first two levels."
+msgstr "Demoul gratuit este gata: Războinicul, Ocultist și primele două niveluri."
+
+msgid "For the whole game: DIABDAT.MPQ of your own copy, for example from gog.com/game/diablo."
+msgstr "Pentru jocul întreg: DIABDAT.MPQ din copia ta, de exemplu de pe gog.com/game/diablo."
+
+msgid "The files stay where they are; the game only remembers the place."
+msgstr "Fișierele rămân unde sunt; jocul ține minte doar locul."

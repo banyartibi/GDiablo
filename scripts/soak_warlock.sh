@@ -15,7 +15,8 @@ GODOT_BIN="${GODOT_BIN:-$REPO/tools/godot4/godot4}"
 HOME_DIR="${GAME_DIR:-$HOME/.local/share/diasurgical/devilution}"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/d1de_soak.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
-cp -p "$HOME_DIR/diablo.ini" "$WORK/" || exit 2
+. "$REPO/scripts/lib/test_home.sh"
+neutral_options "$HOME_DIR" "$WORK"; [ -f "$WORK/diablo.ini" ] || exit 2
 SYSTEM="${SOAK_SYSTEM:-linux}"
 LOG="${SOAK_LOG:-$REPO/scratch/soak_warlock$([ "$SYSTEM" = linux ] || echo "_$SYSTEM").log}"
 mkdir -p "$(dirname "$LOG")"

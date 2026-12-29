@@ -1,5 +1,7 @@
 # GDiablo – Diablo on Godot
 
+![GDiablo's emblem, a burning horn and a cold wing round the letters GD, beside the name. Old rules. New fire.](docs/images/gdiablo.jpg)
+
 **Diablo (1996) and its expansion Hellfire as a Definitive Edition, running on the modern Godot 4.8 engine, on Windows, Linux and Android.**
 
 The rules are the original's: monsters, items, spells, levels and quests come from the [DevilutionX](https://github.com/diasurgical/devilutionX)
@@ -54,8 +56,12 @@ The packages are under [Releases](../../releases):
 | Android, arm64 | `...-android.apk` | Vulkan. Install a new version over the old one: removing the app removes your heroes too |
 
 **Your game files.** On a PC the first start looks for `DIABDAT.MPQ` beside the program, in DevilutionX's and GOG's folders and among your
-downloads, and copies what it finds; otherwise it asks. On a phone it opens the file chooser. Hellfire's four files (`hellfire.mpq`,
+downloads; otherwise it asks. The files stay where they are, the game only remembers the place. On a phone it opens the file chooser and copies them. Hellfire's four files (`hellfire.mpq`,
 `hfmonk.mpq`, `hfmusic.mpq`, `hfvoice.mpq`) can be added later.
+
+**No Diablo yet?** *Download the Free Demo* on the first page fetches Blizzard's own demo of 1996 (about 50 MB): the Warrior or the Warlock, Town and
+the first two levels of the Cathedral. It comes from Blizzard's server, or from a copy when that one does not answer, and only when you ask for it. The
+demo is Blizzard's and not part of GDiablo or of its licence. On Android the game asks for access to the internet for this download only.
 
 **Your heroes** are in `%APPDATA%\DiabloDefinitiveEdition` on Windows, in `~/.local/share/diasurgical/devilution` on Linux, and in the app's own
 folder on Android. Leaving the app on a phone saves the game. *Export Hero* and *Import Hero* in the choice of heroes write one hero to a file
@@ -132,6 +138,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 How it works inside (threads, the bridge between the core and Godot, the renderers, the art made by code) is in
 [CODEBASE_DOCUMENTATION.md](CODEBASE_DOCUMENTATION.md). In code and there the Definitive Edition look is called *Indie*.
+
+## Support
+
+GDiablo is free and stays free: nothing in it is sold, locked or held back. If you like it, you can
+[buy its maker a coffee](https://buymeacoffee.com/banyartibin). That is a present for the work on this project's own part; it buys nothing in the game.
 
 ## Credits and licences
 

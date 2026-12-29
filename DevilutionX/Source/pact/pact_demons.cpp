@@ -9,6 +9,7 @@
 #include <utility>
 #include <vector>
 
+#include "init.h"
 #include "diablo.h"
 #include "engine/palette.h"
 #include "engine/path.h"
@@ -430,6 +431,12 @@ bool IsPactMinion(const Monster &monster)
 	return IsOwnDemon(monster) || IsBound(monster);
 }
 
+/** The shape he has at a level. The free demo holds only the first one's pictures (item 149). */
+static int ShapeAt(int heroLevel)
+{
+	return OnlyDemo() ? 0 : DemonStage(heroLevel);
+}
+
 bool IsDemonFor(const Player &player, _monster_id type)
 {
 	if (MonstersData[type].monsterClass == MonsterClass::Demon)
@@ -470,7 +477,7 @@ void SetDemonState(DemonState state)
 DemonView ViewDemon(const Player &player)
 {
 	const bool dungeon = leveltype != DTYPE_TOWN;
-	DemonView view { false, 0, 0, dungeon ? LevelMonsterTypes[PactMonsterType].type - MT_PACT1 : DemonStage(player._pLevel) };
+	DemonView view { false, 0, 0, dungeon ? LevelMonsterTypes[PactMonsterType].type - MT_PACT1 : ShapeAt(player._pLevel) };
 	if (!HasDemon(player))
 		return view;
 	view.here = IsHere();
@@ -496,7 +503,7 @@ void DemonEntersLevel(bool fromSave)
 	}
 	if (leveltype == DTYPE_TOWN)
 		return;
-	LoadShape(DemonStage(MyPlayer->_pLevel));
+	LoadShape(ShapeAt(MyPlayer->_pLevel));
 	if (!fromSave && Own.alive)
 		Appear(MyPlayer->position.tile, 1);
 }
