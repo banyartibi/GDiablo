@@ -125,6 +125,7 @@ const FLICKER_SPEED := 9.0
 # Objects (Task 13): props at the engine objects' cells; a state change animates over OBJECT_ANIM_TIME.
 const OBJECT_ANIM_TIME := 0.3
 const BREAKS := {&"barrel": FxHost.MissileFx.GFX_BREAK_BARREL, &"urn": FxHost.MissileFx.GFX_BREAK_URN, &"pod": FxHost.MissileFx.GFX_BREAK_POD}
+const NOTHING_IN_IT: Array[StringName] = [&"crucifix"]      # it can be struck down, and that is all
 const MAX_SPAWNS_PER_UPDATE := 24
 var objects_waiting := false   # some objects are not built yet: update_objects() wants to be called in the next frame too
 const TORCH_SKIP_CELLS := 1   # an engine light this close (Chebyshev) to a torch prop's flame is not doubled
@@ -799,9 +800,14 @@ func _pick_shadows() -> void:
 # objects: get_active_objects() dictionaries (id, type, tile_x, tile_y, is_open, is_broken, anim_frame). Spawns a prop
 # per mapped object (Objects.BY_TYPE), swings the door leaves at a door's cell, applies state changes (animated), and
 # removes what is no longer listed. Door objects are drawn only where the builder made a leaf at their cell.
-func update_objects(objects: Array) -> void:
+## `cover`: where a wall may hide something (Silhouette.cover_of()).
+func update_objects(objects: Array, cover := PackedByteArray()) -> void:
 	if _object_root == null:
 		return
+	if cover != _object_cover:
+		_object_cover = cover
+		for id: int in _props:
+			_shape_thing(_props[id])
 	var seen := {}
 	_buried.clear()
 	var spawns := 0
@@ -831,6 +837,9 @@ func update_objects(objects: Array) -> void:
 		seen[id] = true
 		if _props.has(id) and _props[id]["kind"] == kind:
 			var e: Dictionary = _props[id]
+			if bool(obj.get("selectable", false)) != e["use"]:
+				e["use"] = not e["use"]
+				_shape_thing(e)
 			if int(e["state"]) != state:
 				if BREAKS.has(kind) and state == 1:
 					_break(int(obj["type"]), kind, (e["node"] as Node3D).position)
@@ -859,13 +868,26 @@ func update_objects(objects: Array) -> void:
 		if flame != null:
 			add_torch_light(flame)
 			_drop_engine_lights_near(cell)
-		_props[id] = {"node": node, "kind": kind, "state": state, "from": state, "t": 1.0, "cell": cell, "flame": flame}
+		_props[id] = {"node": node, "kind": kind, "state": state, "from": state, "t": 1.0, "cell": cell, "flame": flame, "use": bool(obj.get("selectable", false))}
+		_shape_thing(_props[id])
 	for id: int in _props.keys():
 		if not seen.has(id):
 			_drop_prop(id)
 	for id: int in _door_objs.keys():
 		if not seen.has(id):
 			_door_objs.erase(id)
+
+# Behind a wall a chest, a barrel, a book shows through it in grey (owner, 2026-12-30) as long as the engine lets the hero use it.
+var _object_cover := PackedByteArray()
+func _shape_thing(e: Dictionary) -> void:
+	if NOTHING_IN_IT.has(e["kind"]):
+		return
+	var on: bool = e["use"] and _object_cover.size() == GRID * GRID and Silhouette.may_hide(e["cell"], _object_cover)
+	if on == bool(e.get("shape", false)):
+		return
+	e["shape"] = on
+	for mi: MeshInstance3D in (e["node"] as Node).find_children("*", "MeshInstance3D", true, false):
+		mi.material_overlay = Silhouette.of(Silhouette.THING) if on else null
 
 # Where the map has nothing yet but rock: a room behind a wall that a lever opens. The original leaves what is in it black on black.
 var _buried := PackedInt32Array()
@@ -1104,9 +1126,9 @@ func drawn_missile_ids() -> PackedInt32Array:
 	return fx_host.call("drawn_ids")
 
 # Plan items 74, 93: the engine's floor items this frame (item_host.gd update()).
-func update_items(items: Array) -> void:
+func update_items(items: Array, cover := PackedByteArray()) -> void:
 	if item_host != null and not building:
-		item_host.call("update", items)
+		item_host.call("update", items, cover)
 
 ## The graphic is drawn in 3D here; else the view shows its 2D sprite.
 func draws_item(icurs: int) -> bool:

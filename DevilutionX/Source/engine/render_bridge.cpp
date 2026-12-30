@@ -678,7 +678,8 @@ void DevBring(Monster &monster)
 	monster.position.old = *cell;
 	dMonster[cell->x][cell->y] = static_cast<int16_t>(monster.getId() + 1);
 	monster.flags &= ~(MFLAG_LOCK_ANIMATION | MFLAG_ALLOW_SPECIAL);
-	monster.goal = MonsterGoal::Normal;
+	if (monster.talkMsg == TEXT_NONE) // who has something to say waits to be spoken to
+		monster.goal = MonsterGoal::Normal;
 	monster.activeForTicks = UINT8_MAX;
 	M_StartStand(monster, Direction::South);
 }
@@ -979,6 +980,13 @@ void PollGodotBridgeInput()
 				std::memset(AutomapView, job.b, sizeof(AutomapView));
 			else if (job.a == 37 && MyPlayer != nullptr && job.b >= 0 && job.b < MAXOBJECTS) // works an object from afar
 				OperateObject(*MyPlayer, Objects[job.b]);
+			else if (job.a == 38 && job.b >= 0 && job.b < MAXQUESTS) // the quest is there, before its level is made
+				Quests[job.b]._qactive = QUEST_INIT;
+			else if (job.a == 39 && job.b / 1000 < static_cast<int>(MaxMonsters)) { // monster * 1000 + speech: he says it now
+				Monster &monster = Monsters[job.b / 1000];
+				monster.talkMsg = static_cast<_speech_id>(job.b % 1000);
+				monster.mode = MonsterMode::Talk;
+			}
 #endif
 			break;
 		}
@@ -1204,7 +1212,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 37)
+	if (command < 1 || command > 39)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;

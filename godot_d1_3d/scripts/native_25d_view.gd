@@ -3148,7 +3148,7 @@ func _update_remake_objects(objects: Array) -> PackedInt32Array:
 				_sync_remake_dungeon_layer(fresh, diablo_bridge.get_dungeon_solidity_grid())
 				if not _remake_dungeon_layer_live() or remake_dungeon_layer.building:
 					return PackedInt32Array()
-		remake_dungeon_layer.update_objects(objects)
+		remake_dungeon_layer.update_objects(objects, _cover())
 		return remake_dungeon_layer.drawn_object_ids()
 	return PackedInt32Array()
 
@@ -3387,7 +3387,7 @@ func update_ground_items(light_grid: PackedByteArray):
 			lbl.visible = show_labels
 
 	if item_layer != null:
-		item_layer.update_items(remake_items)
+		item_layer.update_items(remake_items, _cover() if item_layer == remake_dungeon_layer else PackedByteArray())
 
 	for i_id in item_nodes:
 		if not seen_ids.has(i_id):

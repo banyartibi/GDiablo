@@ -199,8 +199,10 @@ func _name_is_its_item() -> void:
 			break
 		act(func(): bridge.click_inventory_slot(1, int(bag[-1]["cell_y"]) * 10 + int(bag[-1]["cell_x"])))
 	act(func(): bridge.drop_held_item())
-	_until(func(): return _items().size() > before.size(), 2000)
-	var fallen := _items().filter(func(i): return i["id"] not in before)
+	# by its name: a monster that dies just then leaves something too
+	var his := func() -> Array: return _items().filter(func(i): return i["id"] not in before and i["name"] == bag[-1]["name"])
+	_until(func(): return not his.call().is_empty(), 2000)
+	var fallen: Array = his.call()
 	_check(fallen.size() == 1, "it lies on the floor %s" % [[fallen, bridge.has_held_item(), hero(), bag[-1]["name"]]])
 	if fallen.size() != 1:
 		return

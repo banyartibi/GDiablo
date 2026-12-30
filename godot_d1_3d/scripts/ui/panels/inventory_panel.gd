@@ -176,6 +176,7 @@ func _on_visibility_changed() -> void:
 	if model != null:
 		model.want(&"inventory", visible)
 	if not visible:
+		_over = [&"", -1]
 		item_unhovered.emit()
 
 var _k := 1.0          # ui_scale.gd's factor
@@ -194,6 +195,10 @@ func _place(top: int) -> void:
 	var to := from + Vector2(int(it.get("cell_w", 1)), int(it.get("cell_h", 1))) * PITCH - Vector2(2.0, 2.0)
 	overlays[top].position = (from * _k).round()
 	overlays[top].size = (to * _k).round() - overlays[top].position
+
+## The room of a thing's picture in the bag (UiThing leaves two pixels round it).
+func picture_size(cells_w: int, cells_h: int) -> Vector2:
+	return ((Vector2(cells_w, cells_h) * PITCH - Vector2(2.0, 2.0)) * _k).round() - Vector2(4.0, 4.0)
 
 var _keys_shown := -1  # KeyMap.revision
 
@@ -236,6 +241,8 @@ func apply_belt(items: Array) -> void:
 				slot.tooltip_text += "\n" + tr("[%s] Hotkey") % key
 		else:
 			slot.tooltip_text = KeyMap.title("belt_%d" % (i + 1)) + KeyMap.behind("belt_%d" % (i + 1))
+	if _over[0] == &"belt":
+		_tell_again()
 
 ## What a click on a thing in the belt does while the bag is open.
 func belt_action(item: Dictionary) -> String:
@@ -305,6 +312,7 @@ func apply(equipment: Array, backpack: Array, gold: int) -> void:
 	gold_picture.icon = IconProvider.item_icon(bridge, {"curs_id": GOLD_CURS})
 	gold_label.text = tr("Gold") + ": " + _fmt(gold)
 	_write_gold()
+	_tell_again()
 
 ## Thousands separators: 1234 -> "1,234".
 static func _fmt(n: int) -> String:
@@ -353,7 +361,23 @@ func _on_equip_pressed(button: int, i: int) -> void:
 		if not eq.is_empty() and hud != null and hud.has_method("use_inventory_item"):
 			hud.use_inventory_item(0, i, eq)
 
+# The slot under the mouse: when what lies in it changes there (identified, taken up, put down), its card is shown again.
+var _over := [&"", -1]
+
+func _is_over(inside: bool, where: StringName, i: int) -> void:
+	if inside:
+		_over = [where, i]
+	elif _over == [where, i]:
+		_over = [&"", -1]
+
+func _tell_again() -> void:
+	match _over[0]:
+		&"cell": _on_cell_hovered(true, _over[1])
+		&"worn": _on_equip_hovered(true, _over[1])
+		&"belt": _on_belt_hovered(true, _over[1])
+
 func _on_cell_hovered(inside: bool, i: int) -> void:
+	_is_over(inside, &"cell", i)
 	var top: int = int(cell_owner[i])
 	if inside and top >= 0:
 		item_hovered.emit(cell_items[top], cells[i].global_position)
@@ -361,6 +385,7 @@ func _on_cell_hovered(inside: bool, i: int) -> void:
 		item_unhovered.emit()
 
 func _on_equip_hovered(inside: bool, i: int) -> void:
+	_is_over(inside, &"worn", i)
 	var eq: Dictionary = equip_items[HAND_LEFT if i == HAND_RIGHT and _in_both_hands() else i]
 	if inside and not eq.is_empty():
 		item_hovered.emit(eq, equip_slots[i].global_position)
@@ -368,6 +393,7 @@ func _on_equip_hovered(inside: bool, i: int) -> void:
 		item_unhovered.emit()
 
 func _on_belt_hovered(inside: bool, i: int) -> void:
+	_is_over(inside, &"belt", i)
 	var item: Dictionary = _belt[i] if i < _belt.size() and _belt[i] is Dictionary else {}
 	if inside and str(item.get("stats", "")) != "":
 		item_hovered.emit(item, belt_slots[i].global_position)

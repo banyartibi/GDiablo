@@ -13,6 +13,7 @@
 #include "engine/dx.h"
 #include "engine/render/primitive_render.hpp"
 #include "engine/render/text_render.hpp"
+#include "engine/sound.h"
 #include "playerdat.hpp"
 #include "textdat.h"
 #include "utils/language.h"
@@ -95,7 +96,7 @@ void DismissRawQText()
 	g_ActiveSpeechId = -1;
 	if (qtextflag) {
 		qtextflag = false;
-		if (leveltype == DTYPE_TOWN)
+		if (leveltype == DTYPE_TOWN || !gbSoundOn) // unheard it is over when he has read it
 			stream_stop();
 	}
 }

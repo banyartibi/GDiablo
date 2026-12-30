@@ -4,6 +4,8 @@ extends SceneTree
 # Verification: Inventory Functions, Playfield Item Drop, and Software/Gauntlet Cursor
 # ==============================================================================
 
+const IconProvider = preload("res://scripts/ui/icon_provider.gd")
+
 class MockBridge extends RefCounted:
 	var _has_item := false
 	var _cur_id := 1
@@ -14,6 +16,10 @@ class MockBridge extends RefCounted:
 
 	func has_held_item() -> bool:
 		return _has_item
+
+	var _hold := {}
+	func get_player_hold_item() -> Dictionary:
+		return _hold
 
 	func get_cursor_id() -> int:
 		return _cur_id
@@ -108,6 +114,19 @@ func _init():
 	assert(cur.held.visible == true, "ERROR: software cursor must be visible when holding item!")
 	assert(cur.held.texture != null, "ERROR: software cursor must have item texture assigned!")
 	assert(cur.held.mouse_filter == Control.MOUSE_FILTER_IGNORE, "ERROR: software cursor must ignore mouse filter!")
+	# owner, 2026-12-30: taken up with the mouse, a thing turned into its picture of 1996
+	bridge._hold = {"name": "Potion of Healing", "curs_id": 44, "cell_w": 1, "cell_h": 1, "quality": 0}
+	bridge._cur_id = 44
+	cur.update_cursor(Vector2(100, 100))
+	var bag_picture: Vector2 = hud.inventory_panel.picture_size(1, 1)
+	assert(cur.held.icon == IconProvider.item_icon(bridge, bridge._hold), "ERROR: the thing in the hand must have its picture of the bag!")
+	assert(cur.held.size == bag_picture and bag_picture.x > 10.0, "ERROR: it must be as large as in the bag! Got: %s, there: %s" % [cur.held.size, bag_picture])
+	assert(cur.held.global_position == (Vector2(100, 100) - bag_picture * 0.5).round(), "ERROR: the mouse must be in its middle! Got: %s" % cur.held.global_position)
+	bridge._hold = {"name": "Great Axe", "curs_id": 143, "cell_w": 2, "cell_h": 3, "quality": 0}
+	bridge._cur_id = 143
+	cur.update_cursor(Vector2(100, 100))
+	assert(cur.held.icon == IconProvider.item_icon(bridge, bridge._hold) and cur.held.size == hud.inventory_panel.picture_size(2, 3), "ERROR: the next thing must have its own picture and size!")
+	print("  PASS: A thing in the hand looks as it does in the bag")
 	print("  PASS: Held items use dedicated Software Cursor TextureRect (bypassing OS cursor size limits)!")
 
 	# --------------------------------------------------------------------------

@@ -9,6 +9,8 @@ const GRID := 112
 const OWN := Color(0.25, 0.55, 1.0, 0.55)              # the hero and whoever fights for him
 const ENEMY := Color(0.95, 0.16, 0.10, 0.55)
 const TOWNSFOLK := Color(0.90, 0.80, 0.55, 0.42)
+const THING := Color(0.26, 0.26, 0.28, 0.60)           # a barrel, a chest, a book: what the hero could use (owner, 2026-12-30)
+const LOOT := Color(0.50, 0.36, 0.14, 0.65)             # what lies on the floor to be taken
 # The camera looks from the south at a wall of a good two cells, so one that hides somebody is in one of these cells down the picture.
 const IN_FRONT: Array[Vector2i] = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(2, 3), Vector2i(3, 3)]
 
@@ -28,6 +30,10 @@ static func of(color: Color, in_town := false) -> ShaderMaterial:
 		m.shader = SHADER
 		m.set_shader_parameter("xray_color", color)
 		m.set_shader_parameter("walls_map", _town_map() if in_town else _walls_map())
+		var thing := color == THING or color == LOOT
+		m.set_shader_parameter("only_in_light", thing)
+		if thing:
+			m.set_shader_parameter("thickness", 0.3)      # it stands nearer to the wall than a man does, and has no arms
 		_made[key] = m
 	return _made[key]
 

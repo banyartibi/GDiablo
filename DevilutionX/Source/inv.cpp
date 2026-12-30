@@ -1457,8 +1457,11 @@ void AutoGetItem(Player &player, Item *itemPointer, int ii)
 	}
 
 	if (done) {
-		if (!autoEquipped && *sgOptions.Audio.itemPickupSound && &player == MyPlayer) {
-			PlaySFX(IS_IGRAB);
+		if (&player == MyPlayer) {
+			if (item._itype == ItemType::Gold)
+				PlaySFX(IS_GOLD); // whatever the option says: taken up in passing nobody would notice it (plan item 154)
+			else if (!autoEquipped && *sgOptions.Audio.itemPickupSound)
+				PlaySFX(IS_IGRAB);
 		}
 
 		CleanupItems(ii);

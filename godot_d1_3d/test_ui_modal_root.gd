@@ -299,7 +299,14 @@ func test_prices_and_death() -> void:
 	check("selection: other rows do not", other_btn != null and not other_btn.has_theme_stylebox_override("normal"))
 	var sb := sel_btn.get_theme_stylebox("normal", "Button")
 	check("selection: stylebox matches UiTheme.button_selected_style()",
-		sb != null and sb.bg_color == UiTheme.PANEL_FILL and sb.border_color == UiTheme.GOLD_ACTIVE)
+		sb != null and sb.bg_color == UiTheme.button_selected_style().bg_color and sb.border_color == UiTheme.GOLD_ACTIVE)
+	# owner, 2026-12-30: one hardly saw which row he was on; a frame alone does not do it
+	var plain := other_btn.get_theme_stylebox("normal", "Button") as StyleBoxFlat
+	var lit := func(c: Color) -> float: return c.get_luminance() * c.a
+	check("selection: its ground is lit, not only its frame (%.3f, others %.3f)" % [lit.call(sb.bg_color), lit.call(plain.bg_color)],
+		lit.call(sb.bg_color) > lit.call(plain.bg_color) + 0.12 and sb.border_width_left >= 5)
+	check("selection: the same with the mouse on it", sel_btn.get_theme_stylebox("hover", "Button").bg_color == sb.bg_color
+		and sel_btn.get_theme_stylebox("pressed", "Button").bg_color == sb.bg_color)
 
 # --- 3. row keyboard navigation (test_task54 values) ---
 

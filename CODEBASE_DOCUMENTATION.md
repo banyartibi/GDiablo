@@ -256,7 +256,8 @@ paid twice, SSAO's normal pass runs the whole fragment code. Never compare the l
   has the shapes that show through a wall: the hero, his demons and a Golem blue, enemies red, townsfolk gold. A monster gets its shape
   (`monster_figure.gd` `set_shape()`) only where a wall may stand before it (`may_hide()`) and the engine says that the hero sees it. Only
   a wall counts, not another figure in front, his own weapon or a tree: the shader looks up the cell of what covers it (`walls_map`, `cover_of()`; in Town
-  houses and walls with their eaves, `RemakeTownLayout.hiding_cells()`, `town_is()`, item 142). A fence of the Caves hides nobody.
+  houses and walls with their eaves, `RemakeTownLayout.hiding_cells()`, `town_is()`, item 142). A fence of the Caves hides nobody. Things show too (item 154), only where light falls: `THING`, grey, an object the
+  engine calls selectable (`remake_dungeon_layer.gd` `_shape_thing()`), `LOOT`, dull gold, what lies on the floor (`item_host.gd` `update()`).
 - **The Catacombs' arches, columns and falls** (item 118): `piece_structure.gd` `ARCADES` (three pieces make one arch from column to column),
   `cathedral_kit.gd` `build_arcade()`, `build_bones()`, `build_inlay()`, `_fallen_face()` (neighbouring fallen cells are one hole). A quest
   room the engine changes has two `.dun` files: `cathedral_set_pieces.gd` `two_states()`. Test: `test_remake_catacombs_rooms`.
@@ -565,6 +566,9 @@ Not yet in the new style (R-5b): shops, NPC dialogue, the gold-split dialog and 
 
 This project's own sounds are `assets/sounds/*.wav`, made by `tools/make_sounds.py`. The engine asks for them with `PlayOwnSound()` (`effects.h`): the
 level-up and a thing that breaks. `get_or_load_stream()` takes them from the project, everything else from the player's MPQ (item 116).
+
+Godot does not tell the engine when a sound ends. For speeches the engine keeps the time itself: `effect_is_playing()` (`effects.cpp`) knows the speech that began last
+and its length from the head of the WAV file (`engine/wav_length.hpp`, item 154). Gharbad, Snotspill, Zhar, Lazarus and the Warlord of Blood fight when it is over.
 
 The game's sound is handled by Godot's native audio engine, which intercepts DevilutionX's sound calls:
 * **Music system (Music Crossfade):**

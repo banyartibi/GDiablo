@@ -86,6 +86,38 @@ func _belt(inv) -> void:
 	inv.place_items(1.0)
 
 
+# Owner, 2026-12-30: a thing just identified kept its old words until the mouse had left it and come back.
+func _card_follows(inv, mb, model) -> void:
+	inv.visible = true
+	model.want(&"inventory", true)
+	var told := []
+	var gone := [0]
+	inv.item_hovered.connect(func(it, _at): told.append(it["stats"]))
+	inv.item_unhovered.connect(func(): gone[0] += 1)
+	inv.cells[13].hovered.emit(true)
+	mb.backpack[0]["stats"] = "Damage: 1-4\nchance to hit: +4%"
+	mb.hashes[0] = 15
+	model.poll()
+	check("identified under the mouse, it says so at once %s" % [told], told == ["Damage: 1-4", "Damage: 1-4\nchance to hit: +4%"])
+	var bow: Dictionary = mb.backpack.pop_front()
+	gone[0] = 0
+	mb.hashes[0] = 16
+	model.poll()
+	check("taken up, its card goes", gone[0] == 1 and told.size() == 2)
+	mb.backpack.push_front(bow)
+	inv.cells[13].hovered.emit(false)
+	told.clear()
+	mb.hashes[0] = 17
+	model.poll()
+	check("with the mouse elsewhere nothing comes up", told.is_empty())
+	inv.equip_slots[0].hovered.emit(true)
+	mb.equipment[0]["stats"] = "Armor: 3\nMagic +5"
+	mb.hashes[0] = 18
+	model.poll()
+	check("the same for what he wears %s" % [told], told == ["Armor: 3", "Armor: 3\nMagic +5"])
+	inv.equip_slots[0].hovered.emit(false)
+
+
 func _count_children(n: Node) -> int:
 	var c := 0
 	for ch in n.get_children(true):
@@ -192,6 +224,7 @@ func _initialize() -> void:
 	model.poll()
 	check("a one-handed one leaves the other place empty", not inv.equip_slots[5].icon_rect.visible and inv.equip_slots[4].icon_rect.visible)
 	mb.equipment = worn
+	_card_follows(inv, mb, model)
 
 	_belt(inv)
 

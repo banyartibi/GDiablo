@@ -9,6 +9,7 @@ const GoldPile = preload("res://scripts/remake/items/gold_pile.gd")
 const Models = preload("res://scripts/remake/items/item_models.gd")
 const Floor = preload("res://scripts/remake/items/item_floor.gd")
 const RemakeProjection = preload("res://scripts/remake/remake_projection.gd")
+const Silhouette = preload("res://scripts/remake/silhouette.gd")
 
 const MAGIC_ROCK := 76          # floats over its stand from frame 10 on, and never "lands"
 const MAGIC_ROCK_LIFT := 0.86
@@ -45,7 +46,8 @@ static func draws(icurs: int) -> bool:
 
 
 ## items: [{"id", "curs_id" (engine _iCurs), "tile_x", "tile_y", "anim_frame"}], the engine's floor items this frame.
-func update(items: Array) -> void:
+## `cover`: where a wall may hide something (Silhouette.cover_of()); what lies behind one shows through it (owner, 2026-12-30).
+func update(items: Array, cover := PackedByteArray(), in_town := false) -> void:
 	var seen := {}
 	for it: Dictionary in items:
 		var id := int(it.get("id", -1))
@@ -71,6 +73,11 @@ func update(items: Array) -> void:
 			n.set_meta(&"frame", frame)
 			_place(n)
 		n.set_meta(&"frame", frame)
+		var hidden := in_town or (not cover.is_empty() and Silhouette.may_hide(Vector2i(key.y, key.z), cover))
+		var shape: ShaderMaterial = Silhouette.of(Silhouette.LOOT, in_town) if hidden else null
+		var body: MeshInstance3D = n.get_node(^"Body")
+		if body.material_overlay != shape:
+			body.material_overlay = shape
 	for id: int in nodes.keys():
 		if not seen.has(id):
 			(nodes[id] as Node).queue_free()

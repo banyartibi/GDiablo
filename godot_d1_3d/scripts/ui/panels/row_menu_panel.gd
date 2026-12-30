@@ -260,8 +260,11 @@ func _build_rows(items: Array, sel: int) -> void:
 					btn.add_theme_color_override("font_color", UiTheme.TEXT)
 					btn.add_theme_color_override("font_hover_color", UiTheme.GOLD_ACTIVE)
 					if item_idx == sel:
-						btn.add_theme_stylebox_override("normal", UiTheme.button_selected_style())
-						btn.add_theme_color_override("font_color", UiTheme.GOLD_ACTIVE)
+						var lit := UiTheme.button_selected_style()
+						for state: String in ["normal", "hover", "pressed"]:        # the mouse lies on it most of the time
+							btn.add_theme_stylebox_override(state, lit)
+						btn.add_theme_color_override("font_color", Color.WHITE)
+						btn.add_theme_color_override("font_hover_color", Color.WHITE)
 			btn.pressed.connect(row_pressed.emit.bind(item_idx))
 			btn.mouse_entered.connect(row_hovered.emit.bind(item_idx))
 			# --- text / price layout ---
@@ -287,7 +290,7 @@ func _build_rows(items: Array, sel: int) -> void:
 				if not enabled:
 					name_lbl.add_theme_color_override("font_color", Color(0.42, 0.42, 0.45, 1.0))
 				elif item_idx == sel:
-					name_lbl.add_theme_color_override("font_color", UiTheme.GOLD_ACTIVE)
+					name_lbl.add_theme_color_override("font_color", Color.WHITE)
 				else:
 					name_lbl.add_theme_color_override("font_color", UiTheme.TEXT)
 				hbox.add_child(name_lbl)

@@ -157,6 +157,7 @@ func _on_visibility_changed() -> void:
 	if model != null:
 		model.want(&"stash", visible)
 	if not visible:
+		_over = -1
 		item_unhovered.emit()
 
 var _k := 1.0          # ui_scale.gd's factor
@@ -213,6 +214,8 @@ func apply(info: Dictionary, items: Array) -> void:
 					cell_owner[c] = top
 		overlays[top].show_item(it, IconProvider.item_icon(bridge, it))
 		_place(top)
+	if _over >= 0:
+		_on_cell_hovered(true, _over)
 
 func _page(d: int) -> void:
 	# Queued bridge action only; the model re-delivers via stash_changed. No refresh here.
@@ -250,7 +253,13 @@ func _on_cell_pressed(button: int, i: int) -> void:
 			# Quick transfer to the backpack, as the old stash panel did.
 			bridge.click_stash_slot(top, false, true)
 
+var _over := -1        # the cell under the mouse: when what lies there changes, its card is shown again
+
 func _on_cell_hovered(inside: bool, i: int) -> void:
+	if inside:
+		_over = i
+	elif _over == i:
+		_over = -1
 	var top: int = int(cell_owner[i])
 	if inside and top >= 0:
 		item_hovered.emit(cell_items[top], cells[i].global_position)

@@ -40,6 +40,12 @@ func _initialize() -> void:
 	_check(not Pref.load_mist(FILE), "a changed look leaves the mist as it was")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE))
 
+	# owner, 2026-12-30: straight edges in the fog of the options. The cells that share a corner each worked out its height with
+	# broken numbers, and a graphics card may round them differently for each; whole numbers are the same on every card
+	var fog := FileAccess.get_file_as_string("res://shaders/atmospheric_fog_2d.gdshader")
+	var noise := fog.substr(fog.find("float hash("), fog.find("float fbm(") - fog.find("float hash("))
+	_check(noise.contains("hash(ivec2 cell)") and noise.contains("ivec2 i") and not noise.contains("sin("), "the fog's pattern is worked out in whole numbers")
+
 	# a layer built after "off" has no visible mist; the switch works on a living one
 	Layer.mist_on = false
 	var off := Layer.new()

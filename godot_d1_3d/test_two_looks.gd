@@ -98,7 +98,7 @@ class FakeLayer extends Node:
 	var objects_waiting := false
 	func update_monsters(_d: float, _m: Array) -> void: pass
 	func update_corpses(_c: Array) -> void: pass
-	func update_objects(_o: Array) -> void: pass
+	func update_objects(_o: Array, _cover := PackedByteArray()) -> void: pass
 	func update_missiles(_d: float, _m: Array) -> void: pass
 	var monsters_in_3d := PackedInt32Array([1])
 	func drawn_monster_ids() -> PackedInt32Array: return monsters_in_3d

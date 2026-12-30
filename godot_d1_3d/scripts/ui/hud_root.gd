@@ -159,6 +159,7 @@ func _init() -> void:
 	panels.changed.connect(_light_buttons)
 	inventory_panel.item_unhovered.connect(tooltip.hide_item)
 	cursor = UiCursor.new()
+	cursor.size_in_bag = inventory_panel.picture_size
 	add_child(cursor)
 	UiTheme.no_focus(inventory_panel)
 	UiTheme.no_focus(character_panel)

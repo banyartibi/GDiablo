@@ -65,6 +65,21 @@ func _run() -> void:
 	h.update([_item(1, 228, 12)])
 	_check(not ItemHost.draws(228) and h.drawn_ids().is_empty(), "a graphic without a model is left to the view")
 
+	# owner, 2026-12-30: potions, weapons, rings, books: behind a wall nobody notices them
+	const Silhouette = preload("res://scripts/remake/silhouette.gd")
+	var cover := PackedByteArray()
+	cover.resize(112 * 112)
+	cover[13 * 112 + 10] = 255              # in front of the cell (10, 12)
+	var shape := func(id: int) -> Material: return (h.nodes[id].get_node("Body") as MeshInstance3D).material_overlay
+	_check(await _settle(h, [_item(7, BOTTLE, 12), _item(8, RING, 12, 20, 12), _item(9, 4, 12)]) >= 0, "a bottle, a ring and gold lie there")
+	_check(shape.call(7) == null and shape.call(9) == null, "nothing shows before the walls are known")
+	h.update([_item(7, BOTTLE, 12), _item(8, RING, 12, 20, 12), _item(9, 4, 12)], cover)
+	_check(shape.call(7) == Silhouette.of(Silhouette.LOOT) and shape.call(9) == Silhouette.of(Silhouette.LOOT) and shape.call(8) == null,
+		"behind a wall a thing shows through it, in the open it does not")
+	h.update([_item(7, BOTTLE, 12), _item(8, RING, 12, 20, 12), _item(9, 4, 12)], cover, true)
+	_check(shape.call(8) == Silhouette.of(Silhouette.LOOT, true), "in Town, where houses are high, the shape itself finds out")
+	h.update([])
+
 	# lying at the arrival: still, on the floor, in the size of the original
 	_check(await _settle(h, [_item(1, SWORD, 12)]) >= 0 and ItemHost.draws(SWORD), "a sword is drawn as a model")
 	var sword: Node3D = h.nodes[1]

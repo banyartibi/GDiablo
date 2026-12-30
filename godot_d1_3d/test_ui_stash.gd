@@ -118,6 +118,18 @@ func _initialize() -> void:
 					glyphs_ok = false
 	check("every glyph in the stash panel exists in the font", glyphs_ok)
 
+	# owner, 2026-12-30: the card follows the thing under the mouse
+	var told := []
+	st.item_hovered.connect(func(it, _at): told.append(it["name"]))
+	st.cells[25].hovered.emit(true)
+	var known: Array = mb.stash_items.duplicate(true)
+	for it: Dictionary in known:
+		it["name"] = "Known " + str(it["name"])
+	st.apply({"gold": 2500, "page": 3, "total_pages": 100}, known)
+	st.cells[25].hovered.emit(false)
+	st.apply({"gold": 2500, "page": 3, "total_pages": 100}, mb.stash_items)
+	check("a thing that changes under the mouse says so at once %s" % [told], told.size() == 2 and told[1] == "Known " + told[0])
+
 	mb.calls.clear()
 	st.prev_button.pressed.emit()
 	st.next_button.pressed.emit()

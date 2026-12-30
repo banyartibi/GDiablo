@@ -7,6 +7,7 @@ const UiFontFallbacks = preload("res://scripts/ui_font_fallbacks.gd")
 const GOLD := Color(0.839, 0.667, 0.376, 0.55)
 const GOLD_ACTIVE := Color("e9c27a")
 const PANEL_FILL := Color(0.047, 0.047, 0.055, 0.80)
+const SELECTED_FILL := Color(0.36, 0.255, 0.10, 0.88)
 const SLOT_FILL := Color(0.055, 0.055, 0.063, 0.55)
 const TEXT := Color("e6d3a8")
 const KEY_TEXT := Color("cdb88c")
@@ -62,13 +63,17 @@ static func _button_style(bg: Color, border: Color) -> StyleBoxFlat:
 	return sb
 
 ## Selected-row stylebox for the modal row menu (mirror of the old modal layer's selected box,
-## in the shared palette): PANEL_FILL background, 2 px GOLD_ACTIVE border, radius 4.
+## in the shared palette): a ground of dark gold, a GOLD_ACTIVE border with a bar at the left, a glow round it (owner, 2026-12-30: with
+## a frame alone one hardly saw which row it was).
 static func button_selected_style() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = PANEL_FILL
+	sb.bg_color = SELECTED_FILL
 	sb.border_color = GOLD_ACTIVE
 	sb.set_border_width_all(2)
+	sb.border_width_left = 6
 	sb.set_corner_radius_all(4)
+	sb.shadow_color = Color(GOLD_ACTIVE.r, GOLD_ACTIVE.g, GOLD_ACTIVE.b, 0.28)
+	sb.shadow_size = 7
 	return sb
 
 ## The Theme shared by every new HUD control.

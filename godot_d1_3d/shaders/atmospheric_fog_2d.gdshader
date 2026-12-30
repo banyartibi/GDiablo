@@ -9,18 +9,23 @@ uniform float density : hint_range(0.0, 1.0) = 0.22;
 uniform float speed : hint_range(0.01, 0.5) = 0.06;
 uniform vec2 camera_offset = vec2(0.0);
 
-float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+// Whole numbers only (0.5.1). Until then it was fract(sin(dot(cell, k)) * 43758.5): the four cells round a corner each work that out for
+// it, a graphics card may put the sum together in another order for each, and a last bit that differs made another cloud on every side
+// of a straight line. Which cards do is up to their driver: it showed on the owner's PC, never on an AMD card under Linux.
+float hash(ivec2 cell) {
+	uvec2 q = uvec2(cell) * uvec2(1597334677u, 3812015801u);
+	return float(((q.x ^ q.y) * 1597334677u) >> 8u) / 16777216.0;
 }
 
 float noise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
+	vec2 low = floor(p);
+	ivec2 i = ivec2(low);
+	vec2 f = p - low;      // not fract(p): on a cell's edge it may take the other side than floor(p), and a dot stays in the cloud
 	f = f * f * (3.0 - 2.0 * f);
 	float a = hash(i);
-	float b = hash(i + vec2(1.0, 0.0));
-	float c = hash(i + vec2(0.0, 1.0));
-	float d = hash(i + vec2(1.0, 1.0));
+	float b = hash(i + ivec2(1, 0));
+	float c = hash(i + ivec2(0, 1));
+	float d = hash(i + ivec2(1, 1));
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 

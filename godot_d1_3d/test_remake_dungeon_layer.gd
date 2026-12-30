@@ -259,7 +259,50 @@ func _check_objects() -> void:
 	else:
 		print("  PASS: despawn removes the node")
 	_breaking(layer)
+	_things_behind_walls(layer)
 	layer.free()
+
+# Owner, 2026-12-30: barrels, chests, books and whatever else he could use cannot be seen behind a wall. As long as the engine says that
+# there is something to do with them they show through it, in a quiet grey.
+func _things_behind_walls(layer) -> void:
+	var cover := PackedByteArray()
+	cover.resize(GRID * GRID)
+	cover[14 * GRID + 13] = 255              # in front of the cell (13, 13)
+	var shapes := func(id: int) -> Array:
+		var node: Node3D = layer.world.find_child("Obj_%d" % id, true, false)
+		return node.find_children("*", "MeshInstance3D", true, false).filter(func(m): return m.material_overlay != null) if node != null else []
+	var use := {"selectable": true}
+	# chests, barrel, trapped chest, sign, pod, urn, sarcophagi, bookcase, books, racks, shrine, fountain, lever
+	for type: int in [5, 6, 7, 57, 58, 70, 97, 99, 101, 48, 108, 55, 41, 86, 56, 77, 59, 81, 4]:
+		var here := 1000 + type            # a dropped one keeps its name until the frame ends
+		var thing := _obj(here, type, 13, 13, use)
+		layer.update_objects([thing, _obj(here + 500, type, 16, 13, use)], cover)
+		var seen: Array = shapes.call(here)
+		if seen.is_empty() or seen.any(func(m): return m.material_overlay != RemakeSilhouette.of(RemakeSilhouette.THING)):
+			_fail("an object of type %d that can be used shows through the wall in front of it" % type)
+		if not shapes.call(here + 500).is_empty():
+			_fail("one of type %d with nothing in front of it has no shape" % type)
+		thing["selectable"] = false
+		layer.update_objects([thing], cover)
+		if not shapes.call(here).is_empty():
+			_fail("an object of type %d that is used up shows no more" % type)
+	layer.update_objects([])
+	layer.update_objects([_obj(70, 57, 13, 13, use), _obj(72, 0, 13, 13), _obj(73, 20, 13, 13, use)])
+	if not shapes.call(70).is_empty():
+		_fail("before the walls are known nothing shows")
+	layer.update_objects([_obj(70, 57, 13, 13, use), _obj(72, 0, 13, 13), _obj(73, 20, 13, 13, use)], cover)
+	if shapes.call(70).is_empty() or not shapes.call(72).is_empty() or not shapes.call(73).is_empty():
+		_fail("once they are the barrel shows; a brazier and a cross, that hold nothing, never do")
+	var grey: Color = RemakeSilhouette.THING
+	if maxf(maxf(absf(grey.r - grey.g), absf(grey.g - grey.b)), absf(grey.r - grey.b)) > 0.06 or grey.get_luminance() * grey.a >= 0.2:
+		_fail("their colour is a dark grey (the owner chose the darkest of three): %s" % grey)
+	for c: Color in [RemakeSilhouette.THING, RemakeSilhouette.LOOT]:
+		if not bool(RemakeSilhouette.of(c).get_shader_parameter("only_in_light")):
+			_fail("a thing shows only where light falls, or every dark room would tell what is in it")
+	if bool(RemakeSilhouette.of(RemakeSilhouette.ENEMY).get_shader_parameter("only_in_light")):
+		_fail("an enemy's shape is as it was")
+	layer.update_objects([])
+	print("  PASS: what can be used shows through a wall")
 
 # Plan item 116: a barrel, an urn or a pod that breaks flies apart, and the explosive ones burst into fire. In the original both
 # are in the object's own pictures.

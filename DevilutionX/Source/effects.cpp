@@ -5,12 +5,16 @@
  */
 #include "effects.h"
 
+#include <algorithm>
+#include <array>
 #include <cstdint>
 
 #include "engine/random.hpp"
 #include "engine/sound.h"
 #include "engine/sound_defs.hpp"
 #include "engine/sound_position.hpp"
+#include "engine/wav_length.hpp"
+#include "host/time.hpp"
 #include "init.h"
 #include "player.h"
 #include "utils/str_cat.hpp"
@@ -961,16 +965,44 @@ TSFX sgSFX[] = {
 	// clang-format on
 };
 
+const TSFX *LastSpeech = nullptr; // the one that began last
+uint32_t SpeechEnds = 0;
+
+/** Godot plays the sounds and does not say when one ends, so the speech's own length does (plan item 154). */
+void SpeechBegins(const TSFX *speech)
+{
+	constexpr size_t Head = 4096;    // where a WAV file says how long it is
+	constexpr uint32_t UntilHeard = 250; // Godot starts it a moment later
+	LastSpeech = nullptr;
+	AssetRef file = FindAsset(speech->pszName);
+	if (!file.ok())
+		return;
+	std::array<uint8_t, Head> head {};
+	const size_t size = std::min(file.size(), head.size());
+	AssetHandle handle = OpenAsset(std::move(file));
+	if (size == 0 || !handle.ok() || !handle.read(head.data(), size))
+		return;
+	const uint32_t length = WavLengthMs(head.data(), size);
+	if (length == 0)
+		return;
+	LastSpeech = speech;
+	SpeechEnds = host::GetTicks() + length + UntilHeard;
+}
+
 void PlaySfxPriv(TSFX *pSFX, bool loc, Point position)
 {
 	if (MyPlayer->pLvlLoad != 0 && gbIsMultiplayer) {
 		return;
 	}
-	if (!gbSndInited || !gbSoundOn || gbBufferMsgs != 0) {
+	if (gbBufferMsgs != 0 || pSFX == nullptr || pSFX->pszName == nullptr) {
 		return;
 	}
-
-	if (pSFX == nullptr || pSFX->pszName == nullptr) {
+	const bool isSpeech = (pSFX->bFlags & sfx_STREAM) != 0;
+	if (isSpeech) {
+		stream_stop();
+		SpeechBegins(pSFX); // with the sound off too: then the player reads it
+	}
+	if (!gbSndInited || !gbSoundOn) {
 		return;
 	}
 
@@ -979,8 +1011,7 @@ void PlaySfxPriv(TSFX *pSFX, bool loc, Point position)
 	if (loc) {
 		CalculateSoundPosition(position, &lVolume, &lPan);
 	}
-	if ((pSFX->bFlags & sfx_STREAM) != 0) {
-		stream_stop();
+	if (isSpeech) {
 		PushDevilutionXAudioEvent(D1AudioEvent::STREAM_PLAY, pSFX->pszName, lVolume, lPan, position.x, position.y, loc);
 	} else {
 		PushDevilutionXAudioEvent(D1AudioEvent::SFX_PLAY, pSFX->pszName, lVolume, lPan, position.x, position.y, loc);
@@ -1047,13 +1078,14 @@ void PrivSoundInit(uint8_t bLoadMask)
 
 } // namespace
 
-bool effect_is_playing(int /*nSFX*/)
+bool effect_is_playing(int nSFX)
 {
-	return false; // Godot plays the sounds and does not report back when one ends
+	return nSFX > SFX_NONE && LastSpeech == &sgSFX[nSFX] && static_cast<int32_t>(SpeechEnds - host::GetTicks()) > 0;
 }
 
 void stream_stop()
 {
+	LastSpeech = nullptr;
 	PushDevilutionXAudioEvent(D1AudioEvent::STREAM_STOP, "");
 }
 

@@ -581,9 +581,9 @@ func drawn_missile_ids() -> PackedInt32Array:
 	return fx_host.call("drawn_ids")
 
 # Plan items 74, 93: the engine's floor items this frame (item_host.gd update()).
-func update_items(items: Array) -> void:
+func update_items(items: Array, _cover := PackedByteArray()) -> void:
 	if item_host != null and not building:
-		item_host.call("update", items)
+		item_host.call("update", items, PackedByteArray(), true)
 
 ## The graphic is drawn in 3D here; else the view shows its 2D sprite.
 func draws_item(icurs: int) -> bool:
