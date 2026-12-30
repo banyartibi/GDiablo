@@ -88,6 +88,26 @@ func _every_item() -> void:
 	print("  the heaviest has %d triangles" % most)
 
 
+## Owner, 2026-12-30: the elixirs "in the right colour, in another shape too, so that I don't take them for a healing potion".
+func _elixirs() -> void:
+	const Small = preload("res://scripts/remake/items/models/small.gd")
+	var ids: Array = Small.ELIXIRS.keys()
+	var healing: Color = Small.LIQUIDS[32][0][1]
+	for i: int in ids:
+		var bright: Color = Small.ELIXIRS[i][1]
+		var off := absf(bright.h - healing.h)
+		_check(not Small.LIQUIDS.has(i) and (minf(off, 1.0 - off) > 0.07 or bright.s < 0.2), ".elixir %d is no red bottle (%.2f from the healing potion's hue)" % [i, minf(off, 1.0 - off)])
+		for j: int in ids:
+			if j > i:
+				var other: Color = Small.ELIXIRS[j][1]
+				var deep: Color = Small.ELIXIRS[i][0]
+				var deep_other: Color = Small.ELIXIRS[j][0]
+				var apart := maxf(Vector3(bright.r - other.r, bright.g - other.g, bright.b - other.b).length(), Vector3(deep.r - deep_other.r, deep.g - deep_other.g, deep.b - deep_other.b).length())
+				var shapes := (Models.mesh(i).get_aabb().size - Models.mesh(j).get_aabb().size).length()
+				_check(apart > 0.25 and shapes > 0.03, ".elixirs %d and %d have a colour and a shape of their own (%.2f, %.2f)" % [i, j, apart, shapes])
+	_check(ids.size() == 6, "six elixirs")
+
+
 ## Owner, 2026-12-27: "the scroll of Town Portal should have a blue ribbon, now it is red like Identify's".
 func _portal_scroll() -> void:
 	var ribbon := func(i: int, more: int, less: int) -> int:
@@ -125,6 +145,7 @@ func _short_staff() -> void:
 func _initialize() -> void:
 	_kit()
 	_portal_scroll()
+	_elixirs()
 	_short_staff()
 	_shapes()
 	_every_item()

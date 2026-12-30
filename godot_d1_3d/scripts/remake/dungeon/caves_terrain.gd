@@ -40,7 +40,11 @@ const FLARE := 0.75           # and how far out on the floor
 const FOOT := 0.13            # its height at the foot, of the top's
 const STUB_CELLS := 6         # a rock of so few cells stands free, as a pillar; it may hide what is behind it
 const SIGHT := 0.8165         # how far the camera's sight line drops over one cell along x and z
-const LIP := 0.10             # how high the rock stands at its edge behind
+const LIP := 0.10             # how high the rock stands at a stair beside it
+# How high it stands at its edge behind. In the Caves as in the original, where a rock hides about two cells of the floor behind it: a thin
+# one was nothing but a ridge, for its top lay in the sight line (owner, 2026-12-30: "that wall is a bit narrow").
+const RISE := {&"caves": 1.50, &"hive": 0.10}
+const STEEP := 0.55           # FACE of a rock two cells thick, so that a flat top is left on it
 const STEPS := 6              # surface points along a cell's side near an edge; a cell of flat top is two triangles
 const HOLLOW := Vector2(0.48, 0.80)   # behind timber: low ground up to x, then a dark wall up to y
 
@@ -311,16 +315,20 @@ static func _height(f: Dictionary, p: Vector2, a: Dictionary) -> Vector3:
 		var m := float(stub) * 0.01
 		var u := clampf(dist / (m * 0.80) + 0.10 * fine * minf(dist * 6.0, 1.0), 0.0, 1.0)
 		return Vector3(minf(top * (FOOT + 0.17 * u + 0.70 * pow(u, 2.4)), wall), 1.0 if u >= 0.97 else 0.0, 0.0)
+	var room := 3.0   # from the edge behind to the foot before, along the sight line
+	var rise: float = RISE[f["theme"]]
 	for q: Vector2 in a["near"]:
 		var v := p - q
 		# along the sight line to the cell, dearer the further the line passes beside it or the cell lies before the point
 		var t := maxf(maxf(v.x, v.y) - 0.5, 0.0) + 1.3 * maxf(absf(v.x - v.y) - 1.0, 0.0) + 6.0 * maxf(-minf(v.x, v.y) - 0.5, 0.0)
 		if t < 3.0:
-			back = minf(back, SIGHT * t + LIP + 0.10 * Kit._rock_shape(w3 * 1.3))
+			back = minf(back, SIGHT * t + rise + 0.10 * Kit._rock_shape(w3 * 1.3))
+			room = minf(room, t + dist)
 	back = maxf(minf(back, dist * 6.0), FOOT * top * _faces(-out) * (1.0 - minf(dist, 1.0)))   # the foot stands at every edge that is seen
 	var rough := Kit._rock_shape(w3 * 1.25) * float(ROUGH[f["theme"]])
 	var lean := minf(dist * 3.0, 1.0) * clampf((1.0 - dist) * 3.0, 0.0, 1.0)
-	var u := clampf(dist / FACE - 0.16 * rough * lean, 0.0, 1.0)
+	var face := FACE if rise <= LIP else lerpf(STEEP, FACE, smoothstep(2.0, 3.0, room))
+	var u := clampf(dist / face - 0.16 * rough * lean, 0.0, 1.0)
 	var side := top * (FOOT * _faces(-out) * (1.0 - u) + FOOT * u + 0.37 * u + 0.50 * u * u) + 0.20 * fine * lean * sin(PI * u)
 	if int(a["timber"]) != 0:
 		var at: Vector2i = a["at"]

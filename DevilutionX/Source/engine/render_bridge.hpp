@@ -466,9 +466,10 @@ struct D1AudioEvent {
 	int32_t tileX;
 	int32_t tileY;
 	bool hasPos;
+	bool mayOverlap; // false: silent while the same sound still plays (monsters, words, menus), as in 1996
 };
 
-void PushDevilutionXAudioEvent(D1AudioEvent::Type type, const char *path, int32_t volume = 0, int32_t pan = 0, int32_t tileX = 0, int32_t tileY = 0, bool hasPos = false);
+void PushDevilutionXAudioEvent(D1AudioEvent::Type type, const char *path, int32_t volume = 0, int32_t pan = 0, int32_t tileX = 0, int32_t tileY = 0, bool hasPos = false, bool mayOverlap = true);
 size_t PopDevilutionXAudioEvents(D1AudioEvent *outEvents, size_t maxEvents);
 
 // The sound of a cutscene (storm_svid.cpp). The engine thread begins, pushes into the ring and ends; Godot pops.

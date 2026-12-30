@@ -26,6 +26,7 @@
 #include "missiles.h"
 #include "monster.h"
 #include "options.h"
+#include "pact/pact_demons.hpp"
 #include "panels/ui_panels.hpp"
 #include "stores.h"
 #include "towners.h"
@@ -335,7 +336,7 @@ void CheckQuests()
 		if (setlvlnum == poisonWater._qslvl
 		    && poisonWater._qactive != QUEST_INIT
 		    && leveltype == poisonWater._qlvltype
-		    && ActiveMonsterCount == 4
+		    && ActiveMonsterCount - BoundCount() == 4 // the four places of the Golems; demons he has bound are his own now (plan item 166)
 		    && poisonWater._qactive != QUEST_DONE) {
 			poisonWater._qactive = QUEST_DONE;
 			poisonWater._qlog = true; // even if the player skips talking to Pepin completely they should at least notice the water being purified once they cleanse the level

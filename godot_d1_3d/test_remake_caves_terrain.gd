@@ -75,7 +75,8 @@ func _terrain_case(theme: StringName) -> void:
 			var p := Vector2(34.0 + 8.0 * (float(i) + 0.5) / 40.0, 34.0 + 8.0 * (float(j) + 0.5) / 40.0)
 			var behind := minf(p.x - 34.0, p.y - 34.0)   # along the sight line to the floor behind the block
 			worst = maxf(worst, Terrain.height(f, p).x - behind * SIGHT)
-	_check(worst < 0.32, "%s: the rock hides no floor behind it (%.2f over the sight line)" % [theme, worst])
+	var rise: float = Terrain.RISE[theme]   # so much floor behind it a rock hides, as in the original: some two cells in the Caves
+	_check(worst < rise + 0.22, "%s: the rock hides no more floor behind it than the original's (%.2f over the sight line)" % [theme, worst])
 	var built := Builder.build(cells, lv[1], 5)
 	var root: Node3D = built["root"]
 	var high := 0
@@ -90,6 +91,21 @@ func _terrain_case(theme: StringName) -> void:
 	_check(high > 100, "%s: the level has the rock's top (%d points)" % [theme, high])
 	_check(on_floor == 0, "%s: and nothing on the open floor (%d points)" % [theme, on_floor])
 	root.free()
+	if theme == &"caves":   # owner, 2026-12-30: "that wall in the Caves is a bit narrow": a rock two cells thick has a top one sees
+		var thin := _level()
+		for y in range(44, 46):
+			for x in range(24, 56):
+				thin[1][y * GRID + x] = 1
+		Terrain.mark(thin[0], thin[1], _mega(), theme)
+		var g := Terrain.field(thin[0], theme)
+		var broad := 0.0
+		for i in 40:
+			var flat := 0
+			for j in 60:
+				var seen := Terrain.height(g, Vector2(30.0 + 0.5 * i, 44.0 + 2.0 * (j + 0.5) / 60.0)).x
+				flat += int(seen > top - 0.25)
+			broad += 2.0 * flat / 60.0 / 40.0
+		_check(broad > 0.5, "caves: a rock two cells thick has a flat top %.2f cells broad" % broad)
 	# a lone solid cell in the room: a pillar
 	var solid: PackedByteArray = lv[1]
 	solid[26 * GRID + 50] = 1

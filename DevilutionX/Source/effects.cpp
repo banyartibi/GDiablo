@@ -1014,7 +1014,7 @@ void PlaySfxPriv(TSFX *pSFX, bool loc, Point position)
 	if (isSpeech) {
 		PushDevilutionXAudioEvent(D1AudioEvent::STREAM_PLAY, pSFX->pszName, lVolume, lPan, position.x, position.y, loc);
 	} else {
-		PushDevilutionXAudioEvent(D1AudioEvent::SFX_PLAY, pSFX->pszName, lVolume, lPan, position.x, position.y, loc);
+		PushDevilutionXAudioEvent(D1AudioEvent::SFX_PLAY, pSFX->pszName, lVolume, lPan, position.x, position.y, loc, (pSFX->bFlags & sfx_MISC) != 0);
 	}
 }
 

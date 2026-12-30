@@ -1,6 +1,6 @@
 # The Warlock
 
-*As of version 0.6.2. Every number here is the game's own. When something about the class changes, this page changes with it: see
+*As of version 0.6.3. Every number here is the game's own. When something about the class changes, this page changes with it: see
 [Changes by version](#changes-by-version).*
 
 The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
@@ -96,7 +96,8 @@ experience. The bond ends when it dies or when he lets it go. With Diablo's deat
 stay with him.
 
 When he leaves the level, the bound ones stay behind and hold none of his life. When he comes back, they are his again and stand beside him, after
-loading a game too. On every level others can wait for him; a new game begins without any.
+loading a game too. On every level others can wait for him; a new game begins without any. A quest that wants a place cleared (*Poisoned Water Supply*)
+does not count them as enemies.
 
 - **How many:** 1, from hero level 15 on 2, from level 30 on 3.
 - **Weak enough:** a third of its life left (50% with a flail in his hands), or a quarter of his Vitality if that is more. It wears a red ring then, and his own demons
@@ -262,6 +263,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.6.3** | Bound demons no longer hold up *Poisoned Water Supply*: when only they are left in the cavern, the water is clean (before: they counted as enemies, and one had to blow them up). When his life is too little for a spell he says "That would kill me", no longer that he has not enough mana. |
 | **0.6.2** | *Demonic Fury* grows with its spell level in all it does: 33% more damage at level 1, 66% at 20 (before: always 50%), and its price falls from 8% to 4.2% (before: always 8%). It lasts as long as before, 11 to 30 seconds. Bound demons are his again when he comes back to their level (before: they were enemies there). |
 | **0.6.1** | Every spell level of *Blood Arrow* and *Drain Life* now gives back more life than the one before, after the price too (before: less at some levels). The share falls and the price rises in small steps; *Drain Life* gives 8% at spell level 20 (before: 6%), *Blood Arrow* 5.4% (before: 4%). Resistance: enemies immune to magic take a quarter of his own spells (before: half) and half of *Blood Ritual* (before: all); *Blood Star* and his demons' missiles now get through as well, half to the resistant and a quarter to the immune (before: a quarter and nothing). |
 | **0.6.0** | *Drain Life* takes no life from the undead any more (it still hurts them), and it is weaker at low spell levels: 60% of its old damage at level 1, all of it from level 16 on; 20% comes back at level 1 instead of 30%. |

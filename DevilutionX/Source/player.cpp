@@ -3298,7 +3298,7 @@ void CheckPlrSpell(bool isShiftHeld, SpellID spellID, SpellType spellType)
 				myPlayer.Say(HeroSpeech::NotEnoughMana);
 				break;
 			case SpellCheckResult::Fail_NoLife:
-				myPlayer.Say(HeroSpeech::NotEnoughMana);
+				myPlayer.Say(HeroSpeech::ThatWouldKillMe);
 				InitDiabloMsg(_("Not enough life"));
 				break;
 			case SpellCheckResult::Fail_Level0:

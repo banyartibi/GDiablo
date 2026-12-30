@@ -614,6 +614,8 @@ The game's sound is handled by Godot's native audio engine, which intercepts Dev
   * A pool of 24 `AudioStreamPlayer3D` objects.
   * Monster growls, slamming doors, crackling torches and exploding spells play from their real isometric or 3D coordinates.
   * Built-in crypt reverb (Reverb Bus: room size 0.18, wet 0.03).
+* **One sound over itself (item 169):** of the same sound asked for more than once in one moment the nearest is played, none again within 80 ms (the engine's rule of 1996),
+  three over each other at most, each 6 dB softer. An event with `overlap` false (monsters, menus) stays silent while the same sound still plays. Master ends in a limiter at -1 dB.
 
 ---
 

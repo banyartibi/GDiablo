@@ -4561,7 +4561,7 @@ void PlayEffect(Monster &monster, MonsterSound mode)
 		return;
 
 	if (!snd->soundPath.empty())
-		PushDevilutionXAudioEvent(D1AudioEvent::SFX_PLAY, snd->soundPath.c_str(), lVolume, lPan, monster.position.tile.x, monster.position.tile.y, true);
+		PushDevilutionXAudioEvent(D1AudioEvent::SFX_PLAY, snd->soundPath.c_str(), lVolume, lPan, monster.position.tile.x, monster.position.tile.y, true, false);
 }
 
 void MissToMonst(Missile &missile, Point position)

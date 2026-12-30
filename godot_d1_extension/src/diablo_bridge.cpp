@@ -1949,6 +1949,7 @@ Array DiabloBridge::poll_audio_events() {
 		d["tile_x"] = events[i].tileX;
 		d["tile_y"] = events[i].tileY;
 		d["has_pos"] = events[i].hasPos;
+		d["overlap"] = events[i].mayOverlap;
 		result.push_back(d);
 	}
 	return result;

@@ -12,13 +12,128 @@ const TWO_BY_THREE := [126, 140]
 const BOOK_TURN := {86: Vector3(-50, 0, -47), 87: Vector3(-48, 0, 40), 88: Vector3(-42, 0, 14), 97: Vector3(-42, 0, 22), 229: Vector3(-42, 0, 24)}
 
 const LIQUIDS := {
-	0: [[14.5, Color(0.04, 0.05, 0.85)]], 34: [[14.5, Color(0.80, 0.26, 0.02)]], 35: [[14.5, Color(0.80, 0.02, 0.02)]],
-	38: [[14.5, Color(0.55, 0.60, 0.80)]], 31: [[13.0, Color(0.55, 0.60, 0.80)]], 32: [[13.0, Color(0.80, 0.02, 0.02)]],
-	39: [[13.0, Color(0.04, 0.05, 0.85)]], 36: [[13.0, Color(0.03, 0.03, 0.03)]], 37: [[13.0, Color(0.66, 0.64, 0.02)]],
-	33: [[16.0, Color(0.66, 0.64, 0.02)]], 17: [[14.0, Color(0.36, 0.34, 0.03)]],
-	15: [], 30: [],
+	0: [[14.5, Color(0.04, 0.05, 0.85)]], 35: [[14.5, Color(0.80, 0.02, 0.02)]], 32: [[13.0, Color(0.80, 0.02, 0.02)]],
+	39: [[13.0, Color(0.04, 0.05, 0.85)]], 37: [[13.0, Color(0.66, 0.64, 0.02)]], 33: [[16.0, Color(0.66, 0.64, 0.02)]],
+	30: [],
 	16: [[14.5, Color(0.75, 0.02, 0.02)], [18.0, Color(0.50, 0.56, 0.75)], [20.0, Color(0.80, 0.26, 0.02)], [22.8, Color(0.04, 0.05, 0.85)]],
 }
+
+
+## The elixirs (owner, 2026-12-30: none may be taken for a healing potion). Each has a shape and a colour of its own and is set in gold, with a
+## cut stone for a stopper; the potions have a cork and a cord. id -> [the liquid where it is deep, where the light falls through it]
+const ELIXIRS := {
+	38: [Color(0.62, 0.20, 0.01), Color(1.00, 0.56, 0.06)],     # strength: ember
+	34: [Color(0.24, 0.03, 0.52), Color(0.68, 0.26, 1.00)],     # magic: violet
+	36: [Color(0.01, 0.28, 0.07), Color(0.16, 0.86, 0.26)],     # dexterity: green
+	31: [Color(0.80, 0.66, 0.44), Color(1.00, 0.97, 0.90)],     # vitality: pearl
+	17: [Color(0.62, 0.38, 0.02), Color(1.00, 0.80, 0.18)],     # the golden elixir
+	15: [Color(0.10, 0.62, 0.78), Color(0.86, 0.30, 0.86)],     # the spectral elixir: from one colour to the other
+}
+
+
+## A body full of an elixir: stations [y, half width], dark at the foot, bright below the neck.
+static func elixir_body(k: Kit, x: float, rows: Array, colours: Array, sides := 16, deep := 0.8, bright_to := 0.1) -> void:
+	var from := float(rows[0][0])
+	var to := float(rows[-1][0])
+	if sides > 8:   # blown glass is round from top to bottom, cut glass has edges
+		rows = Kit._curve(rows.map(func(r: Array) -> Array: return [r[0], r[1]]), 6)
+	for i in rows.size() - 1:
+		var n := maxi(ceili((float(rows[i + 1][0]) - float(rows[i][0])) / 0.45), 1)   # so fine that no stripes are seen
+		for t in n:
+			var a := float(t) / n
+			var b := float(t + 1) / n
+			var y0 := lerpf(rows[i][0], rows[i + 1][0], a)
+			var y1 := lerpf(rows[i][0], rows[i + 1][0], b)
+			var r0 := lerpf(rows[i][1], rows[i + 1][1], a)
+			var r1 := lerpf(rows[i][1], rows[i + 1][1], b)
+			var down := ((y0 + y1) * 0.5 - from) / (to - from)
+			k.paint((colours[1] as Color).lerp(colours[0], smoothstep(bright_to, 1.0, down)), 0.0, 0.10)
+			k.loft([[x, y0, r0, r0 * deep], [x, y1, r1, r1 * deep]], {"level": true, "sides": sides, "open": true})
+
+
+## The gold round its neck and the stone in it.
+static func elixir_neck(k: Kit, x: float, y: float, r: float, colours: Array, stone: Vector2) -> void:
+	k.ink("gold")
+	k.loft([[x, y, r * 1.25, r * 1.25], [x, y + 1.2, r * 1.25, r * 1.25], [x, y + 1.6, r, r], [x, y + 3.0, r, r], [x, y + 3.4, r * 1.35, r * 1.35], [x, y + 4.4, r * 1.35, r * 1.35]], {"level": true, "sides": 14})
+	k.paint((colours[1] as Color).lerp(Color.WHITE, 0.25), 0.1, 0.08)
+	k.gem(x, y - stone.y * 0.75, stone.x, 0.0, stone.y, 6)
+
+
+static func elixir(k: Kit, i: int) -> void:
+	var c: Array = ELIXIRS[i]
+	match i:
+		38:  # strength: broad and heavy, six sides, held by bands and straps
+			elixir_body(k, 14, [[10.4, 6.0], [12.4, 10.0], [14, 10.8], [21, 10.8], [24.4, 9.4], [26, 8.6]], c, 6)
+			k.ink("gold")
+			for y: float in [13.0, 21.4]:
+				k.loft([[14, y, 11.3, 9.2], [14, y + 1.8, 11.3, 9.2]], {"level": true, "sides": 6})
+			k.loft([[14, 25.4, 9.6, 7.8], [14, 27, 9.8, 8.0]], {"level": true, "sides": 6})
+			for x: float in [8.6, 19.4]:
+				k.line([[x, 13.4, 8.2], [x, 22.6, 8.2]], 0.75)
+			k.studs([[8.6, 13.9], [19.4, 13.9], [8.6, 22.3], [19.4, 22.3]], 1.0, 8.6, "bright")
+			elixir_neck(k, 14, 6.4, 3.9, c, Vector2(3.9, 3.6))
+		34:  # magic: a globe with a ring that goes round it, on three claws
+			elixir_body(k, 14, [[9.0, 3.0], [10.2, 5.8], [12.6, 7.9], [16.4, 8.9], [20.2, 7.9], [22.6, 5.8], [24.4, 2.4]], c, 20, 1.0)
+			k.ink("gold")
+			var ring: Array = []
+			for t in 28:
+				var a := TAU * t / 28.0
+				ring.append([14 + cos(a) * 11.6 , 16.6 + sin(a) * 2.6 - cos(a) * 3.4, sin(a) * 11.0])
+			k.line(ring, 0.62, 0.0, {"closed": true})
+			k.loft([[14, 23.4, 4.2, 4.2], [14, 24.4, 4.6, 4.6]], {"level": true, "sides": 14})
+			for x: float in [-1.0, 0.0, 1.0]:
+				k.line([[14 + x * 3.4, 24, 3.4 - absf(x) * 2.0], [14 + x * 6.0, 25.2, 5.0 - absf(x) * 3.0], [14 + x * 7.6, 27.2, 6.0 - absf(x) * 4.0]], 0.85, 0.0, {"curve": 3})
+			elixir_neck(k, 14, 5.8, 2.5, c, Vector2(2.2, 4.0))
+		36:  # dexterity: a slim drop with wings
+			elixir_body(k, 14, [[8.8, 2.0], [11, 2.8], [15, 4.8], [19, 6.0], [22, 5.4], [24.6, 3.0], [26, 1.0]], c, 16, 1.0)
+			k.ink("gold")
+			k.spike(14, 24.6, 14, 28, 2.4)
+			for m in 2:
+				k.mirror(14, m == 1)
+				k.loft([[15.6, 11.4, 1.1, 1.0, 1.0], [19.4, 8.0, 1.3, 0.9, 0.6], [23.4, 6.0, 1.0, 0.7, 0.2], [27, 5.6, 0.2, 0.3, 0.0]], {"curve": 3})
+				k.loft([[16.0, 12.6, 1.0, 0.9, 1.0], [19.6, 10.8, 1.2, 0.8, 0.6], [23.0, 9.8, 0.9, 0.6, 0.2], [25.6, 9.8, 0.2, 0.3, 0.0]], {"curve": 3})
+				k.loft([[16.6, 14.0, 0.9, 0.8, 1.2], [19.6, 13.4, 1.0, 0.7, 0.8], [23.4, 13.6, 0.2, 0.3, 0.2]], {"curve": 3})
+				k.pop()
+			elixir_neck(k, 14, 6.0, 2.0, c, Vector2(1.8, 4.1))
+		31:  # vitality: a heart
+			elixir_body(k, 14, [[9.4, 5.0], [10.6, 8.6], [13, 10.6], [15.6, 10.4], [18.6, 8.2], [21.6, 5.2], [24.4, 2.2], [26, 0.6]], c, 20, 0.62, 0.45)
+			k.paint(c[1], 0.0, 0.10)
+			for x: float in [8.7, 19.3]:
+				k.ball(x, 12.6, 5.0, 4.8, 5.0, 0.6, 14)
+			k.ink("gold")
+			for m in 2:
+				k.mirror(14, m == 1)
+				k.line([[14, 26.4, 1.0], [19.4, 21.0, 2.4], [24.0, 15.6, 1.6], [24.6, 11.4, 1.2], [21.6, 7.8, 1.0], [18.4, 7.6, 1.0]], 0.75, 0.0, {"curve": 4})
+				k.pop()
+			k.spike(14, 25.4, 14, 28, 1.6)
+			elixir_neck(k, 14, 5.4, 2.7, c, Vector2(2.7, 3.4))
+		17:  # the golden elixir: a drop under a crown, a ruby before it
+			elixir_body(k, 14, [[11, 4.2], [13, 7.4], [17, 9.4], [21, 9.2], [24, 7.2], [26, 5.0]], c, 18, 1.0)
+			k.ink("gold")
+			for x: float in [-1.0, 0.0, 1.0]:
+				k.line([[14 + x * 3.4, 11.4, 4.0 - absf(x)], [14 + x * 8.4, 17.6, 9.8 - absf(x) * 4.6], [14 + x * 7.6, 22, 9.0 - absf(x) * 4.4], [14 + x * 4.2, 26.4, 5.0 - absf(x) * 2.0]], 0.62, 0.0, {"curve": 4})
+			k.loft([[14, 25.6, 5.8, 5.8], [14, 27.2, 6.4, 6.4]], {"level": true, "sides": 16})
+			k.loft([[14, 7.4, 4.4, 4.4], [14, 9.4, 4.0, 4.0], [14, 11.6, 4.8, 4.8]], {"level": true, "sides": 16})
+			for t in 8:
+				var a := TAU * (t + 0.5) / 8.0
+				k.spike(14 + cos(a) * 4.0, 8.0, 14 + cos(a) * 5.8, 2.2, 1.3, sin(a) * 4.0, sin(a) * 5.8)
+			k.ink("ruby")
+			k.gem(14, 16.6, 2.6, 9.6, 3.2, 8)
+		15:  # the spectral elixir: a leaning crystal, one colour running into another
+			k.turn(14, 14, Vector3(0, 0, -16))
+			elixir_body(k, 14, [[1.0, 0.6], [6.4, 5.2], [14, 5.8], [21.4, 5.2], [27.2, 0.6]], [c[0], c[1]], 6, 0.9)
+			k.ink("gold")
+			for y: float in [6.0, 20.8]:
+				k.loft([[14, y, 5.9, 5.4], [14, y + 1.3, 5.9, 5.4]], {"level": true, "sides": 6})
+			for x: float in [11.0, 17.0]:
+				k.line([[x, 6.6, 4.8], [x, 21.4, 4.8]], 0.5)
+			k.ink("white")
+			k.gem(14, 14, 1.8, 5.2, 2.6, 6)
+			k.pop()
+			return
+	k.ink("white")      # where the glass catches the light
+	var shine: Array = {38: [10.6, 16.6, 8.9], 34: [10.6, 13.2, 7.0], 36: [12.6, 16.4, 5.0], 31: [9.2, 11.8, 5.4], 17: [10.4, 15.4, 7.6]}[i]
+	k.ball(shine[0], shine[1], 0.9, 1.7, 0.6, shine[2], 6)
 
 
 ## The body of a bottle, station by station [y, half width], dark glass above the liquid.
@@ -35,6 +150,12 @@ static func body(k: Kit, x: float, rows: Array, layers: Array, square := false) 
 		for r: Array in fine:
 			if float(r[0]) >= top and float(r[0]) <= low:
 				st.append([x, r[0], r[1], float(r[1]) * (0.72 if square else 1.0)])
+		for edge: float in [top, low]:   # the layers meet: a gap let the background through
+			for q in fine.size() - 1:
+				if float(fine[q][0]) < edge and edge < float(fine[q + 1][0]):
+					var r := lerpf(fine[q][1], fine[q + 1][1], (edge - float(fine[q][0])) / (float(fine[q + 1][0]) - float(fine[q][0])))
+					st.append([x, edge, r, r * (0.72 if square else 1.0)])
+		st.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
 		if l < 0:
 			k.ink("glass")
 		else:
@@ -51,9 +172,9 @@ static func cord(k: Kit, pts: Array) -> void:
 
 
 static func bottle(k: Kit, i: int) -> void:
-	var l: Array = LIQUIDS[i]   # the test tube (15) and the black flask (30) paint their own
+	var l: Array = LIQUIDS[i]   # the black flask (30) paints its own
 	match i:
-		0, 16, 34, 35, 38:
+		0, 16, 35:
 			body(k, 13, [[10, 4.6], [12.5, 7.6], [16.5, 9.6], [21.5, 9.4], [25, 6.8], [26, 5.6]], l)
 			k.ink("cork")
 			k.loft([[13, 0.2, 4.2, 4.2], [13, 3, 4.2, 4.2]], {"level": true})
@@ -63,7 +184,7 @@ static func bottle(k: Kit, i: int) -> void:
 			k.loft([[13, 5, 5.2, 5.2], [13, 10.4, 5.4, 5.4]], {"level": true})
 			cord(k, [[17, 6], [19, 5], [21, 8.6], [19, 10.6], [17.6, 8]])
 			cord(k, [[21, 9], [22.4, 16], [23, 23], [20, 25.4]])
-		31, 32, 39:
+		32, 39:
 			body(k, 13, [[8, 5.0], [9, 6.2], [17, 6.2], [25.6, 6.0]], l, true)
 			k.ink("cork")
 			k.loft([[13, 0.6, 3.8, 3.4], [13, 3, 3.8, 3.4]], {"level": true})
@@ -73,7 +194,7 @@ static func bottle(k: Kit, i: int) -> void:
 			k.loft([[13, 5, 4.6, 4.4], [13, 8.6, 5.0, 4.6]], {"level": true})
 			cord(k, [[17, 6], [19.6, 4.6], [21.6, 7.6], [19.6, 9.6], [17.6, 8]])
 			cord(k, [[21.4, 8.6], [22, 13], [21.6, 17]])
-		36, 37:
+		37:
 			body(k, 13, [[6, 7.6], [7.4, 9.0], [16, 9.0], [25.6, 9.0]], l, true)
 			k.ink("cork")
 			k.loft([[13, 1.6, 4.4, 4], [13, 3.6, 4.4, 4]], {"level": true})
@@ -102,30 +223,6 @@ static func bottle(k: Kit, i: int) -> void:
 			k.ink("grey")
 			k.ball(15.4, 16.4, 1.1, 1.8, 0.7, 5.0, 6)
 			k.torus(13, 25, 8.6, 0.5, 0.6, 0.9, {"seg": 16, "z": 0.0})
-		15:
-			for part: Array in [[4.6, 9, Color(0.55, 0.47, 0.25)], [9, 14, Color(0.30, 0.36, 0.60)], [14, 22, Color(0.66, 0.10, 0.10)]]:
-				k.paint(part[2], 0.0, 0.12)
-				k.loft([[16, part[0], 2.8, 2.8], [16, part[1], 2.8, 2.8]], {"level": true})
-			k.paint(Color(0.50, 0.12, 0.13), 0.0, 0.12)
-			k.loft([[16, 22, 2.8, 2.8], [16, 24, 2.2, 2.2], [16, 25.4, 0.8, 0.8]], {"level": true})
-			k.ink("cork")
-			k.loft([[16, 0, 2.6, 2.6], [16, 2, 2.6, 2.6]], {"level": true})
-			k.ink("silver")
-			k.loft([[16, 2, 3.2, 3.2], [16, 4.6, 3.0, 3.0]], {"level": true})
-			k.ink("white")
-			k.line([[17, 8, 2.6], [17, 20, 2.6]], 0.4)
-		17:
-			body(k, 13.5, [[12, 6.6], [13, 6.8], [20, 6.8], [25.6, 6.4]], l, true)
-			k.ink("cork")
-			k.loft([[13.5, 1.2, 5.6, 5], [13.5, 3, 5.6, 5]], {"level": true})
-			k.ink("silver")
-			k.loft([[13.5, 3, 6.0, 5.2], [13.5, 4.6, 6.0, 5.2]], {"level": true})
-			k.ink("rope/quilt", 1.2)
-			k.loft([[13.5, 4.6, 6.8, 5.6], [13.5, 9, 6.8, 5.6]], {"level": true})
-			k.ink("silver")
-			k.loft([[13.5, 9, 7.2, 6], [13.5, 11, 7.4, 6.2], [13.5, 13, 6.8, 5.6]], {"level": true})
-			k.ink("ruby")
-			k.gem(13.5, 9, 2.8, 5.6, 3.4, 8)
 
 
 ## A finger ring in the picture's plane, or an oval one tipped towards the viewer.
@@ -201,6 +298,9 @@ static func build(i: int) -> Kit:
 	var k := Kit.new(2, 2) if i in TWO_BY_TWO else (Kit.new(2, 3) if i in TWO_BY_THREE else Kit.new(1, 1))
 	if LIQUIDS.has(i):
 		bottle(k, i)
+		return k
+	if ELIXIRS.has(i):
+		elixir(k, i)
 		return k
 	match i:
 		# ---- rings and amulets

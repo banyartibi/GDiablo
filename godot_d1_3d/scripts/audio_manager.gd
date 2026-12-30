@@ -43,8 +43,19 @@ var speech_player: AudioStreamPlayer = null
 # Plan item 56 (spell sounds missing): what became of each SFX event. received = SFX_PLAY events; played = started on a
 # player; no_stream = the file did not load; stolen = every player of the pool was busy and a playing one was cut;
 # by_path = received per sound file. Cheap counters, read by the sound probe (CAPTURE_MODE=sound).
-var sfx_stats := {"received": 0, "played": 0, "no_stream": 0, "stolen": 0}
+# held = the same sound was just begun, or enough of it is heard already.
+var sfx_stats := {"received": 0, "played": 0, "no_stream": 0, "stolen": 0, "held": 0}
 var sfx_by_path := {}
+
+# One sound over itself (plan item 169; owner, 2026-12-30: "the Slayer's fire breath kills my speaker"). A ring of fire is some twenty flames
+# and each asks for the same sound in the same moment: twenty times one wave is twenty times as loud. The engine of 1996 began no sound anew
+# within 80 ms, and those not marked "overlap" not at all while they played. On top of that a sound is heard SAME_AT_ONCE times at most, each
+# further one softer, and Master has a ceiling, so that many different sounds together do not break up either.
+const SAME_GAP_MS := 80
+const SAME_AT_ONCE := 3
+const SAME_STEP_DB := 6.0
+const CEILING_DB := -1.0
+var _begun := {}      # path -> when it last began, in ms
 
 func init(p_bridge: Node) -> void:
 	diablo_bridge = p_bridge
@@ -88,6 +99,14 @@ func _process(delta: float) -> void:
 		apply_engine_volumes(mv, sv)
 
 func setup_audio_buses() -> void:
+	var capped := false
+	for i in AudioServer.get_bus_effect_count(0):
+		capped = capped or AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter
+	if not capped:
+		var ceiling := AudioEffectHardLimiter.new()
+		ceiling.ceiling_db = CEILING_DB
+		AudioServer.add_bus_effect(0, ceiling)
+
 	# Ensure "Music" bus exists (Atmospheric dungeon ambient background)
 	var m_idx = AudioServer.get_bus_index("Music")
 	if m_idx == -1:
@@ -157,6 +176,14 @@ func setup_sfx_pools() -> void:
 		sfx_pan_effects.append(AudioServer.get_bus_effect(b_idx, 0) as AudioEffectPanner)
 
 func process_audio_events(events: Array, player_tile: Vector2i) -> void:
+	# of the same sound asked for more than once in a moment the nearest is played
+	var nearest := {}
+	for ev: Dictionary in events:
+		if ev.get("type", 0) == 3 and ev.get("has_pos", false):
+			var far := approx_distance(int(ev["tile_x"]) - player_tile.x, int(ev["tile_y"]) - player_tile.y)
+			var path: String = ev["path"]
+			if not nearest.has(path) or far < nearest[path][0]:
+				nearest[path] = [far, ev]
 	for ev in events:
 		var type = ev.get("type", 0)
 		var path = ev.get("path", "")
@@ -169,7 +196,13 @@ func process_audio_events(events: Array, player_tile: Vector2i) -> void:
 			var tile_x = ev.get("tile_x", 0)
 			var tile_y = ev.get("tile_y", 0)
 			var vol = ev.get("volume", 0)
-			play_sfx(path, tile_x, tile_y, has_pos, player_tile, vol)
+			if has_pos and not is_same(nearest[path][1], ev):
+				sfx_stats["received"] += 1
+				sfx_stats["held"] += 1
+				var name: String = path.replace("\\", "/").strip_edges()
+				sfx_by_path[name] = int(sfx_by_path.get(name, 0)) + 1
+				continue
+			play_sfx(path, tile_x, tile_y, has_pos, player_tile, vol, ev.get("overlap", true))
 		elif type == 4: # STREAM_PLAY (Speech/Dialogue)
 			var vol = ev.get("volume", 0)
 			play_speech(path, vol)
@@ -250,7 +283,26 @@ func stop_speech() -> void:
 			speech_player.stop()
 		speech_player.stream = null
 
-func play_sfx(raw_path: String, tile_x: int, tile_y: int, has_pos: bool, player_tile: Vector2i, vol_offset: int = 0) -> void:
+## How much softer a sound begins that is heard already, in dB; NAN: not at all. db: how loud it would be alone.
+func _over_itself(path: String, stream: AudioStream, db: float, overlap: bool) -> float:
+	var now := Time.get_ticks_msec()
+	if now - int(_begun.get(path, -SAME_GAP_MS)) < SAME_GAP_MS:
+		return NAN
+	var heard: Array[AudioStreamPlayer] = []
+	for p: AudioStreamPlayer in sfx_pan_pool + sfx_2d_pool:
+		if p.playing and p.stream == stream:
+			heard.append(p)
+	if not overlap and not heard.is_empty():
+		return NAN
+	if heard.size() >= SAME_AT_ONCE:
+		heard.sort_custom(func(a: AudioStreamPlayer, b: AudioStreamPlayer) -> bool: return a.volume_db < b.volume_db)
+		if heard[0].volume_db > db - 2.0 * SAME_STEP_DB:
+			return NAN
+		heard.pop_front().stop()       # one far away makes room for one near him
+	_begun[path] = now
+	return -SAME_STEP_DB * heard.filter(func(p: AudioStreamPlayer) -> bool: return p.volume_db > db - 2.0 * SAME_STEP_DB).size()
+
+func play_sfx(raw_path: String, tile_x: int, tile_y: int, has_pos: bool, player_tile: Vector2i, vol_offset: int = 0, overlap := true) -> void:
 	var clean_path = raw_path.replace("\\", "/").strip_edges()
 	if clean_path.is_empty():
 		return
@@ -269,20 +321,28 @@ func play_sfx(raw_path: String, tile_x: int, tile_y: int, has_pos: bool, player_
 		var att := approx_distance(dx, dy) * -64
 		if att <= -6400:   # ATTENUATION_MIN: the engine drops it too
 			return
+		var softer := _over_itself(clean_path, stream, sfx_volume_db + float(att) / 100.0, overlap)
+		if is_nan(softer):
+			sfx_stats["held"] += 1
+			return
 		var idx := get_idle_pan_index()
 		var pp := sfx_pan_pool[idx]
 		sfx_pan_effects[idx].pan = clampf(float((dx - dy) * 256) / 6400.0, -1.0, 1.0)
-		pp.volume_db = sfx_volume_db + float(att) / 100.0
+		pp.volume_db = sfx_volume_db + float(att) / 100.0 + softer
 		pp.stream = stream
 		if pp.is_inside_tree():
 			pp.play()
 			sfx_stats["played"] += 1
 	else:
 		# Play via 2D Non-Positional Pool (UI, menus, speech, or fallback)
+		var softer := _over_itself(clean_path, stream, sfx_volume_db + clampf(float(vol_offset) / 220.0, -7.0, 3.0), overlap)
+		if is_nan(softer):
+			sfx_stats["held"] += 1
+			return
 		var p2 = get_idle_2d_player()
 		if not p2:
 			return
-		p2.volume_db = sfx_volume_db + clampf(float(vol_offset) / 220.0, -7.0, 3.0)
+		p2.volume_db = sfx_volume_db + clampf(float(vol_offset) / 220.0, -7.0, 3.0) + softer
 		p2.stream = stream
 		if p2.is_inside_tree():
 			p2.play()

@@ -1392,7 +1392,7 @@ std::mutex g_AudioEventMutex;
 std::vector<D1AudioEvent> g_AudioEventQueue;
 } // namespace
 
-void PushDevilutionXAudioEvent(D1AudioEvent::Type type, const char *path, int32_t volume, int32_t pan, int32_t tileX, int32_t tileY, bool hasPos)
+void PushDevilutionXAudioEvent(D1AudioEvent::Type type, const char *path, int32_t volume, int32_t pan, int32_t tileX, int32_t tileY, bool hasPos, bool mayOverlap)
 {
 	std::lock_guard<std::mutex> lock(g_AudioEventMutex);
 	D1AudioEvent ev;
@@ -1407,6 +1407,7 @@ void PushDevilutionXAudioEvent(D1AudioEvent::Type type, const char *path, int32_
 	ev.tileX = tileX;
 	ev.tileY = tileY;
 	ev.hasPos = hasPos;
+	ev.mayOverlap = mayOverlap;
 	g_AudioEventQueue.push_back(ev);
 }
 
@@ -3217,12 +3218,10 @@ void ClickInventorySlot(int slotType, int slotIdx, bool isShift, bool isCtrl)
 			if (isCtrl && devilution::IsStashOpen && player.InvGrid[slotIdx] != 0) {
 				int iv = std::abs(player.InvGrid[slotIdx]) - 1;
 				if (iv >= 0 && iv < player._pNumInv) {
-					if (devilution::AutoPlaceItemInStash(player, player.InvList[iv], true)) {
-						player.RemoveInvItem(iv, true);
-						CalcPlrInv(player, true);
-						g_InventoryVersion.fetch_add(1);
-						return;
-					}
+					TransferItemToStash(player, INVITEM_INV_FIRST + iv); // with its sound; with no room left he says so and it stays
+					CalcPlrInv(player, true);
+					g_InventoryVersion.fetch_add(1);
+					return;
 				}
 			}
 			int targetSlot = SLOTXY_INV_FIRST + slotIdx;
