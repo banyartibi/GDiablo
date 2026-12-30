@@ -1762,3 +1762,33 @@ msgstr "拉撒雷茲之杖"
 
 msgid "Red Portal"
 msgstr "紅色傳送門"
+
+msgid "Checkpoints"
+msgstr "傳送點"
+
+msgid "Checkpoint"
+msgstr "傳送點"
+
+msgid "Town"
+msgstr "城鎮"
+
+msgid "Nest"
+msgstr "巢穴"
+
+msgid "Crypt"
+msgstr "墓穴"
+
+msgid "Free to use"
+msgstr "免費"
+
+msgid "Price: %d mana"
+msgstr "代價：%d 法力"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "代價：法杖的一次充能（剩餘 %d）"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "代價：一張城鎮傳送門卷軸（剩餘 %d）"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "需要城鎮傳送門：法力、法杖充能或卷軸"

@@ -1762,3 +1762,33 @@ msgstr "Toiagul lui Lazarus"
 
 msgid "Red Portal"
 msgstr "Portal roșu"
+
+msgid "Checkpoints"
+msgstr "Puncte de călătorie"
+
+msgid "Checkpoint"
+msgstr "Punct de călătorie"
+
+msgid "Town"
+msgstr "Oraș"
+
+msgid "Nest"
+msgstr "Cuib"
+
+msgid "Crypt"
+msgstr "Criptă"
+
+msgid "Free to use"
+msgstr "Gratuit"
+
+msgid "Price: %d mana"
+msgstr "Preț: %d mana"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Preț: o încărcătură a toiagului (rămase: %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Preț: un pergament de portal spre oraș (rămase: %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Necesită un portal spre oraș: mana, încărcătură de toiag sau pergament"

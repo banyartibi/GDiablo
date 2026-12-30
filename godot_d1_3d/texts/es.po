@@ -1762,3 +1762,33 @@ msgstr "Bastón de Lazarus"
 
 msgid "Red Portal"
 msgstr "Portal rojo"
+
+msgid "Checkpoints"
+msgstr "Puntos de control"
+
+msgid "Checkpoint"
+msgstr "Punto de control"
+
+msgid "Town"
+msgstr "Pueblo"
+
+msgid "Nest"
+msgstr "Nido"
+
+msgid "Crypt"
+msgstr "Cripta"
+
+msgid "Free to use"
+msgstr "Gratis"
+
+msgid "Price: %d mana"
+msgstr "Precio: %d maná"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Precio: una carga del bastón (quedan %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Precio: un pergamino de portal al pueblo (quedan %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Hace falta un portal al pueblo: maná, carga de bastón o pergamino"

@@ -12078,3 +12078,28 @@ msgstr "Portal rojo"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "El fin de tu misión"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Puntos de control"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Círculos de piedra en los niveles: los que has encontrado te llevan de uno a otro y al pueblo."
+
+msgid "Checkpoint Free to Use"
+msgstr "Puntos de control gratis"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Si se desactiva, cada viaje cuesta un portal al pueblo: el maná del hechizo, una carga de bastón o un pergamino."
+
+msgid "Checkpoint found"
+msgstr "Punto de control encontrado"
+
+msgid "Checkpoint"
+msgstr "Punto de control"
+
+msgid "Not active yet"
+msgstr "Aún no está activo"
+
+msgid "The undead give none."
+msgstr "Los muertos vivientes no dan nada."

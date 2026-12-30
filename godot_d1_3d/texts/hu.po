@@ -1762,3 +1762,33 @@ msgstr "Lázár botja"
 
 msgid "Red Portal"
 msgstr "Vörös kapu"
+
+msgid "Checkpoints"
+msgstr "Checkpointok"
+
+msgid "Checkpoint"
+msgstr "Checkpoint"
+
+msgid "Town"
+msgstr "Város"
+
+msgid "Nest"
+msgstr "Fészek"
+
+msgid "Crypt"
+msgstr "Kripta"
+
+msgid "Free to use"
+msgstr "Ingyenes"
+
+msgid "Price: %d mana"
+msgstr "Ára: %d varázserő"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Ára: egy töltés a botból (%d van)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Ára: egy Varázskapu tekercs (%d van)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Varázskapu kell hozzá: varázserő, bot töltése vagy tekercs"

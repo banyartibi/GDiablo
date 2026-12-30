@@ -3,6 +3,7 @@
  *
  * Implementation of monster functionality, AI, actions, spawning, loading, etc.
  */
+#include "checkpoints.hpp"
 #include "monster.h"
 
 #include <climits>
@@ -3543,6 +3544,7 @@ void MarkSightFromStairs(bool on)
 			}
 		}
 	}
+	MarkSightFromCheckpoint(on);
 }
 
 } // namespace

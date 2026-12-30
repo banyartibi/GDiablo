@@ -11633,3 +11633,28 @@ msgstr "Rudý portál"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Konec tvé výpravy"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Kontrolní body"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Kamenné kruhy v úrovních: nalezené tě přenesou k sobě navzájem i do města."
+
+msgid "Checkpoint Free to Use"
+msgstr "Kontrolní body zdarma"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Je-li vypnuto, každá cesta stojí městský portál: manu kouzla, náboj hole nebo svitek."
+
+msgid "Checkpoint found"
+msgstr "Kontrolní bod nalezen"
+
+msgid "Checkpoint"
+msgstr "Kontrolní bod"
+
+msgid "Not active yet"
+msgstr "Ještě není aktivní"
+
+msgid "The undead give none."
+msgstr "Nemrtví nedávají nic."

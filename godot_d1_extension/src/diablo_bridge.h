@@ -398,7 +398,14 @@ public:
 	void touch_main(bool pressed);
 	/** What touch_main() would do now: {"kind": "attack"|"talk"|"open"|"pickup"|"stairs"|"none", "cell": Vector2i}. */
 	Dictionary get_touch_target() const;
+	Dictionary get_checkpoint() const;
+	Dictionary get_checkpoint_picture(bool active) const;
+	Dictionary get_checkpoint_list() const;
+	void travel_to_checkpoint(int level);
+	void close_checkpoint_list();
+	Dictionary dev_checkpoint_trial() const;
 	void cast_at_nearest(int slot);
+	void cast_from_bar(int slot);
 	void cast_at_cell(int slot, const Vector2i &cell);
 	void talk_to_towner(int towner);
 	void equip_item(int cell, int body);

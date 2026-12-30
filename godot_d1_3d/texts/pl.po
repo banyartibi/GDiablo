@@ -1762,3 +1762,33 @@ msgstr "Kostur Lazarusa"
 
 msgid "Red Portal"
 msgstr "Czerwony portal"
+
+msgid "Checkpoints"
+msgstr "Punkty podróży"
+
+msgid "Checkpoint"
+msgstr "Punkt podróży"
+
+msgid "Town"
+msgstr "Miasteczko"
+
+msgid "Nest"
+msgstr "Gniazdo"
+
+msgid "Crypt"
+msgstr "Krypta"
+
+msgid "Free to use"
+msgstr "Za darmo"
+
+msgid "Price: %d mana"
+msgstr "Cena: %d many"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Cena: jeden ładunek kostura (zostało %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Cena: jeden zwój miejskiego portalu (zostało %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Potrzebny miejski portal: mana, ładunek kostura albo zwój"

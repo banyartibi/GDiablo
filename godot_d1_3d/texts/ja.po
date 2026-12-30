@@ -1762,3 +1762,33 @@ msgstr "ラザルスの杖"
 
 msgid "Red Portal"
 msgstr "赤いポータル"
+
+msgid "Checkpoints"
+msgstr "チェックポイント"
+
+msgid "Checkpoint"
+msgstr "チェックポイント"
+
+msgid "Town"
+msgstr "タウン"
+
+msgid "Nest"
+msgstr "巣"
+
+msgid "Crypt"
+msgstr "地下聖堂"
+
+msgid "Free to use"
+msgstr "無料"
+
+msgid "Price: %d mana"
+msgstr "代価: マナ %d"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "代価: スタッフのチャージ1回（残り %d）"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "代価: タウンポータルのスクロール1つ（残り %d）"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "タウンポータルが必要: マナ、スタッフのチャージ、またはスクロール"

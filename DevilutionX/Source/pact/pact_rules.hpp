@@ -49,7 +49,7 @@ int MostFromOneCast(int maxLife);
 /** Least and most damage of a Blood Arrow, in whole points. */
 std::pair<int, int> BloodArrowDamage(int vitality, int heroLevel, int spellLevel);
 
-/** Least and most damage of Drain Life, in whole points: as strong as Flash. */
+/** Least and most damage of Drain Life, in whole points: 60% of a Flash at spell level 1, all of it from 16 on. */
 std::pair<int, int> DrainLifeDamage(int vitality, int heroLevel, int spellLevel);
 
 /** Damage of a Blood Star in whole points, as the 1996 rules have it; what they take is Magic, for him Vitality. */

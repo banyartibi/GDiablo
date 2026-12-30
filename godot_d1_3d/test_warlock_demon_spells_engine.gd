@@ -10,6 +10,7 @@ const BLOOD_RITUAL := 17
 const DRAIN_LIFE := 54
 const DEMONIC_FURY := 55
 const TRADE_PLACES := 56
+const MAGMA_DEMON := 60
 const FLAIL := 141 # in the engine's item table
 const MACE_TYPE := 4
 
@@ -57,7 +58,7 @@ func _init() -> void:
 ## Item 134 (owner, 2026-12-27): every card says what comes back to him as life.
 func _says(spell: int) -> void:
 	var note: String = bridge.get_spell_info(spell, SPELL).get("note", "")
-	var numbers: Array = {DRAIN_LIFE: ["30%", "50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%", "50%", " 2 "],
+	var numbers: Array = {DRAIN_LIFE: ["20%", "50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%", "50%", " 2 "],
 			DOOM_SERPENTS: ["8 ", "16 ", "24 ", "32 ", "10%", "50%"], BLOOD_ARROW: ["15%"], TRADE_PLACES: ["5%", "4%", "3%", "2%"]}.get(spell, [])
 	_check(note.length() > 20 and numbers.all(func(n): return note.contains(n)), "its card says what it does and gives back: %s" % note)
 
@@ -95,8 +96,8 @@ func _drained(id: int, life: int) -> Array:
 func _drains() -> void:
 	dev(HERO_LEVEL, 10) # so that no kill in here brings him a new level, and with it all of his life
 	var known: Dictionary = bridge.get_spell_info(DRAIN_LIFE, SPELL)
-	var least := 19 # as Flash, and a tenth of 35 Vitality
-	var most := 35
+	var least := 11 # six tenths of a Flash (19 - 35 with a tenth of 35 Vitality) at spell level 1 (owner, 2026-12-30: too strong early)
+	var most := 21
 	_check(known["life_cost"] == ceili(_price(3) / 64.0) and known["detail"].contains("%d - %d" % [least, most]), "what the book says %s" % [known])
 	var own: Dictionary = monster(0)
 	_check(_cast_with(50, at(own)) == 50 * 64, "nobody there but his own demon: no price")
@@ -118,15 +119,20 @@ func _drains() -> void:
 		if n == 0:
 			_check(_looks() == [3], "the picture knows it as Drain Life: %s" % [_looks()])
 	_check(seen.all(func(d): return d[1] >= least * 64 and d[1] <= (most + 1) * 64), "each cast hurts it at once: %s" % [seen])
-	_check(seen.all(func(d): return absi(d[0] - d[1] * 3 / 10) <= 32), "three tenths of it are his: %s" % [seen])
+	_check(seen.all(func(d): return absi(d[0] - d[1] / 5) <= 32), "a fifth of it is his: %s" % [seen])
 	var last := _drained(fallen, 1)
 	# it heals by 1/64 in every tick until the spell comes
-	_check(hp(fallen) == 0 and last[0] >= 19 and last[0] <= 30, "one that had a single point gives a third of it: %s" % [last])
+	_check(hp(fallen) == 0 and last[0] >= 12 and last[0] <= 23, "one that had a single point gives a fifth of it: %s" % [last])
 
+	var magma: int = spawn(MAGMA_DEMON)[0]
+	dev(STONE, magma)
+	var proof := _drained(magma, 100)
+	_check(proof[1] >= least * 32 and proof[1] <= (most + 1) * 32 + 32 and absi(proof[0] - proof[1] / 5) <= 32, "a Magma Demon, whom magic hardly hurts, loses and gives half as much: %s" % [proof])
+	set_life(magma, 0)
 	var zombie: int = spawn(ZOMBIE)[0]
 	dev(STONE, zombie)
 	var dead := _drained(zombie, 100)
-	_check(dead[1] >= least * 32 and dead[1] <= (most + 1) * 32 + 32 and absi(dead[0] - dead[1] * 3 / 10) <= 32, "a Zombie, whom no magic hurts, gives half as much: %s" % [dead])
+	_check(dead[1] >= least * 32 and dead[1] <= (most + 1) * 32 + 32 and absi(dead[0]) <= 10, "a Zombie is hurt, but what is dead has no life to give: %s" % [dead])
 	set_life(zombie, 100)
 	var beside_it := hero() + (hero() - at(monster(zombie))) * 3
 	_cast_with(50, beside_it) # what it gives can be just the price

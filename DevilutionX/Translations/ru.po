@@ -12501,3 +12501,28 @@ msgstr "Красный портал"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Конец вашего похода"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Точки перехода"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Каменные круги на уровнях: найденные ведут друг к другу и в город."
+
+msgid "Checkpoint Free to Use"
+msgstr "Бесплатные точки перехода"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Если выключено, каждый переход стоит городского портала: маны заклинания, заряда посоха или свитка."
+
+msgid "Checkpoint found"
+msgstr "Точка перехода найдена"
+
+msgid "Checkpoint"
+msgstr "Точка перехода"
+
+msgid "Not active yet"
+msgstr "Ещё не активна"
+
+msgid "The undead give none."
+msgstr "Нежить жизни не даёт."

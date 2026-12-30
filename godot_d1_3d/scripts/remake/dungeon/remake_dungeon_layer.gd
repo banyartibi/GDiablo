@@ -877,6 +877,12 @@ func update_objects(objects: Array, cover := PackedByteArray()) -> void:
 		if not seen.has(id):
 			_door_objs.erase(id)
 
+const CheckpointStone = preload("res://scripts/remake/objects/checkpoint_stone.gd")
+var checkpoint_stone: Node3D = null
+func update_checkpoint(checkpoint: Dictionary, cover: PackedByteArray, delta: float) -> void:
+	if world != null and not building:
+		checkpoint_stone = CheckpointStone.keep(checkpoint_stone, checkpoint, world, cover, delta)
+
 # Behind a wall a chest, a barrel, a book shows through it in grey (owner, 2026-12-30) as long as the engine lets the hero use it.
 var _object_cover := PackedByteArray()
 func _shape_thing(e: Dictionary) -> void:

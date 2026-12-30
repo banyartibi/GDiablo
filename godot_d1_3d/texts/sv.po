@@ -1762,3 +1762,33 @@ msgstr "Lazarus stav"
 
 msgid "Red Portal"
 msgstr "Röd portal"
+
+msgid "Checkpoints"
+msgstr "Vägpunkter"
+
+msgid "Checkpoint"
+msgstr "Vägpunkt"
+
+msgid "Town"
+msgstr "Byn"
+
+msgid "Nest"
+msgstr "Nästet"
+
+msgid "Crypt"
+msgstr "Kryptan"
+
+msgid "Free to use"
+msgstr "Fri att använda"
+
+msgid "Price: %d mana"
+msgstr "Pris: %d mana"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Pris: en laddning ur staven (%d kvar)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Pris: en byportalsrulle (%d kvar)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Kräver en byportal: mana, en stavs laddning eller en skriftrulle"

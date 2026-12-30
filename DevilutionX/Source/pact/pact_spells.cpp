@@ -221,7 +221,7 @@ std::string SpellCard(const Player &player, SpellID spell)
 		    HeldLife(100, true, 0), HeldLife(100, false, 1), back, demonsBack, WeaponNeedBonus(player._pVitality))
 		    + WithFlail(BindsEarlier());
 	case SpellID::DrainLife:
-		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), DrainedByHero(100, level)) + most;
+		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), DrainedByHero(100, level)) + " " + std::string(_("The undead give none.")) + most;
 	case SpellID::DoomSerpents:
 		return fmt::format(fmt::runtime(_("Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life.")),
 		           SerpentCount(level), StolenBySerpent(100))
@@ -305,7 +305,8 @@ void AddDrainLife(Missile &missile, AddMissileParameter &parameter)
 	if (resists)
 		damage /= 2;
 	StartCast(player);
-	missile.var1 = DrainedByHero(std::min(damage, monster.hitPoints), missile._mispllvl);
+	const bool hasLife = monster.data().monsterClass != MonsterClass::Undead; // what is dead has none to give (owner, 2026-12-30)
+	missile.var1 = hasLife ? DrainedByHero(std::min(damage, monster.hitPoints), missile._mispllvl) : 0;
 	missile._mirange = 1;
 	Burst(missile, monster.position.tile, PactLook::Drained);
 	Strike(monster, player, DamageType::Magic, damage, !resists);

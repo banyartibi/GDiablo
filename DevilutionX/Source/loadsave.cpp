@@ -3,6 +3,7 @@
  *
  * Implementation of save game functionality.
  */
+#include "checkpoints.hpp"
 #include "loadsave.h"
 
 #include <climits>
@@ -578,6 +579,7 @@ void LoadPlayer(LoadHelper &file, Player &player)
 	sgGameInitInfo.nDifficulty = static_cast<_difficulty>(file.NextLE<uint32_t>());
 	player.pDamAcFlags = static_cast<ItemSpecialEffectHf>(file.NextLE<uint32_t>());
 	file.Skip(20); // Available bytes
+	LoadCheckpoints(OpenSaveArchive(gSaveNumber));
 	LoadPact(OpenSaveArchive(gSaveNumber), player); // before his life is counted: his demons hold a part of it
 	CalcPlrInv(player, false);
 
@@ -2561,6 +2563,7 @@ void LoadGame(bool firstflag)
 		missiles_process_charge();
 		RedoMissileFlags();
 		DemonAfterLoad();
+		PlaceCheckpoint(true);
 	}
 	NewCursor(CURSOR_HAND);
 	gbProcessPlayers = true;

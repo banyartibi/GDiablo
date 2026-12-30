@@ -1762,3 +1762,33 @@ msgstr "Verga di Lazarus"
 
 msgid "Red Portal"
 msgstr "Portale rosso"
+
+msgid "Checkpoints"
+msgstr "Punti di passaggio"
+
+msgid "Checkpoint"
+msgstr "Punto di passaggio"
+
+msgid "Town"
+msgstr "Città"
+
+msgid "Nest"
+msgstr "Covo"
+
+msgid "Crypt"
+msgstr "Cripta"
+
+msgid "Free to use"
+msgstr "Gratuito"
+
+msgid "Price: %d mana"
+msgstr "Prezzo: %d mana"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Prezzo: una carica della verga (ne restano %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Prezzo: una pergamena del portale cittadino (ne restano %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Serve un portale cittadino: mana, carica della verga o pergamena"

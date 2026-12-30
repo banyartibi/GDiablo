@@ -223,6 +223,7 @@ void QuickCastHotkey(int slotIdx);
 void UseCursorOnItem(int container, int index);
 /** The touch controls' cast from a quick-cast slot: at `cell`, or at the nearest enemy when that is null. */
 void CastHotkeyAt(int slotIdx, const Point *cell);
+void CastFromBar(int slotIdx);
 
 void ExportGodotFrame(const host::PixelBuffer *surface);
 void PollGodotBridgeInput();
@@ -337,7 +338,12 @@ enum class D1BridgeActionType : int {
 	RunKeyAction = 64,
 	SetHostKeys = 65,
 	// The item on the floor whose name the mouse is on (arg1, -1 = none): only Godot knows where it draws the names.
-	SetItemLabelUnderMouse = 66
+	SetItemLabelUnderMouse = 66,
+	// The list of the checkpoints (checkpoints.hpp). TravelToCheckpoint: arg1 = level, 0 Town. CloseCheckpointList: he stays.
+	TravelToCheckpoint = 67,
+	CloseCheckpointList = 68,
+	// A click on a skill's picture on the PC's bar: the pointer is there, so it goes at the nearest enemy. arg1 = the place, as for CastAtNearest.
+	CastFromBar = 69
 };
 
 void PushBridgeAction(D1BridgeActionType type, int arg1 = 0, int arg2 = 0, int arg3 = 0, int arg4 = 0);
@@ -861,6 +867,8 @@ struct D1LevelTrigger
 
 std::vector<D1LevelTrigger> GetLevelTriggers();
 D1ObjectSpriteRgba GetObjectSpriteRgba(int objectId);
+/** Legacy's checkpoint: a circle of Lazarus' without a star, grey, or its red turned to blue. */
+D1ObjectSpriteRgba GetCheckpointPictureRgba(bool isActive);
 int GetModalType();
 bool IsModalActiveLive();
 bool IsAutomapActive();
@@ -979,6 +987,8 @@ enum class D1MapMarkKind {
 	ClosedGate,  // level 15's pentagram, while Lazarus lives
 	StaffStand,  // his staff is still on it
 	RedPortal,
+	Checkpoint,
+	SleepingCheckpoint, // not found yet, but seen
 };
 
 struct D1MapMark {
@@ -1027,6 +1037,41 @@ struct D1TouchTarget {
 	int tileY = -1;
 };
 D1TouchTarget GetTouchTargetInfo();
+
+/** The checkpoint of the level that is shown (checkpoints.hpp); `level` -1 while there is none. */
+struct D1Checkpoint {
+	int level = -1;
+	int tileX = 0;
+	int tileY = 0;
+	bool isActive = false;
+	bool isListOpen = false;
+};
+D1Checkpoint GetCheckpoint();
+
+struct D1CheckpointWay {
+	int level = 0;
+	int kind = 0; // dungeon_type
+	bool isActive = false;
+	bool isHere = false;
+};
+struct D1CheckpointList {
+	std::vector<D1CheckpointWay> ways;
+	const char *price = "missing"; // "free", "mana", "life", "charge", "scroll"
+	int amount = 0;
+	int left = 0;
+};
+D1CheckpointList GetCheckpointList();
+
+/** Dev only: how the places of many levels came out (DevTryCheckpoints()). */
+struct D1CheckpointTrial {
+	int levels = 0;
+	int without = 0;
+	int room[3] = {};
+	int covered = 0;
+	int crowded = 0;
+	int leastSteps = 0;
+};
+D1CheckpointTrial GetCheckpointTrial();
 
 // Native Godot 2.5D Ground Items & Loot
 struct D1ItemInfo {

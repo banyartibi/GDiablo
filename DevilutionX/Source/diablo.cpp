@@ -11,6 +11,7 @@
 #include <config.h>
 
 #include "automap.h"
+#include "checkpoints.hpp"
 #include "cursor.h"
 #include "dead.h"
 #ifdef _DEBUG
@@ -211,7 +212,7 @@ void LeftMouseCmd(bool bShift)
 			NetSendCmdLocParam1(true, CMD_TALKXY, cursPosition, pcursmonst);
 		if (pcursitem == -1 && pcursmonst == -1 && pcursplr == -1) {
 			LastMouseButtonAction = MouseActionType::Walk;
-			NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, cursPosition);
+			NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, WalkToCheckpoint(cursPosition));
 		}
 		return;
 	}
@@ -261,7 +262,7 @@ void LeftMouseCmd(bool bShift)
 	}
 	if (!bShift && pcursitem == -1 && ObjectUnderCursor == nullptr && pcursmonst == -1 && pcursplr == -1) {
 		LastMouseButtonAction = MouseActionType::Walk;
-		NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, cursPosition);
+		NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, WalkToCheckpoint(cursPosition));
 	}
 }
 
@@ -1431,6 +1432,7 @@ void GameLogic()
 
 	CheckTriggers();
 	CheckQuests();
+	ProcessCheckpoint();
 	RedrawViewport();
 	pfile_update(false);
 
@@ -2571,11 +2573,19 @@ void DisableInputEventHandler(const host::Event &event, uint16_t modState)
 	MainWndProc(event);
 }
 
+#ifdef _DEBUG
+void DevCreateLevel()
+{
+	CreateLevel(ENTRY_MAIN);
+}
+#endif
+
 void LoadGameLevel(bool firstflag, lvl_entry lvldir)
 {
 	ScopedLevelTransitionGuard transitionGuard;
 	_music_id neededTrack = GetLevelMusic(leveltype);
 	ClearFloatingNumbers();
+	ForgetCheckpointHere();
 
 	if (neededTrack != sgnMusicTrack)
 		music_stop();
@@ -2687,6 +2697,7 @@ void LoadGameLevel(bool firstflag, lvl_entry lvldir)
 		if (leveltype != DTYPE_TOWN) {
 			if (firstflag || lvldir == ENTRY_LOAD || !myPlayer._pLvlVisited[currlevel] || gbIsMultiplayer) {
 				HoldThemeRooms();
+				PlaceCheckpoint(lvldir != ENTRY_LOAD); // before the things and monsters, which keep away from it
 				[[maybe_unused]] uint32_t mid1Seed = GetLCGEngineState();
 				InitGolems();
 				InitObjects();
@@ -2717,6 +2728,7 @@ void LoadGameLevel(bool firstflag, lvl_entry lvldir)
 				InitCorpses();
 				IncProgress();
 				LoadLevel();
+				PlaceCheckpoint(true);
 				IncProgress();
 			}
 		} else {
@@ -2727,6 +2739,7 @@ void LoadGameLevel(bool firstflag, lvl_entry lvldir)
 			}
 
 			InitTowners();
+			PlaceCheckpoint(true);
 			InitItems();
 			InitMissiles();
 			IncProgress();
@@ -2795,6 +2808,8 @@ void LoadGameLevel(bool firstflag, lvl_entry lvldir)
 	}
 
 	SyncPortals();
+	if (lvldir == ENTRY_CHECKPOINT)
+		ArriveAtCheckpoint();
 
 	for (Player &player : Players) {
 		if (player.plractive && player.isOnActiveLevel() && (!player._pLvlChanging || &player == MyPlayer)) {

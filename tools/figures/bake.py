@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import colours  # noqa: E402
 import pose  # noqa: E402
 
-OBJECTS = ['objects_stone', 'objects_wood', 'objects_bodies', 'objects_light', 'objects_quest', 'objects_statues']      # level objects (thing.py)
+OBJECTS = ['objects_stone', 'objects_wood', 'objects_bodies', 'objects_light', 'objects_quest', 'objects_statues', 'objects_checkpoint']      # level objects (thing.py)
 MODULES = ['heroes', 'town', 'monsters_cathedral', 'monsters_catacombs', 'monsters_caves', 'monsters_hell', 'monsters_hive', 'monsters_crypt', 'pact']
 
 

@@ -11765,3 +11765,28 @@ msgstr "Червен портал"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Краят на мисията ти"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Точки за пътуване"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Каменни кръгове по нивата: намерените водят един към друг и към града."
+
+msgid "Checkpoint Free to Use"
+msgstr "Безплатни точки за пътуване"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Ако е изключено, всяко пътуване струва градски портал: маната на магията, заряд от жезъл или свитък."
+
+msgid "Checkpoint found"
+msgstr "Намерена точка за пътуване"
+
+msgid "Checkpoint"
+msgstr "Точка за пътуване"
+
+msgid "Not active yet"
+msgstr "Още не е активна"
+
+msgid "The undead give none."
+msgstr "Немъртвите не дават живот."

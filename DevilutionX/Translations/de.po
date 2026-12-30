@@ -12298,3 +12298,28 @@ msgstr "Rotes Portal"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Das Ende deiner Reise"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Wegpunkte"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Steinkreise auf den Ebenen: Die gefundenen bringen Euch zueinander und in die Stadt."
+
+msgid "Checkpoint Free to Use"
+msgstr "Wegpunkte kostenlos"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Ist dies aus, kostet jede Reise ein Stadtportal: das Mana des Zaubers, eine Ladung eines Stabs oder eine Schriftrolle."
+
+msgid "Checkpoint found"
+msgstr "Wegpunkt gefunden"
+
+msgid "Checkpoint"
+msgstr "Wegpunkt"
+
+msgid "Not active yet"
+msgstr "Noch nicht aktiv"
+
+msgid "The undead give none."
+msgstr "Untote geben keines."

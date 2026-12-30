@@ -10994,3 +10994,28 @@ msgstr "Crveni portal"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Kraj tvog pohoda"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Putne točke"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Kameni krugovi na razinama: oni koje si pronašao vode jedan do drugoga i u grad."
+
+msgid "Checkpoint Free to Use"
+msgstr "Besplatne putne točke"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Kad je isključeno, svako putovanje stoji gradski portal: manu čarolije, punjenje štapa ili svitak."
+
+msgid "Checkpoint found"
+msgstr "Putna točka pronađena"
+
+msgid "Checkpoint"
+msgstr "Putna točka"
+
+msgid "Not active yet"
+msgstr "Još nije aktivna"
+
+msgid "The undead give none."
+msgstr "Živi mrtvaci ne daju ništa."

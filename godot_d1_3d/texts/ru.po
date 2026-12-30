@@ -1762,3 +1762,33 @@ msgstr "Посох Лазаря"
 
 msgid "Red Portal"
 msgstr "Красный портал"
+
+msgid "Checkpoints"
+msgstr "Точки перехода"
+
+msgid "Checkpoint"
+msgstr "Точка перехода"
+
+msgid "Town"
+msgstr "Город"
+
+msgid "Nest"
+msgstr "Гнездо"
+
+msgid "Crypt"
+msgstr "Склеп"
+
+msgid "Free to use"
+msgstr "Бесплатно"
+
+msgid "Price: %d mana"
+msgstr "Цена: %d маны"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Цена: один заряд посоха (осталось: %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Цена: один свиток городского портала (осталось: %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Нужен городской портал: мана, заряд посоха или свиток"

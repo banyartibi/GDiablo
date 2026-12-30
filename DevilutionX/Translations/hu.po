@@ -12623,3 +12623,28 @@ msgstr "Vörös kapu"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "A küldetésed vége"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Checkpoint rendszer"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Kőkörök a pályákon: a megtaláltak között és a városba utazhatsz velük."
+
+msgid "Checkpoint Free to Use"
+msgstr "Ingyenes checkpoint"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Kikapcsolva minden utazás egy varázskapuba kerül: a varázslat manája, egy töltés a botból vagy egy tekercs."
+
+msgid "Checkpoint found"
+msgstr "Checkpoint megtalálva"
+
+msgid "Checkpoint"
+msgstr "Checkpoint"
+
+msgid "Not active yet"
+msgstr "Még nem aktív"
+
+msgid "The undead give none."
+msgstr "Élőhalottból nem szív életet."

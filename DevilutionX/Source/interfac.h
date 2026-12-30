@@ -25,9 +25,10 @@ enum interface_mode : uint16_t {
 	WM_DIABRETOWN,
 	WM_DIABNEWGAME,
 	WM_DIABLOADGAME,
+	WM_DIABCHECKPOINT, // checkpoints.hpp
 
 	WM_FIRST = WM_DIABNEXTLVL,
-	WM_LAST = WM_DIABLOADGAME,
+	WM_LAST = WM_DIABCHECKPOINT,
 };
 
 void RegisterCustomEvents();

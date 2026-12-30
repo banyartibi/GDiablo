@@ -11,6 +11,7 @@
 
 #include <fmt/core.h>
 
+#include "checkpoints.hpp"
 #include "DiabloUI/ui_flags.hpp"
 #include "automap.h"
 #include "cursor.h"
@@ -315,7 +316,7 @@ bool RndLocOk(int xp, int yp)
 		return false;
 	if (IsObjectAtPosition({ xp, yp }))
 		return false;
-	if (TileContainsSetPiece({ xp, yp }))
+	if (TileContainsSetPiece({ xp, yp }) || IsKeptForCheckpoint({ xp, yp }))
 		return false;
 	if (TileHasAny(dPiece[xp][yp], TileProperties::Solid))
 		return false;

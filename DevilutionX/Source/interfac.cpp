@@ -85,6 +85,7 @@ Cutscenes PickCutscene(interface_mode uMsg)
 	case WM_DIABNEXTLVL:
 	case WM_DIABPREVLVL:
 	case WM_DIABTOWNWARP:
+	case WM_DIABCHECKPOINT:
 	case WM_DIABTWARPUP: {
 		int lvl = MyPlayer->plrlevel;
 		if (lvl == 1 && uMsg == WM_DIABNEXTLVL)
@@ -455,6 +456,18 @@ void ShowProgress(interface_mode uMsg)
 		leveltype = GetLevelType(currlevel);
 		IncProgress();
 		LoadGameLevel(false, ENTRY_TWARPDN);
+		IncProgress();
+		break;
+	case WM_DIABCHECKPOINT:
+		IncProgress();
+		pfile_save_level();
+		IncProgress();
+		FreeGameMem();
+		setlevel = false;
+		currlevel = myPlayer.plrlevel;
+		leveltype = GetLevelType(currlevel);
+		IncProgress();
+		LoadGameLevel(false, ENTRY_CHECKPOINT);
 		IncProgress();
 		break;
 	case WM_DIABTWARPUP:

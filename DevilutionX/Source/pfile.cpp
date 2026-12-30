@@ -3,6 +3,7 @@
  *
  * Implementation of the save game encoding functionality.
  */
+#include "checkpoints.hpp"
 #include "pfile.h"
 
 #include <cstdint>
@@ -244,6 +245,7 @@ void pfile_write_hero(SaveWriter &saveWriter, bool writeGameData)
 		SaveHotkeys(saveWriter, myPlayer);
 		SaveHeroItems(saveWriter, myPlayer);
 		SavePact(saveWriter, myPlayer);
+		SaveCheckpoints(saveWriter);
 	}
 }
 
@@ -558,6 +560,7 @@ void pfile_read_player_from_save(uint32_t saveNum, Player &player)
 
 	UnPackPlayer(pkplr, player);
 	LoadPact(OpenSaveArchive(saveNum), player);
+	LoadCheckpoints(OpenSaveArchive(saveNum));
 	LoadHeroItems(player);
 	RemoveAllInvalidItems(player);
 	CalcPlrInv(player, false);

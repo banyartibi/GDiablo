@@ -10,6 +10,7 @@ const OWN := Color(0.25, 0.55, 1.0, 0.55)              # the hero and whoever fi
 const ENEMY := Color(0.95, 0.16, 0.10, 0.55)
 const TOWNSFOLK := Color(0.90, 0.80, 0.55, 0.42)
 const THING := Color(0.26, 0.26, 0.28, 0.60)           # a barrel, a chest, a book: what the hero could use (owner, 2026-12-30)
+const WAY := Color(0.12, 0.32, 0.80, 0.34)             # a checkpoint that is awake: large, so no more than a shimmer
 const LOOT := Color(0.50, 0.36, 0.14, 0.65)             # what lies on the floor to be taken
 # The camera looks from the south at a wall of a good two cells, so one that hides somebody is in one of these cells down the picture.
 const IN_FRONT: Array[Vector2i] = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(2, 3), Vector2i(3, 3)]

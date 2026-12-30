@@ -10685,3 +10685,28 @@ msgstr "Portal roșu"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Sfârșitul misiunii tale"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Puncte de călătorie"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Cercuri de piatră pe niveluri: cele găsite te duc de la unul la altul și în oraș."
+
+msgid "Checkpoint Free to Use"
+msgstr "Puncte de călătorie gratuite"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Dacă este dezactivat, fiecare călătorie costă un portal spre oraș: mana vrăjii, o încărcătură de toiag sau un pergament."
+
+msgid "Checkpoint found"
+msgstr "Punct de călătorie găsit"
+
+msgid "Checkpoint"
+msgstr "Punct de călătorie"
+
+msgid "Not active yet"
+msgstr "Încă nu este activ"
+
+msgid "The undead give none."
+msgstr "Morții vii nu dau nimic."

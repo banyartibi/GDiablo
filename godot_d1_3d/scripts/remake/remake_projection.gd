@@ -60,9 +60,19 @@ static func view2d_to_ground(s: Vector2) -> Vector3:
 	var b := (s.y + 16.0) / 16.0    # x + z
 	return Vector3((a + b) * 0.5, 0.0, (b - a) * 0.5)
 
-# The engine's continuous hero position (cell units) as a world point at the cell centre.
+const NO_MOUND := Vector2(-1000.0, -1000.0)
+# Where the floor rises: the checkpoint's stone (checkpoint_stone.gd). Its middle, and where one begins to step up, where one stands
+# on top, how high that is.
+static var mound := NO_MOUND
+static var mound_rises := Vector3.ONE
+
+static func no_mound() -> void:
+	mound = NO_MOUND
+
+# The engine's continuous position of whoever stands or lies on the floor (cell units) as a world point at the cell centre.
 static func hero_world(pos_x: float, pos_y: float) -> Vector3:
-	return Vector3(pos_x + 0.5, 0.0, pos_y + 0.5)
+	var far := Vector2(pos_x + 0.5, pos_y + 0.5).distance_to(mound)
+	return Vector3(pos_x + 0.5, mound_rises.z * smoothstep(mound_rises.x, mound_rises.y, far) if far < mound_rises.x else 0.0, pos_y + 0.5)
 
 # Match a 3D camera to the 2D view's Camera2D (position in 2D view px, uniform zoom).
 static func sync_camera_to_2d(cam: Camera3D, viewport_px: Vector2i, zoom: float, cam2d_pos: Vector2) -> void:

@@ -75,11 +75,11 @@ HOST_TEST(pact_life_that_is_stolen)
 {
 	CHECK(StolenByHero(100 * 64) == 5 * 64 && StolenByDemon(100 * 64, false) == 10 * 64);
 	CHECK(StolenByDemon(100 * 64, true) == 15 * 64 && StolenBySerpent(100 * 64) == 10 * 64); // owner, 2026-12-27 and 28
-	// Blood Arrow and Drain Life: the more they do the smaller his share, 15 to 5 and 30 to 10 percent at spell level 16
+	// Blood Arrow and Drain Life: the more they do the smaller his share, 15 to 5 and 20 to 10 percent at spell level 16
 	CHECK(StolenByBloodArrow(100 * 64, 1) == 15 * 64 && StolenByBloodArrow(100 * 64, 6) == 11 * 64 && StolenByBloodArrow(100 * 64, 16) == 5 * 64);
-	CHECK(DrainedByHero(100 * 64, 1) == 30 * 64 && DrainedByHero(100 * 64, 6) == 21 * 64 && DrainedByHero(100 * 64, 16) == 10 * 64);
+	CHECK(DrainedByHero(100 * 64, 1) == 20 * 64 && DrainedByHero(100 * 64, 6) == 18 * 64 && DrainedByHero(100 * 64, 16) == 10 * 64);
 	CHECK(StolenByBloodArrow(100 * 64, 0) == 15 * 64 && StolenByBloodArrow(100 * 64, 99) == StolenByBloodArrow(100 * 64, 20));
-	CHECK(DrainedByHero(100 * 64, 0) == 30 * 64 && DrainedByHero(100 * 64, 99) == DrainedByHero(100 * 64, 20));
+	CHECK(DrainedByHero(100 * 64, 0) == 20 * 64 && DrainedByHero(100 * 64, 99) == DrainedByHero(100 * 64, 20));
 	// with a flail in his hands, and in the fury (owner, 2026-12-29, item 152)
 	CHECK(StolenByHero(100 * 64, true) == 15 * 64 && StolenByHero(100 * 64, true, true) == 20 * 64 && StolenByHero(100 * 64, false, true) == 5 * 64);
 	CHECK(StolenByHero(-64) == 0 && StolenByDemon(-64, true) == 0 && StolenByBloodArrow(-64, 1) == 0 && StolenBySerpent(-64) == 0 && DrainedByHero(-64, 1) == 0);
@@ -123,7 +123,9 @@ HOST_TEST(pact_his_own_demon_grows_with_him)
 
 HOST_TEST(pact_drain_life_grows)
 {
-	CHECK(DrainLifeDamage(35, 1, 1) == std::make_pair(4, 5)); // Vitality, hero level, spell level
+	CHECK(DrainLifeDamage(35, 1, 1) == std::make_pair(2, 3)); // Vitality, hero level, spell level: 60% of a Flash
+	CHECK(DrainLifeDamage(140, 50, 1) == std::make_pair(58, 109));
+	CHECK(DrainLifeDamage(140, 50, 8) == std::make_pair(153, 296)); // 78% of 197 and 380
 	CHECK(DrainLifeDamage(140, 50, 16) == std::make_pair(477, 940)); // a Flash
 }
 

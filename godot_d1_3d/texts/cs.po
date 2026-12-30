@@ -1762,3 +1762,33 @@ msgstr "Lazarova hůl"
 
 msgid "Red Portal"
 msgstr "Rudý portál"
+
+msgid "Checkpoints"
+msgstr "Kontrolní body"
+
+msgid "Checkpoint"
+msgstr "Kontrolní bod"
+
+msgid "Town"
+msgstr "Město"
+
+msgid "Nest"
+msgstr "Hnízdo"
+
+msgid "Crypt"
+msgstr "Krypta"
+
+msgid "Free to use"
+msgstr "Zdarma"
+
+msgid "Price: %d mana"
+msgstr "Cena: %d many"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Cena: jeden náboj hole (zbývá %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Cena: jeden svitek městského portálu (zbývá %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Je třeba městský portál: mana, náboj hole nebo svitek"

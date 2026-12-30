@@ -1,7 +1,7 @@
 extends "res://scripts/ui/components/ui_stone_box.gd"
 # R-5 new HUD: the speedbook popup — the spell picker that opens above a skill's place on the bar.
 # Up to MAX spell slots in a COLS-wide grid; hover tracks which spell 1-4 would bind,
-# a click puts the spell where the heading says and closes. All nodes are built once in _init().
+# a left click puts the spell where the heading says and closes, a right click only closes. All nodes are built once in _init().
 
 const UiTheme = preload("res://scripts/ui/ui_theme.gd")
 const UiSlot = preload("res://scripts/ui/components/ui_slot.gd")
@@ -116,7 +116,15 @@ func _on_hovered(inside: bool, i: int) -> void:
 	elif hovered_index == i:
 		hovered_index = -1
 
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		close()
+
 func _on_pressed(button: int, i: int) -> void:
+	if button == MOUSE_BUTTON_RIGHT:
+		close()
+	if button != MOUSE_BUTTON_LEFT:
+		return
 	var sp: Dictionary = spell_data[i]
 	if sp.is_empty():
 		return

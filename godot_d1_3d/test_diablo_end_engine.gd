@@ -19,6 +19,7 @@ const HERO_LEVEL := 19
 const MONSTER_LIFE := 20          # id * 10000 + life; 0 kills it
 const BRING := 28                 # a monster to the hero's side
 const HERO_LIFE := 23
+const CHECKPOINTS := 41           # all of this difficulty
 const DIABLO := 110
 const RED_PORTAL := 38          # MissileGraphicID::RedPortal
 const KEY_ESC := 27
@@ -190,6 +191,7 @@ func _run() -> void:
 	_launch(0, false)
 	bridge.dev_debug_command(GOD, 0)
 	bridge.dev_debug_command(HERO_LEVEL, 30)
+	bridge.dev_debug_command(CHECKPOINTS, 1)
 	_test_the_way()
 	_check(_bind_one(), "a bound demon is with him")
 	var place := _kill_diablo()
@@ -358,6 +360,7 @@ func _test_next_round() -> void:
 	bridge.dev_debug_command(GOD, 0)
 	var level: Variant = bridge.get_character_info()["level"]
 	_check(int(level) == 30, "with the hero as he was (level %s)" % level)
+	_check(bridge.get_checkpoint_list()["ways"].filter(func(w): return w["active"]).size() == 1, "each difficulty has checkpoints of its own to find")
 	_go(16)
 	_wait_until(func(): return not _diablo().is_empty(), 5000)
 	_check(int(_diablo().get("max_hp", 0)) > 4000, "Diablo is Nightmare's (%s life)" % _diablo().get("max_hp"))

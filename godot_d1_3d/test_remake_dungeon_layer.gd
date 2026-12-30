@@ -341,6 +341,8 @@ func _initialize() -> void:
 	var level := _level()
 	layer.build(level, Vector2i(640, 360))
 	await process_frame
+	while layer.building:      # a slow machine takes more than one frame for it
+		await process_frame
 	var w: Node3D = layer.world
 	if w == null:
 		_fail("build() made no world")

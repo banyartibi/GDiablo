@@ -65,9 +65,11 @@ func _option() -> void:
 	var options = touch.menus.options
 	_check(options.is_visible_in_tree(), "the settings open")
 	await _press(options, "Game")
-	var i := await _row(options.list, "Run in Town")
+	var i: int = options.list.rows.find_custom(func(r): return r["text"] == "Run in Town")
+	options.list.show_row(i)          # this glass is smaller than a finger's way
 	var now: bool = options.list.rows[i]["value"]
-	await _tap_row(options.list, i)
+	await _tap(options.list.row_rect(i).get_center())
+	await _wait(0.15)
 	_check(options.list.rows[i]["value"] != now, "a switch turns with a tap")
 	await _tap_row(options.list, i)
 	await _back()

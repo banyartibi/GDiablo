@@ -1,6 +1,6 @@
 # The Warlock
 
-*As of version 0.5.0. Every number here is the game's own. When something about the class changes, this page changes with it: see
+*As of version 0.6.0. Every number here is the game's own. When something about the class changes, this page changes with it: see
 [Changes by version](#changes-by-version).*
 
 The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
@@ -122,7 +122,7 @@ the orb is dark. It comes free when the demon goes, but is not filled.
 | Blows with his weapon, and the fire or lightning on it | 5%; with a flail 15%, under *Demonic Fury* 20% |
 | Hits of his demons | 10%, under *Demonic Fury* 15% |
 | *Blood Arrow* | 15% at spell level 1, falling to 4% at level 20 |
-| *Drain Life* | 30% at spell level 1, falling to 6% at level 20 |
+| *Drain Life* | 20% at spell level 1, falling to 6% at level 20; **nothing from the undead** |
 | *Doom Serpents* | 10% |
 | *Blood Ritual* | a quarter of the life the demon had left |
 | *Blood Star*, *Trade Places*, common spells, staves, scrolls | nothing |
@@ -144,7 +144,8 @@ The weapon in his hands does not change the damage of a spell, unless it raises 
 raise it.
 
 **Resistance and immunity.** His own attack spells hurt everybody. An enemy that resists magic **or is immune to it** takes half of the damage of
-*Blood Arrow*, *Drain Life* and *Doom Serpents*, so he gets half back too. *Blood Ritual* ignores both. *Blood Star* is a common spell in this: resistant
+*Blood Arrow*, *Drain Life* and *Doom Serpents*, so he gets half back too. The undead are hurt by *Drain Life* as others are, but have no life to give;
+his other ways to get life back work on them. *Blood Ritual* ignores both. *Blood Star* is a common spell in this: resistant
 enemies take a quarter, immune ones nothing.
 
 ## His spells
@@ -155,7 +156,7 @@ His five books drop only in a Warlock's game, where one book in three is one of 
 |---|---|---|---|
 | **Bind** (skill) | start | nothing; 10% to call back a dead demon | On a weakened demon: binds it. On empty ground: calls his own demon. On a bound one: lets it go. |
 | **Blood Arrow** | start | 2%, from spell level 11 on 3% | A shot at one enemy. |
-| **Drain Life** | book, dungeon level 2 | 3%, from spell level 6 on 4%, from 16 on 5% | Strikes one enemy in sight and never misses. As strong as *Flash*. |
+| **Drain Life** | book, dungeon level 2 | 3%, from spell level 6 on 4%, from 16 on 5% | Strikes one enemy in sight and never misses. 60% as strong as *Flash* at spell level 1, as strong from level 16 on. Takes no life from the undead. |
 | **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. With a flail in his hands he is too, and then he needs no demon for it. |
 | **Trade Places** | book, dungeon level 7 | 5%, from spell level 4 on 4%, 8 on 3%, 12 on 2% | He and his own demon change places. |
 | **Blood Ritual** | book, dungeon level 8 | 3% | Kills a bound demon. Every enemy around it loses a third of the life it has: within 2 cells, from spell level 7 on 3, from 15 on 4. |
@@ -168,10 +169,10 @@ The price is in points of life, "back" is the share of the damage.
 
 | Spell level | Blood Arrow | price | back | Drain Life | price | back | Doom Serpents, each | price | on the card | Blood Star |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 55-96 | 7 | 15% | 98-182 | 11 | 30% | 8 x 51-68 | 15 | 56-75 | 56 |
-| 5 | 75-141 | 7 | 11% | 144-274 | 11 | 22% | 16 x 69-97 | 23 | 153-215 | 68 |
-| 10 | 120-237 | 7 | 8% | 245-476 | 15 | 16% | 24 x 110-157 | 31 | 366-523 | 83 |
-| 15 | 200-409 | 11 | 6% | 426-838 | 15 | 11% | 32 x 182-267 | 39 | 808-1186 | 98 |
+| 1 | 55-96 | 7 | 15% | 58-109 | 11 | 20% | 8 x 51-68 | 15 | 56-75 | 56 |
+| 5 | 75-141 | 7 | 11% | 100-191 | 11 | 18% | 16 x 69-97 | 23 | 153-215 | 68 |
+| 10 | 120-237 | 7 | 8% | 205-399 | 15 | 15% | 24 x 110-157 | 31 | 366-523 | 83 |
+| 15 | 200-409 | 11 | 6% | 413-812 | 15 | 11% | 32 x 182-267 | 39 | 808-1186 | 98 |
 | 16 | 222-458 | 11 | 5% | 477-940 | 19 | 10% | 32 x 203-298 | 39 | 902-1324 | 101 |
 | 20 | 343-722 | 11 | 4% | 752-1490 | 19 | 6% | 32 x 312-465 | 39 | 1386-2066 | 113 |
 
@@ -186,9 +187,11 @@ level 15. *Drain Life* at level 16 compares with *Flash* (463-926).
 | | Least | Most |
 |---|---|---|
 | Blood Arrow | Vitality / 8 + up(2 x level / 3 + 1) | Vitality / 8 + up(4 x level / 3 + 5) |
-| Drain Life | Vitality / 10 + 1.5 x up(level) | Vitality / 10 + 3 x up(level) |
+| Drain Life | (Vitality / 10 + 1.5 x up(level)) x share | (Vitality / 10 + 3 x up(level)) x share |
 | Doom Serpents, each | Vitality / 8 + 1.15 x up((level + 5) / 2) | Vitality / 8 + 1.15 x up((level + 30) / 2) |
 | Blood Star | Vitality / 2 - Vitality / 8 + 3 x spell level | the same |
+
+*share* of Drain Life: 60% at spell level 1 and 8/3 percent points more with each level, up to 100% at level 16.
 
 ## What Diablo leaves him
 
@@ -222,6 +225,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.6.0** | *Drain Life* takes no life from the undead any more (it still hurts them), and it is weaker at low spell levels: 60% of its old damage at level 1, all of it from level 16 on; 20% comes back at level 1 instead of 30%. |
 | **0.5.0** | Diablo leaves things made for him: a strong book of his, a staff or a flail, an armor, a ring or amulet, a unique item. His own and his bound demons survive Diablo's death (before: they died with the level's monsters). |
 | **0.4.0** | **The flail, his weapon for close combat.** He may hold flails, with both hands. With one his blows strike the enemy and both cells beside it (50% there), his Vitality adds damage, 15% comes back as life (20% in the fury), *Demonic Fury* applies to him too, and a demon can be bound at 50% of its life. With every weapon half of his Vitality adds to his chance to hit in close combat (before: nothing, and in Hell difficulty he hardly ever hit). |
 | **0.3.3** | He can be played in Blizzard's free demo too, down to level 2. In Legacy he looks like a Warrior in blood red steel and black cloth, no longer like a Sorcerer, and in both looks he speaks with the Warrior's voice; his spells, prices and speed are the same. |

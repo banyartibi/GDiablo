@@ -3,6 +3,7 @@
  *
  * Implementation of functionality tracking what the mouse cursor is pointing at.
  */
+#include "checkpoints.hpp"
 #include "track.h"
 
 #include "controls/game_controls.h"
@@ -28,7 +29,7 @@ void RepeatWalk(Player &player)
 	if (cursPosition == target)
 		return;
 
-	NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, cursPosition);
+	NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, WalkToCheckpoint(cursPosition));
 }
 
 } // namespace

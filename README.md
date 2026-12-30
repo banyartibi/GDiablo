@@ -29,6 +29,9 @@ class to play, the **Warlock**.
 * **Seven heroes:** Warrior, Rogue, Sorcerer, Monk, Bard, Barbarian and the new Warlock.
 * **An end worth fighting for** (single player): Diablo leaves things made for your class, better in each difficulty, and a red portal ends the
   quest when you are ready. The victory is saved: Nightmare opens after Normal, Hell after Nightmare, and the hero keeps everything he has.
+* **Checkpoints:** a stone circle on every level, from the Cathedral to Hell, the Nest and the Crypt, and one in Town. It is grey until you find it, then it
+  shines blue and takes you to all others you have found, in each difficulty anew. A journey costs a Town Portal (mana, a staff's charge or a scroll), or
+  nothing with *Checkpoint Free to Use*. *Checkpoint System* turns it all off. Both are in the main menu: Settings, Gameplay.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
 * **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
   (`godot_d1_3d/texts/<language>.po`). Japanese, Korean and Chinese are written with a font of your system; a Linux without one needs a
@@ -81,7 +84,9 @@ This is a fan project in the making. The Windows package has so far been tested 
 |---|---|
 | `G` | Legacy / Definitive Edition look |
 | `F1`–`F8` | potion belt (its eight places are in the bag; the keys work with the bag closed too) |
-| `1`–`4`, `F9`–`F12` | quick-cast; an empty `1`–`4` opens the Speedbook, a click there puts the spell in its place; with the Speedbook open, `1`–`4` binds the spell under the mouse |
+| `1`–`4`, `F9`–`F12` | quick-cast; an empty `1`–`4` opens the Speedbook; with the Speedbook open, `1`–`4` binds the spell under the mouse |
+| left click on a skill of the bar | casts it, at the nearest enemy |
+| right click on a skill of the bar | opens the Speedbook for this place, and closes it again; a left click on a spell there puts it in the place |
 | `S` | Speedbook, for the right mouse button |
 | left / right button | walk, strike, pick up (the thing or its name) / cast |
 | `Shift` + left / right button | strike / cast from where the hero stands |
@@ -107,7 +112,7 @@ the keyboard.
 | Finger | What it does |
 |---|---|
 | Joystick, bottom left | walk; the ring round it is life (left) and mana (right) |
-| Big button, bottom right | what its picture shows: attack, talk, open, pick up, take the stairs (where they lead stands at the top); hold it to go on attacking |
+| Big button, bottom right | what its picture shows: attack, talk, open, pick up, take the stairs (where they lead stands at the top) or a checkpoint; hold it to go on attacking |
 | Five skills round it | tap: cast at the nearest enemy; drag: aim; hold: choose another spell. The fifth, on top, is the spell of the PC's right mouse button |
 | Potions, portal | drink; Town Portal |
 | The tag beside the portal | the names of the things on the floor on and off |

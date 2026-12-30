@@ -11019,3 +11019,28 @@ msgstr "Rød portal"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Din færds ende"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Rejsepunkter"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Stencirkler på niveauerne: dem du har fundet, fører dig til hinanden og til byen."
+
+msgid "Checkpoint Free to Use"
+msgstr "Gratis rejsepunkter"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Når dette er slået fra, koster hver rejse en byportal: besværgelsens mana, en ladning fra en stav eller en skriftrulle."
+
+msgid "Checkpoint found"
+msgstr "Rejsepunkt fundet"
+
+msgid "Checkpoint"
+msgstr "Rejsepunkt"
+
+msgid "Not active yet"
+msgstr "Ikke aktivt endnu"
+
+msgid "The undead give none."
+msgstr "De udøde giver intet."

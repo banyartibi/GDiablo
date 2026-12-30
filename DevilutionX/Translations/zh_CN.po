@@ -11235,3 +11235,28 @@ msgstr "红色传送门"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "征程的终点"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "传送点"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "各层的石环：已找到的传送点之间以及与城镇之间可以往来。"
+
+msgid "Checkpoint Free to Use"
+msgstr "传送点免费使用"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "关闭时，每次传送需付出一次城镇传送门的代价：法术的法力、法杖的一次充能或一张卷轴。"
+
+msgid "Checkpoint found"
+msgstr "找到传送点"
+
+msgid "Checkpoint"
+msgstr "传送点"
+
+msgid "Not active yet"
+msgstr "尚未激活"
+
+msgid "The undead give none."
+msgstr "亡灵不提供生命。"

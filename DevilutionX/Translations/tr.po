@@ -12275,3 +12275,28 @@ msgstr "Kırmızı portal"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Görevinin sonu"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Yol noktaları"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Seviyelerdeki taş çemberler: bulduklarınız sizi birbirine ve kasabaya götürür."
+
+msgid "Checkpoint Free to Use"
+msgstr "Ücretsiz yol noktaları"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Kapalıyken her yolculuk bir Kasaba Portalı tutar: büyünün manası, bir asa yükü veya bir parşömen."
+
+msgid "Checkpoint found"
+msgstr "Yol noktası bulundu"
+
+msgid "Checkpoint"
+msgstr "Yol noktası"
+
+msgid "Not active yet"
+msgstr "Henüz etkin değil"
+
+msgid "The undead give none."
+msgstr "Yaşayan ölüler can vermez."

@@ -28,10 +28,19 @@ constexpr int SerpentSteals = 10;
 constexpr int OneCastGives = 50;
 constexpr int Costs[] = { 0, 0, 8, 0, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
 
-/** The share for spell levels 1 to 20 (owner, 2026-12-28: about 15 to 5 and 30 to 10 up to level 16). Damage grows by an eighth a level. */
+/**
+ * The share for spell levels 1 to 20 (owner, 2026-12-28: about 15 to 5 and 30 to 10 up to level 16). Damage grows by an eighth a level.
+ * Drain Life began too strong (owner, 2026-12-30): it gives 20 at first, and does only DrainShare() of its damage until level 16.
+ */
 constexpr int MostLevels = 20;
 constexpr int BloodArrowSteals[MostLevels] = { 15, 14, 13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4 };
-constexpr int DrainSteals[MostLevels] = { 30, 28, 26, 24, 22, 21, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6 };
+constexpr int DrainSteals[MostLevels] = { 20, 20, 19, 19, 18, 18, 17, 16, 15, 15, 14, 13, 12, 12, 11, 10, 9, 8, 7, 6 };
+
+/** Percent of a Flash that Drain Life does: 60 at spell level 1, all of it from 16 on. */
+constexpr int DrainShare(int spellLevel)
+{
+	return std::clamp(60 + (spellLevel - 1) * 8 / 3, 60, 100);
+}
 
 /** From a spell level on: what one shot costs. */
 struct ShotStep {
@@ -161,7 +170,7 @@ std::pair<int, int> DrainLifeDamage(int vitality, int heroLevel, int spellLevel)
 {
 	const int his = vitality / 10;
 	const int flash = Scaled(heroLevel, spellLevel) * 3 / 2;
-	return { his + flash, his + 2 * flash };
+	return { Share(his + flash, DrainShare(spellLevel)), Share(his + 2 * flash, DrainShare(spellLevel)) };
 }
 
 int BloodStarDamage(int attribute, int spellLevel)

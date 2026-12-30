@@ -11503,3 +11503,28 @@ msgstr "Czerwony portal"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "Koniec twojej wyprawy"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "Punkty podróży"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "Kamienne kręgi na poziomach: odnalezione prowadzą do siebie nawzajem i do miasteczka."
+
+msgid "Checkpoint Free to Use"
+msgstr "Darmowe punkty podróży"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "Gdy wyłączone, każda podróż kosztuje miejski portal: manę czaru, ładunek kostura albo zwój."
+
+msgid "Checkpoint found"
+msgstr "Znaleziono punkt podróży"
+
+msgid "Checkpoint"
+msgstr "Punkt podróży"
+
+msgid "Not active yet"
+msgstr "Jeszcze nieaktywny"
+
+msgid "The undead give none."
+msgstr "Nieumarli nie dają nic."

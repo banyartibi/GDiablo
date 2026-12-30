@@ -28,6 +28,7 @@ signal panels_changed(left: int, right: int)
 signal store_changed(goods: Dictionary)      # get_store_goods() of an open list of a townsman, {} without one
 signal cursor_changed(id: int)               # the engine's cursor_id: 2 to 10 wait for a target
 signal modal_changed(kind: int, payload: Dictionary)
+signal checkpoints_changed(list: Dictionary)      # get_checkpoint_list() while the hero stands on one and has asked for it, else {}
 
 const OPTIMISTIC_TTL_MS := 1500
 const TARGET_LINGER_S := 2.5
@@ -46,7 +47,7 @@ const MODAL_ROUTE_GOLD := 3
 var bridge = null
 var _caps := {}
 var _wanted := {&"vitals": true, &"xp": true, &"belt": true, &"quick": true, &"skills": true,
-	&"target": true, &"durability": true, &"hover": true, &"pact": true, &"hands": true}
+	&"target": true, &"durability": true, &"hover": true, &"pact": true, &"hands": true, &"checkpoints": true}
 var _last := {}          # topic -> last emitted value
 var _keys := {}          # topic -> last cheap key the topic was fetched for
 var _optimistic := {}    # {hp, mana, seq, until}
@@ -276,6 +277,10 @@ func poll(delta: float = 0.0) -> void:
 				var m_rpayload := {"mtype": m_mtype, "items": m_items, "sel": m_sel,
 					"store_gold": m_store_gold, "page": _read("get_store_page", {}), "dead": m_dead, "hellfire": m_hellfire}
 				_emit_if_changed(&"modal", [MODAL_ROUTE_ROW_MENU, m_rpayload], func(): modal_changed.emit(MODAL_ROUTE_ROW_MENU, m_rpayload))
+
+	if wants(&"checkpoints"):
+		var ways: Dictionary = _read("get_checkpoint_list", {}) if bool(_read("get_checkpoint", {}).get("open", false)) else {}
+		_emit_if_changed(&"checkpoints", ways, func(): checkpoints_changed.emit(ways))
 
 	# The item under the cursor in the world (the engine's hover), for the tooltip: {} when none.
 	if wants(&"hover"):

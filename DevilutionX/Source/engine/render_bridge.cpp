@@ -1,4 +1,5 @@
 #include "engine/render_bridge.hpp"
+#include "checkpoints.hpp"
 #include "host/environment.hpp"
 #include "host/event_queue.hpp"
 #include "host/log.hpp"
@@ -827,10 +828,13 @@ void PollGodotBridgeInput()
 		case D1BridgeActionType::WalkToTile: {
 			Point pos { job.a, job.b };
 			if (MyPlayer != nullptr && InDungeonBounds(pos)) {
-				NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, pos);
+				NetSendCmdLoc(MyPlayerId, true, CMD_WALKXY, WalkToCheckpoint(pos));
 			}
 			break;
 		}
+		case D1BridgeActionType::TravelToCheckpoint: TravelToCheckpoint(job.a); break;
+		case D1BridgeActionType::CastFromBar:         CastFromBar(job.a); break;
+		case D1BridgeActionType::CloseCheckpointList: CloseCheckpointList(); break;
 		case D1BridgeActionType::DevWarpToLevel: {
 #ifdef _DEBUG
 			// Engine thread only (Rule #6): the same path as typing `goto N` in the debug chat.
@@ -986,6 +990,23 @@ void PollGodotBridgeInput()
 				Monster &monster = Monsters[job.b / 1000];
 				monster.talkMsg = static_cast<_speech_id>(job.b % 1000);
 				monster.mode = MonsterMode::Talk;
+			} else if (job.a == 40) { // makes so many levels like this one and looks where their checkpoints are; + 1000000: with all that stands on them
+				ScopedLevelTransitionGuard transitionGuard;
+				DevTryCheckpoints(job.b % 1000000, job.b >= 1000000);
+			} else if (job.a == 41) { // every checkpoint of this difficulty, or none
+				DevOpenCheckpoints(job.b != 0);
+			} else if (job.a == 42 && MyPlayer != nullptr) { // Town Portal: 0 a scroll for the bag, else a staff in his hand with so many charges
+				Item item;
+				InitializeItem(item, job.b == 0 ? IDI_PORTAL : IDI_SORCERER);
+				GenerateNewSeed(item);
+				if (job.b == 0) {
+					AutoPlaceItemInInventory(*MyPlayer, item, true);
+				} else {
+					item._iSpell = SpellID::TownPortal;
+					item._iCharges = item._iMaxCharges = job.b;
+					MyPlayer->InvBody[INVLOC_HAND_LEFT] = item;
+				}
+				CalcPlrInv(*MyPlayer, true);
 			}
 #endif
 			break;
@@ -1212,7 +1233,7 @@ void BridgeWalkToTile(int tileX, int tileY)
 bool BridgeDevDebugCommand(int command, int arg)
 {
 #ifdef _DEBUG
-	if (command < 1 || command > 39)
+	if (command < 1 || command > 42)
 		return false;
 	PushBridgeAction(D1BridgeActionType::DevDebugCommand, command, arg);
 	return true;
@@ -1880,6 +1901,14 @@ void CastHotkeyAt(int slotIdx, const Point *cell)
 	SpellType spellType;
 	if (HotkeySpell(slotIdx, spell, spellType))
 		TouchCast(spell, spellType, cell);
+}
+
+void CastFromBar(int slotIdx)
+{
+	SpellID spell;
+	SpellType spellType;
+	if (HotkeySpell(slotIdx, spell, spellType))
+		CastWithoutPointer(spell, spellType, nullptr);
 }
 
 static std::mutex g_VisualEventMutex;
@@ -4404,6 +4433,30 @@ D1ObjectSpriteRgba GetObjectSpriteRgba(int objectId)
 	return result;
 }
 
+D1ObjectSpriteRgba GetCheckpointPictureRgba(bool isActive)
+{
+	ScopedBridgeStateLock lock;
+	D1ObjectSpriteRgba result;
+	if (!IsBridgeSafeToRead())
+		return result;
+	static const OwnedClxSpriteList Circles = LoadCel("objects\\mcirl", 96); // star, star lit, rings, rings lit
+	constexpr size_t Grey = 2;
+	constexpr size_t Lit = 3;
+	RasterizeClxSpriteRgba(ClxSpriteList { Circles }[isActive ? Lit : Grey], result.width, result.height, result.rgba);
+	if (!isActive)
+		return result;
+	for (size_t i = 0; i + 3 < result.rgba.size(); i += 4) {
+		uint8_t *pixel = &result.rgba[i];
+		const int red = pixel[0];
+		if (red <= pixel[1] + 18)
+			continue;
+		pixel[0] = static_cast<uint8_t>(red * 35 / 100);
+		pixel[1] = static_cast<uint8_t>(red * 72 / 100);
+		pixel[2] = static_cast<uint8_t>(std::min(255, red * 5 / 4));
+	}
+	return result;
+}
+
 std::vector<D1ItemInfo> GetActiveItemsList()
 {
 	ScopedBridgeStateLock lock;
@@ -4964,6 +5017,8 @@ D1MapLevel GetMapLevel()
 		if (missile._mitype == MissileID::RedPortal && !missile._miDelFlag)
 			mark(missile.position.tile, D1MapMarkKind::RedPortal);
 	}
+	if (const std::optional<Point> checkpoint = CheckpointHere())
+		mark(*checkpoint, IsCheckpointActive(currlevel) ? D1MapMarkKind::Checkpoint : D1MapMarkKind::SleepingCheckpoint);
 	return level;
 }
 
@@ -5000,6 +5055,42 @@ D1MapState GetMapState()
 		}
 	}
 	return state;
+}
+
+D1Checkpoint GetCheckpoint()
+{
+	ScopedBridgeStateLock lock;
+	const std::optional<Point> here = IsBridgeSafeToRead() ? CheckpointHere() : std::nullopt;
+	if (!here)
+		return {};
+	return { currlevel, here->x, here->y, IsCheckpointActive(currlevel), IsCheckpointListOpen() };
+}
+
+D1CheckpointList GetCheckpointList()
+{
+	ScopedBridgeStateLock lock;
+	D1CheckpointList list;
+	if (!IsBridgeSafeToRead())
+		return list;
+	for (const CheckpointWay &way : CheckpointWays())
+		list.ways.push_back({ way.level, static_cast<int>(GetLevelType(way.level)), way.isActive, way.isHere });
+	const CheckpointFee fee = CheckpointFeeOf(*MyPlayer);
+	constexpr const char *Names[] = { "free", "mana", "charge", "scroll", "missing" };
+	list.price = Names[static_cast<size_t>(fee.kind)];
+	list.amount = fee.amount;
+	list.left = fee.left;
+	return list;
+}
+
+D1CheckpointTrial GetCheckpointTrial()
+{
+#ifdef _DEBUG
+	ScopedBridgeStateLock lock;
+	const CheckpointTrial trial = DevCheckpointTrial();
+	return { trial.levels, trial.without, { trial.room[0], trial.room[1], trial.room[2] }, trial.covered, trial.crowded, trial.leastSteps };
+#else
+	return {};
+#endif
 }
 
 D1TouchTarget GetTouchTargetInfo()

@@ -581,6 +581,12 @@ func drawn_missile_ids() -> PackedInt32Array:
 	return fx_host.call("drawn_ids")
 
 # Plan items 74, 93: the engine's floor items this frame (item_host.gd update()).
+const CheckpointStone = preload("res://scripts/remake/objects/checkpoint_stone.gd")
+var checkpoint_stone: Node3D = null
+func update_checkpoint(checkpoint: Dictionary, cover: PackedByteArray, delta: float) -> void:
+	if world != null and not building:
+		checkpoint_stone = CheckpointStone.keep(checkpoint_stone, checkpoint, world, cover, delta)
+
 func update_items(items: Array, _cover := PackedByteArray()) -> void:
 	if item_host != null and not building:
 		item_host.call("update", items, PackedByteArray(), true)

@@ -1762,3 +1762,33 @@ msgstr "라자루스의 지팡이"
 
 msgid "Red Portal"
 msgstr "붉은 차원문"
+
+msgid "Checkpoints"
+msgstr "순간이동진"
+
+msgid "Checkpoint"
+msgstr "순간이동진"
+
+msgid "Town"
+msgstr "마을"
+
+msgid "Nest"
+msgstr "둥지"
+
+msgid "Crypt"
+msgstr "지하성당"
+
+msgid "Free to use"
+msgstr "무료"
+
+msgid "Price: %d mana"
+msgstr "비용: 마나 %d"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "비용: 지팡이 충전 1회 (%d 남음)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "비용: 마을 차원문 두루마리 1개 (%d 남음)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "마을 차원문이 필요합니다: 마나, 지팡이 충전 또는 두루마리"

@@ -1762,3 +1762,33 @@ msgstr "Cajado de Lázarus"
 
 msgid "Red Portal"
 msgstr "Portal vermelho"
+
+msgid "Checkpoints"
+msgstr "Pontos de viagem"
+
+msgid "Checkpoint"
+msgstr "Ponto de viagem"
+
+msgid "Town"
+msgstr "Cidade"
+
+msgid "Nest"
+msgstr "Enxame"
+
+msgid "Crypt"
+msgstr "Cripta"
+
+msgid "Free to use"
+msgstr "Grátis"
+
+msgid "Price: %d mana"
+msgstr "Preço: %d de mana"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Preço: uma carga do cajado (restam %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Preço: um pergaminho de portal da cidade (restam %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Requer portal da cidade: mana, carga de cajado ou pergaminho"

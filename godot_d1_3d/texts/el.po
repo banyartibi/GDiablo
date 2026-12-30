@@ -1762,3 +1762,33 @@ msgstr "Ράβδος του Λαζάρου"
 
 msgid "Red Portal"
 msgstr "Κόκκινη πύλη"
+
+msgid "Checkpoints"
+msgstr "Σημεία μετάβασης"
+
+msgid "Checkpoint"
+msgstr "Σημείο μετάβασης"
+
+msgid "Town"
+msgstr "Πόλη"
+
+msgid "Nest"
+msgstr "Φωλιά"
+
+msgid "Crypt"
+msgstr "Κρύπτη"
+
+msgid "Free to use"
+msgstr "Δωρεάν"
+
+msgid "Price: %d mana"
+msgstr "Τιμή: %d μάνα"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Τιμή: μία φόρτιση της ράβδου (απομένουν %d)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Τιμή: ένας πάπυρος Πύλης Πόλης (απομένουν %d)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Χρειάζεται Πύλη Πόλης: μάνα, φόρτιση ράβδου ή πάπυρος"

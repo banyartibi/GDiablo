@@ -300,7 +300,14 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_item_label_under_mouse", "item_id"), &DiabloBridge::set_item_label_under_mouse);
 	ClassDB::bind_method(D_METHOD("touch_main", "pressed"), &DiabloBridge::touch_main);
 	ClassDB::bind_method(D_METHOD("get_touch_target"), &DiabloBridge::get_touch_target);
+	ClassDB::bind_method(D_METHOD("get_checkpoint"), &DiabloBridge::get_checkpoint);
+	ClassDB::bind_method(D_METHOD("get_checkpoint_list"), &DiabloBridge::get_checkpoint_list);
+	ClassDB::bind_method(D_METHOD("get_checkpoint_picture", "active"), &DiabloBridge::get_checkpoint_picture);
+	ClassDB::bind_method(D_METHOD("travel_to_checkpoint", "level"), &DiabloBridge::travel_to_checkpoint);
+	ClassDB::bind_method(D_METHOD("close_checkpoint_list"), &DiabloBridge::close_checkpoint_list);
+	ClassDB::bind_method(D_METHOD("dev_checkpoint_trial"), &DiabloBridge::dev_checkpoint_trial);
 	ClassDB::bind_method(D_METHOD("cast_at_nearest", "slot"), &DiabloBridge::cast_at_nearest);
+	ClassDB::bind_method(D_METHOD("cast_from_bar", "slot"), &DiabloBridge::cast_from_bar);
 	ClassDB::bind_method(D_METHOD("cast_at_cell", "slot", "cell"), &DiabloBridge::cast_at_cell);
 	ClassDB::bind_method(D_METHOD("talk_to_towner", "towner"), &DiabloBridge::talk_to_towner);
 	ClassDB::bind_method(D_METHOD("equip_item", "cell", "body"), &DiabloBridge::equip_item, DEFVAL(-1));
@@ -1587,8 +1594,66 @@ Dictionary DiabloBridge::get_touch_target() const {
 	return d;
 }
 
+Dictionary DiabloBridge::get_checkpoint() const {
+	const devilution::D1Checkpoint checkpoint = devilution::GetCheckpoint();
+	Dictionary d;
+	if (checkpoint.level < 0)
+		return d;
+	d["level"] = checkpoint.level;
+	d["cell"] = Vector2i(checkpoint.tileX, checkpoint.tileY);
+	d["active"] = checkpoint.isActive;
+	d["open"] = checkpoint.isListOpen;
+	return d;
+}
+
+Dictionary DiabloBridge::get_checkpoint_list() const {
+	const devilution::D1CheckpointList list = devilution::GetCheckpointList();
+	Array ways;
+	for (const devilution::D1CheckpointWay &way : list.ways) {
+		Dictionary w;
+		w["level"] = way.level;
+		w["kind"] = way.kind;
+		w["active"] = way.isActive;
+		w["here"] = way.isHere;
+		ways.push_back(w);
+	}
+	Dictionary d;
+	d["ways"] = ways;
+	d["price"] = list.price;
+	d["amount"] = list.amount;
+	d["left"] = list.left;
+	return d;
+}
+
+void DiabloBridge::travel_to_checkpoint(int level) {
+	devilution::PushBridgeAction(devilution::D1BridgeActionType::TravelToCheckpoint, level);
+}
+
+void DiabloBridge::close_checkpoint_list() {
+	devilution::PushBridgeAction(devilution::D1BridgeActionType::CloseCheckpointList);
+}
+
+// Dev only: what dev_debug_command(40) counted; {} in a release core.
+Dictionary DiabloBridge::dev_checkpoint_trial() const {
+	Dictionary d;
+	const devilution::D1CheckpointTrial trial = devilution::GetCheckpointTrial();
+	if (trial.levels == 0)
+		return d;
+	d["levels"] = trial.levels;
+	d["without"] = trial.without;
+	d["room"] = Array::make(trial.room[0], trial.room[1], trial.room[2]);
+	d["covered"] = trial.covered;
+	d["crowded"] = trial.crowded;
+	d["least_steps"] = trial.leastSteps;
+	return d;
+}
+
 void DiabloBridge::cast_at_nearest(int slot) {
 	devilution::PushBridgeAction(devilution::D1BridgeActionType::CastAtNearest, slot);
+}
+
+void DiabloBridge::cast_from_bar(int slot) {
+	devilution::PushBridgeAction(devilution::D1BridgeActionType::CastFromBar, slot);
 }
 
 void DiabloBridge::cast_at_cell(int slot, const Vector2i &cell) {
@@ -2477,9 +2542,8 @@ Array DiabloBridge::get_active_objects() const {
 	return arr;
 }
 
-Dictionary DiabloBridge::get_object_sprite_data(int object_id) const {
+static Dictionary object_picture(const devilution::D1ObjectSpriteRgba &data) {
 	Dictionary d;
-	auto data = devilution::GetObjectSpriteRgba(object_id);
 	d["width"] = data.width;
 	d["height"] = data.height;
 	PackedByteArray pba;
@@ -2489,6 +2553,14 @@ Dictionary DiabloBridge::get_object_sprite_data(int object_id) const {
 	}
 	d["rgba"] = pba;
 	return d;
+}
+
+Dictionary DiabloBridge::get_object_sprite_data(int object_id) const {
+	return object_picture(devilution::GetObjectSpriteRgba(object_id));
+}
+
+Dictionary DiabloBridge::get_checkpoint_picture(bool active) const {
+	return object_picture(devilution::GetCheckpointPictureRgba(active));
 }
 
 Array DiabloBridge::get_active_items() const {

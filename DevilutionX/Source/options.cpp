@@ -663,6 +663,8 @@ GameplayOptions::GameplayOptions()
     , testBard("Test Bard", OptionEntryFlags::CantChangeInGame | OptionEntryFlags::OnlyHellfire, N_("Test Bard"), N_("Force the Bard character type to appear in the hero selection menu."), false)
     , testBarbarian("Test Barbarian", OptionEntryFlags::CantChangeInGame | OptionEntryFlags::OnlyHellfire, N_("Test Barbarian"), N_("Force the Barbarian character type to appear in the hero selection menu."), false)
     , warlockClass("Warlock Class", OptionEntryFlags::CantChangeInGame, N_("Warlock class"), N_("The Warlock can be chosen for a new hero."), true)
+    , checkpoints("Checkpoint System", OptionEntryFlags::CantChangeInGame, N_("Checkpoint System"), N_("Stone circles on the levels: the ones you have found take you to one another and to Town."), true)
+    , freeCheckpoints("Checkpoint Free to Use", OptionEntryFlags::CantChangeInGame, N_("Checkpoint Free to Use"), N_("When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."), false)
     , experienceBar("Experience Bar", OptionEntryFlags::None, N_("Experience Bar"), N_("Experience Bar is added to the UI at the bottom of the screen."), false)
     , showItemGraphicsInStores("Show Item Graphics in Stores", OptionEntryFlags::None, N_("Show Item Graphics in Stores"), N_("Show item graphics to the left of item descriptions in store menus."), false)
     , showHealthValues("Show health values", OptionEntryFlags::None, N_("Show health values"), N_("Displays current / max health value on health globe."), false)
@@ -701,6 +703,8 @@ GameplayOptions::GameplayOptions()
 std::vector<OptionEntryBase *> GameplayOptions::GetEntries()
 {
 	return {
+		&checkpoints,
+		&freeCheckpoints,
 		&tickRate,
 		&friendlyFire,
 		&multiplayerFullQuests,

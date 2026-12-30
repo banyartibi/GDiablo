@@ -1762,3 +1762,33 @@ msgstr "Lazarus'un Asası"
 
 msgid "Red Portal"
 msgstr "Kırmızı portal"
+
+msgid "Checkpoints"
+msgstr "Yol noktaları"
+
+msgid "Checkpoint"
+msgstr "Yol noktası"
+
+msgid "Town"
+msgstr "Kasaba"
+
+msgid "Nest"
+msgstr "Yuva"
+
+msgid "Crypt"
+msgstr "Türbe"
+
+msgid "Free to use"
+msgstr "Ücretsiz"
+
+msgid "Price: %d mana"
+msgstr "Bedel: %d mana"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Bedel: asanın bir yükü (%d kaldı)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Bedel: bir Kasaba Portalı parşömeni (%d kaldı)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Kasaba Portalı gerekir: mana, asa yükü veya parşömen"

@@ -3,6 +3,7 @@
  *
  * Implementation of missile functionality.
  */
+#include "checkpoints.hpp"
 #include "missiles.h"
 
 #include <climits>
@@ -2055,6 +2056,9 @@ void AddTownPortal(Missile &missile, AddMissileParameter &parameter)
 
 			    int dp = dPiece[target.x][target.y];
 			    if (TileHasAny(dp, TileProperties::Solid | TileProperties::BlockMissile)) {
+				    return false;
+			    }
+			    if (CheckpointHere() == target) {
 				    return false;
 			    }
 			    return !CheckIfTrig(target);

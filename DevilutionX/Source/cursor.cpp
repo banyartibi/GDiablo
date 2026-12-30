@@ -3,6 +3,7 @@
  *
  * Implementation of cursor tracking functionality.
  */
+#include "checkpoints.hpp"
 #include "cursor.h"
 
 #include <cstdint>
@@ -372,6 +373,7 @@ void CheckCursMove()
 			CheckTrigForce();
 			CheckTown();
 			CheckRportal();
+			CheckCheckpointUnderCursor();
 		}
 		return;
 	}
@@ -662,6 +664,7 @@ void CheckCursMove()
 			CheckTrigForce();
 			CheckTown();
 			CheckRportal();
+			CheckCheckpointUnderCursor();
 		}
 	}
 

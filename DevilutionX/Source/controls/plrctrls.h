@@ -102,6 +102,8 @@ TouchTarget GetTouchTarget();
 void TouchMain(bool pressed);
 /** At the monster on `cell` or at the cell itself; without a cell at the nearest enemy, else straight ahead. */
 void TouchCast(SpellID spell, SpellType type, const Point *cell);
+/** The same while the mouse stays in charge: its pointer is on the bar, not on an enemy. */
+void CastWithoutPointer(SpellID spell, SpellType type, const Point *cell);
 /** True while the game is played with the fingers: no pointer rests on anything. */
 bool IsTouchControlled();
 /** Answers a scroll or skill that waits for a target (CURSOR_TELEPORT, CURSOR_TELEKINESIS) with a cell. */

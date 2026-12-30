@@ -80,6 +80,7 @@ enum lvl_entry : uint8_t {
 	ENTRY_WARPLVL,
 	ENTRY_TWARPDN,
 	ENTRY_TWARPUP,
+	ENTRY_CHECKPOINT, // checkpoints.hpp
 };
 
 enum class DungeonFlag : uint8_t {

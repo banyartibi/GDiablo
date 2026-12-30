@@ -11906,3 +11906,28 @@ msgstr "붉은 차원문"
 #: Source/cursor.cpp
 msgid "The end of your quest"
 msgstr "여정의 끝"
+
+#: Source/checkpoints.cpp, Source/options.cpp, Source/pact/pact_spells.cpp
+msgid "Checkpoint System"
+msgstr "순간이동진"
+
+msgid "Stone circles on the levels: the ones you have found take you to one another and to Town."
+msgstr "층마다 있는 돌 원입니다. 찾아낸 곳끼리, 그리고 마을로 이동할 수 있습니다."
+
+msgid "Checkpoint Free to Use"
+msgstr "순간이동진 무료 사용"
+
+msgid "When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."
+msgstr "끄면 이동할 때마다 마을 차원문 한 번의 값이 듭니다: 주문의 마나, 지팡이 충전 또는 두루마리."
+
+msgid "Checkpoint found"
+msgstr "순간이동진 발견"
+
+msgid "Checkpoint"
+msgstr "순간이동진"
+
+msgid "Not active yet"
+msgstr "아직 활성화되지 않음"
+
+msgid "The undead give none."
+msgstr "언데드에게서는 회복하지 못합니다."

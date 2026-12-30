@@ -28,7 +28,7 @@ const HOUSE := {"thatch": "Thatch", "shingles": "Roof", "plaster": "Walls", "hou
 const PROGRAMS := {"crypt floor": "crypt_floor", "ring floor": "ring_floor", "crypt stone": "crypt_stone", "crypt things": "crypt_prop", "mist": "crypt_mist", "cave rock": "solid_rock",
 	"lava": "lava", "water": "water", "metal": "metal", "objects": "object", "fire": "fire", "smoke": "smoke", "puddle": "puddle", "wound": "wound", "gold": "monster_metal",
 	"spell glow": "fx_glow", "spell parts": "fx_parts", "spell bodies": "fx_solid", "portal": "portal", "demon glow": "fury", "depth picture": "depth_pack",
-	"still piece": "still_piece", "still shape": "still_shape"}
+	"still piece": "still_piece", "still shape": "still_shape", "checkpoint": "checkpoint"}
 const THEMES := ["cathedral", "catacombs", "caves", "hell", "hive", "crypt"]
 ## The same program without the lines that bend the surface. Tried only when the whole one stops.
 const FLAT := ": flat"

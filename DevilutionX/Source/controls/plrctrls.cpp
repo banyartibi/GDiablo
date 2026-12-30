@@ -1,3 +1,4 @@
+#include "checkpoints.hpp"
 #include "controls/plrctrls.h"
 
 #include <algorithm>
@@ -54,6 +55,7 @@ bool StandToggle = false;
 int pcurstrig = -1;
 Missile *pcursmissile = nullptr;
 quest_id pcursquest = Q_INVALID;
+bool pcurscheckpoint = false; // a hero without a pointer is beside it
 
 /**
  * Native game menu, controlled by simulating a keyboard.
@@ -489,12 +491,18 @@ void FindTrigger()
 		}
 	}
 
+	if (pcursmissile == nullptr && pcurstrig == -1 && pcursquest == Q_INVALID && IsHeroNearCheckpoint()) {
+		cursPosition = *CheckpointHere();
+		pcurscheckpoint = true;
+	}
+
 	if (pcursmonst != -1 || pcursplr != -1 || cursPosition.x == -1 || cursPosition.y == -1)
 		return; // Prefer monster/player info text
 
 	CheckTrigForce();
 	CheckTown();
 	CheckRportal();
+	CheckCheckpointUnderCursor();
 }
 
 bool IsStandingGround()
@@ -1920,6 +1928,7 @@ void plrctrls_after_check_curs_move()
 	pcursmissile = nullptr;
 	pcurstrig = -1;
 	pcursquest = Q_INVALID;
+	pcurscheckpoint = false;
 	cursPosition = { -1, -1 };
 	if (MyPlayer->_pInvincible) {
 		return;
@@ -2265,6 +2274,9 @@ void PerformSecondaryAction()
 		} else if (pcursquest != Q_INVALID) {
 			MakePlrPath(myPlayer, Quests[pcursquest].position, true);
 			myPlayer.destAction = ACTION_WALK;
+		} else if (pcurscheckpoint) {
+			MakePlrPath(myPlayer, WalkToCheckpoint(*CheckpointHere()), true);
+			myPlayer.destAction = ACTION_WALK;
 		}
 	}
 }
@@ -2308,6 +2320,8 @@ TouchTarget GetTouchTarget()
 		beside = { TouchTargetKind::Stairs, trigs[pcurstrig].position };
 	else if (pcursquest != Q_INVALID)
 		beside = { TouchTargetKind::Stairs, Quests[pcursquest].position };
+	else if (pcurscheckpoint)
+		beside = { TouchTargetKind::Stairs, *CheckpointHere() };
 
 	if (pcursmonst == -1)
 		return beside;
@@ -2354,6 +2368,14 @@ void TouchCast(SpellID spell, SpellType type, const Point *cell)
 		return;
 
 	SetTouchControls(true);
+	CastWithoutPointer(spell, type, cell);
+}
+
+void CastWithoutPointer(SpellID spell, SpellType type, const Point *cell)
+{
+	if (MyPlayer == nullptr || InGameMenu())
+		return;
+
 	const MouseActionType before = LastMouseButtonAction;
 	const int monsterBefore = pcursmonst;
 	const int minionBefore = pcursminion;

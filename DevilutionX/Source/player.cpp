@@ -3007,6 +3007,7 @@ StartNewLvl(Player &player, interface_mode fom, int lvl)
 	case WM_DIABPREVLVL:
 	case WM_DIABRTNLVL:
 	case WM_DIABTOWNWARP:
+	case WM_DIABCHECKPOINT:
 		player.setLevel(lvl);
 		break;
 	case WM_DIABSETLVL:

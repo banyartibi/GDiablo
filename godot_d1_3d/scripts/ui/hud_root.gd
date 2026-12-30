@@ -8,6 +8,7 @@ extends CanvasLayer
 # and the held-item cursor; the gothic d1de_hud it replaced was deleted at the end of R-5 (Task 11).
 
 const SPELL_IDENTIFY := 5   # SpellID::Identify
+const RIGHT_BUTTON := 4     # the place of the spell on the right mouse button, the engine's RightButtonPlace
 const HudModel = preload("res://scripts/ui/hud_model.gd")
 const HudBar = preload("res://scripts/ui/hud_bar.gd")
 const UiScale = preload("res://scripts/ui/ui_scale.gd")
@@ -26,9 +27,11 @@ const QuestPanel = preload("res://scripts/ui/panels/quest_panel.gd")
 const StashPanel = preload("res://scripts/ui/panels/stash_panel.gd")
 const MessageLine = preload("res://scripts/ui/message_line.gd")
 const MessageLog = preload("res://scripts/ui/message_log.gd")
+const CheckpointPanel = preload("res://scripts/ui/panels/checkpoint_panel.gd")
 
 const PAD_CHOSE_PX := 160.0       # of the world: what the engine names this far from the mouse was not chosen by it
 const NAME_OVER_PX := 30.0        # of the world: a name stands this much over its cell
+const NAME_OVER_HERO_PX := 92.0  # and over the hero's head where he stands on it, as on a checkpoint
 const KEY_OF_MENU := 27           # Escape; the engine's key codes are SDL's
 
 var diablo_bridge = null
@@ -43,6 +46,7 @@ var character_panel: Control = null
 var spellbook_panel: Control = null
 var quest_panel: Control = null
 var stash_panel: Control = null
+var checkpoint_panel: Control = null       # stands at the left while the engine has the list open
 var _ground_tooltip := false    # show_ground_item_tooltip owns the tooltip while shown
 var _hover_info := {}           # what the engine names in the world, and how it was last shown
 var _hover_shown := {}
@@ -141,6 +145,12 @@ func _init() -> void:
 	message_line.entries_added.connect(message_log.add_entries)
 	inventory_panel.visibility_changed.connect(place_message_log)
 	model.hover_changed.connect(_on_hover_changed)
+	checkpoint_panel = CheckpointPanel.new()
+	add_child(checkpoint_panel)
+	checkpoint_panel.chosen.connect(func(level: int): diablo_bridge.travel_to_checkpoint(level))
+	checkpoint_panel.close_requested.connect(func(): diablo_bridge.close_checkpoint_list())
+	checkpoint_panel.minimum_size_changed.connect(_place_checkpoints)
+	model.checkpoints_changed.connect(_on_checkpoints_changed)
 	speedbook = SpeedbookPopup.new()
 	speedbook.name = "Speedbook"
 	speedbook.visibility_changed.connect(func(): if not speedbook.visible: bar.choosing_for(bar.NOBODY))
@@ -166,6 +176,7 @@ func _init() -> void:
 	for p: Control in [character_panel, stash_panel, inventory_panel]:
 		p.minimum_size_changed.connect(_settle_soon.bind(p))
 		p.visibility_changed.connect(_settle_soon.bind(p))
+	panels.changed.connect(func(_left, _right): _place_checkpoints())
 
 func _ready() -> void:
 	var vp := get_viewport()
@@ -200,7 +211,7 @@ func free_rect() -> Rect2:
 func _layout_panels(s: Vector2) -> void:
 	var m := 16.0
 	var k := 1.0 if touch else UiScale.of(s)
-	for p: Control in [character_panel, stash_panel, spellbook_panel, quest_panel, inventory_panel, message_log, speedbook, tooltip]:
+	for p: Control in [character_panel, stash_panel, spellbook_panel, quest_panel, inventory_panel, message_log, speedbook, tooltip, checkpoint_panel]:
 		if p:
 			UiScale.fit(p, k)
 	inventory_panel.place_items(k)
@@ -216,6 +227,7 @@ func _layout_panels(s: Vector2) -> void:
 			p.position = Vector2(m, WINDOWS_TOP)
 			p.size = Vector2(w, room if p == spellbook_panel else minf(room, 620.0 * k))
 	place_message_log()
+	_place_checkpoints()
 
 const WINDOWS_TOP := 112.0          # below the FPS / OSD line (y ~ 90) in the top-left corner
 var _to_settle := {}                # windows whose content asked for another size in this frame
@@ -262,6 +274,27 @@ func place_message_log() -> void:
 	var height: float = clampf(room, 320.0, 620.0 * width / MessageLog.WIDTH)
 	message_log.position = Vector2(left, WINDOWS_TOP)
 	message_log.size = Vector2(width, height)
+
+# The other windows make room for the list when it opens. The phone has its own (touch_checkpoints.gd).
+func _on_checkpoints_changed(list: Dictionary) -> void:
+	if touch:
+		return
+	if not list.is_empty() and not checkpoint_panel.visible:
+		speedbook.close()
+		message_log.close()
+		panels.close_all()
+		tooltip.hide_item()
+	checkpoint_panel.apply(list)
+	_place_checkpoints()
+
+# At the left edge, over the bar, and never more than a quarter of the picture (owner, 2026-12-30).
+func _place_checkpoints() -> void:
+	if touch or not checkpoint_panel.visible:
+		return
+	var m := 16.0
+	var w := minf(CheckpointPanel.WIDE * UiScale.now(checkpoint_panel), bar.screen.x / 4.0)
+	checkpoint_panel.position = Vector2(m, WINDOWS_TOP)
+	checkpoint_panel.size = Vector2(w, maxf(bar.top_over(m, m + w) - 8.0 - WINDOWS_TOP, 320.0))
 
 func _make_pause_label() -> Label:
 	var l := Label.new()
@@ -417,8 +450,10 @@ func _place_hover() -> void:
 		by_mouse = cell.distance_to(mp) <= PAD_CHOSE_PX * zoom
 		var is_way: bool = target["item"] < 0 and target["object"] < 0 and target["monster"] < 0 and target["player"] < 0
 		if is_way or not by_mouse:
-			at = cell + Vector2(-20, -NAME_OVER_PX * zoom)
-	if _over_hud(mp if by_mouse else at):
+			var he: Vector2i = diablo_bridge.get_player_tile_pos() if is_way and _bm("get_player_tile_pos") else Vector2i(-9, -9)
+			var stands_there := maxi(absi(he.x - int(target["x"])), absi(he.y - int(target["y"]))) <= 1
+			at = cell + Vector2(-20, -(NAME_OVER_HERO_PX if stands_there else NAME_OVER_PX) * zoom)
+	if checkpoint_panel.visible or _over_hud(mp if by_mouse else at):
 		tooltip.hide_item()
 	elif tooltip.visible and at == _hover_at and _hover_info == _hover_shown:
 		pass
@@ -498,16 +533,11 @@ func _on_skills_changed(active_spell: int, active_type: int, spells: Array) -> v
 func _input(event: InputEvent) -> void:
 	if not visible or not bar_wanted():
 		return
-	if event is InputEventMouseButton and _handle_mouse(event):
+	if event is InputEventMouseButton and (_handle_mouse(event) or _leaves_speedbook(event)):
 		var vpm := get_viewport()
 		if vpm:
 			vpm.set_input_as_handled()
 		return
-	# a click outside the speedbook and the bar closes the speedbook (as the old ribbon did)
-	if event is InputEventMouseButton and event.pressed and speedbook.visible:
-		var p: Vector2 = event.position
-		if not speedbook.get_global_rect().has_point(p) and not bar.covers(p):
-			speedbook.close()
 	if event is InputEventKey and _handle_key(event):
 		var vp := get_viewport()
 		if vp:
@@ -528,6 +558,9 @@ func _handle_key(ev: InputEventKey) -> bool:
 		return _do(action, KeyMap.code_of(ev))
 	var kc := ev.keycode
 	if kc == KEY_ESCAPE and _cancel_targeting():
+		return true
+	if kc == KEY_ESCAPE and checkpoint_panel.visible and not _modal_active():
+		diablo_bridge.close_checkpoint_list()
 		return true
 	if kc == KEY_ESCAPE and speedbook.visible:
 		speedbook.close()
@@ -616,6 +649,14 @@ func _handle_mouse(ev: InputEventMouseButton) -> bool:
 		return false
 	return _cancel_targeting()
 
+# A click outside the speedbook and the bar closes the speedbook (as the old ribbon did). A right one does no more than that:
+# the next one casts.
+func _leaves_speedbook(ev: InputEventMouseButton) -> bool:
+	if not ev.pressed or not speedbook.visible or speedbook.get_global_rect().has_point(ev.position) or bar.covers(ev.position):
+		return false
+	speedbook.close()
+	return ev.button_index == MOUSE_BUTTON_RIGHT
+
 func send_key(sdl_key: int) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	if _bm("send_key_event"):
@@ -673,22 +714,22 @@ func _cancel_targeting() -> bool:
 			return true
 	return false
 
-# A place of the bar: what its key does. A right click on a skill readies it, on the others it does nothing.
+# A place of the bar: what its key does. A skill is cast by a left click, at the nearest enemy, for the pointer is on the bar;
+# a right click brings the Speedbook for this place, and a second one takes it away (owner, 2026-12-30).
 func _on_place_pressed(name_: StringName, button: int) -> void:
 	if diablo_bridge == null or name_ == &"attack" or button not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 		return
 	if _cancel_targeting():
 		return
-	if name_ == &"right":
-		_choose_for(speedbook.READY)
-	elif name_ in bar.QUICK:
-		var data: Dictionary = bar.quick_spell_data[bar.QUICK.find(name_)]
-		if data.is_empty():
-			_choose_for(bar.QUICK.find(name_))
-		elif button == MOUSE_BUTTON_LEFT:
-			_do(name_, KEY_NONE)
-		elif _bm("select_spell"):
-			diablo_bridge.select_spell(int(data.get("id", 0)), int(data.get("type", 0)))
+	if name_ == &"right" or name_ in bar.QUICK:
+		var place: int = speedbook.READY if name_ == &"right" else bar.QUICK.find(name_)
+		var nothing_there: bool = bar.right_is_empty() if place == speedbook.READY else bar.quick_spell_data[place].is_empty()
+		if button == MOUSE_BUTTON_RIGHT or nothing_there:
+			_choose_for(place)
+			return
+		speedbook.close()
+		if _bm("cast_from_bar"):
+			diablo_bridge.cast_from_bar(RIGHT_BUTTON if place == speedbook.READY else place)
 	elif button != MOUSE_BUTTON_LEFT:
 		return
 	elif name_ == &"menu":

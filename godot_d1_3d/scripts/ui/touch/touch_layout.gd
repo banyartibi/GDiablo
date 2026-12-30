@@ -130,7 +130,7 @@ static func sheet(screen: Vector2, px_mm: float, safe: Rect2, trade := false) ->
 	var gap := 1.0 if narrow else 1.5
 	var pad := 0.6 if narrow else 1.5
 	var all := (room.size / mm - Vector2.ONE * edge * 2.0).min(SHEET_MAX)      # everything below in mm, from its corner
-	var l := {"mm": mm, "tabs": [], "pad": pad * mm, "gap": gap * mm}
+	var l := {"mm": mm, "tabs": [], "pad": pad * mm, "gap": gap * mm, "glass": room}
 
 	var stash_cell := minf((all.y - HEADER - pad * 2.0) / 10.0, ((all.x - gap) / 2.0 - pad * 2.0) / 10.0)
 	var from := 0.0 if trade else TAB + gap

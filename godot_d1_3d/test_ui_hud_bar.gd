@@ -113,6 +113,8 @@ class MockBridge extends RefCounted:
 	func use_smart_town_portal() -> void: _c("use_smart_town_portal")
 	func quick_cast_hotkey(idx: int) -> void: _c("quick_cast_hotkey", [idx])
 	func select_spell(id: int, t: int) -> void: _c("select_spell", [id, t])
+	func bind_spell_hotkey(id: int, t: int, slot: int) -> void: _c("bind_spell_hotkey", [id, t, slot])
+	func cast_from_bar(slot: int) -> void: _c("cast_from_bar", [slot])
 	func get_belt_item_texture(_i: int): return null
 	func get_item_texture(_c: int): return null
 	func get_spell_icon_texture(_a: int, _b: int): return null
@@ -306,6 +308,49 @@ func _words(hud) -> void:
 	bar.follow_keys()
 
 
+## Owner, 2026-12-30: a left click on a skill casts it, a right click brings the list for this place, a second one takes it away
+## and changes nothing; in the list a left click puts the spell where the list was opened.
+func _skill_clicks(hud, bridge, press: Callable) -> void:
+	var book = hud.speedbook
+	var kept: Array = hud.bar.quick_spell_data.duplicate()
+	hud.bar.quick_spell_data[2] = {"id": 1, "type": 1, "name": "Firebolt"}
+	bridge.calls.clear()
+	press.call(&"quick_3")
+	check("a left click on a skill casts it at the nearest enemy", bridge.called("cast_from_bar") == [[2]] and bridge.calls.size() == 1 and not book.visible)
+	bridge.calls.clear()
+	press.call(&"right")
+	check("a left click on the right button's spell casts that", bridge.called("cast_from_bar") == [[4]] and bridge.calls.size() == 1 and not book.visible)
+	bridge.calls.clear()
+	press.call(&"quick_3", MOUSE_BUTTON_RIGHT)
+	check("a right click brings the list for the third place", book.visible and book.place == 2)
+	check("it stands over the bar", book.get_global_rect().end.y <= hud.bar.screen.y - Places.TOP * hud.bar.scale_now())
+	press.call(&"quick_3", MOUSE_BUTTON_RIGHT)
+	check("a second right click takes it away", not book.visible)
+	press.call(&"quick_3", MOUSE_BUTTON_RIGHT)
+	press.call(&"right", MOUSE_BUTTON_RIGHT)
+	check("on another place it moves there", book.visible and book.place == book.READY)
+	book._on_pressed(MOUSE_BUTTON_RIGHT, 0)
+	check("a right click in the list takes it away too", not book.visible)
+	check("and nothing has changed by all that", bridge.calls.is_empty())
+	press.call(&"quick_3", MOUSE_BUTTON_RIGHT)
+	book._on_pressed(MOUSE_BUTTON_LEFT, 0)
+	var sp: Dictionary = book.spell_data[0]
+	check("a left click on a spell puts it on the third place", bridge.calls.size() == 1 and bridge.called("bind_spell_hotkey") == [[int(sp["id"]), int(sp["type"]), 2]] and not book.visible)
+	bridge.calls.clear()
+	press.call(&"right", MOUSE_BUTTON_RIGHT)
+	book._on_pressed(MOUSE_BUTTON_LEFT, 0)
+	check("or on the right button", bridge.calls.size() == 1 and bridge.called("select_spell") == [[int(sp["id"]), int(sp["type"])]])
+	hud._choose_for(2)
+	var beside := InputEventMouseButton.new()
+	beside.button_index = MOUSE_BUTTON_RIGHT
+	beside.pressed = true
+	beside.position = Vector2(4, 4)
+	bridge.calls.clear()
+	check("a right click in the world takes it away and does no more", hud._leaves_speedbook(beside) and not book.visible and bridge.calls.is_empty())
+	check("the next one is the world's", not hud._leaves_speedbook(beside))
+	hud.bar.quick_spell_data.assign(kept)
+
+
 ## A button does what its key does.
 func _buttons(hud, bridge) -> void:
 	var press := func(name_: StringName, button := MOUSE_BUTTON_LEFT) -> void: hud.bar.place_pressed.emit(name_, button)
@@ -330,10 +375,7 @@ func _buttons(hud, bridge) -> void:
 	press.call(&"attack")
 	press.call(&"attack", MOUSE_BUTTON_RIGHT)
 	check("the attack is only shown", bridge.calls.is_empty() and not hud.speedbook.visible)
-	press.call(&"right")
-	check("the right button's place opens the Speedbook over it", hud.speedbook.visible and hud.speedbook.get_global_rect().end.y <= hud.bar.screen.y - Places.TOP * hud.bar.scale_now())
-	press.call(&"right")
-	check("and closes it", not hud.speedbook.visible)
+	_skill_clicks(hud, bridge, press)
 	press.call(&"quick_3")
 	check("an empty skill place opens it too", hud.speedbook.visible)
 	hud.speedbook.close()
@@ -431,10 +473,7 @@ func _initialize() -> void:
 	check("clicking Q slot and T slot", bridge.called("use_smart_potion") == [[0]] and bridge.called("use_smart_town_portal").size() == 1)
 	bridge.calls.clear()
 	hud.bar.place_pressed.emit(&"quick_1", MOUSE_BUTTON_LEFT)
-	check("clicking a bound quick slot casts", bridge.called("quick_cast_hotkey") == [[0]])
-	bridge.calls.clear()
-	hud.bar.place_pressed.emit(&"quick_1", MOUSE_BUTTON_RIGHT)
-	check("right-clicking a bound quick slot selects the spell", bridge.called("select_spell") == [[1, 1]])
+	check("clicking a bound quick slot casts", bridge.called("cast_from_bar") == [[0]])
 
 	# native handover and demotion (ported)
 	var Authority := preload("res://scripts/logic/d1_logic_authority.gd")

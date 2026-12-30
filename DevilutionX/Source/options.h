@@ -498,6 +498,10 @@ struct GameplayOptions : OptionCategoryBase {
 	OptionEntryBoolean testBarbarian;
 	/** @brief Offer the warlock hero class for a new hero (plan item 105). */
 	OptionEntryBoolean warlockClass;
+	/** @brief Stone circles that lead from level to level (checkpoints.hpp). */
+	OptionEntryBoolean checkpoints;
+	/** @brief Their ways cost nothing. */
+	OptionEntryBoolean freeCheckpoints;
 	/** @brief Show the current level progress. */
 	OptionEntryBoolean experienceBar;
 	/** @brief Show item graphics to the left of item descriptions in store menus. */

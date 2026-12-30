@@ -1057,7 +1057,7 @@ func _process_body(delta: float):
 			if main_menu_instance:
 				main_menu_instance.visible = not is_ingame
 				# a phone's menus and options need its corner
-				osd_layer.visible = touch_hud == null or (is_ingame and not touch_hud.options.is_visible_in_tree())
+				osd_layer.visible = touch_hud == null or (is_ingame and not touch_hud.options.is_visible_in_tree() and not touch_hud.checkpoints.visible)
 
 			if is_ingame != last_is_ingame:
 				last_is_ingame = is_ingame
@@ -1146,7 +1146,7 @@ func engine_takes_pads() -> bool:
 	if diablo_bridge.has_method("is_video_playing") and diablo_bridge.is_video_playing():
 		return true
 	return diablo_bridge.is_game_running() \
-			and not modal_panel_owns_keyboard()
+			and not modal_panel_owns_keyboard() and not (hud != null and hud.checkpoint_panel.visible)
 
 func _unhandled_input(event: InputEvent):
 	var is_ingame = diablo_bridge.is_game_running() if (diablo_bridge and diablo_bridge.has_method("is_game_running")) else false

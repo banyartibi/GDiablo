@@ -301,6 +301,22 @@ Single player only; in multiplayer everything is as in 1996.
 * **The way to him.** `get_map_level()` has `marks`: levers, the closed gate of level 15, Lazarus's staff, the red portal (`scripts/ui/map/map_marks.gd`). `SayWhatLeverDid()` (`objects.cpp`) tells what a lever opened.
 * **Tests:** `test_diablo_end_engine.gd` (the whole way, on fixed level dice), `test_class_rules_engine.gd` (`end_loot/`, all classes, difficulties and both games), `test_map_drawing.gd`, `test_remake_menu.gd`, `test_touch_menu.gd`. Dev command 26 fixes a level's dice, 37 pulls a lever from afar.
 
+### 3.8 Checkpoints (`DevilutionX/Source/checkpoints.cpp`, plan item 155, 2026-12-30)
+
+One stone circle on every level but Diablo's and the quest maps, one in Town (cell 60, 44), in single player and both looks. Spec: `docs/superpowers/specs/2026-12-30-checkpoints-design.md`.
+
+* **Where it stands.** `checkpoint_place.{hpp,cpp}` knows nothing of the engine (host tests feed it maps): a walk from the way up over what is not solid, then free cells with room around them, then those far from all stairs, one of them by the level's dice.
+  New levels keep things and monsters away from it (`IsKeptForCheckpoint()`); a level from before 0.6.0 gets its place with what stands there. Dev command 40 makes thousands of levels and counts what is wrong with their places.
+* **State.** A bit for each level and difficulty, and the places, in the part `checkpoints` of the hero's file (`SaveCheckpoints()`), also while the system is off. No level's own save has anything of it, so older games open the file and lose nothing but this.
+* **Course.** `ProcessCheckpoint()` in every tick wakes the one the hero stands on (3x3 cells). The list opens only for one who was sent there (`WalkToCheckpoint()`: a click, a tap, the phone's button), not for one who passes. `TravelToCheckpoint()` pays
+  (`CheckpointFeeOf()`: free, mana, a charge, a scroll, or missing) and goes with `WM_DIABCHECKPOINT` / `ENTRY_CHECKPOINT`.
+* **Bridge.** `get_checkpoint()` (level, cell, active, open), `get_checkpoint_list()` (ways, price, amount, left), `travel_to_checkpoint(level)`, `close_checkpoint_list()`, `get_checkpoint_picture()` (Legacy: Lazarus's rings from the player's MPQ, red turned
+  into blue, made at run time, Rule #12); map marks 5 and 6.
+* **Definitive look.** `scripts/remake/objects/checkpoint_stone.gd`: a mason's disc with a star (Town, Cathedral, Catacombs), a slab among standing stones (Caves, Nest), iron horns (Hell, Crypt), made by `tools/figures/objects_checkpoint.py`. They are raised:
+  `remake_projection.gd` has a `mound`, so that who stands on one stands higher. The runes light up with `remake_checkpoint.gdshader`.
+* **The list.** `scripts/ui/checkpoint_words.gd` (one line for each level) for both windows: `panels/checkpoint_panel.gd` on the PC, `touch/touch_checkpoints.gd` on the phone. At the left edge, scrolling, never wider than a quarter of the picture (owner).
+* **Tests:** `test_checkpoints_engine.gd` (the whole way with every price, saves, switches), `test_checkpoints_ui.gd`, host test `test_checkpoint_place.cpp`. Dev command 41 opens or closes all, 42 gives a scroll or a staff of Town Portal.
+
 ## 4. 📁 Detailed Directory and File Map
 
 ```
@@ -541,7 +557,7 @@ panel never shows. Since 0.3.0 the PC's bar and windows are of stone and metal (
    Signals fire only on change; components update in place (no tear-down / rebuild).
 2. **Bar** (`hud_bar.gd`): `places` by name (`stone_places.gd`): `quick_1`–`quick_4`, `attack` (the left button, fixed: the weapon in hand
    with its damage), `right` (the right button's spell, a click opens the Speedbook), `Q` `W` `E` `T`, six buttons for the windows and the menu,
-   lit while theirs is open. A click does what the key does (`hud_root.gd::_on_place_pressed`). Between the orbs the experience and the level;
+   lit while theirs is open. A click does what the key does (`hud_root.gd::_on_place_pressed`); on a skill the left button casts it at the nearest enemy (`cast_from_bar(place)`, which leaves the mouse in charge) and the right one opens or closes the Speedbook for it. Between the orbs the experience and the level;
    over the stone a Warlock's demons, the level-up button (over the third skill) and what is about to break. `covers(p)` tells clicks on the HUD from
    those on the world, `top_over(x0, x1)` how far down a window may reach. All words go through `ui_letters.gd` (on whole pixels, 9 px at least).
 3. **Side panels** (`panel_manager.gd`, `panels/`): left = character (`C`), quest log (`J`/`L`), spellbook
@@ -550,7 +566,7 @@ panel never shows. Since 0.3.0 the PC's bar and windows are of stone and metal (
    panel rectangles neither swallow world clicks nor shift the camera. All are `ui_side_panel.gd` on `ui_stone_box.gd` (the stone, a dark
    field for words, plates for single ones); `ui_scale.gd` sizes them, and `hud_root.gd::_settle()` makes one smaller that would reach into
    the bar. The bag (`panels/inventory_panel.gd`) also holds the belt with `F1`–`F8` (`belt_slots`, native item-use handover as before).
-4. **Speedbook** (`S`, `speedbook_popup.gd`): spell picker for one place of the bar, named in its heading and lit, always at the same spot over the skills: with `S` the right button's (a click readies the spell), with the key of an empty `1`–`4` or a click on it that one (a click binds the spell there; `_choose_for()` in `hud_root.gd`). A right click in the world with nothing readied opens it too. `1`–`4` while hovering binds.
+4. **Speedbook** (`S`, `speedbook_popup.gd`): spell picker for one place of the bar, named in its heading and lit, always at the same spot over the skills: with `S` the right button's (a click readies the spell), with the key of an empty `1`–`4`, a click on it or a right click on any of the four that one (a left click binds the spell there, a right click closes; `_choose_for()` in `hud_root.gd`). A right click in the world with nothing readied opens it too. `1`–`4` while hovering binds.
    **Messages** (`message_line.gd`, `message_log.gd` on `M`): shrine texts, "Game saved" and the like in the upper
    middle, player lines at the lower left for 10 s, and a log of the session. Queue and timing are the engine's
    (`DevilutionX/Source/engine/message_queue.hpp`); Godot reads them with `get_messages(after_id)` ten times a second.
@@ -608,6 +624,7 @@ The keys are those at first. The player changes them in main menu → Settings �
 | *(no key)* | Both looks show the R-5 HUD; the engine's factory 1996 panel never shows. The `[H]` switch was retired on 2026-12-06 |
 | **[F1] - [F8]** | Use belt slot 1–8 |
 | **[1] - [4]** | Quick-cast the bound skills; without one the Speedbook opens for that place (with the Speedbook open and a spell hovered: bind it to that slot) |
+| Left / right button on a skill of the bar | Cast it at the nearest enemy / open the Speedbook for its place (again: close it) |
 | **[F9] - [F12]** | Secondary quick-cast slots |
 | **Gamepad** | The engine's own pad play; default bindings below |
 

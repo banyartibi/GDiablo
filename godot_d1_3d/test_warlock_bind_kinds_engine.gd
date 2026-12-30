@@ -210,6 +210,17 @@ func _lair() -> Array:
 	return them
 
 
+## One that has seen its hero may have taken a step until the list was read.
+func _same(some: Array, others: Array) -> bool:
+	var left := others.duplicate()
+	for m: Array in some:
+		var i := left.find_custom(func(o): return o[0] == m[0] and maxf(absf(o[1] - m[1]), absf(o[2] - m[2])) <= 2.0)
+		if i < 0:
+			return false
+		left.remove_at(i)
+	return left.is_empty()
+
+
 func _compare(lairs: Array) -> void:
 	_check(lairs.size() == 2, "both lists")
 	if lairs.size() != 2:
@@ -220,5 +231,5 @@ func _compare(lairs: Array) -> void:
 		var pack := his.filter(func(m): return int(m[0]) in BINDABLE)
 		var rest := his.filter(func(m): return not int(m[0]) in BINDABLE)
 		_check(theirs.size() > 10 and theirs.all(func(m): return not int(m[0]) in BINDABLE), "level %s: nothing to bind for a Sorcerer among %d" % [level, theirs.size()])
-		_check(rest == theirs, "level %s: the same monsters in the same places (%d, %d)" % [level, rest.size(), theirs.size()])
+		_check(_same(rest, theirs), "level %s: the same monsters in the same places (%d, %d)" % [level, rest.size(), theirs.size()])
 		_check(pack.size() in [4, 5, 6] and pack.all(func(m): return m[0] == pack[0][0]), "level %s: and a pack of one kind for the Warlock %s" % [level, pack])

@@ -1762,3 +1762,33 @@ msgstr "Stab des Lazarus"
 
 msgid "Red Portal"
 msgstr "Rotes Portal"
+
+msgid "Checkpoints"
+msgstr "Wegpunkte"
+
+msgid "Checkpoint"
+msgstr "Wegpunkt"
+
+msgid "Town"
+msgstr "Stadt"
+
+msgid "Nest"
+msgstr "Nest"
+
+msgid "Crypt"
+msgstr "Krypta"
+
+msgid "Free to use"
+msgstr "Kostenlos"
+
+msgid "Price: %d mana"
+msgstr "Preis: %d Mana"
+
+msgid "Price: one charge of the staff (%d left)"
+msgstr "Preis: eine Ladung des Stabs (%d übrig)"
+
+msgid "Price: one Town Portal scroll (%d left)"
+msgstr "Preis: eine Stadtportal-Schriftrolle (%d übrig)"
+
+msgid "Needs Town Portal: mana, a staff's charge or a scroll"
+msgstr "Braucht ein Stadtportal: Mana, Stabladung oder Schriftrolle"

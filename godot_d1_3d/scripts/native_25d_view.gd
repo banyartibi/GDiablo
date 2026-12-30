@@ -201,6 +201,7 @@ func _init_bridge_caps():
 	_has_lit_bytes = diablo_bridge.has_method("lit_bytes")
 	_has_visual_events = diablo_bridge.has_method("poll_visual_events")
 	_has_object_sprite = diablo_bridge.has_method("get_object_sprite_data")
+	_has_checkpoint = diablo_bridge.has_method("get_checkpoint")
 	_has_ground_item_sprite = diablo_bridge.has_method("get_ground_item_sprite_data")
 	_has_corpse_sprite = diablo_bridge.has_method("get_corpse_sprite_data")
 	_has_missile_sprite = diablo_bridge.has_method("get_missile_sprite_data")
@@ -1077,6 +1078,7 @@ func _process(delta: float):
 	if _due(&"lying"):
 		update_corpses(frame_light_grid)
 	pt = _perf_section(6, pt)
+	update_checkpoint(delta, frame_light_grid)
 	if &"lying" in _step_jobs:
 		update_ground_items(frame_light_grid)
 	_snap_item_labels()
@@ -3151,6 +3153,44 @@ func _update_remake_objects(objects: Array) -> PackedInt32Array:
 		remake_dungeon_layer.update_objects(objects, _cover())
 		return remake_dungeon_layer.drawn_object_ids()
 	return PackedInt32Array()
+
+# The checkpoint of the level (plan item 155): in the Definitive Edition a stone of its own in the 3D layer; in Legacy a circle of
+# Lazarus' from the player's own MPQ, the one without a star, its red turned to blue by the core when the hero has woken it.
+var _has_checkpoint := false
+var _checkpoint_sprite: Sprite2D = null
+func update_checkpoint(delta: float, light_grid: PackedByteArray) -> void:
+	if not _has_checkpoint:
+		return
+	var there: Dictionary = diablo_bridge.get_checkpoint()
+	var layer = _remake_item_layer()
+	if layer != null:
+		layer.update_checkpoint(there, _cover() if layer == remake_dungeon_layer else PackedByteArray(), delta)
+	if there.is_empty() or layer != null or _remake_dungeon_layer_live() or _remake_town_active():
+		if _checkpoint_sprite != null:
+			_checkpoint_sprite.visible = false
+		return
+	if _checkpoint_sprite == null:
+		_checkpoint_sprite = Sprite2D.new()
+		_checkpoint_sprite.name = "Checkpoint"
+		_checkpoint_sprite.centered = false
+		_checkpoint_sprite.z_index = -2      # on the floor, under all that stands and lies there
+		world_root.add_child(_checkpoint_sprite)
+	var awake: bool = there["active"]
+	var key := "checkpoint_%s" % awake
+	if not object_textures.has(key):
+		var img := _engine_image(diablo_bridge.get_checkpoint_picture(awake))
+		if img == null:
+			return
+		object_textures[key] = ImageTexture.create_from_image(img)
+	var tex: Texture2D = object_textures[key]
+	var cell: Vector2i = there["cell"]
+	_checkpoint_sprite.texture = tex
+	_checkpoint_sprite.position = Vector2(float(cell.x - cell.y) * 32.0, float(cell.x + cell.y) * 16.0 + 16.0)
+	_checkpoint_sprite.offset = Vector2(-float(tex.get_width()) * 0.5, -float(tex.get_height()))
+	var i := cell.y * 112 + cell.x
+	var floor_here := floor_light_color(light_grid[i] if i < light_grid.size() else 0, is_town_level())
+	_checkpoint_sprite.self_modulate = floor_here.lerp(Color.WHITE, 0.6) * 1.25 if awake and floor_here.get_luminance() > 0.06 else floor_here
+	_checkpoint_sprite.visible = true
 
 # Milestone 4: Ground Items & Loot with Authentic Labels
 func update_ground_items(light_grid: PackedByteArray):

@@ -32,6 +32,7 @@ const Shop = preload("res://scripts/ui/touch/touch_shop.gd")
 const Gold = preload("res://scripts/ui/touch/touch_gold.gd")
 const Target = preload("res://scripts/ui/touch/touch_target.gd")
 const AimMark = preload("res://scripts/ui/touch/touch_aim_mark.gd")
+const Checkpoints = preload("res://scripts/ui/touch/touch_checkpoints.gd")
 const Menus = preload("res://scripts/ui/touch/touch_menus.gd")
 const Options = preload("res://scripts/ui/touch/touch_options.gd")
 const Video = preload("res://scripts/ui/touch/touch_video.gd")
@@ -78,6 +79,7 @@ var rows := Rows.new()           # these four stand in modal_root.gd for the PC'
 var speech := Speech.new()
 var gold := Gold.new()
 var shop := Shop.new()
+var checkpoints := Checkpoints.new()
 var menus := Menus.new()         # the main menu and its screens
 var options := Options.new()     # the game's; the main menu has its own
 var video := Video.new()         # stands in video_screen.gd, over everything
@@ -185,6 +187,10 @@ func setup(p_bridge: Object, p_hud: Node, engine_turn: Callable, view := Callabl
 	hud.model.durability_changed.connect(status.set_worn)
 	hud.model.cursor_changed.connect(_on_cursor)
 	hud.model.want(&"cursor", true)
+	add_child(checkpoints)
+	checkpoints.chosen.connect(func(level: int): bridge.travel_to_checkpoint(level))
+	checkpoints.leave_requested.connect(func(): bridge.close_checkpoint_list())
+	hud.model.checkpoints_changed.connect(checkpoints.apply)
 	hud.panels.changed.connect(_on_panels)      # after the sheet, which turns its page
 
 
@@ -225,7 +231,7 @@ func place(screen: Vector2, px_mm: float, safe: Rect2) -> void:
 		small.put(layout[String(small.name)], layout["mm"])
 	choice.fit(screen, layout["mm"])
 	sheet.place(screen, px_mm, safe)
-	for dialog in [rows, speech, gold, shop]:
+	for dialog in [rows, speech, gold, shop, checkpoints]:
 		dialog.place(Layout.sheet(screen, px_mm, safe, true))
 	menus.place(screen, px_mm, safe)
 	options.place(screen, px_mm, safe)
@@ -296,7 +302,7 @@ func tick() -> void:
 			part.tick()
 	fingers.release_hidden()
 	status.aside = asked
-	sheet.visible = now == Turn.PANEL or (_asks_gold and hud.panels.any_open())
+	sheet.visible = hud.panels.any_open() and (now == Turn.PANEL or _asks_gold)
 	visible = now != Turn.NONE or sheet.visible
 	var over: bool = now == Turn.PANEL or (now == Turn.NONE and bridge.is_game_running())
 	if over != _over:
@@ -318,7 +324,7 @@ func tick() -> void:
 func _whose_turn() -> Turn:
 	if _dead or not _engine_turn.call():
 		return Turn.NONE
-	return Turn.PANEL if hud.panels.any_open() else Turn.FIGHT
+	return Turn.PANEL if hud.panels.any_open() or not checkpoints.list.is_empty() else Turn.FIGHT
 
 
 func _on_vitals(hp: int, max_hp: int, now_mana: int, max_mana: int) -> void:
@@ -384,6 +390,8 @@ func back() -> bool:
 		gold.cancel_requested.emit()
 	elif _asks > 0:
 		bridge.cancel_targeting_cursor()
+	elif checkpoints.is_visible_in_tree():
+		checkpoints.leave_requested.emit()
 	elif hud.panels.any_open():
 		hud.panels.close_all()
 	elif bridge.is_game_running():
