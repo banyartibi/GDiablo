@@ -127,12 +127,12 @@ func _drains() -> void:
 	var magma: int = spawn(MAGMA_DEMON)[0]
 	dev(STONE, magma)
 	var proof := _drained(magma, 100)
-	_check(proof[1] >= least * 32 and proof[1] <= (most + 1) * 32 + 32 and absi(proof[0] - proof[1] / 5) <= 32, "a Magma Demon, whom magic hardly hurts, loses and gives half as much: %s" % [proof])
+	_check(proof[1] >= least * 16 and proof[1] <= (most + 1) * 16 + 32 and absi(proof[0] - proof[1] / 5) <= 32, "a Magma Demon, immune to magic, loses and gives a quarter as much: %s" % [proof])
 	set_life(magma, 0)
 	var zombie: int = spawn(ZOMBIE)[0]
 	dev(STONE, zombie)
 	var dead := _drained(zombie, 100)
-	_check(dead[1] >= least * 32 and dead[1] <= (most + 1) * 32 + 32 and absi(dead[0]) <= 10, "a Zombie is hurt, but what is dead has no life to give: %s" % [dead])
+	_check(dead[1] >= least * 16 and dead[1] <= (most + 1) * 16 + 32 and absi(dead[0]) <= 10, "a Zombie, immune to magic, is hurt by a quarter, but what is dead has no life to give: %s" % [dead])
 	set_life(zombie, 100)
 	var beside_it := hero() + (hero() - at(monster(zombie))) * 3
 	_cast_with(50, beside_it) # what it gives can be just the price
@@ -369,12 +369,12 @@ func _gives_up() -> void:
 	_check(save_and_load() and pact()["bound"].size() == 1 and holds(10), "saved and loaded: the other one is still his")
 
 
-## Those that stood within the reach lost a third of their 300 life, the others nothing.
+## Those that stood within the reach lost a sixth of their 300 life, the others nothing: Zombies are immune to magic, others would lose a third.
 func _circle(zombies: Array, middle: Vector2i, reach: int) -> void:
 	var there := zombies.filter(func(id): return hp(id) > 0)
 	var in_it := there.filter(func(id): return steps(at(monster(id)), middle) <= reach)
 	var out := there.filter(func(id): return steps(at(monster(id)), middle) > reach)
-	_check(there.size() == zombies.size() and in_it.size() >= 4 and in_it.all(func(id): return hp(id) == 200), "%d within %d cells lose a third: %s" % [in_it.size(), reach, in_it.map(hp)])
+	_check(there.size() == zombies.size() and in_it.size() >= 4 and in_it.all(func(id): return hp(id) == 250), "%d within %d cells lose a sixth: %s" % [in_it.size(), reach, in_it.map(hp)])
 	_check(out.all(func(id): return hp(id) == 300), "%d farther off lose nothing: %s" % [out.size(), out.map(hp)])
 	if reach == 2:
 		_check(not out.is_empty(), "and there are such")
@@ -457,7 +457,7 @@ func _ring() -> void:
 	set_life(zombie, 300)
 	dev(HERO_LIFE, 80)
 	bridge.cast_at_nearest(0)
-	_check(_until(func(): return hp(zombie) < 295, 5000), "a Zombie, whom no magic hurts, is hurt (%d)" % hp(zombie))
+	_check(_until(func(): return hp(zombie) < 299, 5000), "a Zombie, immune to magic, is hurt (%d)" % hp(zombie))
 	set_life(zombie, 0)
 	_gone()
 

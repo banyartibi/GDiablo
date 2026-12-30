@@ -215,14 +215,14 @@ bool MonsterMHit(int pnum, int monsterId, int mindam, int maxdam, int dist, Miss
 {
 	auto &monster = Monsters[monsterId];
 
-	const bool pierces = PiercesImmunity(t);
+	Player &player = Players[pnum];
+	const bool his = IsWarlocksMagic(player, t);
 	const bool immune = monster.isImmune(t, damageType);
-	if (!monster.isPossibleToHit() || (immune && !pierces))
+	if (!monster.isPossibleToHit() || (immune && !his))
 		return false;
 
 	int hit = GenerateRnd(100);
 	int hper = 0;
-	Player &player = Players[pnum];
 	const MissileData &missileData = GetMissileData(t);
 	if (missileData.isArrow()) {
 		hper = player.GetRangedPiercingToHit();
@@ -267,7 +267,7 @@ bool MonsterMHit(int pnum, int monsterId, int mindam, int maxdam, int dist, Miss
 	if (!shift)
 		dam <<= 6;
 	if (resist)
-		dam >>= pierces ? 1 : 2;
+		dam = his ? ThroughResistance(dam, immune) : dam >> 2;
 
 	if (&player == MyPlayer)
 		ApplyMonsterDamage(damageType, monster, dam);
@@ -996,7 +996,9 @@ bool MonsterTrapHit(int monsterId, int mindam, int maxdam, int dist, MissileID t
 {
 	auto &monster = Monsters[monsterId];
 
-	if (!monster.isPossibleToHit() || monster.isImmune(t, damageType))
+	const bool fromPact = shooter != nullptr && IsPactMinion(*shooter);
+	const bool immune = monster.isImmune(t, damageType);
+	if (!monster.isPossibleToHit() || (immune && !fromPact))
 		return false;
 
 	int hit = GenerateRnd(100);
@@ -1011,12 +1013,12 @@ bool MonsterTrapHit(int monsterId, int mindam, int maxdam, int dist, MissileID t
 			return false;
 	}
 
-	bool resist = monster.isResistant(t, damageType);
+	bool resist = immune || monster.isResistant(t, damageType);
 	int dam = mindam + GenerateRnd(maxdam - mindam + 1);
 	if (!shift)
 		dam <<= 6;
 	if (resist)
-		dam /= 4;
+		dam = fromPact ? ThroughResistance(dam, immune) : dam / 4;
 	if (shooter != nullptr)
 		dam = FuryDamage(*shooter, dam);
 	ApplyMonsterDamage(damageType, monster, dam);

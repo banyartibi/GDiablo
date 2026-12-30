@@ -67,8 +67,8 @@ void KnowFirstSpell(Player &player);
 /** The hit of a missile of his has done this damage: gives him what of it is his as life. */
 void StealByMissile(Player &player, MissileID missile, int damage);
 
-/** A pact spell hurts what is immune or resistant to magic too, but only half as much. */
-bool PiercesImmunity(MissileID missile);
+/** A missile of a spell he pays with life, Blood Star among them: it counts his Vitality, and resistance keeps out only ThroughResistance(). */
+bool IsWarlocksMagic(const Player &player, MissileID missile);
 
 /** The hero's chance to hit with a missile that is no arrow, before the monster's level and the distance: what a Warlock pays with life counts his Vitality too. */
 int SpellToHit(const Player &player, MissileID missile);

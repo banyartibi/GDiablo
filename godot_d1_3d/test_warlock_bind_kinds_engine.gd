@@ -7,6 +7,7 @@ extends "res://warlock_binding.gd"
 
 const SORCERER := 2
 const SCAVENGER := 16
+const SUCCUBUS := 101
 const LAIR := "lair.json"
 ## One of every way to fight: monster type -> its name in the report.
 const FAMILIES := {
@@ -99,7 +100,8 @@ func _families(sixth: int) -> void:
 		if n % 6 != sixth:
 			continue
 		clear_the_room()
-		var enemies := _targets()
+		var whom := ZOMBIE if type == SUCCUBUS else SCAVENGER # her magic hurts what is immune to it too, by a quarter (owner, 2026-12-30)
+		var enemies := _targets(whom)
 		var id: int = spawn(type)[0]
 		if not bind(id):
 			_check(false, "%s: %s" % [FAMILIES[type], why])
@@ -110,7 +112,7 @@ func _families(sixth: int) -> void:
 		if not enemies.all(func(z): return hp(z) > 0): # with the hero's immortality what is thrown kills at once
 			for z in enemies:
 				set_life(z, 0)
-			enemies = _targets()
+			enemies = _targets(whom)
 		var lost := 0
 		var before: int = bridge.get_player_hp_raw()
 		var struck := 0
@@ -177,9 +179,9 @@ func _way() -> Array:
 	return []
 
 
-## Two that stand still. Scavengers, for magic does not hurt a Zombie.
-func _targets() -> Array:
-	var out := spawn(SCAVENGER, 2)
+## Two that stand still. Scavengers, for a Zombie is immune to magic.
+func _targets(kind := SCAVENGER) -> Array:
+	var out := spawn(kind, 2)
 	for z in out:
 		dev(STONE, z)
 		set_life(z, 9000)

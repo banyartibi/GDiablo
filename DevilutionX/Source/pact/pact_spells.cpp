@@ -192,6 +192,12 @@ std::string WithFlail(string_view line)
 	return StrCat(" ", _("Flail"), ": ", line, ".");
 }
 
+/** The card shows whole percents, the rules count in tenths. */
+int WholePercent(int tenths)
+{
+	return (tenths + 5) / 10;
+}
+
 } // namespace
 
 std::vector<std::string> ClassLines(const Player &player, const Item &item)
@@ -221,7 +227,7 @@ std::string SpellCard(const Player &player, SpellID spell)
 		    HeldLife(100, true, 0), HeldLife(100, false, 1), back, demonsBack, WeaponNeedBonus(player._pVitality))
 		    + WithFlail(BindsEarlier());
 	case SpellID::DrainLife:
-		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), DrainedByHero(100, level)) + " " + std::string(_("The undead give none.")) + most;
+		return fmt::format(fmt::runtime(_("Never misses. You get {:d}% of the life it takes; this share falls as the spell's level rises.")), WholePercent(DrainedByHero(1000, level))) + " " + std::string(_("The undead give none.")) + most;
 	case SpellID::DoomSerpents:
 		return fmt::format(fmt::runtime(_("Serpents in a circle: {:d} (16 from spell level 4, 24 from level 8, 32 from level 12). They fly through all enemies they strike. You get {:d}% of their damage back as life.")),
 		           SerpentCount(level), StolenBySerpent(100))
@@ -237,7 +243,7 @@ std::string SpellCard(const Player &player, SpellID spell)
 		           RitualReach(level), RitualLife(100))
 		    + most;
 	case SpellID::BloodArrow:
-		return fmt::format(fmt::runtime(_("You get {:d}% of its damage back as life; this share falls as the spell's level rises.")), StolenByBloodArrow(100, level));
+		return fmt::format(fmt::runtime(_("You get {:d}% of its damage back as life; this share falls as the spell's level rises.")), WholePercent(StolenByBloodArrow(1000, level)));
 	case SpellID::BloodStar:
 		return std::string(_("You pay it with life instead of mana. Its damage, its chance to hit and what its book needs come from your Vitality instead of Magic. It gives no life back."));
 	default:
@@ -262,15 +268,14 @@ void StealByMissile(Player &player, MissileID missile, int damage)
 		GiveLife(player, StolenByHero(damage, HoldsFlail(player), FuryOnHim(player)));
 }
 
-bool PiercesImmunity(MissileID missile)
+bool IsWarlocksMagic(const Player &player, MissileID missile)
 {
-	return IsPactMissile(missile);
+	return player._pClass == HeroClass::Warlock && (IsPactMissile(missile) || missile == MissileID::BloodStar);
 }
 
 int SpellToHit(const Player &player, MissileID missile)
 {
-	const bool his = player._pClass == HeroClass::Warlock && (IsPactMissile(missile) || missile == MissileID::BloodStar);
-	return player.GetMagicToHit() + (his ? VitalityToHit(player._pVitality) : 0);
+	return player.GetMagicToHit() + (IsWarlocksMagic(player, missile) ? VitalityToHit(player._pVitality) : 0);
 }
 
 void AddBind(Missile &missile, AddMissileParameter &parameter)
@@ -301,9 +306,10 @@ void AddDrainLife(Missile &missile, AddMissileParameter &parameter)
 	Monster &monster = **lit;
 	const auto [least, most] = DrainLifeDamage(player._pVitality, player._pLevel, missile._mispllvl);
 	int damage = (least + GenerateRnd(most - least + 1)) << 6;
-	const bool resists = monster.isImmune(missile._mitype, DamageType::Magic) || monster.isResistant(missile._mitype, DamageType::Magic);
+	const bool immune = monster.isImmune(missile._mitype, DamageType::Magic);
+	const bool resists = immune || monster.isResistant(missile._mitype, DamageType::Magic);
 	if (resists)
-		damage /= 2;
+		damage = ThroughResistance(damage, immune);
 	StartCast(player);
 	const bool hasLife = monster.data().monsterClass != MonsterClass::Undead; // what is dead has none to give (owner, 2026-12-30)
 	missile.var1 = hasLife ? DrainedByHero(std::min(damage, monster.hitPoints), missile._mispllvl) : 0;
@@ -327,8 +333,10 @@ void AddBloodRitual(Missile &missile, AddMissileParameter &parameter)
 	M_StartKill(*demon, player); // and what it held of his life is free
 	const int reach = RitualReach(missile._mispllvl);
 	Burst(missile, cell, PactLook::Ritual, reach);
-	for (Monster *enemy : EnemiesSeen(cell, cell, reach))
-		Strike(*enemy, player, DamageType::Physical, RitualDamage(enemy->hitPoints), true);
+	for (Monster *enemy : EnemiesSeen(cell, cell, reach)) {
+		const bool immune = enemy->isImmune(missile._mitype, DamageType::Magic);
+		Strike(*enemy, player, DamageType::Physical, RitualDamage(enemy->hitPoints, immune), !immune);
+	}
 }
 
 void ProcessGainedLife(Missile &missile)

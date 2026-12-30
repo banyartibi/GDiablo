@@ -59,8 +59,14 @@ int BloodStarDamage(int attribute, int spellLevel);
 int FuryTicks(int spellLevel);
 int FuriousDamage(int damage);
 
-/** Blood Ritual: what it takes from an enemy with so much life left, how many cells from the demon, and what of the demon's own life is his. */
-int RitualDamage(int enemyLife);
+/**
+ * What gets through to an enemy that resists the magic, or is immune to it, of the spells he pays with life and of his demons' missiles:
+ * half, and a quarter (owner, 2026-12-30). Of a common spell it is a quarter, and nothing.
+ */
+int ThroughResistance(int damage, bool immune);
+
+/** Blood Ritual: what it takes from an enemy with so much life left (half of it from one immune to magic), how many cells from the demon, and what of the demon's own life is his. */
+int RitualDamage(int enemyLife, bool immune = false);
 int RitualReach(int spellLevel);
 int RitualLife(int demonLife);
 

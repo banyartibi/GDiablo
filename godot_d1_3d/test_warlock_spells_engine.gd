@@ -158,9 +158,9 @@ func _paid() -> void:
 		if hurt.size() == 4:
 			break
 	_check(looks.has(1) and looks.has(2) and looks.size() == 2, "the picture knows the arrow and where it struck: %s" % [looks.keys()])
-	_check(hurt.size() == 4 and hurt.all(func(h): return h >= 2 and h <= 5), "magic does nothing to it, Blood Arrow half of 5 - 10, a half point counted as one: %s" % [hurt])
-	# 15% of 2.5 to 5 points (owner, 2026-12-27)
-	_check(back.size() == 4 and back.all(func(b): return b >= 23 and b <= 48), "and 15%% of it comes back to him: %s" % [back])
+	_check(hurt.size() == 4 and hurt.all(func(h): return h >= 1 and h <= 3), "it is immune to magic, Blood Arrow does a quarter of 5 - 10, a part of a point counted as one: %s" % [hurt])
+	# 15% of 1.25 to 2.5 points (owner, 2026-12-27 and 30)
+	_check(back.size() == 4 and back.all(func(b): return b >= 11 and b <= 24), "and 15%% of it comes back to him: %s" % [back])
 
 
 func _learnt() -> void:
@@ -192,5 +192,24 @@ func _blood_star() -> void:
 	_check(bridge.get_player_mana_raw() == mana, "and no mana")
 	dev(HERO_LIFE, 25)
 	_check(_cast(hero() + Vector2i(1, 0)) == 0, "one point must be left to him")
+	for m in bridge.get_active_monsters_data(): # the one of _paid() still stands there, and the nearest is shot at
+		if m["is_alive"] and Vector2(m["pos_x"], m["pos_y"]).distance_to(hero()) < 10.0:
+			dev(MONSTER_LIFE, m["id"] * 10000)
+	OS.delay_msec(300)
+	var before: Array = bridge.get_active_monsters_data().map(func(m): return m["id"])
+	dev(27, 1000 + ZOMBIE)
+	var new := func() -> Array: return bridge.get_active_monsters_data().filter(func(m): return m["is_alive"] and not before.has(m["id"]) and Vector2(m["pos_x"], m["pos_y"]).distance_to(hero()) < 4.0)
+	_until(func(): return not new.call().is_empty(), 2000)
+	var id: int = new.call()[0]["id"] if not new.call().is_empty() else -1
+	dev(29, id)
+	var left := func() -> int: return int(bridge.get_target_monster_summary(id).get("hp", 200))
+	for i in 12:
+		dev(HERO_LIFE, 80)
+		dev(MONSTER_LIFE, id * 10000 + 200)
+		OS.delay_msec(100)
+		bridge.cast_at_nearest(0)
+		if id >= 0 and _until(func(): return left.call() < 200, 1200):
+			break
+	_check(id >= 0 and left.call() == 196, "a Zombie is immune to magic: a quarter of the 16 reaches it (%d of 200 left)" % left.call())
 	_check(_measured("warlock/needs/star") == [0, 1, 0, 0, 1], "his book of it: 69 Vitality no, 70 yes, 255 Magic no; for the second one 83 no, 84 yes %s" % [_measured("warlock/needs/star")])
 	_check(_measured("sorcerer/needs/star") == [0, 1, 0], "a Sorcerer's: 69 Magic no, 70 yes, 255 Vitality no %s" % [_measured("sorcerer/needs/star")])

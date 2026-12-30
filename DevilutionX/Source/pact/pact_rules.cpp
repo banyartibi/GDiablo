@@ -29,26 +29,21 @@ constexpr int OneCastGives = 50;
 constexpr int Costs[] = { 0, 0, 8, 0, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
 
 /**
- * The share for spell levels 1 to 20 (owner, 2026-12-28: about 15 to 5 and 30 to 10 up to level 16). Damage grows by an eighth a level.
- * Drain Life began too strong (owner, 2026-12-30): it gives 20 at first, and does only DrainShare() of its damage until level 16.
+ * What Blood Arrow and Drain Life give back and cost at spell levels 1 to 20, in tenths of a percent: the more they do, the smaller the share.
+ * Every level brings more life than the one before, after the price too, for every hero from level 15 on (owner, 2026-12-30). Whole percents
+ * cannot do that: damage grows by an eighth a level, and from 10 down a whole percent less is more than that.
  */
 constexpr int MostLevels = 20;
-constexpr int BloodArrowSteals[MostLevels] = { 15, 14, 13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4 };
-constexpr int DrainSteals[MostLevels] = { 20, 20, 19, 19, 18, 18, 17, 16, 15, 15, 14, 13, 12, 12, 11, 10, 9, 8, 7, 6 };
+constexpr int BloodArrowSteals[MostLevels] = { 150, 144, 138, 132, 126, 120, 117, 109, 105, 98, 94, 88, 84, 78, 74, 70, 66, 62, 58, 54 };
+constexpr int BloodArrowCosts[MostLevels] = { 20, 20, 20, 20, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 26, 27, 28, 29, 30 };
+constexpr int DrainSteals[MostLevels] = { 200, 200, 195, 190, 185, 180, 173, 166, 159, 152, 145, 138, 130, 123, 116, 108, 100, 93, 86, 80 };
+constexpr int DrainCosts[MostLevels] = { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 50 };
 
 /** Percent of a Flash that Drain Life does: 60 at spell level 1, all of it from 16 on. */
 constexpr int DrainShare(int spellLevel)
 {
 	return std::clamp(60 + (spellLevel - 1) * 8 / 3, 60, 100);
 }
-
-/** From a spell level on: what one shot costs. */
-struct ShotStep {
-	int fromLevel;
-	int arrowCosts;
-	int drainCosts;
-};
-constexpr ShotStep ShotSteps[] = { { 1, 2, 3 }, { 6, 2, 4 }, { 11, 3, 4 }, { 16, 3, 5 } };
 
 /** The full circle comes at 12: books end at 15, and it is the circle that puts the serpents above Nova (owner, 2026-12-28). */
 struct CircleStep {
@@ -84,14 +79,19 @@ const Step &StepAt(const Step (&steps)[N], int spellLevel)
 	return *at;
 }
 
-int ShareAt(const int (&shares)[MostLevels], int spellLevel)
+int AtLevel(const int (&numbers)[MostLevels], int spellLevel)
 {
-	return shares[std::clamp(spellLevel, 1, MostLevels) - 1];
+	return numbers[std::clamp(spellLevel, 1, MostLevels) - 1];
 }
 
 int Share(int damage, int percent)
 {
 	return std::max(damage, 0) * percent / 100;
+}
+
+int ShareInTenths(int damage, int tenths)
+{
+	return std::max(damage, 0) * tenths / 1000;
 }
 
 /** An eighth more for each level, as ScaleSpellEffect() has it for the spells of 1996. */
@@ -102,14 +102,15 @@ int Scaled(int base, int spellLevel)
 	return base;
 }
 
-int CostPercent(PactSpell spell, int spellLevel)
+/** In tenths of a percent. */
+int CostTenths(PactSpell spell, int spellLevel)
 {
 	switch (spell) {
-	case PactSpell::BloodArrow: return StepAt(ShotSteps, spellLevel).arrowCosts;
-	case PactSpell::DrainLife: return StepAt(ShotSteps, spellLevel).drainCosts;
-	case PactSpell::DoomSerpents: return StepAt(CircleSteps, spellLevel).serpentCosts;
-	case PactSpell::TradePlaces: return StepAt(CircleSteps, spellLevel).tradeCosts;
-	default: return Costs[static_cast<int>(spell)];
+	case PactSpell::BloodArrow: return AtLevel(BloodArrowCosts, spellLevel);
+	case PactSpell::DrainLife: return AtLevel(DrainCosts, spellLevel);
+	case PactSpell::DoomSerpents: return StepAt(CircleSteps, spellLevel).serpentCosts * 10;
+	case PactSpell::TradePlaces: return StepAt(CircleSteps, spellLevel).tradeCosts * 10;
+	default: return Costs[static_cast<int>(spell)] * 10;
 	}
 }
 
@@ -122,7 +123,7 @@ int HeldLife(int fullMaxLife, bool ownDemon, int boundCount)
 
 int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel)
 {
-	return std::max(fullMaxLife * CostPercent(spell, spellLevel) / 100, OnePoint);
+	return std::max(ShareInTenths(fullMaxLife, CostTenths(spell, spellLevel)), OnePoint);
 }
 
 bool CanPay(int life, int cost)
@@ -137,7 +138,7 @@ int StolenByHero(int damage, bool flail, bool furious)
 
 int StolenByBloodArrow(int damage, int spellLevel)
 {
-	return Share(damage, ShareAt(BloodArrowSteals, spellLevel));
+	return ShareInTenths(damage, AtLevel(BloodArrowSteals, spellLevel));
 }
 
 int StolenBySerpent(int damage)
@@ -152,7 +153,7 @@ int StolenByDemon(int damage, bool furious)
 
 int DrainedByHero(int damage, int spellLevel)
 {
-	return Share(damage, ShareAt(DrainSteals, spellLevel));
+	return ShareInTenths(damage, AtLevel(DrainSteals, spellLevel));
 }
 
 int MostFromOneCast(int maxLife)
@@ -188,9 +189,14 @@ int FuriousDamage(int damage)
 	return damage * 3 / 2;
 }
 
-int RitualDamage(int enemyLife)
+int ThroughResistance(int damage, bool immune)
 {
-	return enemyLife / 3;
+	return damage / (immune ? 4 : 2);
+}
+
+int RitualDamage(int enemyLife, bool immune)
+{
+	return enemyLife / (immune ? 6 : 3);
 }
 
 int RitualReach(int spellLevel)

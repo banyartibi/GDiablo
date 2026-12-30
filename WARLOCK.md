@@ -1,6 +1,6 @@
 # The Warlock
 
-*As of version 0.6.0. Every number here is the game's own. When something about the class changes, this page changes with it: see
+*As of version 0.6.1. Every number here is the game's own. When something about the class changes, this page changes with it: see
 [Changes by version](#changes-by-version).*
 
 The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
@@ -121,8 +121,8 @@ the orb is dark. It comes free when the demon goes, but is not filled.
 |---|---|
 | Blows with his weapon, and the fire or lightning on it | 5%; with a flail 15%, under *Demonic Fury* 20% |
 | Hits of his demons | 10%, under *Demonic Fury* 15% |
-| *Blood Arrow* | 15% at spell level 1, falling to 4% at level 20 |
-| *Drain Life* | 20% at spell level 1, falling to 6% at level 20; **nothing from the undead** |
+| *Blood Arrow* | 15% at spell level 1, falling to 5.4% at level 20 |
+| *Drain Life* | 20% at spell level 1, falling to 8% at level 20; **nothing from the undead** |
 | *Doom Serpents* | 10% |
 | *Blood Ritual* | a quarter of the life the demon had left |
 | *Blood Star*, *Trade Places*, common spells, staves, scrolls | nothing |
@@ -143,10 +143,16 @@ The weapon in his hands does not change the damage of a spell, unless it raises 
 **Spell levels.** Books raise a spell up to level 15, items that add spell levels go beyond. *Blood Arrow* has no book: enchanted shrines and items
 raise it.
 
-**Resistance and immunity.** His own attack spells hurt everybody. An enemy that resists magic **or is immune to it** takes half of the damage of
-*Blood Arrow*, *Drain Life* and *Doom Serpents*, so he gets half back too. The undead are hurt by *Drain Life* as others are, but have no life to give;
-his other ways to get life back work on them. *Blood Ritual* ignores both. *Blood Star* is a common spell in this: resistant
-enemies take a quarter, immune ones nothing.
+**Resistance and immunity.** The magic he pays with life hurts everybody, but not all alike. What comes back to him is a share of the damage that gets through.
+
+| | enemy that resists it | enemy immune to it |
+|---|---|---|
+| *Blood Arrow*, *Drain Life*, *Doom Serpents*, *Blood Star* | half | a quarter |
+| *Blood Ritual* | all of it | half |
+| Missiles of his demons (magic, fire, lightning) | half | a quarter |
+| Common spells, as for every hero | a quarter | nothing |
+
+The undead are hurt by *Drain Life* as others are, but have no life to give; his other ways to get life back work on them.
 
 ## His spells
 
@@ -155,8 +161,8 @@ His five books drop only in a Warlock's game, where one book in three is one of 
 | Spell | From | Price in life | What it does |
 |---|---|---|---|
 | **Bind** (skill) | start | nothing; 10% to call back a dead demon | On a weakened demon: binds it. On empty ground: calls his own demon. On a bound one: lets it go. |
-| **Blood Arrow** | start | 2%, from spell level 11 on 3% | A shot at one enemy. |
-| **Drain Life** | book, dungeon level 2 | 3%, from spell level 6 on 4%, from 16 on 5% | Strikes one enemy in sight and never misses. 60% as strong as *Flash* at spell level 1, as strong from level 16 on. Takes no life from the undead. |
+| **Blood Arrow** | start | 2%, rising from spell level 7 on to 3% at 20 | A shot at one enemy. |
+| **Drain Life** | book, dungeon level 2 | 3%, rising with each spell level to 5% at 20 | Strikes one enemy in sight and never misses. 60% as strong as *Flash* at spell level 1, as strong from level 16 on. Takes no life from the undead. |
 | **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. With a flail in his hands he is too, and then he needs no demon for it. |
 | **Trade Places** | book, dungeon level 7 | 5%, from spell level 4 on 4%, 8 on 3%, 12 on 2% | He and his own demon change places. |
 | **Blood Ritual** | book, dungeon level 8 | 3% | Kills a bound demon. Every enemy around it loses a third of the life it has: within 2 cells, from spell level 7 on 3, from 15 on 4. |
@@ -170,11 +176,11 @@ The price is in points of life, "back" is the share of the damage.
 | Spell level | Blood Arrow | price | back | Drain Life | price | back | Doom Serpents, each | price | on the card | Blood Star |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 55-96 | 7 | 15% | 58-109 | 11 | 20% | 8 x 51-68 | 15 | 56-75 | 56 |
-| 5 | 75-141 | 7 | 11% | 100-191 | 11 | 18% | 16 x 69-97 | 23 | 153-215 | 68 |
-| 10 | 120-237 | 7 | 8% | 205-399 | 15 | 15% | 24 x 110-157 | 31 | 366-523 | 83 |
-| 15 | 200-409 | 11 | 6% | 413-812 | 15 | 11% | 32 x 182-267 | 39 | 808-1186 | 98 |
-| 16 | 222-458 | 11 | 5% | 477-940 | 19 | 10% | 32 x 203-298 | 39 | 902-1324 | 101 |
-| 20 | 343-722 | 11 | 4% | 752-1490 | 19 | 6% | 32 x 312-465 | 39 | 1386-2066 | 113 |
+| 5 | 75-141 | 7 | 12.6% | 100-191 | 13 | 18.5% | 16 x 69-97 | 23 | 153-215 | 68 |
+| 10 | 120-237 | 8 | 9.8% | 205-399 | 15 | 15.2% | 24 x 110-157 | 31 | 366-523 | 83 |
+| 15 | 200-409 | 9 | 7.4% | 413-812 | 17 | 11.6% | 32 x 182-267 | 39 | 808-1186 | 98 |
+| 16 | 222-458 | 10 | 7% | 477-940 | 17 | 10.8% | 32 x 203-298 | 39 | 902-1324 | 101 |
+| 20 | 343-722 | 11 | 5.4% | 752-1490 | 19 | 8% | 32 x 312-465 | 39 | 1386-2066 | 113 |
 
 *On the card* is what all serpents together do to one enemy beside him, counted as on the card of *Nova*. With the full circle, from
 spell level 12 on, that is about 10% more than *Nova* (720-1090 at level 15, 810-1225 at 16); no item is needed for it, since books teach a spell up to
@@ -225,6 +231,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.6.1** | Every spell level of *Blood Arrow* and *Drain Life* now gives back more life than the one before, after the price too (before: less at some levels). The share falls and the price rises in small steps; *Drain Life* gives 8% at spell level 20 (before: 6%), *Blood Arrow* 5.4% (before: 4%). Resistance: enemies immune to magic take a quarter of his own spells (before: half) and half of *Blood Ritual* (before: all); *Blood Star* and his demons' missiles now get through as well, half to the resistant and a quarter to the immune (before: a quarter and nothing). |
 | **0.6.0** | *Drain Life* takes no life from the undead any more (it still hurts them), and it is weaker at low spell levels: 60% of its old damage at level 1, all of it from level 16 on; 20% comes back at level 1 instead of 30%. |
 | **0.5.0** | Diablo leaves things made for him: a strong book of his, a staff or a flail, an armor, a ring or amulet, a unique item. His own and his bound demons survive Diablo's death (before: they died with the level's monsters). |
 | **0.4.0** | **The flail, his weapon for close combat.** He may hold flails, with both hands. With one his blows strike the enemy and both cells beside it (50% there), his Vitality adds damage, 15% comes back as life (20% in the fury), *Demonic Fury* applies to him too, and a demon can be bound at 50% of its life. With every weapon half of his Vitality adds to his chance to hit in close combat (before: nothing, and in Hell difficulty he hardly ever hit). |

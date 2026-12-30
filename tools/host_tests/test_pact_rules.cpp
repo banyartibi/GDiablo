@@ -64,8 +64,8 @@ HOST_TEST(pact_spells_cost_a_share_of_the_life)
 		{ PactSpell::TradePlaces, 5 }, { PactSpell::BloodRitual, 3 }, { PactSpell::CallDemon, 10 } };
 	for (const auto &[spell, cost] : percent)
 		CHECK(LifeCost(spell, 100 * 64) == cost * 64);
-	CHECK(LifeCost(PactSpell::BloodArrow, 100 * 64, 10) == 2 * 64 && LifeCost(PactSpell::BloodArrow, 100 * 64, 11) == 3 * 64);
-	CHECK(LifeCost(PactSpell::DrainLife, 100 * 64, 6) == 4 * 64 && LifeCost(PactSpell::DrainLife, 100 * 64, 16) == 5 * 64);
+	CHECK(LifeCost(PactSpell::BloodArrow, 1000 * 64, 10) == 22 * 64 && LifeCost(PactSpell::BloodArrow, 1000 * 64, 20) == 30 * 64); // 2.2 and 3%
+	CHECK(LifeCost(PactSpell::DrainLife, 1000 * 64, 6) == 35 * 64 && LifeCost(PactSpell::DrainLife, 1000 * 64, 20) == 50 * 64);
 	CHECK(LifeCost(PactSpell::BloodArrow, 10 * 64) == 64);    // never less than one point
 	CHECK(!CanPay(5 * 64, 5 * 64) && CanPay(6 * 64, 5 * 64)); // one point is always left
 	CHECK(!CanPay(6 * 64 - 1, 5 * 64));
@@ -75,9 +75,9 @@ HOST_TEST(pact_life_that_is_stolen)
 {
 	CHECK(StolenByHero(100 * 64) == 5 * 64 && StolenByDemon(100 * 64, false) == 10 * 64);
 	CHECK(StolenByDemon(100 * 64, true) == 15 * 64 && StolenBySerpent(100 * 64) == 10 * 64); // owner, 2026-12-27 and 28
-	// Blood Arrow and Drain Life: the more they do the smaller his share, 15 to 5 and 20 to 10 percent at spell level 16
-	CHECK(StolenByBloodArrow(100 * 64, 1) == 15 * 64 && StolenByBloodArrow(100 * 64, 6) == 11 * 64 && StolenByBloodArrow(100 * 64, 16) == 5 * 64);
-	CHECK(DrainedByHero(100 * 64, 1) == 20 * 64 && DrainedByHero(100 * 64, 6) == 18 * 64 && DrainedByHero(100 * 64, 16) == 10 * 64);
+	// Blood Arrow and Drain Life: the more they do the smaller his share, 15 to 5.4 and 20 to 8 percent at spell level 20
+	CHECK(StolenByBloodArrow(1000 * 64, 1) == 150 * 64 && StolenByBloodArrow(1000 * 64, 6) == 120 * 64 && StolenByBloodArrow(1000 * 64, 20) == 54 * 64);
+	CHECK(DrainedByHero(1000 * 64, 1) == 200 * 64 && DrainedByHero(1000 * 64, 6) == 180 * 64 && DrainedByHero(1000 * 64, 20) == 80 * 64);
 	CHECK(StolenByBloodArrow(100 * 64, 0) == 15 * 64 && StolenByBloodArrow(100 * 64, 99) == StolenByBloodArrow(100 * 64, 20));
 	CHECK(DrainedByHero(100 * 64, 0) == 20 * 64 && DrainedByHero(100 * 64, 99) == DrainedByHero(100 * 64, 20));
 	// with a flail in his hands, and in the fury (owner, 2026-12-29, item 152)
@@ -129,23 +129,29 @@ HOST_TEST(pact_drain_life_grows)
 	CHECK(DrainLifeDamage(140, 50, 16) == std::make_pair(477, 940)); // a Flash
 }
 
-/** No spell level makes him poorer, and none makes him immortal. */
+/** Each spell level gives more life than the last, after the price too (owner, 2026-12-30), and none makes him immortal. */
 HOST_TEST(pact_what_a_cast_brings)
 {
-	constexpr int Heroes[][3] = { { 8, 70, 174 }, { 20, 110, 278 }, { 32, 150, 382 }, { 50, 200, 518 } }; // level, Vitality, life
+	constexpr int Heroes[][3] = { { 15, 80, 208 }, { 20, 110, 278 }, { 32, 150, 382 }, { 50, 140, 398 }, { 50, 200, 518 } }; // level, Vitality, life
 	for (const auto &[heroLevel, vitality, life] : Heroes) {
-		double arrowBefore = 0;
-		double drainBefore = 0;
+		int arrowBefore = 0;
+		int arrowLeftBefore = -life * 64;
+		int drainBefore = 0;
+		int drainLeftBefore = -life * 64;
 		for (int level = 1; level <= 20; level++) {
 			const auto [arrowLeast, arrowMost] = BloodArrowDamage(vitality, heroLevel, level);
-			const double arrow = StolenByBloodArrow((arrowLeast + arrowMost) * 32, level) / 64.0;
+			const int arrow = StolenByBloodArrow((arrowLeast + arrowMost) * 32, level);
+			const int arrowLeft = arrow - LifeCost(PactSpell::BloodArrow, life * 64, level);
 			const auto [drainLeast, drainMost] = DrainLifeDamage(vitality, heroLevel, level);
-			const double drain = DrainedByHero((drainLeast + drainMost) * 32, level) / 64.0;
-			CHECK(arrow >= arrowBefore - std::max(1.0, arrowBefore * 0.12) && drain >= drainBefore - std::max(1.0, drainBefore * 0.12)); // whole percents round
+			const int drain = DrainedByHero((drainLeast + drainMost) * 32, level);
+			const int drainLeft = drain - LifeCost(PactSpell::DrainLife, life * 64, level);
+			CHECK(arrow > arrowBefore && arrowLeft > arrowLeftBefore);
+			CHECK(drain > drainBefore && drainLeft > drainLeftBefore);
+			CHECK(arrowLeft < life * 64 / 20 && drainLeft < life * 64 / 5);
 			arrowBefore = arrow;
+			arrowLeftBefore = arrowLeft;
 			drainBefore = drain;
-			CHECK(arrow - LifeCost(PactSpell::BloodArrow, life * 64, level) / 64.0 < life * 0.04);
-			CHECK(drain - LifeCost(PactSpell::DrainLife, life * 64, level) / 64.0 < life * 0.1);
+			drainLeftBefore = drainLeft;
 		}
 	}
 }
@@ -159,6 +165,8 @@ HOST_TEST(pact_demonic_fury)
 HOST_TEST(pact_blood_ritual)
 {
 	CHECK(RitualDamage(300 * 64) == 100 * 64 && RitualDamage(0) == 0); // of each enemy its third, as Bone Spirit
+	CHECK(RitualDamage(300 * 64, true) == 50 * 64); // half of that from one immune to magic (owner, 2026-12-30)
+	CHECK(ThroughResistance(100 * 64, false) == 50 * 64 && ThroughResistance(100 * 64, true) == 25 * 64);
 	CHECK(RitualReach(1) == 2 && RitualReach(6) == 2 && RitualReach(7) == 3 && RitualReach(14) == 3 && RitualReach(15) == 4 && RitualReach(30) == 4);
 	CHECK(RitualLife(40 * 64) == 10 * 64 && RitualLife(3) == 0);
 }
