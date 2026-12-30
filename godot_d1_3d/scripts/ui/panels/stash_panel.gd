@@ -8,6 +8,7 @@ extends "res://scripts/ui/components/ui_side_panel.gd"
 const UiSlot = preload("res://scripts/ui/components/ui_slot.gd")
 const UiThing = preload("res://scripts/ui/components/ui_thing.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
+const HeldThing = preload("res://scripts/ui/held_thing.gd")
 
 const CELL := 30.0
 const GRID := 10
@@ -241,6 +242,10 @@ func _targeting() -> bool:
 func _on_cell_pressed(button: int, i: int) -> void:
 	if button == MOUSE_BUTTON_LEFT:
 		if bridge != null and bridge.has_method("click_stash_slot"):
+			var held := HeldThing.cells(bridge)
+			if held != Vector2i.ZERO:
+				var at := HeldThing.corner(HeldThing.place_of(cells[i], cells[0], cells[GRID + 1]), held, Vector2i(GRID, GRID))
+				i = at.y * GRID + at.x
 			bridge.click_stash_slot(i, Input.is_key_pressed(KEY_SHIFT), Input.is_key_pressed(KEY_CTRL))
 		return
 	if button == MOUSE_BUTTON_RIGHT:

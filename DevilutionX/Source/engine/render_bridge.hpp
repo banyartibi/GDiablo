@@ -620,6 +620,7 @@ struct D1PactState {
 	int demonMaxDamage = 0;
 	int demonArmor = 0;
 	std::vector<D1BoundDemon> boundOnes; // in the order of `bound`
+	int waiting = 0; // bound ones on other levels
 	int fury = 0; // Demonic Fury: ticks left
 	bool furyOnHim = false; // and on himself: he holds a flail
 };
@@ -1229,7 +1230,7 @@ enum class D1MenuMode : int32_t {
 
 struct D1HeroEntry {
 	uint32_t saveNumber;
-	char name[16];
+	char name[32];
 	uint8_t level;
 	int heroClass;
 	uint8_t heroRank;
@@ -1240,6 +1241,7 @@ struct D1HeroEntry {
 	bool hasSaved;
 	int savedDifficulty; // of his saved game; -1: none
 	int openDifficulty;  // the highest one he may choose
+	int autosaveOf;      // the save this one is an autosave of; -1: a hero of his own
 };
 
 struct D1ClassDefaultStats {
@@ -1314,6 +1316,7 @@ void SaveBridgeSettings();
 
 // V-Sync & Show FPS state for the Godot host window.
 bool GetVsyncEnabled();
+int GetFpsLimit(); // 0: none
 bool GetShowFpsEnabled();
 
 

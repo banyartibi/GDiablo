@@ -159,7 +159,14 @@ HOST_TEST(pact_what_a_cast_brings)
 HOST_TEST(pact_demonic_fury)
 {
 	CHECK(FuryTicks(1) == 11 * 20 && FuryTicks(5) == 15 * 20); // 20 ticks are a second
-	CHECK(FuriousDamage(10 * 64) == 15 * 64);
+	CHECK(FuriousDamage(1000 * 64, 1) == 1330 * 64 && FuriousDamage(1000 * 64, 11) == 1500 * 64 && FuriousDamage(1000 * 64, 20) == 1660 * 64);
+	CHECK(LifeCost(PactSpell::DemonicFury, 1000 * 64, 1) == 80 * 64 && LifeCost(PactSpell::DemonicFury, 1000 * 64, 20) == 42 * 64);
+	for (int level = 2; level <= 20; level++) { // longer, stronger and cheaper with every level (owner, 2026-12-30)
+		CHECK(FuryTicks(level) > FuryTicks(level - 1));
+		CHECK(FuriousDamage(1000 * 64, level) > FuriousDamage(1000 * 64, level - 1));
+		CHECK(LifeCost(PactSpell::DemonicFury, 1000 * 64, level) < LifeCost(PactSpell::DemonicFury, 1000 * 64, level - 1));
+	}
+	CHECK(FuriousDamage(1000, 0) == FuriousDamage(1000, 1) && FuriousDamage(1000, 99) == FuriousDamage(1000, 20));
 }
 
 HOST_TEST(pact_blood_ritual)

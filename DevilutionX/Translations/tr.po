@@ -12300,3 +12300,31 @@ msgstr "Henüz etkin değil"
 
 msgid "The undead give none."
 msgstr "Yaşayan ölüler can vermez."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Otomatik kayıt"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Kahramanın kendi kaydının yanında, adının sonunda _autosave olan ikinci bir kayıt: kahramanın her yeni seviyesinde, zindanın başka bir katına varınca ve aşağıdaki aralıkla. Kahramanın kendi kaydına asla dokunulmaz."
+
+msgid "Autosave Interval (min)"
+msgstr "Kayıt aralığı (dk)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "İki otomatik kayıt arasındaki oyun dakikası. 0: yalnızca kahramanın yeni seviyesinde ve zindanın başka bir katına varınca."
+
+msgid "Autosaved"
+msgstr "Otomatik kaydedildi"
+
+msgid "Autosave failed"
+msgstr "Otomatik kayıt başarısız"
+
+msgid "FPS Limit"
+msgstr "FPS sınırı"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Saniyede çizilen en fazla görüntü. V-Sync bunları daha aşağıda tutabilir."
+
+msgid "Unlimited"
+msgstr "Sınırsız"

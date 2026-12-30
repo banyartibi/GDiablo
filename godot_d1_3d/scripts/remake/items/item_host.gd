@@ -140,6 +140,11 @@ static func piece(key: Vector3i) -> Node3D:
 	return n
 
 
+## Where the middle of a model at rest is on the screen, in the 2D view's px from the middle of its cell.
+static func middle(icurs: int) -> Vector2:
+	return RemakeProjection.world_to_screen_px((Models.floor_pose(icurs) * Models.mesh(icurs).get_aabb()).get_center())
+
+
 ## The body at its height and turn; its shadow stays on the floor and fades with the height.
 func _place(n: Node3D) -> void:
 	var key: Vector3i = n.get_meta(&"key")

@@ -730,12 +730,6 @@ msgstr "%d - Normalna"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - w grze %s przełącza między nowym wyglądem a Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: WŁĄCZONY (144 Hz, płynnie)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: WYŁĄCZONY (nieograniczona liczba klatek)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Miękkie światło w lochach: WŁ. (ciepłe świece)"
 
@@ -1792,3 +1786,15 @@ msgstr "Cena: jeden zwój miejskiego portalu (zostało %d)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Potrzebny miejski portal: mana, ładunek kostura albo zwój"
+
+msgid "Autosave"
+msgstr "Autozapis"
+
+msgid "Autosave Interval (min)"
+msgstr "Odstęp autozapisu (min)"
+
+msgid "FPS Limit"
+msgstr "Limit FPS"
+
+msgid "Unlimited"
+msgstr "Bez limitu"

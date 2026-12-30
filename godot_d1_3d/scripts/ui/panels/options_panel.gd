@@ -54,6 +54,9 @@ var _opt_relief_button: Button = null
 var _opt_wet_floor_button: Button = null
 var _opt_effects_button: Button = null
 var _opt_vsync_button: Button = null
+var _opt_fps_limit_button: Button = null
+var _opt_autosave_button: Button = null
+var _opt_autosave_interval_button: Button = null
 var _opt_show_fps_button: Button = null
 var _opt_music_value: Label
 var _opt_sound_value: Label
@@ -173,9 +176,20 @@ func _init() -> void:
 	_opt_vsync_button = vsync_row.get_node("Button")
 	_opt_vsync_button.pressed.connect(_on_opt_vsync_toggled)
 
+	var limit_row := _add_option_button_row(vbox, "FPS Limit", "Unlimited")
+	_opt_fps_limit_button = limit_row.get_node("Button")
+	_opt_fps_limit_button.pressed.connect(func(): _cycle_d1de_list(_opt_fps_limit_button, "Graphics", "FPS Limit"))
+
 	var fps_row := _add_option_button_row(vbox, "Show FPS", "Off")
 	_opt_show_fps_button = fps_row.get_node("Button")
 	_opt_show_fps_button.pressed.connect(_on_opt_show_fps_toggled)
+
+	var autosave_row := _add_option_button_row(vbox, "Autosave", "Off")
+	_opt_autosave_button = autosave_row.get_node("Button")
+	_opt_autosave_button.pressed.connect(func(): _toggle_d1de_bool(_opt_autosave_button, "Gameplay", "Autosave"))
+	var interval_row := _add_option_button_row(vbox, "Autosave Interval (min)", "5")
+	_opt_autosave_interval_button = interval_row.get_node("Button")
+	_opt_autosave_interval_button.pressed.connect(func(): _cycle_d1de_list(_opt_autosave_interval_button, "Gameplay", "Autosave Interval"))
 
 	close_button = Button.new()
 	close_button.name = "CloseButton"
@@ -244,6 +258,9 @@ func refresh_values() -> void:
 	_set_row_text(_opt_wet_floor_button, "Definitive Edition", "Wet Floor")
 	_set_row_text(_opt_effects_button, "Definitive Edition", "Definitive Effects")
 	_set_row_text(_opt_vsync_button, "Graphics", "V-Sync")
+	_set_row_text(_opt_fps_limit_button, "Graphics", "FPS Limit")
+	_set_row_text(_opt_autosave_button, "Gameplay", "Autosave")
+	_set_row_text(_opt_autosave_interval_button, "Gameplay", "Autosave Interval")
 	_show_fps_choice()
 	_show_rows()
 	_options_refreshing = false

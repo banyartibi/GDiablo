@@ -730,12 +730,6 @@ msgstr "%d - Normal"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - i spillet skifter %s mellem det nye udseende og Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: TIL (144 Hz glat)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: FRA (ubegrænsede FPS)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Blødt fakkellys i dungeon: TIL (varmt stearinlys)"
 
@@ -1792,3 +1786,15 @@ msgstr "Pris: en byportal-skriftrulle (%d tilbage)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Kræver en byportal: mana, en stavs ladning eller en skriftrulle"
+
+msgid "Autosave"
+msgstr "Autogem"
+
+msgid "Autosave Interval (min)"
+msgstr "Autogem-interval (min)"
+
+msgid "FPS Limit"
+msgstr "FPS-grænse"
+
+msgid "Unlimited"
+msgstr "Ubegrænset"

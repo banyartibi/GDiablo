@@ -538,7 +538,62 @@ func _test_crypt_bays() -> void:
 	if not _failed:
 		print("  PASS: the Crypt's walls, colonnades, piers and masks stand as in the original")
 
+# Plan item 158: the block with the way to the Dark Passage (drlg_l1.cpp, PWATERIN). From above it is earth between its walls and no pit;
+# the way through its front wall is a dark hole and no archway to look through, with the floor going on under it.
+func _test_dark_passage() -> void:
+	var was_failed := _failed
+	_failed = false
+	var mega := PackedInt32Array()
+	mega.resize(40 * 40)
+	mega.fill(13)
+	var block := [[202, 200, 200, 84], [199, 203, 203, 83], [85, 206, 80, 81], [13, 134, 135, 13]]
+	for j in 4:
+		for i in 4:
+			mega[(10 + j) * 40 + 10 + i] = block[j][i]
+	var cells := RemakeCathedralReader.cell_structure(mega)
+	var solid := PackedByteArray()
+	solid.resize(112 * 112)
+	var from := Vector2i(16 + 20, 16 + 20)
+	for i in solid.size():
+		solid[i] = 1 if Builder.blocks(cells[i]) else 0
+	var res := Builder.build(cells, solid, 7)
+	var root: Node3D = res["root"]
+	for y in 4:
+		for x in 6:
+			var h := _height_over(root, Vector3(from.x + x + 0.63, 0.0, from.y + y + 0.63))
+			if absf(h - Builder.Kit.WALL_HEIGHT) > 0.2:
+				_fail("Dark Passage: the block is %.2f high over cell (%d, %d), its walls are %.2f" % [h, x, y, Builder.Kit.WALL_HEIGHT])
+	for x: int in [2, 3]:
+		var cell := from + Vector2i(x, 4)
+		if Builder.blocks(cells[cell.y * 112 + cell.x]) or cells[cell.y * 112 + cell.x]["floor"] != &"stone":
+			_fail("Dark Passage: the way in is stone floor to walk on")
+		if (res["walls"][cell][0] as Node3D).get_child_count() == 0 and not res["walls"][cell][0] is MeshInstance3D:
+			_fail("Dark Passage: no wall at %s" % cell)
+	if absf(_height_over(root, Vector3(from.x + 7.5, 0.0, from.y + 2.5))) > 0.3 or cells.count({"floor": &"void", "earth": true}) > 24:
+		_fail("Dark Passage: earth beside the block")
+	root.free()
+	if not _failed:
+		print("  PASS: the block of the Dark Passage is solid, its way in a hole in the wall")
+	_failed = _failed or was_failed
+
+# The highest thing over a place of the level.
+func _height_over(root: Node3D, at: Vector3) -> float:
+	var best := -9.0
+	var all: Array = []
+	_all_instances(root, all)
+	for mi: MeshInstance3D in all:
+		var local := (mi.transform if mi.get_parent() == root else (mi.get_parent() as Node3D).transform * mi.transform).affine_inverse() * (at + Vector3(0, 9, 0))
+		if not mi.mesh.get_aabb().grow(0.01).intersects_ray(local, Vector3.DOWN):
+			continue
+		var f := mi.mesh.get_faces()
+		for i in range(0, f.size(), 3):
+			var hit = Geometry3D.ray_intersects_triangle(local, Vector3.DOWN, f[i], f[i + 1], f[i + 2])
+			if hit != null:
+				best = maxf(best, 9.0 - (local.y - hit.y))
+	return best
+
 func _initialize() -> void:
+	_test_dark_passage()
 	_test_crypt_bays()
 	_test_arcade_pairs()
 	_test_corner_closes()

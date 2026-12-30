@@ -730,12 +730,6 @@ msgstr "%d - Normal"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - în joc, %s trece între aspectul nou și Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: PORNIT (144 Hz fluid)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: OPRIT (FPS nelimitat)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Lumina moale de torță în temniță: PORNITĂ (lumânare caldă)"
 
@@ -1792,3 +1786,15 @@ msgstr "Preț: un pergament de portal spre oraș (rămase: %d)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Necesită un portal spre oraș: mana, încărcătură de toiag sau pergament"
+
+msgid "Autosave"
+msgstr "Salvare automată"
+
+msgid "Autosave Interval (min)"
+msgstr "Interval de salvare (min)"
+
+msgid "FPS Limit"
+msgstr "Limită FPS"
+
+msgid "Unlimited"
+msgstr "Nelimitat"

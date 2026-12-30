@@ -296,6 +296,7 @@ public:
 
 	// V-Sync & Show FPS state (Graphics category) for the Godot host window.
 	bool get_vsync_enabled() const;
+	int get_fps_limit() const;
 	bool get_show_fps() const;
 
 	// Definitive Edition (D1DE) display effect states (Mode 0), polled by the Godot side.

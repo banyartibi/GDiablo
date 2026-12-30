@@ -730,12 +730,6 @@ msgstr "%d - Normal"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - en jeu, %s bascule entre le nouveau style et Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync : ACTIVÉE (144 Hz fluide)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync : DÉSACTIVÉE (IPS illimités)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Lueur de torche douce du donjon : ACTIVÉE (lumière chaude de bougie)"
 
@@ -1792,3 +1786,15 @@ msgstr "Prix : un parchemin de portail de ville (%d restants)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Il faut un portail de ville : mana, charge de bâton ou parchemin"
+
+msgid "Autosave"
+msgstr "Sauvegarde auto"
+
+msgid "Autosave Interval (min)"
+msgstr "Intervalle de sauvegarde (min)"
+
+msgid "FPS Limit"
+msgstr "Limite de FPS"
+
+msgid "Unlimited"
+msgstr "Illimité"

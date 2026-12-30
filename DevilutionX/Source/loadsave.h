@@ -51,5 +51,8 @@ void LoadLevel();
 void ConvertLevels(SaveWriter &saveWriter);
 void LoadStash();
 void SaveStash(SaveWriter &stashWriter);
+/** @brief What the hero moved into the stash and out of it since it was last written, into the save of an autosave; nothing when it is the same. */
+void SaveStashChanges(SaveWriter &saveWriter);
+void ForgetStashChanges(SaveWriter &saveWriter);
 
 } // namespace devilution

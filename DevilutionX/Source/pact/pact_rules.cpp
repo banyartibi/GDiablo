@@ -26,7 +26,7 @@ constexpr int DemonSteals = 10;
 constexpr int FurySteals = 5; // more, while Demonic Fury lasts
 constexpr int SerpentSteals = 10;
 constexpr int OneCastGives = 50;
-constexpr int Costs[] = { 0, 0, 8, 0, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
+constexpr int Costs[] = { 0, 0, 0, 0, 3, 0, 10 }; // in the order of PactSpell; 0: with the spell's level, below
 
 /**
  * What Blood Arrow and Drain Life give back and cost at spell levels 1 to 20, in tenths of a percent: the more they do, the smaller the share.
@@ -108,6 +108,7 @@ int CostTenths(PactSpell spell, int spellLevel)
 	switch (spell) {
 	case PactSpell::BloodArrow: return AtLevel(BloodArrowCosts, spellLevel);
 	case PactSpell::DrainLife: return AtLevel(DrainCosts, spellLevel);
+	case PactSpell::DemonicFury: return 80 - 2 * (std::clamp(spellLevel, 1, MostLevels) - 1); // 8% to 4.2% (owner, 2026-12-30)
 	case PactSpell::DoomSerpents: return StepAt(CircleSteps, spellLevel).serpentCosts * 10;
 	case PactSpell::TradePlaces: return StepAt(CircleSteps, spellLevel).tradeCosts * 10;
 	default: return Costs[static_cast<int>(spell)] * 10;
@@ -184,9 +185,9 @@ int FuryTicks(int spellLevel)
 	return (10 + spellLevel) * TicksInSecond;
 }
 
-int FuriousDamage(int damage)
+int FuriousDamage(int damage, int spellLevel)
 {
-	return damage * 3 / 2;
+	return damage + Share(damage, 33 + (33 * (std::clamp(spellLevel, 1, MostLevels) - 1) + 9) / 19); // 33% to 66%, in even steps (owner, 2026-12-30)
 }
 
 int ThroughResistance(int damage, bool immune)

@@ -996,7 +996,7 @@ void FlailRules(Json &json)
 	SetRndSeed(1);
 	for (const auto &[heroClass, withFlail, furious, key] : cases) {
 		hero(heroClass, withFlail);
-		StartFury(player, furious ? 1000 : 0);
+		StartFury(player, furious ? 1000 : 0, 1);
 		json.put(StrCat("warlock/flail/", key, "/hero"), { player._pDamageMod, player.GetMeleeToHit(), player._pAFNum, SkippedBySwing(player, 0), SkippedBySwing(player, 2) });
 
 		UseMonsterType(MT_NGOATMC); // a demon: the mace does no more to it and no less
@@ -1035,7 +1035,7 @@ void FlailRules(Json &json)
 		}
 		json.put(StrCat("warlock/flail/", key, "/bind"), bindable);
 	}
-	StartFury(player, 0);
+	StartFury(player, 0, 1);
 	DevPretendBound(before);
 }
 

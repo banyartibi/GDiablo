@@ -196,7 +196,7 @@ func _flail_rules(now: Dictionary) -> void:
 	var points := func(who: String) -> Array: return of.call(who, "struck").map(func(v): return v / 64)
 	_check(points.call("staff") == [206, 10, 0, 0, 0, 0], "a staff strikes one, 5%% back %s" % [points.call("staff")])
 	_check(points.call("flail") == [236, 35, 118, 118, 0, 0], "a flail strikes one and half as hard both beside it, 15%% back %s" % [points.call("flail")])
-	_check(points.call("flail_fury") == [354, 70, 177, 177, 0, 0], "in the fury half as hard again, 20%% back %s" % [points.call("flail_fury")])
+	_check(points.call("flail_fury") == [313, 62, 156, 156, 0, 0], "in a fury of spell level 1 a third harder, 20%% back %s" % [points.call("flail_fury")])
 	_check(points.call("staff_fury") == points.call("staff"), "not with a staff")
 	_check(points.call("warrior").slice(1) == [0, 0, 0, 0, 0], "a Warrior's flail strikes one cell and gives nothing back %s" % [points.call("warrior")])
 	_check(of.call("staff", "bind") == [1, 0, 0, 0] and of.call("flail", "bind") == [1, 1, 1, 0], "a demon can be bound at a third of its life, with a flail at half %s %s" % [of.call("staff", "bind"), of.call("flail", "bind")])

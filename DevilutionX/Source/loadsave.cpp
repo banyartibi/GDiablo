@@ -3,6 +3,7 @@
  *
  * Implementation of save game functionality.
  */
+#include "autosave.hpp"
 #include "checkpoints.hpp"
 #include "loadsave.h"
 
@@ -1235,7 +1236,7 @@ void SavePlayer(SaveHelper &file, const Player &player)
 	file.WriteLE<int8_t>(player._pLightRad);
 	file.WriteLE<uint8_t>(player._pLvlChanging ? 1 : 0);
 
-	file.WriteBytes(player._pName, PlayerNameLength);
+	file.WriteBytes(pfile_name_in_save(player), PlayerNameLength);
 	file.WriteLE<int8_t>(static_cast<int8_t>(player._pClass));
 	file.Skip(3); // Alignment
 	file.WriteLE<int32_t>(player._pStrength);
@@ -2281,7 +2282,7 @@ void LoadHeroItems(Player &player)
 
 constexpr uint8_t StashVersion = 0;
 
-void LoadStash()
+static void ReadStash(StashStruct &stash)
 {
 	const char *filename;
 	if (!gbIsMultiplayer)
@@ -2289,7 +2290,7 @@ void LoadStash()
 	else
 		filename = "mpstashitems";
 
-	Stash = {};
+	stash = {};
 
 	LoadHelper file(OpenStashArchive(), filename);
 	if (!file.IsValid())
@@ -2301,12 +2302,12 @@ void LoadStash()
 		return;
 	}
 
-	Stash.gold = file.NextLE<uint32_t>();
+	stash.gold = file.NextLE<uint32_t>();
 
 	auto pages = file.NextLE<uint32_t>();
 	for (unsigned i = 0; i < pages; i++) {
 		auto page = file.NextLE<uint32_t>();
-		for (auto &row : Stash.stashGrids[page]) {
+		for (auto &row : stash.stashGrids[page]) {
 			for (uint16_t &cell : row) {
 				cell = file.NextLE<uint16_t>();
 			}
@@ -2315,16 +2316,122 @@ void LoadStash()
 
 	auto itemCount = file.NextLE<uint32_t>();
 	if (!IsStashSizeValid(file.Size(), pages, itemCount)) {
-		Stash = {};
+		stash = {};
 		EventPlrMsg(_("Stash size invalid. If you attempt to access your stash, data will be overwritten!!"), UiFlags::ColorRed);
 		return;
 	}
-	Stash.stashList.resize(itemCount);
+	stash.stashList.resize(itemCount);
 	for (unsigned i = 0; i < itemCount; i++) {
-		LoadAndValidateItemData(file, Stash.stashList[i]);
+		LoadAndValidateItemData(file, stash.stashList[i]);
 	}
 
-	Stash.SetPage(file.NextLE<uint32_t>());
+	stash.SetPage(file.NextLE<uint32_t>());
+}
+
+/** What makes an item the one it is, wherever it lies. */
+static bool IsSameItem(const Item &a, const Item &b)
+{
+	return a._iSeed == b._iSeed && a._iCreateInfo == b._iCreateInfo && a.IDidx == b.IDidx;
+}
+
+/** Those of the first list that the second one has not; two alike count as two. */
+static std::vector<const Item *> NotIn(const std::vector<Item> &items, const std::vector<Item> &others)
+{
+	std::vector<const Item *> rest;
+	for (const Item &other : others)
+		rest.push_back(&other);
+	std::vector<const Item *> missing;
+	for (const Item &item : items) {
+		if (item.isEmpty())
+			continue;
+		const auto same = std::find_if(rest.begin(), rest.end(), [&item](const Item *other) { return IsSameItem(item, *other); });
+		if (same != rest.end())
+			rest.erase(same);
+		else
+			missing.push_back(&item);
+	}
+	return missing;
+}
+
+constexpr const char *StashChangesPart = "autostash";
+constexpr uint8_t StashChangesVersion = 0;
+
+void SaveStashChanges(SaveWriter &saveWriter)
+{
+	StashStruct written;
+	const bool isHellfireSaveGame = gbIsHellfireSaveGame;
+	gbIsHellfireSaveGame = gbIsHellfire;
+	ReadStash(written);
+	gbIsHellfireSaveGame = isHellfireSaveGame;
+
+	const std::vector<const Item *> in = NotIn(Stash.stashList, written.stashList);
+	const std::vector<const Item *> out = NotIn(written.stashList, Stash.stashList);
+	if (in.empty() && out.empty() && Stash.gold == written.gold)
+		return;
+	const size_t itemSize = (gbIsHellfire ? HellfireItemSaveSize : DiabloItemSaveSize);
+	SaveHelper file(saveWriter, StashChangesPart, sizeof(uint8_t) + sizeof(int32_t) + 2 * sizeof(uint32_t) + (in.size() + out.size()) * itemSize);
+	file.WriteLE<uint8_t>(StashChangesVersion);
+	file.WriteLE<int32_t>(Stash.gold - written.gold);
+	for (const std::vector<const Item *> &items : { out, in }) {
+		file.WriteLE<uint32_t>(static_cast<uint32_t>(items.size()));
+		for (const Item *item : items)
+			SaveItem(file, *item);
+	}
+}
+
+void ForgetStashChanges(SaveWriter &saveWriter)
+{
+	saveWriter.RemoveHashEntry(StashChangesPart);
+}
+
+/** Takes an item out of the stash, on whatever page it lies. */
+static void TakeOutOfStash(const Item &item)
+{
+	const auto same = std::find_if(Stash.stashList.begin(), Stash.stashList.end(), [&item](const Item &other) { return IsSameItem(item, other); });
+	if (same == Stash.stashList.end())
+		return;
+	const auto number = static_cast<StashStruct::StashCell>(same - Stash.stashList.begin());
+	const unsigned shown = Stash.GetPage();
+	for (const auto &[page, grid] : Stash.stashGrids) {
+		const bool isHere = std::any_of(grid.begin(), grid.end(), [number](const auto &row) {
+			return std::find(row.begin(), row.end(), number + 1) != row.end();
+		});
+		if (isHere) {
+			Stash.SetPage(page);
+			break;
+		}
+	}
+	Stash.RemoveStashItem(number);
+	Stash.SetPage(shown);
+}
+
+/** The hero of an autosave comes with what he had moved into the stash and out of it, for the stash itself was not written then. */
+static void ApplyStashChanges()
+{
+	LoadHelper file(OpenSaveArchive(gSaveNumber), StashChangesPart);
+	if (!file.IsValid() || file.NextLE<uint8_t>() != StashChangesVersion)
+		return;
+	const int64_t gold = int64_t { Stash.gold } + file.NextLE<int32_t>();
+	Stash.gold = static_cast<int>(clamp<int64_t>(gold, 0, std::numeric_limits<int>::max()));
+	for (const bool isIn : { false, true }) {
+		for (uint32_t count = file.NextLE<uint32_t>(); count > 0 && file.IsValid(); count--) {
+			Item item {};
+			LoadAndValidateItemData(file, item);
+			if (item.isEmpty())
+				continue;
+			if (!isIn)
+				TakeOutOfStash(item);
+			else if (!AutoPlaceItemInStash(*MyPlayer, item, true))
+				LogError("Stash: no place for an item of an autosave");
+		}
+	}
+	Stash.dirty = true;
+}
+
+void LoadStash()
+{
+	ReadStash(Stash);
+	ApplyStashChanges();
 }
 
 void RemoveEmptyInventory(Player &player)
@@ -2573,6 +2680,7 @@ void LoadGame(bool firstflag)
 	}
 
 	gbIsHellfireSaveGame = gbIsHellfire;
+	StartAutosaves();
 }
 
 void SaveHeroItems(SaveWriter &saveWriter, Player &player)

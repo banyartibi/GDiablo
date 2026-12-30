@@ -280,7 +280,7 @@ The class is the engine's (Rule #8); Godot only shows what it says.
 | `pact/pact_demons` | his own demon (monster place 0, the Golem's), binding (`MFLAG_BOUND`), who can be bound, the pack for a level without a demon; `FindPrey()` and `Ways` (steps over free cells within his screen): how they hunt, roam and come home |
 | `pact/pact_books` | his five books, items 168 to 172 |
 | `pact/pact_weapons` | what he may hold and what counts towards its needs; whether he fights with a flail (`HoldsFlail()`), whether *Demonic Fury* is on him (`FuryOnHim()`), how fast he strikes (`SkippedBySwing()`) |
-| `pact/pact_save` | the file `pact` in his save: his spells' levels, his demon, the bound ones |
+| `pact/pact_save` | the file `pact` in his save: his spells' levels, his demon, the bound ones, those that wait on other levels (`LeftDemon`, plan item 163) |
 | `pact/recolour` | Legacy, worked out in memory (Rule #12): dark red for his demon and serpents, lighter shades for the Sorcerer's sprite on him, red for the cloud of his spells |
 
 - **Bridge:** `get_pact_state()` (own demon, bound, bindable, what is locked, fury; `demon_name`, `demon_alive`, `demon_to_hit`, `demon_dmg_min`, `demon_dmg_max`, `demon_armor` and `bound_ones` for the character sheet), `get_player_held_life()`, `pact` in `get_active_missiles()`, `life_cost` in the spell lists.
@@ -316,6 +316,24 @@ One stone circle on every level but Diablo's and the quest maps, one in Town (ce
   `remake_projection.gd` has a `mound`, so that who stands on one stands higher. The runes light up with `remake_checkpoint.gdshader`.
 * **The list.** `scripts/ui/checkpoint_words.gd` (one line for each level) for both windows: `panels/checkpoint_panel.gd` on the PC, `touch/touch_checkpoints.gd` on the phone. At the left edge, scrolling, never wider than a quarter of the picture (owner).
 * **Tests:** `test_checkpoints_engine.gd` (the whole way with every price, saves, switches), `test_checkpoints_ui.gd`, host test `test_checkpoint_place.cpp`. Dev command 41 opens or closes all, 42 gives a scroll or a staff of Town Portal.
+
+### 3.9 Autosave (`DevilutionX/Source/autosave.cpp`, plan item 160, 2026-12-30)
+
+A second save beside the hero's own, a hero of its own in the list: `Biti_autosave` for `Biti`. Single player only. Settings `Gameplay`: *Autosave* (off at first), *Autosave Interval* (0, 1, 3, 5, 10, 30 minutes; 5 at first).
+
+* **When.** At each new level of the hero, on arriving at another level of the dungeon, and at the interval, which counts played time only (`AutosaveClock` in `autosave_rules.{hpp,cpp}`, host tests). It waits while the hero is dead, a thing hangs on the mouse,
+  a menu is open, a film runs or a level loads (`CanSaveNow()`). `ProcessAutosave()` runs after each step on the engine's thread, outside the bridge's lock.
+* **What it never does.** It never writes the save that is being played, nor the stash all heroes share: what was moved into the stash or out of it since the last save lies in the autosave (`SaveStashChanges()`) and goes into the shared stash with that hero's first own save.
+* **How.** The hero's save is copied to `single_N.hsv.new`, the game is written into it, it is read back, and only then it takes the place of the old autosave: a cut leaves the old one whole.
+* **Whose it is.** The part `autosave` of the file names the save it was made from. The first save the player makes from it, a new hero under that number or the owner's end takes the part out: from then on it is a hero like any other, and the next autosave gets a new name (`_autosave2`).
+  `get_hero_list()` has `autosave_of`; both menus show an autosave right after its hero (`hero_saves.gd`).
+* **Tests:** `test_autosave_engine.gd`, `test_autosave_rules.cpp`.
+
+### 3.10 FPS limit and the place of a thing in the bag (plan items 159 and 162, 2026-12-30)
+
+* **FPS limit.** Setting `Graphics` / *FPS Limit*, another list on the phone than on the PC (`FpsLimits` in `options.cpp`). `scripts/platform/frame_clock.gd` applies it: on the PC as `Engine.max_fps`, on the phone in whole refreshes of the screen (45 on 120 Hz is 40). Test: `test_render_quality.gd`.
+* **A held thing.** The engine puts a held thing around the cell it is told, and for an even width or height it matters where in that cell the mouse is. `scripts/ui/held_thing.gd` works out the thing's own corner from the point of the click and names the cell the engine
+  needs for it, in the bag and in the stash; a click between two cells counts as well (`components/ui_slot.gd`). Test: `test_held_thing_engine.gd` (180 clicks with five sizes in each).
 
 ## 4. 📁 Detailed Directory and File Map
 

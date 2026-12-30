@@ -32,6 +32,9 @@ class to play, the **Warlock**.
 * **Checkpoints:** a stone circle on every level, from the Cathedral to Hell, the Nest and the Crypt, and one in Town. It is grey until you find it, then it
   shines blue and takes you to all others you have found, in each difficulty anew. A journey costs a Town Portal (mana, a staff's charge or a scroll), or
   nothing with *Checkpoint Free to Use*. *Checkpoint System* turns it all off. Both are in the main menu: Settings, Gameplay.
+* **Autosave, if you want it** (Settings, Gameplay, or Options in the game; off at first): a second save beside the hero's own, `Biti_autosave` beside `Biti`, at each new level of
+  the hero, on arriving at another level of the dungeon and every 1, 3, 5, 10 or 30 minutes. The hero's own save is never touched. Play on from an autosave and save it yourself, and it is a hero of its own.
+* **FPS limit** beside V-Sync: 30 to 360 or unlimited on the PC, 20 to 60 on the phone.
 * **Three systems:** Windows, Linux and Android, with mouse and keyboard, a gamepad, or touch controls made for the phone.
 * **21 languages besides English**, the new menus and texts too. Machine-translated except Hungarian: corrections are welcome
   (`godot_d1_3d/texts/<language>.po`). Japanese, Korean and Chinese are written with a font of your system; a Linux without one needs a
@@ -48,7 +51,7 @@ class to play, the **Warlock**.
 * **With a flail he fights hand to hand:** it hangs on a chain, he swings it with both hands and strikes three enemies at once. His Vitality adds to the blow, more of it comes back as life, and *Demonic Fury* applies to him too.
 * **He holds** staves, flails (with both hands) and two-handed unique swords, axes and mauls. Half of his Vitality counts towards what a weapon needs, but not towards what armor needs.
 * **He cannot bind** animals and undead, the Butcher, Diablo, Na-Krul, or any monster that has a name or talks. A monster weak enough wears a
-  red ring that beats. On leaving the level the bound ones stay behind. He can have one bound, two from level 15 and three from level 30.
+  red ring that beats. On leaving the level the bound ones stay behind, and when he comes back they are his again. He can have one bound, two from level 15 and three from level 30.
 * Single player, with Diablo alone or with Hellfire. *Warlock Class* in the settings takes him out of the list of new heroes.
 
 ## Download and play

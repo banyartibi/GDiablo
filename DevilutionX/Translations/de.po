@@ -12323,3 +12323,31 @@ msgstr "Noch nicht aktiv"
 
 msgid "The undead give none."
 msgstr "Untote geben keines."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Automatisch speichern"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Ein zweiter Spielstand neben dem des Helden, mit _autosave hinter dem Namen: bei jeder neuen Stufe des Helden, bei der Ankunft auf einer anderen Ebene und im Abstand darunter. Der eigene Spielstand des Helden wird nie angerührt."
+
+msgid "Autosave Interval (min)"
+msgstr "Speicherabstand (Min.)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Spielminuten zwischen zwei automatischen Speicherungen. 0: nur bei einer neuen Stufe des Helden und bei der Ankunft auf einer anderen Ebene."
+
+msgid "Autosaved"
+msgstr "Automatisch gespeichert"
+
+msgid "Autosave failed"
+msgstr "Automatisches Speichern fehlgeschlagen"
+
+msgid "FPS Limit"
+msgstr "FPS-Grenze"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "So viele Bilder werden höchstens in der Sekunde gezeichnet. V-Sync kann sie darunter halten."
+
+msgid "Unlimited"
+msgstr "Unbegrenzt"

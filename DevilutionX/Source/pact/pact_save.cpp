@@ -39,6 +39,15 @@ void SavePact(SaveWriter &saveWriter, const Player &player)
 	part.push_back(static_cast<uint8_t>(BoundCount()));
 	for (int place : BoundDemons())
 		part.push_back(static_cast<uint8_t>(place));
+	const std::vector<LeftDemon> &left = LeftDemons(); // since 0.6.2; an older game does not read on to here
+	const size_t count = std::min<size_t>(left.size(), UINT8_MAX);
+	part.push_back(static_cast<uint8_t>(count));
+	for (size_t i = 0; i < count; i++) {
+		part.push_back(left[i].level);
+		part.push_back(left[i].place);
+		part.resize(part.size() + sizeof(uint16_t));
+		WriteLE16(&part[part.size() - sizeof(uint16_t)], left[i].type);
+	}
 	SavePart(saveWriter, PartName, part.data(), part.size());
 }
 
@@ -65,6 +74,18 @@ void LoadPact(std::optional<SaveReader> archive, Player &player)
 				SetDemonState({ demon[0] != 0, static_cast<int>(LoadLE32(demon + 1)) });
 			if (bound < end && *bound <= end - bound - 1) // DemonAfterLoad() looks whether they are there
 				SetBoundDemons({ bound + 1, bound + 1 + *bound });
+			if (bound < end && *bound + 1 < end - bound) {
+				const uint8_t *entry = bound + 1 + *bound;
+				std::vector<LeftDemon> left(*entry++);
+				constexpr ptrdiff_t EntrySize = 4;
+				if (static_cast<ptrdiff_t>(left.size()) * EntrySize <= end - entry) {
+					for (LeftDemon &demon : left) {
+						demon = { entry[0], entry[1], LoadLE16(entry + 2) };
+						entry += EntrySize;
+					}
+					SetLeftDemons(std::move(left));
+				}
+			}
 		}
 	}
 	KnowFirstSpell(player);

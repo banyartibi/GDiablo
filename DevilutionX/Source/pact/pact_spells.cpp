@@ -181,9 +181,9 @@ std::string BindsEarlier()
 	return fmt::format(fmt::runtime(_("You can bind a demon at {:d}% of its life")), WeakLife(100, 0, true));
 }
 
-std::string FuryWithFlail()
+std::string FuryWithFlail(int spellLevel)
 {
-	return fmt::format(fmt::runtime(_("Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life")), FuriousDamage(100) - 100, StolenByHero(100, true, true));
+	return fmt::format(fmt::runtime(_("Demonic Fury applies to you too: faster blows, {:d}% more damage, {:d}% back as life")), FuriousDamage(100, spellLevel) - 100, StolenByHero(100, true, true));
 }
 
 /** What a skill's card adds for the hero with a flail, whatever he holds now. */
@@ -234,8 +234,8 @@ std::string SpellCard(const Player &player, SpellID spell)
 		    + most;
 	case SpellID::DemonicFury:
 		return fmt::format(fmt::runtime(_("For {:d} seconds your demons are faster and do {:d}% more damage, and instead of {:d}% you get {:d}% of it back as life.")),
-		           FuryTicks(level) / 20, FuriousDamage(100) - 100, demonsBack, StolenByDemon(100, true))
-		    + WithFlail(FuryWithFlail());
+		           FuryTicks(level) / 20, FuriousDamage(100, level) - 100, demonsBack, StolenByDemon(100, true))
+		    + WithFlail(FuryWithFlail(level));
 	case SpellID::TradePlaces:
 		return std::string(_("You and your own demon change places. The price falls as the spell's level rises: 5% of your life, 4% from level 4, 3% from level 8, 2% from level 12. It gives no life back."));
 	case SpellID::BloodRitual:
@@ -353,7 +353,7 @@ void AddDemonicFury(Missile &missile, AddMissileParameter &parameter)
 		return;
 	}
 	missile._miDelFlag = true;
-	StartFury(player, FuryTicks(missile._mispllvl));
+	StartFury(player, FuryTicks(missile._mispllvl), missile._mispllvl);
 	if (FuryOnHim(player))
 		Burst(missile, player.position.tile, PactLook::Raged);
 	for (size_t i = 0; i < ActiveMonsterCount; i++) {

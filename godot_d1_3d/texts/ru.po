@@ -730,12 +730,6 @@ msgstr "%d - Обычная"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - в игре %s переключает между новым видом и Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: ВКЛЮЧЕНА (144 Гц, плавно)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: ВЫКЛЮЧЕНА (кадры без ограничения)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Мягкое освещение подземелий: ВКЛ (тёплый свет свечей)"
 
@@ -1792,3 +1786,15 @@ msgstr "Цена: один свиток городского портала (о�
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Нужен городской портал: мана, заряд посоха или свиток"
+
+msgid "Autosave"
+msgstr "Автосохранение"
+
+msgid "Autosave Interval (min)"
+msgstr "Промежуток (мин)"
+
+msgid "FPS Limit"
+msgstr "Предел FPS"
+
+msgid "Unlimited"
+msgstr "Без предела"

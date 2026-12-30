@@ -2187,12 +2187,13 @@ D1PactState GetPactState()
 	state.demonAlive = HasDemon(player);
 	const DemonNumbers numbers = OwnDemon(player._pLevel);
 	state.demonToHit = numbers.toHit;
-	state.demonMinDamage = FuryActive(player) ? FuriousDamage(numbers.leastDamage) : numbers.leastDamage;
-	state.demonMaxDamage = FuryActive(player) ? FuriousDamage(numbers.mostDamage) : numbers.mostDamage;
+	state.demonMinDamage = FuryActive(player) ? DamageInFury(numbers.leastDamage) : numbers.leastDamage;
+	state.demonMaxDamage = FuryActive(player) ? DamageInFury(numbers.mostDamage) : numbers.mostDamage;
 	state.demonArmor = numbers.armour;
 	state.fury = FuryLeft();
 	state.furyOnHim = FuryOnHim(player);
 	state.bound = BoundDemons();
+	state.waiting = static_cast<int>(LeftDemons().size());
 	for (const int id : state.bound) {
 		const Monster &monster = Monsters[id];
 		state.boundOnes.push_back({ std::string(monster.name()), monster.hitPoints >> 6, monster.maxHitPoints >> 6 });
@@ -5579,6 +5580,7 @@ static bool AccumulateHeroInfoBridge(_uiheroinfo *info)
 		entry.hasSaved = info->hassaved;
 		entry.savedDifficulty = info->savedDifficulty;
 		entry.openDifficulty = info->openDifficulty;
+		entry.autosaveOf = info->autosaveOf;
 		g_pTempHeroList->push_back(entry);
 	}
 	return true;
@@ -5966,6 +5968,11 @@ void SaveBridgeSettings()
 bool GetVsyncEnabled()
 {
 	return static_cast<bool>(*sgOptions.Graphics.vSync);
+}
+
+int GetFpsLimit()
+{
+	return static_cast<int>(*sgOptions.Graphics.fpsLimit);
 }
 
 bool GetShowFpsEnabled()

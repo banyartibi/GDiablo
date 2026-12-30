@@ -15,6 +15,8 @@ extends RefCounted
 #   "apse":   true where the wall's arch is a deep vaulted niche (megatiles 107..112), not a blind one.
 #   "wall_thing": the Indie object (cathedral_props.gd) that stands in that niche or hangs on that wall, in the middle of the arch; on the
 #             first cell of the two (the original's pieces have it painted on: a stone cross, a stone knight, two burial slabs).
+#   "wall_variant": &"breach_a", &"breach_b": the two halves of the wall that is broken through into the Dark Passage (megatile 206, plan
+#             item 158); an &"arch" for it is a way through. `BLOCK`: the six megatiles behind it are earth up to the walls' height.
 #   "post":   true where only a wall's corner stands on the cell: the pier that closes two walls coming from behind.
 # These are the same two edges RemakeCathedralKit builds (Edge.NW = x-min, Edge.NE = z/y-min).
 #
@@ -35,6 +37,9 @@ extends RefCounted
 #    room: void floor, wall edge on the side the room is (all guesses).
 # Rows marked "# guess" are inferred with low confidence from names and piece sharing only. Task 10's
 # capture checks them against the game.
+
+const BREACH := 206
+const BLOCK := Rect2i(-1, -2, 3, 2)      # from the breach's megatile
 
 const CELL := {
 	1: [{"nw": &"wall", "ne": &"", "column": false, "floor": &"stone"}, {"nw": &"", "ne": &"", "column": false, "floor": &"stone"}, {"nw": &"wall", "ne": &"", "column": false, "floor": &"stone"}, {"nw": &"", "ne": &"", "column": false, "floor": &"stone"}], # VWall
@@ -242,7 +247,7 @@ const CELL := {
 	203: [{"nw": &"", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}], # -  # guess
 	204: [{"nw": &"wall", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"wall", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}],  # W. .. W. ..  DirtHWallEnd2
 	205: [{"nw": &"", "ne": &"wall", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"wall", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}],  # .W .W .. ..  DirtVWallEnd2
-	206: [{"nw": &"", "ne": &"arch", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"arch", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}, {"nw": &"", "ne": &"", "column": false, "floor": &"void"}],  # .A .A .. ..
+	206: [{"nw": &"", "ne": &"arch", "column": false, "floor": &"stone", "wall_variant": &"breach_a", "rubble": 4}, {"nw": &"", "ne": &"arch", "column": false, "floor": &"stone", "wall_variant": &"breach_b", "rubble": 4}, {"nw": &"", "ne": &"", "column": false, "floor": &"stone", "rubble": 3}, {"nw": &"", "ne": &"", "column": false, "floor": &"stone", "rubble": 3}],  # .A .A .. ..
 }
 
 static func has_row(id: int) -> bool:

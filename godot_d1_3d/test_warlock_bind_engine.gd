@@ -19,8 +19,13 @@ func _init() -> void:
 			games[there] = beside(game, there)
 		for there in games:
 			finished(games[there])
+			if there.ends_with("_stairs"):
+				again("a new game", there)
 			remove_folder(there)
 		remove_folder(first)
+	elif part == "a new game":
+		_check(open_menu(OS.get_environment("D1DE_TEST_FOLDER")) and _until(func(): return not bridge.get_hero_list().is_empty(), 5000), "the hero of the stairs")
+		_check(launch(false) and pact()["waiting"] == 0, "in a new game nobody waits for him %s" % [pact()])
 	else:
 		_check(open_menu(OS.get_environment("D1DE_TEST_FOLDER")) and bridge.create_hero(HERO, WARLOCK), "a new hero")
 		_until(func(): return not bridge.get_hero_list().is_empty(), 5000)
@@ -200,30 +205,46 @@ func _two() -> void:
 	dev(NO_PACT_FILE, 0)
 
 
+## Plan item 163: they stay on their level when he leaves it, and are his again when he comes back.
 func _stairs() -> void:
 	dev(GOD, 0)
-	var id: int = _of_the_level(1)[0]
-	set_life(id, 3)                 # weak before his own demon sees it
-	dev(BRING, id)
-	_check(bind(id) and holds(30), "bound on level 1")
-	_check(warp(2) and pact()["bound"].is_empty() and holds(20), "level 2: the bond is over, his life is free %d" % max_life())
+	var id := _one_of_the_level()
+	_check(id >= 0 and holds(30), "bound on level 1")
+	_check(warp(2) and pact()["bound"].is_empty() and holds(20), "level 2: it stayed behind, his life is free %d" % max_life())
 	_check(monsters().all(func(m): return not m["is_own"] or m["type"] in OWN_DEMON), "nobody came along but his own")
-	_check(warp(1) and not monster(id).is_empty(), "back up: it is there")
-	_check(not monster(id)["is_own"] and pact()["bound"].is_empty(), "as an enemy")
-	set_life(id, 3)
-	dev(BRING, id)
-	_check(bind(id) and holds(30), "it can be bound again")
-	_check(warp(0) and pact()["bound"].is_empty() and holds(20), "Town ends it as well")
-	_check(save_and_load(), "saved without one") # after save() alone the game stands still
-	_check(warp(1), "back")
-	set_life(id, 3)
-	dev(BRING, id)
-	_check(bind(id), "bound %s" % why)
+	var other := _one_of_the_level()
+	_check(other >= 0 and holds(30), "on level 2 he binds another one")
+	_back_to(1, id, "back up")
+	_back_to(2, other, "and down again: there it is the other one")
+	_check(warp(0) and pact()["bound"].is_empty() and holds(20), "in Town he is without them")
+	_check(save_and_load(), "saved there and loaded")
+	_back_to(1, id, "from Town, after loading")
+	_check(let_go(id) and warp(0) and warp(1) and not monster(id).is_empty(), "let go, to Town and back")
+	_check(not monster(id)["is_own"] and pact()["bound"].is_empty() and holds(20), "it is an enemy: he had let it go")
+	_check(warp(0) and save(), "saved while only the one of level 2 waits")
 	var before: int = bridge.get_last_action_seq()
-	bridge.dev_load_save_slot(int(bridge.get_hero_list()[0]["save_num"]) if not bridge.get_hero_list().is_empty() else 0)
+	bridge.dev_load_save_slot(int(bridge.get_hero_list()[0]["save_num"]))
 	_until(func(): return bridge.get_last_action_seq() > before, 5000)
 	OS.delay_msec(500)
-	_check(_in_game() and pact()["bound"].is_empty() and holds(20), "the older save knows nothing of it %s %d" % [pact()["bound"], max_life()])
+	_check(_in_game() and pact()["waiting"] == 1, "loaded: one waits for him %s" % [pact()])
+	_back_to(2, other, "the save knows of the other one")
+	set_life(other, 0)
+	_check(_until(func(): return pact()["bound"].is_empty(), 3000) and warp(1) and warp(2) and pact()["bound"].is_empty() and holds(20), "a dead one does not come back")
+
+
+## Bound, or -1: one of them may die before, in a fight with his own demon or one that was on its way.
+func _one_of_the_level() -> int:
+	for id in _of_the_level(1).slice(0, 5):
+		set_life(id, 3)                 # weak before his own demon sees it
+		dev(BRING, id)
+		if bind(id):
+			return id
+	return -1
+
+
+func _back_to(level: int, id: int, what: String) -> void:
+	_check(warp(level) and pact()["bound"] == [id] and holds(30), "%s: it is his %s %d" % [what, pact(), max_life()])
+	_check(monster(id).get("is_own", false) and away(monster(id)) <= 3, "%s: beside him, %s" % [what, monster(id)])
 
 
 func _free(why: String) -> void:

@@ -730,12 +730,6 @@ msgstr "%d - Κανονική"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - στο παιχνίδι, το %s εναλλάσσει το νέο στιλ και το Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: ΕΝΕΡΓΟ (144Hz ομαλό)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: ΑΝΕΝΕΡΓΟ (απεριόριστα FPS)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Απαλό φως δαδιού στα μπουντρούμια: ΕΝΕΡΓΟ (ζεστό κερί)"
 
@@ -1792,3 +1786,15 @@ msgstr "Τιμή: ένας πάπυρος Πύλης Πόλης (απομένο�
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Χρειάζεται Πύλη Πόλης: μάνα, φόρτιση ράβδου ή πάπυρος"
+
+msgid "Autosave"
+msgstr "Αυτόματη αποθήκευση"
+
+msgid "Autosave Interval (min)"
+msgstr "Διάστημα αποθήκευσης (λεπτά)"
+
+msgid "FPS Limit"
+msgstr "Όριο FPS"
+
+msgid "Unlimited"
+msgstr "Χωρίς όριο"

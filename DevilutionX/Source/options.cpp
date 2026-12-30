@@ -204,6 +204,31 @@ void SaveIni()
 	IniChanged = false;
 }
 
+#ifdef __ANDROID__
+constexpr FpsLimit DefaultFpsLimit = static_cast<FpsLimit>(60);
+const std::initializer_list<std::pair<FpsLimit, string_view>> FpsLimits = {
+	{ static_cast<FpsLimit>(20), "20" },
+	{ static_cast<FpsLimit>(24), "24" },
+	{ static_cast<FpsLimit>(30), "30" },
+	{ static_cast<FpsLimit>(45), "45" },
+	{ static_cast<FpsLimit>(60), "60" },
+};
+#else
+constexpr FpsLimit DefaultFpsLimit = FpsLimit::Unlimited;
+const std::initializer_list<std::pair<FpsLimit, string_view>> FpsLimits = {
+	{ static_cast<FpsLimit>(30), "30" },
+	{ static_cast<FpsLimit>(60), "60" },
+	{ static_cast<FpsLimit>(75), "75" },
+	{ static_cast<FpsLimit>(90), "90" },
+	{ static_cast<FpsLimit>(120), "120" },
+	{ static_cast<FpsLimit>(144), "144" },
+	{ static_cast<FpsLimit>(180), "180" },
+	{ static_cast<FpsLimit>(240), "240" },
+	{ static_cast<FpsLimit>(360), "360" },
+	{ FpsLimit::Unlimited, N_("Unlimited") },
+};
+#endif
+
 bool HardwareCursorDefault()
 {
 #if defined(__ANDROID__) || (defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE == 1)
@@ -570,6 +595,7 @@ GraphicsOptions::GraphicsOptions()
     , hardwareCursorMaxSize("Hardware Cursor Maximum Size", OptionEntryFlags::CantChangeInGame | OptionEntryFlags::RecreateUI | (HardwareCursorSupported() ? OptionEntryFlags::None : OptionEntryFlags::Invisible), N_("Hardware Cursor Maximum Size"), N_("Maximum width / height for the hardware cursor. Larger cursors fall back to software."), 128, { 0, 64, 128, 256, 512 })
     , showFPS("Show FPS", OptionEntryFlags::None, N_("Show FPS"), N_("Displays the FPS in the upper left corner of the screen."), false)
     , vSync("V-Sync", OptionEntryFlags::None, N_("V-Sync"), N_("Enable vertical synchronization (display sync) for smooth frame pacing. Replaces Frame Rate Control."), true)
+    , fpsLimit("FPS Limit", OptionEntryFlags::None, N_("FPS Limit"), N_("The most pictures drawn in a second. V-Sync can keep them below it."), DefaultFpsLimit, FpsLimits)
 {
 }
 std::vector<OptionEntryBase *> GraphicsOptions::GetEntries()
@@ -581,6 +607,7 @@ std::vector<OptionEntryBase *> GraphicsOptions::GetEntries()
 		&zoom,
 		&showFPS,
 		&vSync,
+		&fpsLimit,
 		&colorCycling,
 		&alternateNestArt,
 		&hardwareCursor,
@@ -665,6 +692,8 @@ GameplayOptions::GameplayOptions()
     , warlockClass("Warlock Class", OptionEntryFlags::CantChangeInGame, N_("Warlock class"), N_("The Warlock can be chosen for a new hero."), true)
     , checkpoints("Checkpoint System", OptionEntryFlags::CantChangeInGame, N_("Checkpoint System"), N_("Stone circles on the levels: the ones you have found take you to one another and to Town."), true)
     , freeCheckpoints("Checkpoint Free to Use", OptionEntryFlags::CantChangeInGame, N_("Checkpoint Free to Use"), N_("When disabled, each journey costs a Town Portal: the spell's mana, a charge of a staff or a scroll."), false)
+    , autosave("Autosave", OptionEntryFlags::None, N_("Autosave"), N_("A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."), false)
+    , autosaveInterval("Autosave Interval", OptionEntryFlags::None, N_("Autosave Interval (min)"), N_("Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."), 5, { 0, 1, 3, 5, 10, 30 })
     , experienceBar("Experience Bar", OptionEntryFlags::None, N_("Experience Bar"), N_("Experience Bar is added to the UI at the bottom of the screen."), false)
     , showItemGraphicsInStores("Show Item Graphics in Stores", OptionEntryFlags::None, N_("Show Item Graphics in Stores"), N_("Show item graphics to the left of item descriptions in store menus."), false)
     , showHealthValues("Show health values", OptionEntryFlags::None, N_("Show health values"), N_("Displays current / max health value on health globe."), false)
@@ -705,6 +734,8 @@ std::vector<OptionEntryBase *> GameplayOptions::GetEntries()
 	return {
 		&checkpoints,
 		&freeCheckpoints,
+		&autosave,
+		&autosaveInterval,
 		&tickRate,
 		&friendlyFire,
 		&multiplayerFullQuests,

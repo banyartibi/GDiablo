@@ -272,6 +272,11 @@ func _caves_case() -> void:
 			_check(not web.is_empty() and web.all(func(v: Vector3) -> bool: return v.y > 1.6 and v.z < 0.8), "hive up: the net lies on the mass, behind")
 			_check(not web.any(func(v: Vector3) -> bool: return v.x < 0.45 and v.z < -0.55), "hive up: the net has no square corners")
 			_check(_some(solid, Vector3(0.6, 0.9, 1.05), Vector3(1.4, 1.9, 1.40)), "hive up: the mass comes down over the climb")
+	# the Dark Passage (a quest's level) is left through the same doorway, though its trigger leads back up (plan item 158)
+	var mt := _grid(6)
+	_place(mt, 7, 33, [[46], [47]])
+	var back := Stairs.find_sets(mt, [{"x": 30, "y": 83, "msg": 2, "target_level": 0}], &"caves", 0)
+	_check(back.size() == 1 and Stairs.design_of(back[0])[0] == &"caves_down" and Stairs.design_origin(back[0]) == Vector2i(30, 82), "caves: a way back laid with the doorway is one (%s)" % [back])
 	_check(Vector2i(40, 41) in Stairs.opening_cells({"theme": &"caves", "kind": "down", "trigger": Vector2i(40, 41), "origin": Vector2i(40, 40), "cells": [Vector2i(40, 41)]}),
 		"caves down: the floor is open under the steps")
 

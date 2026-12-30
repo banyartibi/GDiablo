@@ -730,12 +730,6 @@ msgstr "%d - 通常"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - ゲーム中に %s で新しい見た目と Legacy を切り替えます"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: 有効 (144Hz 滑らか)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: 無効 (FPS 無制限)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "ダンジョンのやわらかいたいまつ: 有効 (温かいロウソクの光)"
 
@@ -1792,3 +1786,15 @@ msgstr "代価: タウンポータルのスクロール1つ（残り %d）"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "タウンポータルが必要: マナ、スタッフのチャージ、またはスクロール"
+
+msgid "Autosave"
+msgstr "オートセーブ"
+
+msgid "Autosave Interval (min)"
+msgstr "オートセーブ間隔（分）"
+
+msgid "FPS Limit"
+msgstr "FPS上限"
+
+msgid "Unlimited"
+msgstr "無制限"

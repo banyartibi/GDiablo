@@ -46,8 +46,10 @@ constexpr unsigned MostPack = 6;
 
 DemonState Own { true, INT_MAX };
 int Waited; // ticks since it last found no place
-int Fury;   // ticks left
+int Fury;                                   // ticks left
+int FuryLevel = 1;                          // the spell level it was cast at
 std::vector<int> Bound;                     // places among the monsters
+std::vector<LeftDemon> Waiting;             // on the levels he is not on
 struct BindAim {
 	int monster = -1;
 	bool his = false; // already then: only so does Bind let it go, not with a second press before the first has bound it
@@ -205,6 +207,30 @@ bool IsBound(const Monster &monster)
 bool IsKindToBind(const Player &player, _monster_id type)
 {
 	return IsDemonFor(player, type) && MonstersData[type].availability != MonsterAvailability::Never;
+}
+
+uint8_t ThisLevel()
+{
+	return setlevel ? static_cast<uint8_t>(setlvlnum) | LeftOnSetLevel : currlevel;
+}
+
+/** Those he has left here are his again and come to him. */
+void TakeBack(Player &player)
+{
+	const uint8_t here = ThisLevel();
+	std::vector<LeftDemon> his;
+	std::copy_if(Waiting.begin(), Waiting.end(), std::back_inserter(his), [here](const LeftDemon &left) { return left.level == here; });
+	Waiting.erase(std::remove_if(Waiting.begin(), Waiting.end(), [here](const LeftDemon &left) { return left.level == here; }), Waiting.end());
+	for (const LeftDemon &left : his) {
+		const int *end = &ActiveMonsters[ActiveMonsterCount];
+		if (std::find<const int *>(ActiveMonsters, end, left.place) == end || BoundCount() >= BindLimit(player._pLevel))
+			continue;
+		Monster &monster = Monsters[left.place];
+		if (monster.hitPoints >> 6 <= 0 || monster.isInvalid || monster.isPlayerMinion() || static_cast<uint16_t>(monster.type().type) != left.type)
+			continue;
+		BindMonster(player, monster);
+		ComeBeside(monster, player.position.tile);
+	}
 }
 
 /** Hostile again, or common again: nothing is left of the bond. Its place on the list must be gone already. */
@@ -460,6 +486,7 @@ void NewDemon()
 {
 	Own = { true, INT_MAX };
 	Bound.clear();
+	Waiting.clear();
 	Pressed = {};
 	Casting = {};
 }
@@ -504,8 +531,11 @@ void DemonEntersLevel(bool fromSave)
 	if (leveltype == DTYPE_TOWN)
 		return;
 	LoadShape(ShapeAt(MyPlayer->_pLevel));
-	if (!fromSave && Own.alive)
+	if (fromSave)
+		return;
+	if (Own.alive)
 		Appear(MyPlayer->position.tile, 1);
+	TakeBack(*MyPlayer);
 }
 
 void DemonAfterLoad()
@@ -668,8 +698,12 @@ void FreeMonster(Player &player, Monster &monster, bool enemyAgain)
 	UpdateHeldLife(player);
 }
 
-void FreeAll()
+void LeaveBoundBehind()
 {
+	const uint8_t here = ThisLevel();
+	Waiting.erase(std::remove_if(Waiting.begin(), Waiting.end(), [here](const LeftDemon &left) { return left.level == here; }), Waiting.end());
+	for (int place : Bound)
+		Waiting.push_back({ here, static_cast<uint8_t>(place), static_cast<uint16_t>(Monsters[place].type().type) });
 	while (!Bound.empty())
 		FreeMonster(*MyPlayer, Monsters[Bound.back()], true);
 }
@@ -687,6 +721,16 @@ const std::vector<int> &BoundDemons()
 void SetBoundDemons(std::vector<int> places)
 {
 	Bound = std::move(places);
+}
+
+const std::vector<LeftDemon> &LeftDemons()
+{
+	return Waiting;
+}
+
+void SetLeftDemons(std::vector<LeftDemon> left)
+{
+	Waiting = std::move(left);
 }
 
 void AimBind(int monsterId)
@@ -768,10 +812,12 @@ bool HasMinionHere(const Player &player)
 	return &player == MyPlayer && IsWarlockGame() && (IsHere() || BoundCount() > 0);
 }
 
-void StartFury(Player &player, int ticks)
+void StartFury(Player &player, int ticks, int spellLevel)
 {
-	if (&player == MyPlayer)
-		Fury = ticks;
+	if (&player != MyPlayer)
+		return;
+	Fury = ticks;
+	FuryLevel = spellLevel;
 }
 
 bool FuryActive(const Player &player)
@@ -784,6 +830,11 @@ int FuryLeft()
 	return Fury;
 }
 
+int DamageInFury(int damage)
+{
+	return FuriousDamage(damage, FuryLevel);
+}
+
 bool FuryHurries(const Monster &monster)
 {
 	return Fury % 2 != 0 && IsPactMinion(monster)
@@ -792,7 +843,7 @@ bool FuryHurries(const Monster &monster)
 
 int FuryDamage(const Monster &monster, int damage)
 {
-	return Fury > 0 && IsPactMinion(monster) ? FuriousDamage(damage) : damage;
+	return Fury > 0 && IsPactMinion(monster) ? DamageInFury(damage) : damage;
 }
 
 bool ChangePlaces(Player &player)

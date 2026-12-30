@@ -20,6 +20,10 @@ static func frame_left(frame_w: int) -> float:
 static func sprite_offset(frame_size: Vector2, used_rect: Rect2) -> Vector2:
 	return Vector2(frame_left(int(round(frame_size.x))) + used_rect.position.x, used_rect.position.y - frame_size.y)
 
+## The middle of the art in the same terms: there its light stands (plan item 164).
+static func middle(frame_size: Vector2, used_rect: Rect2) -> Vector2:
+	return sprite_offset(frame_size, used_rect) + used_rect.size * 0.5
+
 ## Gap between the visible art's top and the label's bottom edge, world px (plan item 79).
 const LABEL_GAP := 3.0
 

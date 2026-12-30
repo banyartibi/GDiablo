@@ -108,7 +108,17 @@ static func cell_structure(megatiles: PackedInt32Array) -> Array:
 				var x := ORIGIN + 2 * i + (q & 1)
 				var y := ORIGIN + 2 * j + (q >> 1)
 				out[y * GRID + x] = quads[q]
+	var breach := megatiles.find(RemakeCathedralTiles.BREACH)
+	if breach >= 0:
+		_fill_with_earth(out, Vector2i(breach % MEGA, breach / MEGA) + RemakeCathedralTiles.BLOCK.position, RemakeCathedralTiles.BLOCK.size)
 	return out
+
+# Plan item 158: the block round the way to the Dark Passage is solid. Its megatiles alone do not say so; they are the same as elsewhere.
+static func _fill_with_earth(out: Array, from: Vector2i, megas: Vector2i) -> void:
+	for y in range(ORIGIN + 2 * from.y, ORIGIN + 2 * (from.y + megas.y)):
+		for x in range(ORIGIN + 2 * from.x, ORIGIN + 2 * (from.x + megas.x)):
+			if out[y * GRID + x].get("floor", &"") == &"void":
+				out[y * GRID + x] = (out[y * GRID + x] as Dictionary).merged({"earth": true})
 
 # Megatile ids of a DevilutionX test fixture: a bare name like "1-2588" (looked up in FIXTURE_DIR next to the
 # Godot project) or an absolute .dun path. 40x40, 0 = keep. Empty when unreadable.

@@ -87,13 +87,6 @@ void CopyIfThere(const std::string &from, const std::string &to)
 		CopyFileOverwrite(from.c_str(), to.c_str());
 }
 
-bool HoldsGame(const std::string &path)
-{
-	std::int32_t error;
-	std::optional<SaveReader> archive = SaveReader::Open(path.c_str(), error);
-	return archive && archive->HasFile("hero") && archive->HasFile("game");
-}
-
 /** The leavings changed nothing in the stash, so it has nothing to do with putting the save back. */
 bool StashIsTheSame(const Copies &copies)
 {
@@ -128,7 +121,7 @@ const char *SaveOnLeave()
 	// Written beside the old one and then put in its place: a cut leaves the old one whole.
 	CopyFileOverwrite(path.c_str(), newSave.c_str());
 	pfile_write_game_to(newSave);
-	if (!HoldsGame(newSave)) {
+	if (!pfile_holds_game(newSave)) {
 		LogError("Leaving: {} could not be written", newSave);
 		RemoveFile(newSave.c_str());
 		return "failed";
@@ -139,7 +132,7 @@ const char *SaveOnLeave()
 		pfile_write_stash_to(newStash);
 	}
 	if (!FileExists(copies.mark)) { // the first leaving since he saved himself
-		if (HoldsGame(path))
+		if (pfile_holds_game(path))
 			CopyFileOverwrite(path.c_str(), copies.save.c_str());
 		CopyIfThere(stashPath, copies.stash);
 	}

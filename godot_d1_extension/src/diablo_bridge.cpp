@@ -215,6 +215,7 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_setting_list", "category_id", "entry_id", "list_index"), &DiabloBridge::set_setting_list);
 	ClassDB::bind_method(D_METHOD("save_settings"), &DiabloBridge::save_settings);
 	ClassDB::bind_method(D_METHOD("get_vsync_enabled"), &DiabloBridge::get_vsync_enabled);
+	ClassDB::bind_method(D_METHOD("get_fps_limit"), &DiabloBridge::get_fps_limit);
 	ClassDB::bind_method(D_METHOD("get_show_fps"), &DiabloBridge::get_show_fps);
 
 	ClassDB::bind_method(D_METHOD("get_d1de_torchlight"), &DiabloBridge::get_d1de_torchlight);
@@ -504,6 +505,7 @@ Dictionary DiabloBridge::get_pact_state() const {
 		boundOnes.push_back(b);
 	}
 	d["bound_ones"] = boundOnes;
+	d["waiting"] = state.waiting;
 	d["fury"] = state.fury;
 	d["fury_on_him"] = state.furyOnHim;
 	return d;
@@ -2882,6 +2884,7 @@ Array DiabloBridge::get_hero_list() const {
 		d["has_saved"] = h.hasSaved;
 		d["saved_difficulty"] = h.savedDifficulty;
 		d["open_difficulty"] = h.openDifficulty;
+		d["autosave_of"] = h.autosaveOf;
 		result.push_back(d);
 	}
 	return result;
@@ -2971,6 +2974,10 @@ void DiabloBridge::save_settings() {
 
 bool DiabloBridge::get_vsync_enabled() const {
 	return devilution::GetVsyncEnabled();
+}
+
+int DiabloBridge::get_fps_limit() const {
+	return devilution::GetFpsLimit();
 }
 
 bool DiabloBridge::get_show_fps() const {

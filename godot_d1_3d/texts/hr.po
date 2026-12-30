@@ -730,12 +730,6 @@ msgstr "%d - Normalno"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - u igri %s mijenja između novog izgleda i Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: UKLJUČEN (144 Hz glatko)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: ISKLJUČEN (neograničeni sl/s)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Meko svjetlo baklje u tamnici: UKLJUČENO (topla svijeća)"
 
@@ -1792,3 +1786,15 @@ msgstr "Cijena: jedan svitak gradskog portala (ostalo: %d)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Potreban je gradski portal: mana, punjenje štapa ili svitak"
+
+msgid "Autosave"
+msgstr "Automatsko spremanje"
+
+msgid "Autosave Interval (min)"
+msgstr "Razmak spremanja (min)"
+
+msgid "FPS Limit"
+msgstr "Ograničenje FPS-a"
+
+msgid "Unlimited"
+msgstr "Neograničeno"

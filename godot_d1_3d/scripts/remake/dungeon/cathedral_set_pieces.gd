@@ -3,11 +3,11 @@ extends RefCounted
 
 # Remake Cathedral set pieces (plan 2026-12-06-remake-cathedral, Tasks 14-15): the hand-authored quest rooms, found
 # in the live megatile grid and dressed with static props on top of the generic level. The engine's own objects
-# (the Butcher room's torture bodies, the tomb's skull piles, crucifix, lever and doors) are drawn by the layer's
+# (the Butcher room's torture bodies) are drawn by the layer's
 # update_objects; this only ADDS dressing. Nothing from the .dun files is stored (Rule #12): the view reads them
 # through get_asset_bytes and RemakeCathedralReader.parse_dun.
 #
-#   Butcher's room: levels\l1data\rnd6.dun, level 2.   Skeleton King's tomb: levels\l1data\skngdo.dun, level 3.
+#   Butcher's room: levels\l1data\rnd6.dun, level 2.   The way down to the Skeleton King's tomb: levels\l1data\skngdo.dun, level 3.
 #
 # Everything is placed on open floor cells inside the set piece's rectangle (cells 16 + 2i, 16 + 2j, 2 x the .dun
 # size), or on the room faces of its walls. `cells` is the 112 x 112 structure grid (RemakeCathedralReader.cell_structure);
@@ -64,7 +64,6 @@ const FREE := 2.0
 const TALL_PIECES: Array[int] = [180, 185, 186, 187, 188]
 
 const BUTCHER_SIZE_CELLS := Vector2i(12, 12)
-const TOMB_SIZE_CELLS := Vector2i(14, 14)
 
 const FLOOR_MARGIN := 0.12        # nothing on a cell's edge
 const BANNER_SPACING := 3
@@ -457,123 +456,21 @@ static func _butcher_block(parent: Node3D, wall_side: Dictionary, seed: int, rng
 	return [spot, spot + along_wall, spot - along_wall] as Array[Vector2i]
 
 # ---------------------------------------------------------------------------------------------------------
-# The Skeleton King's tomb
+# The way down to the Skeleton King's tomb
 
-# Flagstones over the chamber's cells (already limited to what the engine says is walkable): the structure table calls the
-# chamber's Dirt fill void, so the builder drew none.
-static func _chamber_floor(parent: Node3D, room: Array[Vector2i]) -> void:
-	var st := Kit.new_st()
-	for c in room:
-		for v in [Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(1, 0, 1), Vector3(0, 0, 1)]:
-			var p: Vector3 = v
-			st.set_normal(Vector3.UP)
-			st.set_uv(Vector2(float(c.x) + p.x, float(c.y) + p.z))
-			st.add_vertex(Vector3(float(c.x) + p.x, 0.0, float(c.y) + p.z))
-	Kit.add_part(parent, "ChamberFloor", st, Kit.floor_material(0.12))
-
-# A royal sarcophagus at the middle of the open floor (scaled up), candles round it, tattered banners on the walls,
-# skull piles and bones in the corners and a little old blood. The tomb's own lever, doors and bone piles are
-# engine objects. `blocked` is the engine-blocked grid (1 = solid or void, 112 x 112, empty = all walkable). Children go under a new "SkeletonKingTomb" node of `root`.
-static func dress_tomb(root: Node3D, origin_cell: Vector2i, seed: int, size_cells: Vector2i = TOMB_SIZE_CELLS, cells: Array = [], blocked: PackedByteArray = PackedByteArray()) -> void:
+# An open arch in the east wall of a solid block, between two statues, and a passage that leads from it into the dark: nothing else, as in
+# the original. The engine takes the hero down from the arch's second cell (quests.cpp DrawSkelKing()). Until 0.6.2 this was dressed as if a
+# chamber lay behind the wall, and its sarcophagus stood in the way in.
+const TOMB_ARCH := Vector2i(12, 6)      # from the set piece's first cell
+static func dress_tomb(root: Node3D, origin_cell: Vector2i, cells: Array = []) -> void:
+	var at := origin_cell + TOMB_ARCH
+	for c: Vector2i in [at, at + Vector2i(0, 1)]:
+		if cells.size() >= GRID * GRID and (cells[c.y * GRID + c.x] as Dictionary).get("nw", &"") != &"arch":
+			return
 	var tomb := _node(root, "SkeletonKingTomb")
-	var rect := _rect(origin_cell, size_cells)
-	var rng := Kit.seeded_rng(seed, origin_cell.x * 137 + origin_cell.y, 1501)
-	var open := room_cells(rect, cells, true)
-	if blocked.size() >= GRID * GRID:   # the floor goes only where the engine lets the hero walk
-		open = open.filter(func(c: Vector2i) -> bool: return blocked[c.y * GRID + c.x] == 0)
-	var chamber := not open.is_empty() and cells.size() >= GRID * GRID
-	if open.is_empty():
-		open = room_cells(rect, cells)
-	if open.is_empty():
-		return
-	if chamber:
-		_chamber_floor(tomb, open)
-	# RC-3: the royal sarcophagus lies against the wall nearest the middle of the open floor, long side to the wall, on
-	# a wall-side cell whose neighbours along the wall are floor too; candles stand at its two ends. With no such cell
-	# (a tiny or odd chamber) it falls back to the open cell nearest the middle.
-	var open_set := _set_of(open)
-	var wall_side := _wall_side_cells(wall_faces(rect, cells, open_set), open_set)
-	var centroid := Vector2.ZERO
-	for c in open:
-		centroid += Vector2(c) + Vector2(0.5, 0.5)
-	centroid /= float(open.size())
-	var mid := Vector2i(-1, -1)
-	var to_wall := Vector2i.ZERO
-	var best := 1e9
-	for v in wall_side.keys():
-		var c: Vector2i = v
-		var tw: Vector2i = wall_side[c]
-		var along := Vector2i(tw.y, tw.x)
-		if not open_set.has(c + along) or not open_set.has(c - along):
-			continue
-		var d := (Vector2(c) + Vector2(0.5, 0.5)).distance_to(centroid)
-		if d < best:
-			best = d
-			mid = c
-			to_wall = tw
-	if mid.x < 0:
-		for c in open:
-			var d := (Vector2(c) + Vector2(0.5, 0.5)).distance_to(centroid)
-			if d < best:
-				best = d
-				mid = c
-	var along_wall := Vector2i(to_wall.y, to_wall.x) if to_wall != Vector2i.ZERO else Vector2i(1, 0)
-	var sarc := _place(tomb, &"sarcophagus", seed, mid, _along_wall_yaw(to_wall) if to_wall != Vector2i.ZERO else 0.0)
-	sarc.name = "RoyalSarcophagus"
-	sarc.scale = Vector3.ONE * 1.15   # a king's
-	sarc.position += Vector3(float(to_wall.x), 0.0, float(to_wall.y)) * SARCOPHAGUS_WALL_PUSH
-	var taken: Array[Vector2i] = [mid, mid + along_wall, mid - along_wall]
-	var candles_node := _node(tomb, "Candles")
-	for s_ in [-2, 2]:
-		var at: Vector2i = mid + along_wall * s_
-		if open.has(at):
-			_place(candles_node, &"candle_stand", seed + 11 * (s_ + 3), at, rng.randf() * TAU)
-			taken.append(at)
-	var shuffled := _shuffled(open, rng)
-	var faces := wall_faces(rect, cells, _set_of(open))
-	# banners: on the plus side of a wall, spaced out
-	var banner_faces: Array = []
-	for f: Dictionary in faces:
-		if int(f["side"]) > 0 and not bool(f["tall"]):
-			banner_faces.append(f)
-	banner_faces = _shuffled(banner_faces, rng)
-	var banners_node := _node(tomb, "Banners")
-	var placed: Array[Vector2i] = []
-	for f: Dictionary in banner_faces:
-		if placed.size() >= 4:
-			break
-		var wc: Vector2i = f["cell"]
-		var near := false
-		for p in placed:
-			if maxi(absi(p.x - wc.x), absi(p.y - wc.y)) < BANNER_SPACING:
-				near = true
-		if near:
-			continue
-		var b := Props.build(&"wall_banner", seed + 29 * placed.size())
-		b.position = Vector3(float(wc.x) + 0.5, 0.0, float(wc.y) + 0.5)
-		if f["axis"] == &"nw":
-			b.rotation.y = deg_to_rad(90.0)
-		banners_node.add_child(b)
-		placed.append(wc)
-	var remains := _node(tomb, "Remains")
-	var by_wall: Array = []
-	for f: Dictionary in faces:
-		var cell: Vector2i = f["cell"]
-		var side: int = f["side"]
-		var step := Vector2i(0, side) if f["axis"] == &"ne" else Vector2i(side, 0)
-		var at := cell + step
-		if open.has(at) and not taken.has(at):
-			by_wall.append(at)
-	by_wall = _shuffled(by_wall, rng)
-	var piles := _pick_spread(by_wall, 3, 3, taken)
-	for i in piles.size():
-		_place(remains, &"skull_pile", seed + 313 * i, piles[i], rng.randf() * TAU, rng)
-	var bones := _pick_spread(shuffled, 3, 2, taken + piles)
-	for i in bones.size():
-		_place(remains, &"bones", seed + 719 * i, bones[i], rng.randf() * TAU, rng)
-	var pools := _pick_spread(shuffled, 2, 3, taken + piles + bones)
-	for i in pools.size():
-		_place(remains, &"blood_pool", seed + 977 * i, pools[i], rng.randf() * TAU, rng)
+	var way := Kit.build_passage(Kit.Edge.NW)
+	way.position = Vector3(at.x, 0.0, at.y)
+	tomb.add_child(way)
 
 # ---------------------------------------------------------------------------------------------------------
 # Catacombs quest rooms (recipe dressing)

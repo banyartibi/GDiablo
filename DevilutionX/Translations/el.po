@@ -12166,3 +12166,31 @@ msgstr "Δεν είναι ακόμη ενεργό"
 
 msgid "The undead give none."
 msgstr "Οι απέθαντοι δεν δίνουν ζωή."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Αυτόματη αποθήκευση"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Μια δεύτερη αποθήκευση δίπλα σε εκείνη του ήρωα, με _autosave μετά το όνομα: σε κάθε νέο επίπεδο του ήρωα, κατά την άφιξη σε άλλο επίπεδο του μπουντρουμιού και στο παρακάτω διάστημα. Η αποθήκευση του ίδιου του ήρωα δεν πειράζεται ποτέ."
+
+msgid "Autosave Interval (min)"
+msgstr "Διάστημα αποθήκευσης (λεπτά)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Λεπτά παιχνιδιού ανάμεσα σε δύο αυτόματες αποθηκεύσεις. 0: μόνο σε νέο επίπεδο του ήρωα και κατά την άφιξη σε άλλο επίπεδο του μπουντρουμιού."
+
+msgid "Autosaved"
+msgstr "Αποθηκεύτηκε αυτόματα"
+
+msgid "Autosave failed"
+msgstr "Η αυτόματη αποθήκευση απέτυχε"
+
+msgid "FPS Limit"
+msgstr "Όριο FPS"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Οι περισσότερες εικόνες που σχεδιάζονται το δευτερόλεπτο. Το V-Sync μπορεί να τις κρατά πιο κάτω."
+
+msgid "Unlimited"
+msgstr "Χωρίς όριο"

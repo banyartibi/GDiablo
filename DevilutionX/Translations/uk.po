@@ -12195,3 +12195,31 @@ msgstr "Ще не активна"
 
 msgid "The undead give none."
 msgstr "Нечисть життя не дає."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Автозбереження"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Друге збереження поруч із власним збереженням героя, з _autosave після імені: на кожному новому рівні героя, після прибуття на інший рівень підземелля та з проміжком, указаним нижче. Власне збереження героя ніколи не змінюється."
+
+msgid "Autosave Interval (min)"
+msgstr "Проміжок (хв)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Хвилини гри між двома автозбереженнями. 0: лише на новому рівні героя та після прибуття на інший рівень підземелля."
+
+msgid "Autosaved"
+msgstr "Автоматично збережено"
+
+msgid "Autosave failed"
+msgstr "Автозбереження не вдалося"
+
+msgid "FPS Limit"
+msgstr "Межа FPS"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Найбільша кількість кадрів за секунду. V-Sync може тримати їх нижче."
+
+msgid "Unlimited"
+msgstr "Без межі"

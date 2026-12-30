@@ -970,7 +970,11 @@ func _process_body(delta: float):
 			if new_vs != vsync_enabled:
 				vsync_enabled = new_vs
 				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if new_vs else DisplayServer.VSYNC_DISABLED)
-				show_osd("V-Sync: ENABLED (144Hz Smooth)" if new_vs else "V-Sync: DISABLED (Uncapped FPS)", 2.5)
+				show_osd("%s: %s" % [tr("V-Sync"), tr("On" if new_vs else "Off")], 2.5)
+			var limit := int(diablo_bridge.get_fps_limit())
+			if limit != FrameClock.limit:
+				FrameClock.limit = limit
+				FrameClock.pace()
 			var new_fps = bool(diablo_bridge.get_show_fps())
 			if new_fps != show_fps:
 				show_fps = new_fps

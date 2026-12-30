@@ -463,7 +463,8 @@ static func _build_row(state: Dictionary, y: int) -> void:
 					xfs.append(Transform3D(Basis.from_scale(Vector3(1.0, FENCE_HEIGHT_SCALE if half == &"" else 1.0, 1.0)), Vector3.ZERO))
 					counts["fences"] += 1
 				&"arch":
-					pieces.append(Kit.build_arch(edge, es) if half == &"" else Kit.build_wall(edge, es, false, half, cell))
+					var through: StringName = c.get("wall_variant", half)      # a breach is one too
+					pieces.append(Kit.build_arch(edge, es) if through == &"" else Kit.build_wall(edge, es, false, through, cell))
 					xfs.append(Transform3D.IDENTITY)
 					counts["arches"] += 1
 				&"door":
@@ -491,6 +492,9 @@ static func _build_row(state: Dictionary, y: int) -> void:
 			pieces.append(Kit.build_wall_cap(cseed + 104729))
 			xfs.append(Transform3D.IDENTITY)
 			counts["columns"] += 1
+		if bool(c.get("earth", false)):                  # plan item 158: solid between its walls, up to their height
+			pieces.append(Kit.build_earth(cell))
+			xfs.append(Transform3D.IDENTITY)
 		if c.has("post"):
 			pieces.append(Kit.build_corner(cseed + 104729))
 			xfs.append(Transform3D.IDENTITY)

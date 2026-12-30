@@ -730,12 +730,6 @@ msgstr "%d - Normal"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - oyunda %s yeni görünüm ile Legacy arasında geçiş yapar"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: AÇIK (144Hz akıcı)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: KAPALI (sınırsız FPS)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Zindanda yumuşak meşale ışığı: AÇIK (sıcak mum ışığı)"
 
@@ -1792,3 +1786,15 @@ msgstr "Bedel: bir Kasaba Portalı parşömeni (%d kaldı)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Kasaba Portalı gerekir: mana, asa yükü veya parşömen"
+
+msgid "Autosave"
+msgstr "Otomatik kayıt"
+
+msgid "Autosave Interval (min)"
+msgstr "Kayıt aralığı (dk)"
+
+msgid "FPS Limit"
+msgstr "FPS sınırı"
+
+msgid "Unlimited"
+msgstr "Sınırsız"

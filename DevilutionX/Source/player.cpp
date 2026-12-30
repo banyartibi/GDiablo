@@ -8,6 +8,7 @@
 
 #include <fmt/core.h>
 
+#include "autosave.hpp"
 #include "control.h"
 #include "controls/plrctrls.h"
 #include "cursor.h"
@@ -694,7 +695,7 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 
 	const bool furious = FuryOnHim(player);
 	if (furious)
-		dam = FuriousDamage(dam);
+		dam = DamageInFury(dam);
 
 	dam <<= 6;
 	if (HasAnyOf(player.pDamAcFlags, ItemSpecialEffectHf::Jesters)) {
@@ -2485,8 +2486,10 @@ void NextPlrLevel(Player &player)
 		FocusOnCharInfo();
 
 	CalcPlrInv(player, true);
-	if (&player == MyPlayer)
+	if (&player == MyPlayer) {
 		DemonGrows();
+		AskForAutosave();
+	}
 }
 
 void AddPlrExperience(Player &player, int lvl, int exp)
@@ -2974,7 +2977,7 @@ void RemovePlrMissiles(const Player &player)
 	if (leveltype != DTYPE_TOWN && &player == MyPlayer) {
 		Monster &golem = Monsters[MyPlayerId];
 		if (player._pClass == HeroClass::Warlock) {
-			FreeAll();
+			LeaveBoundBehind();
 			PutDemonAway();
 		} else if (golem.position.tile.x != 1 || golem.position.tile.y != 0) {
 			KillMyGolem();

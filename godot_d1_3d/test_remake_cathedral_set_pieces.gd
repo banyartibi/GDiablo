@@ -301,80 +301,34 @@ func _test_recipes() -> void:
 		root.free()
 	_check(SetPieces.pieces_for(5, null).size() == 1 and SetPieces.pieces_for(6, null).size() == 1 and SetPieces.pieces_for(7, null).size() == 1, "levels 5, 6, 7 each have their quest room")
 
-func _test_tomb_chamber() -> void:
-	var origin := Vector2i(40, 20)
-	var size := Vector2i(14, 14)
-	var cells := _room(origin + Vector2i(2, 2), size - Vector2i(3, 3), true)
-	var root := Node3D.new()
-	SetPieces.dress_tomb(root, origin, 4, size, cells)
-	var tomb := root.get_node("SkeletonKingTomb")
-	_check(tomb.get_node_or_null("ChamberFloor") != null and tomb.get_node_or_null("RoyalSarcophagus") != null, "a void-floored chamber gets a floor and a sarcophagus")
-	root.free()
-
-func _floor_vertices(tomb: Node) -> int:
-	var mi := tomb.get_node_or_null("ChamberFloor") as MeshInstance3D
-	return 0 if mi == null else mi.mesh.surface_get_array_len(0)
-
-func _test_tomb_blocked() -> void:
-	var origin := Vector2i(40, 20)
-	var size := Vector2i(14, 14)
-	var cells := _room(origin + Vector2i(2, 2), size - Vector2i(3, 3), true)
-	var all := Node3D.new()
-	SetPieces.dress_tomb(all, origin, 4, size, cells)
-	var blocked := PackedByteArray()
-	blocked.resize(GRID * GRID)
-	blocked[26 * GRID + 48] = 1   # one engine-solid cell inside the chamber
-	var part := Node3D.new()
-	SetPieces.dress_tomb(part, origin, 4, size, cells, blocked)
-	var a := _floor_vertices(all.get_node("SkeletonKingTomb"))
-	var b := _floor_vertices(part.get_node("SkeletonKingTomb"))
-	_check(a > 0 and b == a - 6, "an engine-solid chamber cell gets no flagstones (%d -> %d vertices)" % [a, b])
-	all.free()
-	part.free()
-
+# Plan item 158: the way down to King Leoric is an open arch with a passage behind it, and nothing stands in it.
 func _test_tomb() -> void:
 	var origin := Vector2i(40, 20)
-	var size := Vector2i(14, 14)
-	var cells := _room(origin + Vector2i(2, 2), size - Vector2i(3, 3))
+	var cells := _room(origin + Vector2i(2, 2), Vector2i(11, 11), true)
 	var root := Node3D.new()
-	SetPieces.dress_tomb(root, origin, 91, size, cells)
+	SetPieces.dress_tomb(root, origin, cells)
+	_check(root.get_child_count() == 0, "without its arch there is no passage")
+	for y in [26, 27]:
+		cells[y * GRID + 52] = {"nw": &"arch", "ne": &"", "column": false, "floor": &"stone"}
+	SetPieces.dress_tomb(root, origin, cells)
 	var tomb := root.get_node_or_null("SkeletonKingTomb") as Node3D
-	_check(tomb != null, "dress_tomb adds a SkeletonKingTomb node")
+	_check(tomb != null and tomb.get_child_count() == 1, "with it the passage, and nothing else")
 	if tomb != null:
-		_check(_dressing_on_depth(tomb, ["RoyalSarcophagus", "Candles"]), "tomb: the sarcophagus and candles are on the depth layer (RC-3)")
-	if tomb == null:
-		root.free()
-		return
-	var sarc := tomb.get_node_or_null("RoyalSarcophagus") as Node3D
-	_check(sarc != null and sarc.scale.x > 1.1, "a royal sarcophagus, larger than the common one")
-	if sarc != null:
-		var rect := Rect2i(origin + Vector2i(2, 2), size - Vector2i(3, 3))
-		var open_set := SetPieces._set_of(SetPieces.room_cells(rect, cells, true))
-		if open_set.is_empty():
-			open_set = SetPieces._set_of(SetPieces.room_cells(rect, cells))
-		var ws := SetPieces._wall_side_cells(SetPieces.wall_faces(rect, cells, open_set), open_set)
-		_check(_at_wall(sarc.position, ws, SetPieces.SARCOPHAGUS_WALL_PUSH), "it lies against a wall (RC-3)")
-		var centre := Vector2(float(origin.x) + 2.0 + float(size.x - 3) * 0.5, float(origin.y) + 2.0 + float(size.y - 3) * 0.5)
-		_check(Vector2(sarc.position.x, sarc.position.z).distance_to(centre) < float(size.x) * 0.5, "on the wall nearest the middle of the room")
-	_check(tomb.get_node("Candles").get_child_count() == 2, "candles at its two ends")
-	var banners := tomb.get_node("Banners").get_child_count()
-	_check(banners >= 1 and banners <= 4, "banners on the walls: %d" % banners)
-	for b in tomb.get_node("Banners").get_children():
-		var bn := b as Node3D
-		var wc := Vector2i(int(floor(bn.position.x)), int(floor(bn.position.z)))
-		var c: Dictionary = cells[wc.y * GRID + wc.x]
-		if c["ne"] != &"wall" and c["nw"] != &"wall":
-			_fail("a banner hangs on a cell without a wall at %s" % wc)
-	var flames := 0
-	var stack: Array[Node] = [tomb]
-	while not stack.is_empty():
-		var n: Node = stack.pop_back()
-		for ch in n.get_children():
-			stack.append(ch)
-		if n is OmniLight3D:
-			flames += 1
-	_check(flames >= 2, "the candles carry flame lights (%d)" % flames)
-	_inside(tomb, Rect2(Vector2(origin + Vector2i(2, 2)), Vector2(size - Vector2i(3, 3))), "tomb")
+		var way := tomb.get_child(0) as Node3D
+		_check(way.position == Vector3(52, 0, 26), "it begins at the arch, where the engine takes the hero down (%s)" % way.position)
+		var points := {}
+		for mi: MeshInstance3D in way.find_children("*", "MeshInstance3D", true, false):
+			points[String(mi.name)] = Array(mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX])
+		var free := func(v: Vector3) -> bool: return v.z > Kit.ARCADE_PIER + 0.05 and v.z < 2.0 - Kit.ARCADE_PIER - 0.05 and v.y > 0.05 and v.y < Kit.ARCADE_SPRING
+		_check(points.has("Stone") and not points["Stone"].any(free), "the way in is free")
+		_check(points["Stone"].all(func(v: Vector3) -> bool: return v.x <= 0.001 and v.y < Kit.WALL_HEIGHT - Kit.CORNICE_HEIGHT), "its stone lies behind the wall and under its top")
+		_check(points.has("Dark") and points["Dark"].all(func(v: Vector3) -> bool: return is_equal_approx(v.x, -Kit.PASSAGE_DEPTH)), "it ends in the dark")
+		# the camera looks down by 30 degrees along the floor's diagonal: over the wall's top, back edge at 0, and under the arch's crown, before the wall
+		var falls := tan(PI / 6.0) * sqrt(2.0)
+		_check(points["Stone"].all(func(v: Vector3) -> bool: return v.y < Kit.WALL_HEIGHT + falls * v.x), "nobody sees its vault over the wall")
+		var dark_top: float = points["Dark"].reduce(func(a: float, v: Vector3) -> float: return maxf(a, v.y), 0.0)
+		_check(dark_top < Kit.WALL_HEIGHT - falls * Kit.PASSAGE_DEPTH, "nobody sees its end over the wall (%.2f)" % dark_top)
+		_check(dark_top > Kit.ARCADE_SPRING + Kit.ARCADE_RADIUS - falls * (Kit.PASSAGE_DEPTH + Kit.WALL_THICKNESS), "and through the arch there is nothing over it")
 	root.free()
 
 # The real fixtures (DevilutionX/test/fixtures/levels/l1data, tracked test data): the room is the walled interior, not the
@@ -408,11 +362,8 @@ func _test_fixtures() -> void:
 	root.free()
 	var tc := _fixture_cells("skngdo", at)
 	var troot := Node3D.new()
-	SetPieces.dress_tomb(troot, o, 3, Vector2i(14, 14), tc)
-	var tomb := troot.get_node("SkeletonKingTomb")
-	_check(tomb.get_node_or_null("ChamberFloor") != null, "the tomb's Dirt-fill chamber gets a floor")
-	_check(tomb.get_node_or_null("RoyalSarcophagus") != null, "and the royal sarcophagus")
-	_inside(tomb, Rect2(Vector2(o + Vector2i(2, 2)), Vector2(12, 12)), "real tomb")
+	SetPieces.dress_tomb(troot, o, tc)
+	_check(troot.get_node_or_null("SkeletonKingTomb") != null, "the real tomb has its arch where the passage begins")
 	troot.free()
 
 # Plan item 101: the blood lies where the original's pieces have it, and only there does a cell pay for it.
@@ -459,12 +410,15 @@ func _gory_surfaces(n: Node) -> int:
 func _test_layer() -> void:
 	var RemakeDungeonLayer = load("res://scripts/remake/dungeon/remake_dungeon_layer.gd")
 	var cells := _room(Vector2i(26, 32), Vector2i(11, 11))
+	for y in [36, 37]:      # the way down to King Leoric
+		cells[y * GRID + 36] = {"nw": &"arch", "ne": &"", "column": false, "floor": &"stone"}
 	var solid := PackedByteArray()
 	solid.resize(GRID * GRID)
 	for k in cells.size():
 		solid[k] = 1 if Builder.blocks(cells[k] as Dictionary) else 0
 	var level := {"cells": cells, "solidity": solid, "seed": 5, "objects": [], "lights": [],
-		"set_pieces": [{"kind": &"butcher", "origin": Vector2i(4, 7), "size": Vector2i(6, 6)}, {"kind": &"tomb", "origin": Vector2i(4, 7), "size": Vector2i(7, 7)}],
+		"set_pieces": [{"kind": &"butcher", "origin": Vector2i(4, 7), "size": Vector2i(6, 6)}, {"kind": &"tomb", "origin": Vector2i(4, 7), "size": Vector2i(7, 7)},
+			{"kind": &"valor", "origin": Vector2i(4, 7), "size": Vector2i(6, 6)}],
 		"tall_cells": {Vector2i(26, 30): true}}
 	var layer = RemakeDungeonLayer.new()
 	root.add_child(layer)
@@ -490,8 +444,6 @@ func _init() -> void:
 	_test_blood()
 	_test_tomb()
 	_test_recipes()
-	_test_tomb_chamber()
-	_test_tomb_blocked()
 	_test_fixtures()
 	_test_layer()
 	if _failed:

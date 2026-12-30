@@ -359,7 +359,7 @@ static func _fallen_face(root: Node3D, st: SurfaceTool, edge: int, rng: RandomNu
 			for tri: Array in [[lie.call(i, k), lie.call(i + 1, k), lie.call(i + 1, k + 1)], [lie.call(i, k), lie.call(i + 1, k + 1), lie.call(i, k + 1)]]:
 				var n: Vector3 = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized()
 				RemakeMeshKit.add_polygon(earth, PackedVector3Array(tri), n if n.y > 0.0 else -n)
-	add_part(root, "Earth", earth, cached_material("kit_earth" + look_key(&"wall"), SH_PROP, with_look({"base_color": Color(0.29, 0.225, 0.19), "roughness": 1.0, "mottle": 0.75}, &"wall")))
+	add_part(root, "Earth", earth, _earth_material())
 	var loose := new_st()                            # stones that stayed on it
 	for i in 7:
 		var on: Vector3 = lie.call(rng.randi_range(1, 7), rng.randi_range(1, 3))
@@ -371,7 +371,7 @@ static func _fallen_face(root: Node3D, st: SurfaceTool, edge: int, rng: RandomNu
 # between piers with a capital. This is one half; `mirrored` turns it into the other. Its archways are the same arch cut
 # through the wall (`kind` &"arch"), its grates the same with iron bars in it (&"fence", the engine's name for them). &"apse" is the
 # deep niche a cross or a knight stands in (plan item 111): half round behind the arch, vaulted, with a floor of its own.
-const ARCADE_HALVES: Array[StringName] = [&"arcade_a", &"arcade_b", &"arch_a", &"arch_b", &"fence_a", &"fence_b", &"apse_a", &"apse_b"]
+const ARCADE_HALVES: Array[StringName] = [&"arcade_a", &"arcade_b", &"arch_a", &"arch_b", &"fence_a", &"fence_b", &"apse_a", &"apse_b", &"breach_a", &"breach_b"]
 const ARCADE_PIER := 0.16          # half a pier; the next arch's half stands beside it
 const ARCADE_SPRING := 1.12
 const ARCADE_RADIUS := 1.0 - ARCADE_PIER
@@ -390,7 +390,8 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 	root.name = "CathedralArcade"
 	var st := new_st()
 	var t := WALL_THICKNESS
-	var blind := kind == &"arcade"
+	var breach := kind == &"breach"
+	var blind := kind == &"arcade" or breach
 	var deep := kind == &"apse"
 	var back := t - ARCADE_RECESS if blind else 0.0
 	var body_top := WALL_HEIGHT - CORNICE_HEIGHT
@@ -398,13 +399,15 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 	var al := func(a: float) -> float: return 1.0 - a if mirrored else a
 	var run := func(a0: float, a1: float) -> Vector2: return Vector2(minf(al.call(a0), al.call(a1)), maxf(al.call(a0), al.call(a1)))
 	_dress(DRESS_TRIM * Vector2(1.0, 0.92))
-	var foot: Vector2 = run.call(0.0, 1.0 if blind else ARCADE_PIER + 0.06)
+	var foot: Vector2 = run.call(0.0, 1.0 - BREACH_FOOT if breach else 1.0 if blind else ARCADE_PIER + 0.06)
 	_prism(st, edge, foot.x, foot.y, 0.0, PLINTH_HEIGHT * 0.55, 0.0, t + PLINTH_PROUD, 0.03)
 	var pier: Vector2 = run.call(0.0, ARCADE_PIER)
 	var bay: Vector2 = run.call(ARCADE_PIER, 1.0)
 	_dress(DRESS_FACE)
 	_prism(st, edge, pier.x, pier.y, PLINTH_HEIGHT * 0.55, body_top, 0.0, t, 0.0)
-	if blind:
+	if breach:
+		_breach(root, st, edge, run, rng, back, body_top)
+	elif blind:
 		_dress(DRESS_BACK)
 		_prism(st, edge, bay.x, bay.y, PLINTH_HEIGHT * 0.55, body_top, 0.0, back, 0.0)
 	# the wall over the arch, its underside, and the arch stones standing a little proud of it
@@ -422,7 +425,7 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 		var mid := (a0 + a1) * 0.5
 		RemakeMeshKit.add_polygon(st, PackedVector3Array([_p(edge, al.call(p.x), p.y, back), _p(edge, al.call(q.x), q.y, back),
 			_p(edge, al.call(q.x), q.y, t), _p(edge, al.call(p.x), p.y, t)]), _p(edge, -cos(mid) * (-1.0 if mirrored else 1.0), -sin(mid), 0.0))
-	for i in ARCADE_STONES:
+	for i in ARCADE_STONES - (BREACH_RING_LOST if breach and mirrored else 0):
 		var gap := 0.014
 		_dress(DRESS_TRIM * Vector2(1.0, rng.randf_range(0.88, 1.08)))
 		var a0 := PI - PI * 0.5 * float(i) / float(ARCADE_STONES) - gap
@@ -458,7 +461,7 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 	_prism(st, edge, cap.x, cap.y, ARCADE_SPRING - 0.14, ARCADE_SPRING - 0.01, back, t + 0.085, 0.03)
 	_prism(st, edge, 0.0, 1.0, body_top, WALL_HEIGHT, 0.0, t + CORNICE_PROUD, 0.03)
 	_dress(DRESS_BACK * Vector2(1.0, 1.07))
-	for i in (1 + rng.randi() % 2 if blind else 0):   # worn ashlar inside the bay
+	for i in (1 + rng.randi() % 2 if blind and not breach else 0):   # worn ashlar inside the bay
 		var c := 1 + rng.randi() % 2
 		var ba := rng.randf_range(0.30, 0.62)
 		var block: Vector2 = run.call(ba, ba + rng.randf_range(0.2, 0.34))
@@ -479,6 +482,102 @@ static func _arcade_wall(edge: int, seed: int, mirrored: bool, kind: StringName 
 			_prism(iron, edge, rail.x, rail.y, y - g, y + g, t * 0.5 - g * 1.5, t * 0.5 + g * 1.5, 0.008)
 		add_part(root, "Bars", iron, metal_material(IRON))
 	return root
+
+# Plan item 158, after the original's megatile 206: a blind arch whose back is broken through to the Dark Passage. Half of the hole, from
+# the arch's middle: rows of stones that end where they broke, the dark behind them, and what fell out lying at its foot.
+const BREACH_FOOT := 0.60          # half the hole's width at the floor
+const BREACH_TOP := 1.92           # where the two halves meet
+const BREACH_RING_LOST := 3        # arch stones that fell on its right side
+static func _breach(root: Node3D, st: SurfaceTool, edge: int, run: Callable, rng: RandomNumberGenerator, back: float, body_top: float) -> void:
+	var rows := int(ceilf(body_top / FALLEN_ROW))
+	for i in rows:
+		var y0 := FALLEN_ROW * i
+		var y1 := minf(y0 + FALLEN_ROW, body_top)
+		var up := y0 / BREACH_TOP
+		var half := 0.0 if up >= 1.0 else clampf(BREACH_FOOT - 0.36 * pow(up, 1.6) + rng.randf_range(-0.07, 0.07), 0.10, 1.0 - ARCADE_PIER - 0.10)
+		var row: Vector2 = run.call(ARCADE_PIER, 1.0 - half)
+		_dress(DRESS_BACK * Vector2(1.0, rng.randf_range(0.94, 1.12)))
+		_prism(st, edge, row.x, row.y, y0, y1, 0.02, back, COURSE_BEVEL)
+		if half > 0.0 and rng.randf() < 0.55:         # a stone of the wall's inside, a little out of its row
+			var stone: Vector2 = run.call(1.0 - half - 0.02, 1.0 - half + rng.randf_range(0.04, 0.11))
+			_box(st, edge, stone.x, stone.y, y0 + 0.01, y1 - rng.randf_range(0.01, 0.04), 0.03, back - rng.randf_range(0.02, 0.08), 0.02)
+	var dark := new_st()
+	var hole: Vector2 = run.call(1.0 - BREACH_FOOT - 0.12, 1.0)
+	_prism(dark, edge, hole.x, hole.y, 0.03, BREACH_TOP + 0.06, 0.0, 0.015, 0.0)
+	add_part(root, "Dark", dark, cached_material("kit_breach_dark", SH_PROP, {"base_color": Color(0.020, 0.017, 0.018), "roughness": 1.0, "mottle": 0.0}))
+	var fallen := new_st()
+	for i in 6:
+		var big := rng.randf_range(0.08, 0.15) if i < 4 else rng.randf_range(0.05, 0.08)
+		var along: Vector2 = run.call(rng.randf_range(0.22, 0.80), 1.0)
+		var at := _p(edge, along.x if along.x > 0.0 else along.y, big * 0.5, WALL_THICKNESS + rng.randf_range(0.10, 0.52))
+		_stone(fallen, Transform3D(Basis.from_euler(Vector3(rng.randf_range(-0.35, 0.35), rng.randf() * TAU, rng.randf_range(-0.35, 0.35))), at),
+			Vector3(big, big * rng.randf_range(0.45, 0.7), big * rng.randf_range(0.55, 0.85)))
+	_dress(DRESS_TRIM)
+	add_part(root, "Fallen", fallen, _debris_material())
+
+# Behind an open arch, after the original's way down to King Leoric's tomb: a passage as wide and as high as the arch leads into the
+# dark. In the wall's own frame: 0..2 along the edge, away from the room; the arch before it is the wall's.
+const PASSAGE_DEPTH := 1.15        # in the original you see one cell of its side, then nothing
+const PASSAGE_DARK := 1.2          # its end's height: more than is seen through the arch, less than is seen over the wall
+const PASSAGE_TONES := [0.96, 0.78, 0.55]
+const SIGHT_FALL := 0.8165         # how much lower the camera sees with every unit behind a wall: tan(30 degrees) along the floor's diagonal
+static func build_passage(edge: int) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Passage"
+	var profile := PackedVector2Array([Vector2(-ARCADE_RADIUS, 0.0)])      # from the arch's middle
+	var n := ARCADE_STONES * 2
+	for i in n + 1:
+		var a := PI - PI * float(i) / float(n)
+		profile.append(Vector2(cos(a) * ARCADE_RADIUS, ARCADE_SPRING + sin(a) * ARCADE_RADIUS))
+	profile.append(Vector2(ARCADE_RADIUS, 0.0))
+	var st := new_st()
+	var rings := PASSAGE_TONES.size()
+	for k in rings:
+		var d0 := -PASSAGE_DEPTH * float(k) / float(rings)
+		var d1 := -PASSAGE_DEPTH * float(k + 1) / float(rings)
+		_dress(DRESS_BACK * Vector2(1.0, float(PASSAGE_TONES[k]) / DRESS_BACK.y))
+		for i in profile.size() - 1:
+			var p := profile[i]
+			var q := profile[i + 1]
+			var inward := Vector2(q.y - p.y, p.x - q.x).normalized()
+			# the vault comes down with the depth, so that nobody sees it over the wall; through the arch it does not show
+			var low := func(v: Vector2, d: float) -> Vector3: return _p(edge, 1.0 + v.x, minf(v.y, WALL_HEIGHT - 0.05 + SIGHT_FALL * d), d)
+			RemakeMeshKit.add_polygon(st, PackedVector3Array([low.call(p, d0), low.call(q, d0), low.call(q, d1), low.call(p, d1)]), _p(edge, inward.x, inward.y, 0.0))
+	_dress()
+	add_part(root, "Stone", st, stone_material(0.0))
+	var ground := new_st()
+	RemakeMeshKit.add_polygon(ground, PackedVector3Array([_p(edge, 0.0, 0.004, 0.0), _p(edge, 2.0, 0.004, 0.0), _p(edge, 2.0, 0.004, -PASSAGE_DEPTH), _p(edge, 0.0, 0.004, -PASSAGE_DEPTH)]), Vector3.UP)
+	add_part(root, "Ground", ground, floor_material(0.0))
+	var dark := new_st()
+	RemakeMeshKit.add_polygon(dark, PackedVector3Array([_p(edge, 0.0, 0.0, -PASSAGE_DEPTH), _p(edge, 2.0, 0.0, -PASSAGE_DEPTH),
+		_p(edge, 2.0, PASSAGE_DARK, -PASSAGE_DEPTH), _p(edge, 0.0, PASSAGE_DARK, -PASSAGE_DEPTH)]), _p(edge, 0.0, 0.0, 1.0))
+	add_part(root, "Dark", dark, cached("kit_passage_dark", func() -> Material:
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.albedo_color = Color.BLACK
+		m.disable_fog = true
+		return m))
+	return root
+
+# A cell of earth between walls, as high as they are; one ground over all its cells.
+const EARTH_STEPS := 4
+static func build_earth(cell: Vector2i) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Earth"
+	var st := new_st()
+	var at := func(i: int, k: int) -> Vector3:
+		var p := Vector2(cell) + Vector2(i, k) / float(EARTH_STEPS)
+		return Vector3(float(i) / EARTH_STEPS, WALL_HEIGHT - 0.07 + 0.035 * sin(p.x * 5.3 + p.y * 2.9) + 0.03 * sin(p.y * 7.1 - p.x * 3.7), float(k) / EARTH_STEPS)
+	for i in EARTH_STEPS:
+		for k in EARTH_STEPS:
+			for tri: Array in [[at.call(i, k), at.call(i + 1, k), at.call(i + 1, k + 1)], [at.call(i, k), at.call(i + 1, k + 1), at.call(i, k + 1)]]:
+				var n: Vector3 = (tri[1] - tri[0]).cross(tri[2] - tri[0]).normalized()
+				RemakeMeshKit.add_polygon(st, PackedVector3Array(tri), n if n.y > 0.0 else -n)
+	add_part(root, "Ground", st, cached_material("kit_block_earth" + look_key(&"wall"), SH_PROP, with_look({"base_color": Color(0.215, 0.205, 0.19), "roughness": 1.0, "mottle": 0.6}, &"wall")))
+	return root
+
+static func _earth_material() -> ShaderMaterial:
+	return cached_material("kit_earth" + look_key(&"wall"), SH_PROP, with_look({"base_color": Color(0.29, 0.225, 0.19), "roughness": 1.0, "mottle": 0.75}, &"wall"))
 
 # Half of the niche behind an arch, from the pier to the arch's middle (`al` as in _arcade_wall): the round wall, its vault, its floor.
 static func _apse(st: SurfaceTool, edge: int, al: Callable, t: float) -> void:

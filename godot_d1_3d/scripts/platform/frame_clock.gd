@@ -9,11 +9,15 @@ extends RefCounted
 ## tenth of the frames in two seconds are late it goes to three, 40 a second, and comes back only after two seconds without
 ## a single late one, in a fight never (the owner's phone: 41, with 10 ms of the processor's work and 13 of the chip's, side
 ## by side). So project.godot has mode 0, a late frame is one late frame, and the number is told from here.
-## 61 and not 60, because the pacing rounds up: a screen of 120.1 Hz would show 60 frames a second for three pictures each.
+## 61 and not 60, because the pacing rounds up: a screen of 120.1 Hz would show 60 frames a second for three pictures each. The
+## player's own limit (plan item 159) gets the same one more. What does not go into the screen's rate comes out as the next lower
+## one that does: 45 is 40 on a screen of 120 Hz.
 const PHONE_FPS := 61
 
 static var phone := OS.has_feature("mobile")
 static var unlimited := false    # while something is measured
+static var limit := 0            # the player's, frames a second (Options, below V-Sync); 0: none
+static var _set := 0             # the last one given to a PC, where tools may set another
 static var _shared: RefCounted = null
 
 var frame_ms := 0.0          # the last whole frame. Godot's own delta is smoothed
@@ -44,7 +48,12 @@ func _init() -> void:
 ## Now and then, not only once: a new surface, after the app was away, may start with the screen's own rate.
 static func pace() -> void:
 	if phone:
-		Engine.max_fps = 0 if unlimited else PHONE_FPS
+		Engine.max_fps = 0 if unlimited else limit + 1 if limit > 0 else PHONE_FPS
+		return
+	var wanted := 0 if unlimited else limit
+	if wanted != _set:
+		_set = wanted
+		Engine.max_fps = wanted
 
 
 ## The pictures whose times are asked for.

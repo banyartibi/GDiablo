@@ -7,6 +7,8 @@ const UiPicture = preload("res://scripts/ui/components/ui_picture.gd")
 const StoneArt = preload("res://scripts/ui/stone_art.gd")
 
 signal pressed(button_index: int)
+var pressed_at := Vector2.ZERO    # where in it, with the last press
+var _reach := 0.0                 # how far it takes the mouse beyond its edge, as a part of its width
 signal hovered(inside: bool)
 
 var icon_rect: UiPicture
@@ -107,6 +109,7 @@ func into_stone(with_ground := true) -> void:
 
 ## One of many in a field of its own: a thin line, no frame.
 func into_cell() -> void:
+	_reach = 0.035
 	custom_minimum_size = Vector2.ZERO
 	_sb_plain = _thin(Color8(23, 21, 22), Color8(52, 45, 38))
 	_sb_highlight = _thin(Color8(44, 36, 24), UiTheme.GOLD_ACTIVE)
@@ -215,8 +218,13 @@ func set_usable(on: bool) -> void:
 	usable = on
 	icon_rect.modulate = Color(1, 1, 1) if on else Color(1, 0.35, 0.35)
 
+## The cells of a grid leave no gap between them where a click is lost.
+func _has_point(point: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, size).grow(size.x * _reach).has_point(point)
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+		pressed_at = event.position
 		pressed.emit((event as InputEventMouseButton).button_index)
 		accept_event()
 

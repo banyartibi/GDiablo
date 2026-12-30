@@ -983,7 +983,7 @@ func _make_set_piece_root() -> void:
 		set_piece_root.name = "SetPieces"
 		world.add_child(set_piece_root)
 
-# Set pieces (Tasks 14-15): static dressing for the Butcher's room and the Skeleton King's tomb. Each entry is
+# Set pieces (Tasks 14-15): static dressing for the Butcher's room and the way down to the Skeleton King's tomb. Each entry is
 # {"kind": &"butcher"|&"tomb", "origin": top-left megatile, "size": size in megatiles}; the view locates them once per
 # level build. Their candle flames join the torch list.
 func _dress_set_pieces(pieces: Array, level_seed: int) -> void:
@@ -1001,7 +1001,7 @@ func _dress_set_pieces(pieces: Array, level_seed: int) -> void:
 		if kind == &"butcher":
 			SetPieces.dress_butcher(set_piece_root, origin, level_seed, size_c, _cells)
 		elif kind == &"tomb":
-			SetPieces.dress_tomb(set_piece_root, origin, level_seed, size_c, _cells, _blocked)
+			SetPieces.dress_tomb(set_piece_root, origin, _cells)
 		elif SetPieces.RECIPES.has(kind):
 			SetPieces.dress_recipe(set_piece_root, kind, origin, level_seed, size_c, _cells, _blocked)
 	for l in _flames_below(set_piece_root):

@@ -29,6 +29,9 @@ func _initialize() -> void:
 	# The whole frame: bottom-centred on the vertex.
 	_check(P.sprite_offset(Vector2(96, 160), Rect2(0, 0, 96, 160)), Vector2(-48, -160), "whole frame offset")
 
+	# Its light (plan item 164) comes out of the art's middle, 20 px above the vertex.
+	_check(P.middle(Vector2(96, 160), Rect2(36, 133, 24, 14)), Vector2(0, -20), "middle of the gold art")
+
 	# Labels (plan item 79): LABEL_GAP above the visible art's top, centred on the art. The 96x160 gold frame with art
 	# at (36,133) 24x14: art top 27 px above the vertex, label bottom 30 px above (was 164: a 134 px gap, now 3).
 	_check(P.label_anchor(Vector2(96, 160), Rect2(36, 133, 24, 14)), Vector2(0, -30), "label over cropped gold art")

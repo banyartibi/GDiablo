@@ -109,6 +109,9 @@ static func find_sets(megatiles: PackedInt32Array, triggers: Array, theme: Strin
 			continue
 		var kind := trigger_kind(t, current_level)
 		var cells := footprint(megatiles, c, theme, kind)
+		if cells.is_empty():      # a quest's level: the way back from the Dark Passage is laid with the Caves' way down
+			kind = "up" if kind == "down" else "down"
+			cells = footprint(megatiles, c, theme, kind)
 		if cells.is_empty() or taken.has(cells[0]):
 			continue
 		taken[cells[0]] = true

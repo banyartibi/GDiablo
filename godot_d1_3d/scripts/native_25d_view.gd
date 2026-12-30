@@ -33,6 +33,7 @@ const RemakeLightMapSync = preload("res://scripts/remake/character/remake_light_
 const RemakeTownLayer = preload("res://scripts/remake/town/remake_town_layer.gd")
 const RemakeTownLayout = preload("res://scripts/remake/town/town_layout.gd")
 const RemakeProjection = preload("res://scripts/remake/remake_projection.gd")
+const RemakeItemHost = preload("res://scripts/remake/items/item_host.gd")
 const RenderQuality = preload("res://scripts/platform/render_quality.gd")
 const RemakeDungeonLayer = preload("res://scripts/remake/dungeon/remake_dungeon_layer.gd")
 const RemakeGlow = preload("res://scripts/remake/remake_glow.gd")
@@ -3332,7 +3333,6 @@ func update_ground_items(light_grid: PackedByteArray):
 				flare.name = "GroundFlare"
 				flare.texture = TEX_LOOT_FLARE
 				flare.centered = true
-				flare.position = Vector2(0, 4)
 				flare.material = loot_beam_material
 				beam_node.add_child(flare)
 
@@ -3342,7 +3342,6 @@ func update_ground_items(light_grid: PackedByteArray):
 				pillar.texture = TEX_LOOT_BEAM
 				pillar.centered = false
 				pillar.offset = Vector2(-32, -256) # Bottom-centered on origin
-				pillar.position = Vector2(0, 4)
 				pillar.material = loot_beam_material
 				beam_node.add_child(pillar)
 
@@ -3362,7 +3361,6 @@ func update_ground_items(light_grid: PackedByteArray):
 				particles.initial_velocity_max = 85.0
 				particles.scale_amount_min = 1.5
 				particles.scale_amount_max = 3.0
-				particles.position = Vector2(0, 4)
 				beam_node.add_child(particles)
 
 				# Breathing pulse animations
@@ -3375,6 +3373,12 @@ func update_ground_items(light_grid: PackedByteArray):
 				var tw_f = flare.create_tween().set_loops()
 				tw_f.tween_property(flare, "scale", Vector2(1.3, 1.3), 1.1).set_trans(Tween.TRANS_SINE)
 				tw_f.tween_property(flare, "scale", Vector2(0.9, 0.9), 1.1).set_trans(Tween.TRANS_SINE)
+
+			# out of the item's middle, where it is picked up; not at this node, the cell's lower corner (plan item 164)
+			if in_3d:
+				beam_node.position = Vector2(0.0, -16.0) + RemakeItemHost.middle(int(curs_id))
+			elif item_frame_world.y > 0.0:
+				beam_node.position = FloorItemPlacement.middle(item_frame_world, item_used_world)
 
 			# Color modulate based on quality with HDR boost
 			var hdr_loot_mult = [1.0, 1.6, 2.4, 3.4][current_hdr_level]

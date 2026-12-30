@@ -11,6 +11,7 @@
 #include <config.h>
 
 #include "automap.h"
+#include "autosave.hpp"
 #include "checkpoints.hpp"
 #include "cursor.h"
 #include "dead.h"
@@ -746,6 +747,7 @@ void RunGameLoop(interface_mode uMsg)
 	gbGameLoopStartup = true;
 	nthread_ignore_mutex(false);
 
+	StartAutosaves();
 	discord_manager::StartGame();
 #ifdef GPERF_HEAP_FIRST_GAME_ITERATION
 	unsigned run_game_iteration = 0;
@@ -803,6 +805,7 @@ void RunGameLoop(interface_mode uMsg)
 		if (game_loop(gbGameLoopStartup))
 			diablo_color_cyc_logic();
 		gbGameLoopStartup = false;
+		ProcessAutosave();
 		if (drawGame)
 			UpdateGameFrame();
 #ifdef GPERF_HEAP_FIRST_GAME_ITERATION
@@ -2254,6 +2257,7 @@ bool StartGame(bool bNewGame, bool bSinglePlayer)
 			InitLevels();
 			InitQuests();
 			InitPortals();
+			SetLeftDemons({}); // new levels: nobody waits for a Warlock there
 			InitDungMsgs(*MyPlayer);
 			DeltaSyncJunk();
 		}

@@ -730,12 +730,6 @@ msgstr "%d - 一般"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - 遊戲中按 %s 可在新外觀與 Legacy 之間切換"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync：已啟用（144Hz 流暢）"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync：已停用（不限 FPS）"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "地下城柔和火把：已啟用（溫暖燭光）"
 
@@ -1792,3 +1786,15 @@ msgstr "代價：一張城鎮傳送門卷軸（剩餘 %d）"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "需要城鎮傳送門：法力、法杖充能或卷軸"
+
+msgid "Autosave"
+msgstr "自動儲存"
+
+msgid "Autosave Interval (min)"
+msgstr "自動儲存間隔（分鐘）"
+
+msgid "FPS Limit"
+msgstr "FPS 上限"
+
+msgid "Unlimited"
+msgstr "無限制"

@@ -730,12 +730,6 @@ msgstr "%d - 보통"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - 게임 중 %s로 새 모습과 Legacy를 전환합니다"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: 사용 (144Hz 부드럽게)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: 사용 안 함 (FPS 제한 없음)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "던전 부드러운 횃불: 사용 (따뜻한 촛불)"
 
@@ -1792,3 +1786,15 @@ msgstr "비용: 마을 차원문 두루마리 1개 (%d 남음)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "마을 차원문이 필요합니다: 마나, 지팡이 충전 또는 두루마리"
+
+msgid "Autosave"
+msgstr "자동 저장"
+
+msgid "Autosave Interval (min)"
+msgstr "자동 저장 간격(분)"
+
+msgid "FPS Limit"
+msgstr "FPS 제한"
+
+msgid "Unlimited"
+msgstr "무제한"

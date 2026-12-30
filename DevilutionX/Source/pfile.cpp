@@ -3,6 +3,7 @@
  *
  * Implementation of the save game encoding functionality.
  */
+#include "autosave.hpp"
 #include "checkpoints.hpp"
 #include "pfile.h"
 
@@ -56,6 +57,9 @@ namespace {
 
 /** List of character names for the character selection screen. */
 char hero_names[MAX_CHARACTERS][PlayerNameLength];
+
+/** Under this name a game is being written, when it is not the hero's own (autosave.cpp). */
+char OtherName[PlayerNameLength];
 
 std::string GetSavePath(uint32_t saveNum, string_view savePrefix = {})
 {
@@ -240,7 +244,10 @@ void pfile_write_hero(SaveWriter &saveWriter, bool writeGameData)
 	Player &myPlayer = *MyPlayer;
 
 	PackPlayer(pkplr, myPlayer);
+	std::memcpy(pkplr.pName, pfile_name_in_save(myPlayer), sizeof(pkplr.pName));
 	EncodeHero(saveWriter, &pkplr);
+	ForgetAutosaveOwner(saveWriter); // whose save is written now is a hero of his own
+	ForgetStashChanges(saveWriter);  // and what he moved is written with the stash itself
 	if (!gbVanilla) {
 		SaveHotkeys(saveWriter, myPlayer);
 		SaveHeroItems(saveWriter, myPlayer);
@@ -372,6 +379,30 @@ void pfile_write_game_to(const std::string &path)
 	pfile_write_hero(saveWriter, /*writeGameData=*/true);
 }
 
+void pfile_write_game_as(SaveWriter &saveWriter, const std::string &name)
+{
+	CopyUtf8(OtherName, name, sizeof(OtherName));
+	pfile_write_hero(saveWriter, /*writeGameData=*/true);
+	OtherName[0] = '\0';
+}
+
+const char *pfile_name_in_save(const Player &player)
+{
+	return OtherName[0] != '\0' && &player == MyPlayer ? OtherName : player._pName;
+}
+
+bool pfile_holds_game(const std::string &path)
+{
+	std::int32_t error;
+	std::optional<SaveReader> archive = SaveReader::Open(path.c_str(), error);
+	return archive && archive->HasFile("hero") && archive->HasFile("game");
+}
+
+void pfile_note_hero(uint32_t saveNum, const std::string &name)
+{
+	CopyUtf8(hero_names[saveNum], name, sizeof(hero_names[saveNum]));
+}
+
 void pfile_write_stash_to(const std::string &path)
 {
 	SaveWriter stashWriter(path.c_str());
@@ -396,7 +427,7 @@ int pfile_dev_save_hero_copy(uint32_t targetSave, int suffix)
 	memcpy(originalName, player._pName, sizeof(originalName));
 	const std::string suffixStr = StrCat("_", suffix);
 	std::string base(originalName, strnlen(originalName, sizeof(originalName)));
-	const size_t maxTotal = sizeof(_uiheroinfo::name) - 1; // what the hero list shows (15)
+	const size_t maxTotal = 15; // what a player can enter
 	if (base.size() + suffixStr.size() > maxTotal)
 		base.resize(maxTotal - suffixStr.size());
 	const std::string newName = base + suffixStr;
@@ -462,6 +493,7 @@ bool pfile_ui_set_hero_infos(bool (*uiAddHeroInfo)(_uiheroinfo *))
 				Game2UiPlayer(player, &uihero, hasSaveGame);
 				uihero.savedDifficulty = hasSaveGame ? SavedDifficulty(OpenSaveArchive(i)) : -1;
 				uihero.openDifficulty = OpenDifficulty(uihero.herorank, uihero.savedDifficulty);
+				uihero.autosaveOf = AutosaveOwner(*archive);
 				uiAddHeroInfo(&uihero);
 			}
 		}
@@ -500,8 +532,11 @@ bool pfile_ui_save_create(_uiheroinfo *heroinfo)
 	giNumberOfLevels = gbIsHellfire ? 25 : 17;
 
 	ForgetLeaveCopy(saveNum);
+	FreeAutosavesOf(saveNum);
 	SaveWriter saveWriter = GetSaveWriter(saveNum);
 	saveWriter.RemoveHashEntries(GetFileName);
+	ForgetAutosaveOwner(saveWriter);
+	ForgetStashChanges(saveWriter);
 	CopyUtf8(hero_names[saveNum], heroinfo->name, sizeof(hero_names[saveNum]));
 
 	Player &player = Players[0];
@@ -526,6 +561,7 @@ bool pfile_delete_save(_uiheroinfo *heroInfo)
 		hero_names[saveNum][0] = '\0';
 		RemoveFile(GetSavePath(saveNum).c_str());
 		ForgetLeaveCopy(saveNum);
+		FreeAutosavesOf(saveNum);
 	}
 	return true;
 }
@@ -541,6 +577,7 @@ void pfile_write_rank(uint32_t saveNum, uint8_t rank)
 	pack.pDiabloKillLevel = SwapLE32(rank);
 	SaveWriter saveWriter = GetSaveWriter(saveNum);
 	EncodeHero(saveWriter, &pack);
+	ForgetAutosaveOwner(saveWriter); // no later autosave of another hero may take this victory away
 }
 
 void pfile_read_player_from_save(uint32_t saveNum, Player &player)

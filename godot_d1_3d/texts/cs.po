@@ -730,12 +730,6 @@ msgstr "%d - Normálně"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - ve hře %s přepíná mezi novým vzhledem a Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: ZAP (144 Hz plynule)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: VYP (neomezené FPS)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Měkké světlo pochodní v kobkách: ZAP (teplé svíčky)"
 
@@ -1792,3 +1786,15 @@ msgstr "Cena: jeden svitek městského portálu (zbývá %d)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Je třeba městský portál: mana, náboj hole nebo svitek"
+
+msgid "Autosave"
+msgstr "Automatické ukládání"
+
+msgid "Autosave Interval (min)"
+msgstr "Interval ukládání (min)"
+
+msgid "FPS Limit"
+msgstr "Limit FPS"
+
+msgid "Unlimited"
+msgstr "Bez omezení"

@@ -12093,3 +12093,31 @@ msgstr "尚未啟動"
 
 msgid "The undead give none."
 msgstr "亡靈不提供生命。"
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "自動儲存"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "在英雄自己的存檔之外再儲存一份，名字後面帶有 _autosave：英雄每次升級時、到達地城的另一層時，以及按下面的間隔儲存。絕不會改動英雄自己的存檔。"
+
+msgid "Autosave Interval (min)"
+msgstr "自動儲存間隔（分鐘）"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "兩次自動儲存之間的遊戲分鐘數。0：僅在英雄升級時和到達地城的另一層時儲存。"
+
+msgid "Autosaved"
+msgstr "已自動儲存"
+
+msgid "Autosave failed"
+msgstr "自動儲存失敗"
+
+msgid "FPS Limit"
+msgstr "FPS 上限"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "每秒最多繪製的畫面數。V-Sync 可能使其更低。"
+
+msgid "Unlimited"
+msgstr "無限制"

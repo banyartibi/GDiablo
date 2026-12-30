@@ -58,7 +58,7 @@ func _init() -> void:
 ## Item 134 (owner, 2026-12-27): every card says what comes back to him as life.
 func _says(spell: int) -> void:
 	var note: String = bridge.get_spell_info(spell, SPELL).get("note", "")
-	var numbers: Array = {DRAIN_LIFE: ["20%", "50%"], DEMONIC_FURY: ["11 ", "50%", "10%", "15%"], BLOOD_RITUAL: ["25%", "50%", " 2 "],
+	var numbers: Array = {DRAIN_LIFE: ["20%", "50%"], DEMONIC_FURY: ["11 ", "33%", "10%", "15%"], BLOOD_RITUAL: ["25%", "50%", " 2 "],
 			DOOM_SERPENTS: ["8 ", "16 ", "24 ", "32 ", "10%", "50%"], BLOOD_ARROW: ["15%"], TRADE_PLACES: ["5%", "4%", "3%", "2%"]}.get(spell, [])
 	_check(note.length() > 20 and numbers.all(func(n): return note.contains(n)), "its card says what it does and gives back: %s" % note)
 
@@ -207,7 +207,7 @@ func _rages() -> void:
 	_check(part > 0.13 and part < 0.165, "in its fury 15%% (owner, 2026-12-27): %.3f" % part)
 	print("PASS: calm ", calm, " wild ", wild)
 	_check(wild.size() >= calm.size() * 1.3 and calm.size() >= 8, "it strikes oftener: %d times instead of %d" % [wild.size(), calm.size()])
-	_check(calm.min() >= 15 and calm.max() <= 43 and wild.min() >= 23 and wild.max() > 43 and wild.max() <= 64, "and half as hard again")
+	_check(calm.min() >= 15 and calm.max() <= 43 and wild.min() >= 21 and wild.max() > 43 and wild.max() <= 56, "and a third harder at spell level 1: %d to %d" % [wild.min(), wild.max()])
 	_check(_until(func(): return _fury() == 0, 3000), "then it is over")
 
 	set_life(zombie, 0)
@@ -241,12 +241,6 @@ func _places() -> Array:
 	return [hero(), at(monster(0))]
 
 
-func _still() -> bool:
-	var before := _places()
-	OS.delay_msec(150)
-	return _places() == before and monster(0).get("mode", -1) == 0
-
-
 func _trades() -> void:
 	var traded := 0
 	var wrong := []
@@ -275,8 +269,17 @@ func _trades() -> void:
 		bridge.cast_at_cell(0, here + Vector2i(1, 0))
 		_check(_until(func(): return hero() != here, 1500) and 70 * 64 - _raw() == _price(step[1]), "at spell level %d for %d%%" % step)
 	_check(walk(4) >= 4, "he can walk on")
-	_until(_still, 4000)
+	# it roams, and in the middle of a step it holds two cells: the count is taken with the game's time stopped, and it standing
+	for n in 40:
+		bridge.set_game_logic_hold(true)
+		OS.delay_msec(120)
+		if monster(0).get("mode", -1) == 0:
+			break
+		bridge.set_game_logic_hold(false)
+		OS.delay_msec(130)
+	_check(monster(0).get("mode", -1) == 0, "it stands while its cells are counted (mode %d)" % monster(0).get("mode", -1))
 	_until(func(): return bridge.dev_class_rules() != "", 60000)
+	bridge.set_game_logic_hold(false)
 	var cells: Array = Array(JSON.parse_string(bridge.dev_class_rules()).get("warlock/cells", [])).map(func(v): return int(v))
 	_check(cells == [1, 1, 1, 1], "each of them stands on one cell of the map, where he and it say %s" % [cells])
 	dev(NO_DEMON, 0)

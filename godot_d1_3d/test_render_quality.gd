@@ -72,7 +72,27 @@ func _pace() -> void:
 	FrameClock.phone = false
 	FrameClock.pace()
 	_ok(Engine.max_fps == before, "the PC's frame rate is left alone")
+	for limit: int in [30, 60, 75, 90, 120, 144, 180, 240, 360]:
+		FrameClock.limit = limit
+		FrameClock.pace()
+		_ok(Engine.max_fps == limit, "PC: the player's limit of %d" % limit)
+	Engine.max_fps = 7
+	FrameClock.pace()
+	_ok(Engine.max_fps == 7, "between two changes a tool's own limit stays")
+	FrameClock.unlimited = true
+	FrameClock.pace()
+	_ok(Engine.max_fps == 0, "PC: none while something is measured")
+	FrameClock.unlimited = false
+	FrameClock.limit = 0
+	FrameClock.pace()
+	_ok(Engine.max_fps == 0, "PC: unlimited")
 	FrameClock.phone = true
+	for both: Array in [[20, 20, 60.0], [24, 24, 120.0], [30, 30, 60.0], [30, 30, 120.0], [60, 60, 60.0], [60, 60, 120.0], [45, 45, 90.0], [45, 40, 120.0]]:
+		FrameClock.limit = both[0]
+		FrameClock.pace()
+		var pictures := ceili(both[2] * 1.001 / Engine.max_fps)
+		_ok(roundi(both[2] / pictures) == both[1], "a phone of %d Hz with a limit of %d shows %d" % [both[2], both[0], both[1]])
+	FrameClock.limit = 0
 	FrameClock.pace()
 	var ns := 1000000000 / maxi(Engine.max_fps, 1)
 	# whole pictures of the screen, rounded up, as the pacing does it; screens are not exact

@@ -730,12 +730,6 @@ msgstr "%d - Normal"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - no jogo, %s alterna entre o novo visual e o Legacy"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "V-Sync: LIGADO (144 Hz suave)"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "V-Sync: DESLIGADO (FPS sem limite)"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Luz suave de tocha no calabouço: LIGADA (luz quente de vela)"
 
@@ -1792,3 +1786,15 @@ msgstr "Preço: um pergaminho de portal da cidade (restam %d)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Requer portal da cidade: mana, carga de cajado ou pergaminho"
+
+msgid "Autosave"
+msgstr "Salvamento automático"
+
+msgid "Autosave Interval (min)"
+msgstr "Intervalo de salvamento (min)"
+
+msgid "FPS Limit"
+msgstr "Limite de FPS"
+
+msgid "Unlimited"
+msgstr "Sem limite"

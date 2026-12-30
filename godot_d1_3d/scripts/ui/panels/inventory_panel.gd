@@ -9,6 +9,7 @@ const UiThing = preload("res://scripts/ui/components/ui_thing.gd")
 const UiPicture = preload("res://scripts/ui/components/ui_picture.gd")
 const UiLetters = preload("res://scripts/ui/ui_letters.gd")
 const IconProvider = preload("res://scripts/ui/icon_provider.gd")
+const HeldThing = preload("res://scripts/ui/held_thing.gd")
 const KeyMap = preload("res://scripts/platform/key_map.gd")
 
 const EQUIP_NAMES := ["Head", "Left ring", "Right ring", "Amulet", "Left hand", "Right hand", "Chest"]
@@ -337,6 +338,10 @@ func _targeting() -> bool:
 func _on_cell_pressed(button: int, i: int) -> void:
 	if button == MOUSE_BUTTON_LEFT:
 		if bridge != null and bridge.has_method("click_inventory_slot"):
+			var held := HeldThing.cells(bridge)
+			if held != Vector2i.ZERO:
+				var at := HeldThing.middle(HeldThing.corner(HeldThing.place_of(cells[i], cells[0], cells[COLS + 1]), held, Vector2i(COLS, ROWS)), held)
+				i = at.y * COLS + at.x
 			bridge.click_inventory_slot(1, i, Input.is_key_pressed(KEY_SHIFT), Input.is_key_pressed(KEY_CTRL))
 		return
 	if button == MOUSE_BUTTON_RIGHT:

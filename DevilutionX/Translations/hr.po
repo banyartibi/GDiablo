@@ -11019,3 +11019,31 @@ msgstr "Još nije aktivna"
 
 msgid "The undead give none."
 msgstr "Živi mrtvaci ne daju ništa."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Automatsko spremanje"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Drugo spremanje uz junakovo vlastito, s _autosave iza imena: na svakoj novoj razini junaka, pri dolasku na drugu razinu tamnice i u donjem razmaku. Junakovo vlastito spremanje nikad se ne dira."
+
+msgid "Autosave Interval (min)"
+msgstr "Razmak spremanja (min)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Minute igre između dva automatska spremanja. 0: samo na novoj razini junaka i pri dolasku na drugu razinu tamnice."
+
+msgid "Autosaved"
+msgstr "Automatski spremljeno"
+
+msgid "Autosave failed"
+msgstr "Automatsko spremanje nije uspjelo"
+
+msgid "FPS Limit"
+msgstr "Ograničenje FPS-a"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Najviše slika nacrtanih u sekundi. V-Sync ih može držati ispod toga."
+
+msgid "Unlimited"
+msgstr "Neograničeno"

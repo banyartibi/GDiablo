@@ -111,6 +111,13 @@ std::string pfile_stash_path();
 /** @brief The running game into a copy of its save, and the stash into a copy of its file (leave_save.cpp). */
 void pfile_write_game_to(const std::string &path);
 void pfile_write_stash_to(const std::string &path);
+/** @brief The running game under another name into a copy of its save (autosave.cpp). */
+void pfile_write_game_as(SaveWriter &saveWriter, const std::string &name);
+/** @brief PlayerNameLength characters: the hero's name in the save that is being written. */
+const char *pfile_name_in_save(const Player &player);
+bool pfile_holds_game(const std::string &path);
+/** @brief There is a new hero at this number, so that no other gets it. */
+void pfile_note_hero(uint32_t saveNum, const std::string &name);
 
 #ifdef _DEBUG
 /**

@@ -34,7 +34,7 @@ const SHADE := Color(0.02, 0.018, 0.024, 0.95)
 # [key of the engine or a name of ours ("look" ... "speed"), English]
 const PICTURE := [["look", "Visuals"], ["quality", "Quality"], ["brightness", "Brightness"], ["gamma", "Gamma"], ["mist", "Floor Mist"],
 	["Definitive Effects", "Definitive Effects"], ["Wet Floor", "Wet Floor"],
-	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"], ["map", "Map Transparency"], ["fps", "Show FPS"],
+	["Atmospheric Fog", "Atmospheric Fog"], ["Color Profile", "Color Profile"], ["HDR Glow Level", "Engine HDR Glow"], ["map", "Map Transparency"], ["FPS Limit", "FPS Limit"], ["fps", "Show FPS"],
 	["measure", "Speed Test"]]
 const SOUND := [["music", "Music"], ["sound", "Sound"]]
 const GAME := [["Test Bard", "Bard class"], ["Test Barbarian", "Barbarian class"], ["Warlock Class", "Warlock class"], ["Show Item Labels", "Item Labels"], ["speed", "Speed"],

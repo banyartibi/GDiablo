@@ -11658,3 +11658,31 @@ msgstr "Ještě není aktivní"
 
 msgid "The undead give none."
 msgstr "Nemrtví nedávají nic."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Automatické ukládání"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Druhá uložená hra vedle hrdinovy vlastní, s _autosave za jménem: při každé nové úrovni hrdiny, po příchodu do jiného patra podzemí a v intervalu níže. Hrdinova vlastní uložená hra zůstává vždy nedotčena."
+
+msgid "Autosave Interval (min)"
+msgstr "Interval ukládání (min)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Minuty hry mezi dvěma automatickými uloženími. 0: jen při nové úrovni hrdiny a po příchodu do jiného patra podzemí."
+
+msgid "Autosaved"
+msgstr "Automaticky uloženo"
+
+msgid "Autosave failed"
+msgstr "Automatické uložení se nezdařilo"
+
+msgid "FPS Limit"
+msgstr "Limit FPS"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Nejvíce snímků vykreslených za sekundu. V-Sync je může držet níže."
+
+msgid "Unlimited"
+msgstr "Bez omezení"

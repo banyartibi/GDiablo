@@ -12648,3 +12648,31 @@ msgstr "Még nem aktív"
 
 msgid "The undead give none."
 msgstr "Élőhalottból nem szív életet."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Automatikus mentés"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Egy második mentés a hősé mellett, a neve végén _autosave áll: a hős minden új szintjén, másik pályára érkezéskor és a lenti időközönként. A hős saját mentéséhez sosem nyúl."
+
+msgid "Autosave Interval (min)"
+msgstr "Mentési időköz (perc)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Ennyi perc játék telik el két automatikus mentés között. 0: csak a hős új szintjén és másik pályára érkezéskor."
+
+msgid "Autosaved"
+msgstr "Automatikusan mentve"
+
+msgid "Autosave failed"
+msgstr "Az automatikus mentés nem sikerült"
+
+msgid "FPS Limit"
+msgstr "FPS-korlát"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Ennél több képet nem rajzol másodpercenként. A függőleges szinkron ennél lejjebb is tarthatja."
+
+msgid "Unlimited"
+msgstr "Korlátlan"

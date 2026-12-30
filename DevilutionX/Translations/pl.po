@@ -11528,3 +11528,31 @@ msgstr "Jeszcze nieaktywny"
 
 msgid "The undead give none."
 msgstr "Nieumarli nie dają nic."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Autozapis"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Drugi zapis obok zapisu bohatera, z _autosave po imieniu: przy każdym nowym poziomie bohatera, po dotarciu na inny poziom podziemi i co podany niżej czas. Własny zapis bohatera nigdy nie jest ruszany."
+
+msgid "Autosave Interval (min)"
+msgstr "Odstęp autozapisu (min)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Minuty gry między dwoma autozapisami. 0: tylko przy nowym poziomie bohatera i po dotarciu na inny poziom podziemi."
+
+msgid "Autosaved"
+msgstr "Zapisano automatycznie"
+
+msgid "Autosave failed"
+msgstr "Autozapis nie powiódł się"
+
+msgid "FPS Limit"
+msgstr "Limit FPS"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Najwięcej obrazów rysowanych w ciągu sekundy. V-Sync może utrzymać je poniżej."
+
+msgid "Unlimited"
+msgstr "Bez limitu"

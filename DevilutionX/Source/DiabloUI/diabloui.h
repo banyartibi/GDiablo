@@ -56,7 +56,7 @@ struct _uidefaultstats {
 
 struct _uiheroinfo {
 	uint32_t saveNumber;
-	char name[16];
+	char name[PlayerNameLength];
 	uint8_t level;
 	HeroClass heroclass;
 	uint8_t herorank;
@@ -68,6 +68,8 @@ struct _uiheroinfo {
 	/** The difficulty of his saved game, -1 without one, and the highest one that he may choose (plan item 153). */
 	int savedDifficulty;
 	int openDifficulty;
+	/** The number of the save that this one is an autosave of, else -1 (autosave.hpp). */
+	int autosaveOf = -1;
 	bool spawned;
 };
 

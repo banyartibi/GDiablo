@@ -2,8 +2,9 @@
  * @file pact/pact_demons.hpp
  *
  * The Warlock's demons (plan item 105): his own one, which comes along everywhere but to Town, and those he has bound, which
- * fight for him until they die, he lets them go or he leaves the level. His own lives in the first place of the monsters,
- * where the Golem of the other classes is, so he can have no Golem; a bound one keeps the place it had as his enemy.
+ * fight for him until they die or he lets them go. They stay behind when he leaves their level and are his again when he comes
+ * back (plan item 163). His own lives in the first place of the monsters, where the Golem of the other classes is, so he can
+ * have no Golem; a bound one keeps the place it had as his enemy.
  */
 #pragma once
 
@@ -97,12 +98,23 @@ BindResult CanBind(const Player &player, const Monster &monster);
 void BindMonster(Player &player, Monster &monster);
 /** The one way a bond ends. `enemyAgain`: alive and hostile; else it is dying. */
 void FreeMonster(Player &player, Monster &monster, bool enemyAgain);
-/** Before he leaves a level, so that its file knows only common monsters. */
-void FreeAll();
+/** Before he leaves a level: its file knows only common monsters and his life is free, but the bond is remembered. */
+void LeaveBoundBehind();
 int BoundCount();
 /** The bound ones by their places among the monsters; for the save too. */
 const std::vector<int> &BoundDemons();
 void SetBoundDemons(std::vector<int> places);
+
+/** One that waits for him on a level he has left. */
+struct LeftDemon {
+	uint8_t level; // LeftOnSetLevel is added for a quest's level
+	uint8_t place; // among its monsters
+	uint16_t type; // whether it is still the same
+};
+constexpr uint8_t LeftOnSetLevel = 0x80;
+/** For the save. */
+const std::vector<LeftDemon> &LeftDemons();
+void SetLeftDemons(std::vector<LeftDemon> left);
 
 /** The key or button for Bind goes down: over this monster, -1 for none. It may have walked on before the spell is cast. */
 void AimBind(int monsterId);
@@ -122,11 +134,13 @@ Monster *NearestBound(Point cell);
 /** One of his demons is on this level. */
 bool HasMinionHere(const Player &player);
 
-/** Demonic Fury: his demons strike half as fast again, and half as hard. A second one starts anew; it ends with the level. */
-void StartFury(Player &player, int ticks);
+/** Demonic Fury: his demons strike half as fast again, and harder: how much says the spell's level. A second one starts anew; it ends with the level. */
+void StartFury(Player &player, int ticks, int spellLevel);
 bool FuryActive(const Player &player);
 /** Ticks that are left. */
 int FuryLeft();
+/** What the fury that is on makes of a blow, of a demon's and of his own with a flail. */
+int DamageInFury(int damage);
 /** This one's blow gets a second step in this tick. */
 bool FuryHurries(const Monster &monster);
 /** What a blow or shot of `damage` by this monster really does. */

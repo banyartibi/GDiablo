@@ -11923,3 +11923,31 @@ msgstr "まだ使えません"
 
 msgid "The undead give none."
 msgstr "アンデッドからは回復しません。"
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "オートセーブ"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "ヒーロー自身のセーブとは別に、名前の後ろに _autosave が付いたもう1つのセーブを作ります。ヒーローのレベルアップ時、ダンジョンの別の階に着いた時、そして下の間隔ごとに保存します。ヒーロー自身のセーブには決して触れません。"
+
+msgid "Autosave Interval (min)"
+msgstr "オートセーブ間隔（分）"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "オートセーブからオートセーブまでのプレイ時間（分）。0：ヒーローのレベルアップ時と別の階に着いた時のみ。"
+
+msgid "Autosaved"
+msgstr "オートセーブしました"
+
+msgid "Autosave failed"
+msgstr "オートセーブに失敗しました"
+
+msgid "FPS Limit"
+msgstr "FPS上限"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "1秒間に描画する画像の最大数。V-Syncによってこれより低くなることがあります。"
+
+msgid "Unlimited"
+msgstr "無制限"

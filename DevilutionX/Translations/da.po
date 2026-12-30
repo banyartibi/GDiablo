@@ -11044,3 +11044,31 @@ msgstr "Ikke aktivt endnu"
 
 msgid "The undead give none."
 msgstr "De udøde giver intet."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Autogem"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "Et ekstra gemt spil ved siden af heltens eget, med _autosave efter navnet: ved hvert nyt niveau for helten, ved ankomst til et andet niveau i dybet og med intervallet nedenfor. Heltens eget gemte spil røres aldrig."
+
+msgid "Autosave Interval (min)"
+msgstr "Autogem-interval (min)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Minutters spil mellem to autogem. 0: kun ved et nyt niveau for helten og ved ankomst til et andet niveau i dybet."
+
+msgid "Autosaved"
+msgstr "Gemt automatisk"
+
+msgid "Autosave failed"
+msgstr "Autogem mislykkedes"
+
+msgid "FPS Limit"
+msgstr "FPS-grænse"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Det højeste antal billeder, der tegnes i sekundet. V-Sync kan holde dem derunder."
+
+msgid "Unlimited"
+msgstr "Ubegrænset"

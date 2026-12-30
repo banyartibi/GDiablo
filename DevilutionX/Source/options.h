@@ -94,6 +94,11 @@ enum class FloatingNumbers : uint8_t {
 	Vertical = 2,
 };
 
+/** The most pictures in a second; the numbers are what the player reads. */
+enum class FpsLimit : int {
+	Unlimited = 0,
+};
+
 enum class OptionEntryType : uint8_t {
 	Boolean,
 	List,
@@ -447,6 +452,8 @@ struct GraphicsOptions : OptionCategoryBase {
 	 * Replaces Frame Rate Control; applied by the Godot host window.
 	 */
 	OptionEntryBoolean vSync;
+	/** @brief The most pictures in a second (Godot keeps to it). A phone has a list of its own, without Unlimited. */
+	OptionEntryEnum<FpsLimit> fpsLimit;
 };
 
 struct ResurrectedOptions : OptionCategoryBase {
@@ -502,6 +509,10 @@ struct GameplayOptions : OptionCategoryBase {
 	OptionEntryBoolean checkpoints;
 	/** @brief Their ways cost nothing. */
 	OptionEntryBoolean freeCheckpoints;
+	/** @brief A second save beside the hero's own (autosave.hpp). */
+	OptionEntryBoolean autosave;
+	/** @brief Minutes between two of them; 0: only at a new level of the hero or of the dungeon. */
+	OptionEntryInt<int> autosaveInterval;
 	/** @brief Show the current level progress. */
 	OptionEntryBoolean experienceBar;
 	/** @brief Show item graphics to the left of item descriptions in store menus. */

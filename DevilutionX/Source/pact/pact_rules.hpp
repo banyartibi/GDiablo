@@ -26,7 +26,7 @@ enum class PactSpell {
 /** The part of his full life that his demons hold while they live. */
 int HeldLife(int fullMaxLife, bool ownDemon, int boundCount);
 
-/** What a spell costs; at least one point. The prices of Blood Arrow, Drain Life and Doom Serpents grow with the spell's level, that of Trade Places falls. */
+/** What a spell costs; at least one point. The prices of Blood Arrow, Drain Life and Doom Serpents grow with the spell's level, those of Trade Places and Demonic Fury fall. */
 int LifeCost(PactSpell spell, int fullMaxLife, int spellLevel = 1);
 
 /** One point is always left to him: no spell kills him. */
@@ -55,9 +55,9 @@ std::pair<int, int> DrainLifeDamage(int vitality, int heroLevel, int spellLevel)
 /** Damage of a Blood Star in whole points, as the 1996 rules have it; what they take is Magic, for him Vitality. */
 int BloodStarDamage(int attribute, int spellLevel);
 
-/** How long Demonic Fury lasts, in ticks of the game, and what it makes of a blow. */
+/** How long Demonic Fury lasts, in ticks of the game, and what it makes of a blow. Both grow with the spell's level, and its price falls. */
 int FuryTicks(int spellLevel);
-int FuriousDamage(int damage);
+int FuriousDamage(int damage, int spellLevel);
 
 /**
  * What gets through to an enemy that resists the magic, or is immune to it, of the spells he pays with life and of his demons' missiles:

@@ -775,12 +775,6 @@ msgstr "%d - Alapértelmezett"
 msgid "Diablo: Definitive Edition - in the game, %s switches between the new look and Legacy"
 msgstr "Diablo: Definitive Edition - játék közben %s vált az új kinézet és a Legacy között"
 
-msgid "V-Sync: ENABLED (144Hz Smooth)"
-msgstr "Függőleges szinkron: BE"
-
-msgid "V-Sync: DISABLED (Uncapped FPS)"
-msgstr "Függőleges szinkron: KI"
-
 msgid "Dungeon Soft Torchlight: ENABLED (Warm Candlelight)"
 msgstr "Lágy fáklyafény: BE"
 
@@ -1792,3 +1786,15 @@ msgstr "Ára: egy Varázskapu tekercs (%d van)"
 
 msgid "Needs Town Portal: mana, a staff's charge or a scroll"
 msgstr "Varázskapu kell hozzá: varázserő, bot töltése vagy tekercs"
+
+msgid "Autosave"
+msgstr "Automatikus mentés"
+
+msgid "Autosave Interval (min)"
+msgstr "Mentési időköz (perc)"
+
+msgid "FPS Limit"
+msgstr "FPS-korlát"
+
+msgid "Unlimited"
+msgstr "Korlátlan"

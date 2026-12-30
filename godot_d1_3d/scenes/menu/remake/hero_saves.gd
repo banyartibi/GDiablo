@@ -31,8 +31,26 @@ static func fetch(bridge: Object, host: Node) -> Array:
 	return heroes
 
 
-## Without those whose class is switched off or needs Hellfire.
+## Without those whose class is switched off or needs Hellfire. An autosave (plan item 160) comes right after the hero it was made from.
 static func allowed(bridge: Object, heroes: Array) -> Array:
 	if bridge == null or not bridge.has_method("is_class_allowed"):
-		return heroes
-	return heroes.filter(func(h): return bridge.is_class_allowed(int(h.get("class_id", 0))))
+		return in_order(heroes)
+	return in_order(heroes.filter(func(h): return bridge.is_class_allowed(int(h.get("class_id", 0)))))
+
+
+static func in_order(heroes: Array) -> Array:
+	var numbers := heroes.map(func(h): return int(h.get("save_num", -1)))
+	var out := []
+	var add := func(h: Dictionary, again: Callable) -> void:
+		if h in out:
+			return
+		out.append(h)
+		for other: Dictionary in heroes:
+			if int(other.get("autosave_of", -1)) == int(h.get("save_num", -2)):
+				again.call(other, again)
+	for h: Dictionary in heroes:
+		if not int(h.get("autosave_of", -1)) in numbers:
+			add.call(h, add)
+	for h: Dictionary in heroes:       # nobody is lost, whatever the files say
+		add.call(h, add)
+	return out

@@ -10,6 +10,7 @@
 #include <memory>
 #include <optional>
 
+#include "autosave.hpp"
 #include "engine/render_bridge.hpp"
 #include "init.h"
 #include "leave_save.h"
@@ -147,6 +148,9 @@ int TakeHeroFile(int over)
 	if (FileExists(WaitingPath()))
 		return -1;
 	ForgetLeaveCopy(number); // what the phone saved by itself belonged to the hero who stood here
+	FreeAutosavesOf(number);
+	SaveWriter saveWriter(path.c_str());
+	ForgetAutosaveOwner(saveWriter); // whose autosave he was elsewhere means nothing here
 	return number;
 }
 

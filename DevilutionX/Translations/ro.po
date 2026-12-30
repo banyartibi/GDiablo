@@ -10710,3 +10710,31 @@ msgstr "Încă nu este activ"
 
 msgid "The undead give none."
 msgstr "Morții vii nu dau nimic."
+
+#: Source/options.cpp, Source/autosave.cpp
+msgid "Autosave"
+msgstr "Salvare automată"
+
+msgid "A second save beside the hero's own, with _autosave after the name: at each new level of the hero, on arriving at another level of the dungeon, and at the interval below. The hero's own save is never touched."
+msgstr "O a doua salvare lângă cea a eroului, cu _autosave după nume: la fiecare nivel nou al eroului, la sosirea pe alt nivel al temniței și la intervalul de mai jos. Salvarea proprie a eroului nu este atinsă niciodată."
+
+msgid "Autosave Interval (min)"
+msgstr "Interval de salvare (min)"
+
+msgid "Minutes of play between two autosaves. 0: only at a new level of the hero and on arriving at another level of the dungeon."
+msgstr "Minute de joc între două salvări automate. 0: doar la un nivel nou al eroului și la sosirea pe alt nivel al temniței."
+
+msgid "Autosaved"
+msgstr "Salvat automat"
+
+msgid "Autosave failed"
+msgstr "Salvarea automată a eșuat"
+
+msgid "FPS Limit"
+msgstr "Limită FPS"
+
+msgid "The most pictures drawn in a second. V-Sync can keep them below it."
+msgstr "Cele mai multe imagini desenate într-o secundă. V-Sync le poate ține sub ea."
+
+msgid "Unlimited"
+msgstr "Nelimitat"

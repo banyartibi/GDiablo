@@ -33,7 +33,7 @@ class FakeLevel extends Node:
 	func get_active_corpses() -> Array:
 		return [{"tile_x": 52, "tile_y": 50, "corpse_idx": 1, "dir": 0, "frame": 0, "monster_name": "Zombie"}]
 	func get_active_items() -> Array:
-		return [{"id": 5, "tile_x": 50, "tile_y": 51, "curs_id": 90, "anim_frame": 0, "name": "Cap", "quality": 0}]
+		return [{"id": 5, "tile_x": 50, "tile_y": 51, "curs_id": 90, "anim_frame": 0, "name": "Cap", "quality": 1}]
 	func get_active_objects() -> Array:
 		return [{"id": 7, "tile_x": 50, "tile_y": 52, "type": 5, "anim_frame": 1, "graphic": "chest1", "pre_flag": false}]
 	func get_active_missiles() -> Array:
@@ -75,6 +75,18 @@ class CountingLevel extends FakeLevel:
 	func get_corpse_sprite_data(idx: int, dir: int) -> Dictionary: asked.append("corpse %d" % idx); return super(idx, dir)
 	func get_object_sprite_data(id: int) -> Dictionary: asked.append("object %d" % id); return super(id)
 	func get_missile_sprite_data(id: int) -> Dictionary: asked.append("missile %d" % id); return super(id)
+
+## Plan item 164: the light of a magic thing rises from the middle of the thing, where one clicks it.
+func _test_loot_light(item: Node2D, where: String) -> void:
+	var spr := _sprite(item)
+	var light: Node2D = item.get_node_or_null("LootBeam")
+	_check(light != null and light.visible, "a magic thing has its light in %s" % where)
+	if light == null:
+		return
+	var middle := spr.transform * spr.get_rect().get_center()
+	_check(light.position.distance_to(middle) < 1.0 and middle.y < -20.0, "it stands at the thing's middle, %s, in %s (%s)" % [middle, where, light.position])
+	for part in ["GroundFlare", "Pillar", "Particles"]:
+		_check((light.get_node(part) as Node2D).position == Vector2.ZERO, "%s starts there" % part)
 
 class SteppingLevel extends FakeLevel:
 	var tick := 5
@@ -214,6 +226,7 @@ func _test_legacy_sprites(view) -> void:
 				["an object", view.object_sprites.get(7), 128], ["a missile", _sprite(view.missile_nodes.get(9)), 40]]:
 			var spr: Sprite2D = c[1]
 			_check(spr != null and spr.texture != null and spr.texture.get_height() == c[2] and spr.scale == Vector2.ONE, "%s is the engine's picture in %s" % [c[0], where])
+		_test_loot_light(view.item_nodes[5], where)
 	view.diablo_bridge = real
 	view.last_level_idx = -999
 	view._init_bridge_caps()

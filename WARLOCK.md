@@ -1,6 +1,6 @@
 # The Warlock
 
-*As of version 0.6.1. Every number here is the game's own. When something about the class changes, this page changes with it: see
+*As of version 0.6.2. Every number here is the game's own. When something about the class changes, this page changes with it: see
 [Changes by version](#changes-by-version).*
 
 The Warlock is the seventh hero class of GDiablo. Diablo 1 never had him; everything about him is made for this project. **He fights with
@@ -54,16 +54,16 @@ The staff is for the one who casts, **the flail is his weapon for close combat**
   another hero's hand strikes one cell.
 - **His Vitality adds damage** (see [Attributes](#attributes)).
 - **15% of the damage comes back as life** instead of 5%, under *Demonic Fury* 20%.
-- ***Demonic Fury* applies to him too:** his blows come half as fast again and do 50% more damage. He needs no demon beside him to cast it, and he glows
+- ***Demonic Fury* applies to him too:** his blows come half as fast again and do 33% more damage at spell level 1, 66% at 20. He needs no demon beside him to cast it, and he glows
   while it lasts.
 - **He can bind a demon at 50% of its life** instead of a third.
 
 The flail's card says so, to a Warlock only.
 
-| Damage in a second, common weapons | Staff | Flail, one enemy | Flail, three enemies | in *Demonic Fury* |
-|---|---|---|---|---|
-| Normal difficulty, armor 75 | 160 | 217 | 434 | 488 and 976 |
-| Hell difficulty, armor 155 | 93 | 126 | 251 | 283 and 565 |
+| Damage in a second, common weapons | Staff | Flail, one enemy | Flail, three enemies | in *Demonic Fury*, spell level 1 | spell level 20 |
+|---|---|---|---|---|---|
+| Normal difficulty, armor 75 | 160 | 217 | 434 | 433 and 866 | 540 and 1081 |
+| Hell difficulty, armor 155 | 93 | 126 | 251 | 251 and 501 | 314 and 625 |
 
 *Hero level 50, 120 Strength, 60 Dexterity, 140 Vitality, no magic on the weapon, an enemy without resistance.* A blow with the staff comes every
 0.4 seconds, one with the flail every 0.6, in the fury every 0.4 (at normal game speed). A flail is a mace: half as much again against the undead,
@@ -92,8 +92,11 @@ If it dies, *Bind* on empty ground calls it back for 10% of his life. He cannot 
 ### Bound demons
 
 With *Bind* he takes a weakened demon of the level into his service. It keeps its own attacks, never harms him, and its kills give him full
-experience. The bond ends when it dies, when he lets it go, or when he leaves the level. With Diablo's death all monsters of his level die, but not
-the Warlock's demons: they stay with him.
+experience. The bond ends when it dies or when he lets it go. With Diablo's death all monsters of his level die, but not the Warlock's demons: they
+stay with him.
+
+When he leaves the level, the bound ones stay behind and hold none of his life. When he comes back, they are his again and stand beside him, after
+loading a game too. On every level others can wait for him; a new game begins without any.
 
 - **How many:** 1, from hero level 15 on 2, from level 30 on 3.
 - **Weak enough:** a third of its life left (50% with a flail in his hands), or a quarter of his Vitality if that is more. It wears a red ring then, and his own demons
@@ -163,7 +166,7 @@ His five books drop only in a Warlock's game, where one book in three is one of 
 | **Bind** (skill) | start | nothing; 10% to call back a dead demon | On a weakened demon: binds it. On empty ground: calls his own demon. On a bound one: lets it go. |
 | **Blood Arrow** | start | 2%, rising from spell level 7 on to 3% at 20 | A shot at one enemy. |
 | **Drain Life** | book, dungeon level 2 | 3%, rising with each spell level to 5% at 20 | Strikes one enemy in sight and never misses. 60% as strong as *Flash* at spell level 1, as strong from level 16 on. Takes no life from the undead. |
-| **Demonic Fury** | book, dungeon level 4 | 8% | For 10 seconds and one more for each spell level his demons are faster and do 50% more damage. With a flail in his hands he is too, and then he needs no demon for it. |
+| **Demonic Fury** | book, dungeon level 4 | 8%, falling with each spell level to 4.2% at 20 | For 11 seconds at spell level 1, 30 at 20, his demons are faster and do more damage: 33% at spell level 1, 66% at 20. With a flail in his hands he is too, and then he needs no demon for it. |
 | **Trade Places** | book, dungeon level 7 | 5%, from spell level 4 on 4%, 8 on 3%, 12 on 2% | He and his own demon change places. |
 | **Blood Ritual** | book, dungeon level 8 | 3% | Kills a bound demon. Every enemy around it loses a third of the life it has: within 2 cells, from spell level 7 on 3, from 15 on 4. |
 | **Doom Serpents** | book, dungeon level 13 | 4%, from spell level 4 on 6%, 8 on 8%, 12 on 10% | Serpents rush out in a circle through all enemies up to the next wall: 8, from spell level 4 on 16, 8 on 24, 12 on 32. |
@@ -185,6 +188,34 @@ The price is in points of life, "back" is the share of the damage.
 *On the card* is what all serpents together do to one enemy beside him, counted as on the card of *Nova*. With the full circle, from
 spell level 12 on, that is about 10% more than *Nova* (720-1090 at level 15, 810-1225 at 16); no item is needed for it, since books teach a spell up to
 level 15. *Drain Life* at level 16 compares with *Flash* (463-926).
+
+### Demonic Fury
+
+Each spell level makes it stronger, longer and cheaper. How much faster his demons are (half as fast again) and what comes back as life is the same at
+every level. The price is a share of his life.
+
+| Spell level | More damage | Lasts | Price |
+|---|---|---|---|
+| 1 | 33% | 11 s | 8.0% |
+| 2 | 35% | 12 s | 7.8% |
+| 3 | 36% | 13 s | 7.6% |
+| 4 | 38% | 14 s | 7.4% |
+| 5 | 40% | 15 s | 7.2% |
+| 6 | 42% | 16 s | 7.0% |
+| 7 | 43% | 17 s | 6.8% |
+| 8 | 45% | 18 s | 6.6% |
+| 9 | 47% | 19 s | 6.4% |
+| 10 | 49% | 20 s | 6.2% |
+| 11 | 50% | 21 s | 6.0% |
+| 12 | 52% | 22 s | 5.8% |
+| 13 | 54% | 23 s | 5.6% |
+| 14 | 56% | 24 s | 5.4% |
+| 15 | 57% | 25 s | 5.2% |
+| 16 | 59% | 26 s | 5.0% |
+| 17 | 61% | 27 s | 4.8% |
+| 18 | 63% | 28 s | 4.6% |
+| 19 | 64% | 29 s | 4.4% |
+| 20 | 66% | 30 s | 4.2% |
 
 ### The formulas
 
@@ -231,6 +262,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.6.2** | *Demonic Fury* grows with its spell level in all it does: 33% more damage at level 1, 66% at 20 (before: always 50%), and its price falls from 8% to 4.2% (before: always 8%). It lasts as long as before, 11 to 30 seconds. Bound demons are his again when he comes back to their level (before: they were enemies there). |
 | **0.6.1** | Every spell level of *Blood Arrow* and *Drain Life* now gives back more life than the one before, after the price too (before: less at some levels). The share falls and the price rises in small steps; *Drain Life* gives 8% at spell level 20 (before: 6%), *Blood Arrow* 5.4% (before: 4%). Resistance: enemies immune to magic take a quarter of his own spells (before: half) and half of *Blood Ritual* (before: all); *Blood Star* and his demons' missiles now get through as well, half to the resistant and a quarter to the immune (before: a quarter and nothing). |
 | **0.6.0** | *Drain Life* takes no life from the undead any more (it still hurts them), and it is weaker at low spell levels: 60% of its old damage at level 1, all of it from level 16 on; 20% comes back at level 1 instead of 30%. |
 | **0.5.0** | Diablo leaves things made for him: a strong book of his, a staff or a flail, an armor, a ring or amulet, a unique item. His own and his bound demons survive Diablo's death (before: they died with the level's monsters). |

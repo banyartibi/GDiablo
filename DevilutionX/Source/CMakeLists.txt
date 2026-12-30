@@ -5,6 +5,8 @@ include(functions/genex)
 set(libdevilutionx_SRCS
   appfat.cpp
   automap.cpp
+  autosave.cpp
+  autosave_rules.cpp
   classtraits.cpp
   codec.cpp
   control.cpp
