@@ -11,6 +11,7 @@ const MapLook = preload("res://scripts/ui/map/map_look.gd")
 const Pref = preload("res://scripts/art_style_pref.gd")
 const OptionsPanel = preload("res://scripts/ui/panels/options_panel.gd")
 const Dialog = preload("res://scenes/menu/settings_dialog.tscn")
+const Receiver = preload("res://scripts/bridge_receiver.gd")
 const FILE := "user://test_visual_settings.cfg"
 
 const EFFECT_ROWS := ["Soft Torchlight", "Surface Relief Mode", "Wet Floor"]
@@ -68,10 +69,21 @@ func _initialize() -> void:
 	_kept()
 	_drawn()
 	_effects_lead()
+	_grade_follows_theme()
 	await _panel()
 	await _menu()
 	print("test_visual_settings FAILED" if _failed else "ALL PASS: test_visual_settings")
 	quit(1 if _failed else 0)
+
+
+func _grade_follows_theme() -> void:
+	_check(Receiver.effective_color_profile(1, 5) == 1, "gothic outside hell")
+	_check(Receiver.effective_color_profile(1, 12) == 1, "caves stay gothic")
+	_check(Receiver.effective_color_profile(1, 13) == 2, "hell burns crimson")
+	_check(Receiver.effective_color_profile(1, 16) == 2, "deep hell burns crimson")
+	_check(Receiver.effective_color_profile(0, 15) == 0, "vanilla untouched")
+	_check(Receiver.effective_color_profile(3, 15) == 3, "manual cyan untouched")
+	_check(Receiver.effective_color_profile(1, -999) == 1, "no level yet: menu choice")
 
 
 func _rules() -> void:

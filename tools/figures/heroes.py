@@ -836,15 +836,20 @@ def capped(col, size):
 
 
 def warlock(tier):
-    h = man(Hero('warlock', tier, h={'l': .0082, 'm': .0094, 'h': .00955}[tier], **LJ), .126, .096, .160, .110, .053, .046, .082, .055, .82, .052, ASHEN)
+    # AAA budget (item 65): three times the triangles on a finer grid; the other classes stay at 12,000 until their turn.
+    # The heavy tier is the SDF tyrant, refined in its own system (the Blender trial read worse: boxes, not sculpt).
+    h = man(Hero('warlock', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **LJ), .126, .096, .160, .110, .053, .046, .082, .055, .82, .052, ASHEN)
     r = h.r
     top = r['upper_arm.R'][1]
     # the face: gaunt, eyes like coals
     cap = capped((.15, .03, .028) if tier != 'm' else PITCH, .98)(kit.face_paint(r, .98, (.10, .08, .08), .35), r['head'] + np.array([0, .105 * .98, 0]))
-    h.head(.98, face=cap, hair=None, beard=None, stubble=.35, hair_col=(.10, .08, .08), skin=ASHEN, jaw=.94, brow=1.5, age=.8, eye=(.30, .05, .02), lips=(.36, .18, .17), white=(.42, .16, .10))
+    h.head(.98, face=cap, hair=None, beard=None, stubble=.5, hair_col=(.10, .08, .08), skin=ASHEN, jaw=.88, nose=1.12, brow=1.7, age=1.2, eye=(.30, .05, .02), lips=(.36, .18, .17), white=(.42, .16, .10))
     o = r['head'] + np.array([0, .105 * .98, 0])
-    h.F.gems('head', [o + [s * .0305, .0025, -.0885] for s in (-1, 1)], [[[.0135, s * .0030, .003], [-.001, .0062, 0], [0, 0, .006]] for s in (-1, 1)], EMBER, 1.0, .3, 0, 'plain')
-    G = Part('goatee', 'leather', .6, res=.6).rc('head', o + [0, -.096, -.080], o + [0, -.150, -.088], .013, .004, (.09, .07, .07), .01)
+    h.F.gems('head', [o + [s * .0315, .0025, -.0885] for s in (-1, 1)], [[[.0165, s * .0032, .003], [-.001, .0075, 0], [0, 0, .007]] for s in (-1, 1)], EMBER, 1.4, .3, 0, 'plain')
+    h.F.gems('head', [o + [0, .058, -.078], o + [-.012, .048, -.078], o + [.012, .048, -.078]],
+               [[[.0045, 0, 0], [0, .028, 0], [0, 0, .0045]], [[-.0125, -.025, 0], [.0036, .0018, 0], [0, 0, .004]],
+                [[.0125, -.025, 0], [-.0036, .0018, 0], [0, 0, .004]]], EMBER, 1.2, .5, 0, 'plain')
+    G = Part('goatee', 'leather', .6, res=.6).rc('head', o + [0, -.096, -.080], o + [0, -.165, -.090], .016, .004, (.09, .07, .07), .01)
     h.F.bake(G)
     # bare forearms with the cuts, the same in every armour
     for S, s in SIDES:
@@ -897,11 +902,25 @@ def _hexer(h, r, top):
     K = Part('book', 'leather', .6, res=.6).bx('hips', (.178, .800, -.030), (.022, .062, .048), (.34, .05, .04), .004, (0, 6, 10), .006).bx('hips', (.180, .800, -.034), (.017, .054, .047), (.74, .66, .50), .002, (0, 6, 10), .002)
     K.rc('hips', (.160, .905, -.030), (.176, .862, -.030), .007, .007, TAN_HIDE, .003)
     h.F.bake(K)
+    V = Part('vial', 'metal', .25, .6, res=.5).el('hips', (-.185, .795, -.025), (.018, .026, .018), (.15, .30, .95), .004)
+    V.rc('hips', (-.185, .825, -.025), (-.185, .855, -.025), .007, .007, (.60, .58, .55), .002)
+    V.rc('hips', (-.170, .900, -.025), (-.183, .830, -.025), .006, .006, TAN_HIDE, .002)
+    h.F.bake(V)
+    SC = Part('scroll', 'leather', .6, res=.5).rc('hips', (-.168, .865, -.055), (-.148, .755, -.045), .012, .012, (.74, .66, .50), .003)
+    h.F.bake(SC)
+    PO = Part('pouch', 'leather', .6, res=.5).bx('hips', (.150, .875, .105), (.035, .045, .025), TAN_HIDE, .004, (0, 0, 0), .006)
+    h.F.bake(PO)
     links(h, 'hips', round_hips(((-22, .888), (-34, .822), (-52, .792), (-72, .818), (-92, .888)), (.146, .176), (.120, .150), .91, .66))
     for S, s in SIDES:
         h.layer('cuff', 'leather', PITCH, .012, along(r, 'forearm.' + S, 'hand.' + S, .82, 1.04), ('forearm.' + S,), .5, edge=TAN_HIDE, w=.008, res=.7)
+        e0, e1 = r['forearm.' + S], r['hand.' + S]
+        h.F.gems('forearm.' + S, [lerp(e0, e1, t) + [s * .058, 0, -.005] for t in (.86, .92, .98)], [[[.006, 0, 0], [0, .006, 0], [0, 0, .006]]] * 3, (.70, .66, .58), 0, .5, 0, 'bone')
     band_ = lambda t0, t1: along(r, 'upper_arm.R', 'forearm.R', t0, t1)
     h.layer('armband', 'leather', TAN_HIDE, .010, band_(.52, .66), ('upper_arm.R',), .5, res=.7)
+    h.layer('armband', 'leather', TAN_HIDE, .010, along(r, 'upper_arm.L', 'forearm.L', .52, .66), ('upper_arm.L',), .5, res=.7)
+    for S, s in SIDES:
+        e0 = r['hand.' + S]
+        h.F.gems('hand.' + S, [e0 + [dx, .025, -.055] for dx in (-.020, .020)], [[[.008, 0, 0], [0, .008, 0], [0, 0, .008]]] * 2, (.72, .58, .30), 0, .35, .8, 'metal')
     # a torn cape over the left shoulder only
     M = Part('halfcape', 'cloth', .85, res=.85)
     a = r['upper_arm.L']
@@ -940,12 +959,18 @@ def _binder(h, r, top):
     h.F.bake(kit.belt(r, .900, .166, .138, TAN_HIDE, .026, None, thick=.014))
     B = Part('buckle', 'bone', .5, res=.45)
     h.F.bake(trophy(B, 'hips', (0, .896, -.146), .54))
+    h.F.gems('hips', [(x, .900, -.155) for x in (-.145, -.10, -.05, .05, .10, .145)], [[[.010, 0, 0], [0, .010, 0], [0, 0, .010]]] * 6, WORN, 0, .3, .45, 'metal')
     # knees of iron
     for S, s in SIDES:
         c = r['shin.' + S]
         N = Part('knee', 'metal', .32, .45, res=.62).el('shin.' + S, c + [0, .008, -.040], (.050, .056, .028), IRON, .004)
         h.F.bake(N, ao=False)
-        h.layer('wrist', 'metal', IRON, .013, along(r, 'forearm.' + S, 'hand.' + S, .84, 1.04), ('forearm.' + S,), .35, .4, edge=WORN, w=.008, res=.7)
+        h.F.gems('shin.' + S, [c + [0, .008, -.070]], [[[.009, 0, 0], [0, .009, 0], [0, 0, .009]]], EMBER, .8, .5, 0, 'plain')
+        f = r['foot.' + S]
+        h.F.horn('foot.' + S, [[*(f + [0, .020, .085]), .016], [*(f + [0, .035, .120]), .010], [*(f + [0, .050, .150]), .001]], IRON, WORN, 6, 5, .30, .45, 'metal', 0)
+        W = h.layer('wrist', 'metal', IRON, .013, along(r, 'forearm.' + S, 'hand.' + S, .84, 1.04), ('forearm.' + S,), .35, .4, edge=WORN, w=.008, res=.7)
+        a, b = r['forearm.' + S], r['hand.' + S]
+        h.F.strokes(W, [[lerp(a, b, t) + [s * .059, .026, -.008], lerp(a, b, t) + [s * .059, -.026, -.008]] for t in (.86, .95)], .010, EMBER, .8)
     # the binding chain round the right forearm, its end hanging
     a, b = r['forearm.R'], r['hand.R']
     u = (b - a) / np.linalg.norm(b - a)
@@ -954,6 +979,13 @@ def _binder(h, r, top):
     e2 = np.cross(u, e1)
     pts = [lerp(a, b, -.02 + .34 * t) + (e1 * np.cos(t * 18.8) + e2 * np.sin(t * 18.8)) * (.070 - .006 * t) for t in np.linspace(0, 1, 44)]
     links(h, 'forearm.R', pts, size=.0185)
+    a, b = r['forearm.L'], r['hand.L']
+    u = (b - a) / np.linalg.norm(b - a)
+    e1 = np.cross(u, [0, 0, 1.0])
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(u, e1)
+    pts = [lerp(a, b, -.02 + .34 * t) + (e1 * np.cos(t * 18.8) + e2 * np.sin(t * 18.8)) * (.070 - .006 * t) for t in np.linspace(0, 1, 44)]
+    links(h, 'forearm.L', pts, size=.0185)
     hang = lambda way: round_hips(way, (.172, .234), (.148, .208), .905, .62)
     links(h, 'hips', hang(((18, .890), (30, .820), (48, .785), (70, .812), (92, .890))))
     links(h, ['hips', 'thigh.R'], hang(((50, .775), (52, .630))))
@@ -973,7 +1005,7 @@ def _tyrant(h, r, top):
     h.layer('mail', 'mail', (.27, .265, .285), .012, both(ab(.78), be(1.24)), TRUNK, .45, .35)
     t = lambda p: np.maximum.reduce([.875 - p[..., 1] - .03 * np.clip(1 - np.abs(p[..., 0]) / .08, 0, 1) * (p[..., 2] < 0), p[..., 1] - 1.235, np.abs(p[..., 0]) - .200])
     P = over(h.flesh, 'breastplate', 'metal', SOOT, .030, t, TRUNK, .34, .45, res=.80)
-    P.paint = edged(t, EDGE, .011)
+    P.paint = edged(t, EDGE, .014)
 
     coals = [[(0, 1.128, -.16), (0, 1.03, -.17), (0, .930, -.17)]]
     for y in (.955, 1.005, 1.055, 1.105):
@@ -995,8 +1027,11 @@ def _tyrant(h, r, top):
         N.cut = lambda p, d, e=e, s=s: np.maximum(d, -.010 - (p[..., 2] - e[2]) - .9 * s * (p[..., 0] - e[0]))
         h.F.bake(N, ao=False)
         h.F.horn('forearm.' + S, [[*(e + [s * .022, .006, .070]), .020], [*(e + [s * .040, .024, .108]), .013], [*(e + [s * .048, .060, .142]), .001]], SOOT, EDGE, 6, 5, .34, .45, 'metal', 0)
-        h.layer('vambrace', 'metal', SOOT, .016, along(r, 'forearm.' + S, 'hand.' + S, .80, 1.05), ('forearm.' + S,), .34, .45, edge=EDGE, w=.009, res=.7)
-        h.layer('cuisse', 'metal', SOOT, .020, both(lambda p, S=S: p[..., 1] - .74, ab(.50), lambda p: p[..., 2] - .02), ('thigh.' + S,), .34, .45, edge=EDGE, w=.010, res=.85)
+        V = h.layer('vambrace', 'metal', SOOT, .016, along(r, 'forearm.' + S, 'hand.' + S, .80, 1.05), ('forearm.' + S,), .34, .45, edge=EDGE, w=.009, res=.7)
+        a, b = r['forearm.' + S], r['hand.' + S]   # his cuts burn through the steel too
+        h.F.strokes(V, [[lerp(a, b, t) + [s * .062, .028, -.008], lerp(a, b, t) + [s * .062, -.028, -.008]] for t in (.82, .94)], .011, EMBER, .8)
+        CU = h.layer('cuisse', 'metal', SOOT, .020, both(lambda p, S=S: p[..., 1] - .74, ab(.50), lambda p: p[..., 2] - .02), ('thigh.' + S,), .34, .45, edge=EDGE, w=.010, res=.85)
+        h.F.strokes(CU, [[(s * .085, .70, -.095), (s * .085, .58, -.090)]], .011, EMBER, .7)
     h.layer('trousers', 'leather', (.13, .10, .09), .010, both(be(.92), ab(.32)), LEG, .75, folds=kit.folds(58, .004))
     h.boots(SOOT, .44, .018, 'metal', .34, .45, sole=(.05, .045, .045), wd=.049, ln=.182, edge=EDGE)
     for S, s in SIDES:
@@ -1004,6 +1039,12 @@ def _tyrant(h, r, top):
         N = Part('knee', 'metal', .32, .45, res=.6).el('shin.' + S, c + [0, .012, -.054], (.060, .070, .040), SOOT, .004)
         h.F.bake(N, ao=False)
         h.F.horn('shin.' + S, [[*(c + [0, .010, -.086]), .020], [*(c + [0, .030, -.116]), .013], [*(c + [0, .072, -.140]), .001]], SOOT, EDGE, 6, 5, .34, .45, 'metal', 0)
+        a, b = r['shin.' + S], r['foot.' + S]
+        W = Part('straps', 'leather', .55, res=.62)
+        for t in (.30, .62):
+            cc = lerp(a, b, t)
+            W.el('shin.' + S, cc, (.074 - .012 * t, .011, .076 - .012 * t), TAN_HIDE, .001, (0, 8 * (1 if t < .5 else -1), s * 7))
+        h.F.bake(W, ao=False)
     # plates over the hips, red cloth between them, a cloak behind
     panels(h, BLOOD, .15, .070, ragged=.08, rim=(.18, .02, .02))
     for j in range(3):
@@ -1013,10 +1054,18 @@ def _tyrant(h, r, top):
         Q.cut = lambda p, d, q=q, y=y: np.maximum(q(p, d + .010 * np.clip(np.abs(p[..., 0]) / .19, 0, 1) ** 3), .064 + .10 * (.896 - p[..., 1]) - np.abs(p[..., 0]))
         Q.paint = lambda v, n, c, a, y=y: np.where((v[:, 1:2] < y - .076) | (np.abs(v[:, 0:1]) < .074 + .10 * (.896 - v[:, 1:2])), np.array(EDGE) * (.6 + .6 * fbm(v * 46)[:, None]), c)
         h.F.bake(Q)
+        h.F.strokes(Q, [[(s * .10, y - .03, -.165), (s * .10, y - .065, -.160)] for s in (-1, 1)], .010, EMBER, .7)
+    K = Part('book', 'leather', .6, res=.6).bx('hips', (.182, .790, -.030), (.022, .062, .048), (.22, .03, .028), .004, (0, 6, 10), .006).bx('hips', (.184, .790, -.034), (.017, .054, .047), (.60, .52, .38), .002, (0, 6, 10), .002)
+    K.rc('hips', (.164, .895, -.030), (.180, .852, -.030), .007, .007, TAN_HIDE, .003)
+    h.F.bake(K)
+    SK = Part('skull', 'bone', .5, res=.5)
+    h.F.bake(trophy(SK, 'hips', (-.175, .845, -.09), .34), ao=True)
+    links(h, 'hips', round_hips(((-18, .890), (-30, .820), (-48, .785), (-70, .812), (-92, .888)), (.172, .234), (.148, .208), .905, .62))
+    links(h, 'hips', round_hips(((18, .890), (30, .820), (48, .785), (70, .812), (92, .890)), (.172, .234), (.148, .208), .905, .62))
     h.F.bake(kit.belt(r, .905, .172, .148, TAN_HIDE, .026, None, thick=.014))
     B = Part('buckle', 'bone', .5, res=.45)
     h.F.bake(trophy(B, 'hips', (0, .900, -.158), .60))
-    cloak(h, BLOOD, (.17, .016, .015), .140, .290, .12, .17)
+    cloak(h, BLOOD, (.17, .016, .015), .150, .320, .08, .20)
     mantle(h, BLOOD, .024, .020, rim=None, wide=.90, back=.07)
     # the collar plate and the shoulders
     C = Part('gorget', 'metal', .32, .45, res=.7).el('neck', r['neck'] + [0, .004, .004], (.112, .050, .112), SOOT, .01)

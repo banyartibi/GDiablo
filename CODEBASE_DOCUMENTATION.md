@@ -187,6 +187,8 @@ planting, distance per walk round), `heroes.py`, `hero_poses.py`, `town.py`, `mo
 original, local only). `./scripts/bake_figures.sh [name|glob|module]` bakes and `scripts/tools/pack_figures.gd` packs
 `assets/figures/<id>.res` (about 80 s for all 88). Then `scripts/tools/measure_reach.gd` writes how far
 each figure reaches (`figure_reach.gd`, for the shadows on the still picture). `./scripts/show_figures.sh` renders any pose on the processor.
+Micro-detail: `tools/figures/detail_maps.py` synthesizes a 16-tile atlas (`assets/figures/detail_atlas.png`, the project's
+own); the figure shader samples it triplanar behind `use_detail` (warlock only so far).
 
 | File | Responsibility |
 |---|---|
@@ -218,6 +220,17 @@ The engine decides type, place and state; these files only draw.
 - **Baking** (`tools/figures/`): `thing.py` (one object: parts, states, flames, size), `objects_stone.py`, `objects_wood.py`,
   `objects_bodies.py`, `objects_light.py`, `objects_quest.py`, `compare_objects.py` (sheets beside the original, local only; one run at a
   time, they share a job list). `./scripts/bake_figures.sh <name|module>` bakes and packs `assets/objects/<name>.res`.
+- **Blender** (optional, 2026-12-31): a piece of an object or a figure may be a Blender model, `tools/blender/models/<name>.py` (a script, the
+  usual way) or `.blend`. `Thing.blend('<name>')` and `Fig.blend('<name>')` (`tools/figures/blend.py`) run Blender without a window, and
+  `tools/blender/kit.py` writes the meshes out: the model looks to -y, 1 unit is 1 cell, the material's name or its property `kind` is
+  the surface pattern, vertex groups called like the bones carry a figure's weights, and a mesh with a UV layer keeps its UVs (meshes without one bake
+  exactly as before). Image textures and Blender's own animations are not taken along yet: the shaders know painted points and a grain, and movement comes
+  from the pose tables; `remake_figure.gdshader` has the `detail_tex` hook and the `aaa_hero` path (finer grain, stronger metal, a rim in the floor's own
+  light) for them. The Warlock bakes at an AAA budget of 36,000 triangles (the other classes stay at 12,000); `show_figures.sh` jobs take `"aaa": true`
+  to render that path. `./scripts/show_blend.sh <name>` shows a model in the game's look without
+  touching `assets/`; `tools/test_blender.py` checks axes, faces, materials and weights. To get one into a level it needs what every object needs: a `Thing` in
+  `objects_*.py`, `bake_figures.sh`, `cathedral_objects.gd`. Blender itself: 5.2 LTS from blender.org, on the PATH or in `BLENDER_BIN`. Baked models are
+  committed, so only who changes a Blender model needs it.
 - **Runtime:** `object_data.gd` (one object's resource), `object_store.gd` (loading, materials, `add_fire()`), `cathedral_objects.gd`
   (`BY_TYPE`: engine type and frame to model, state and turn), `cathedral_props.gd` (the same models by name, for dressing and stills).
 - **Place in the cell:** `place_of()`: `PLACE` holds the original's offset in its pixels per kind and turn, `BACK` the depth of shelves and

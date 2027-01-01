@@ -275,6 +275,15 @@ class Thing:
             s.tube([m + d * L * np.cos(t) + u * w * np.sin(t) for t in np.linspace(0, 2 * np.pi, 11)[:-1]], r, col, 'metal', rough, metal, 5, True)
         return s
 
+    def blend(s, model, only=None, keep=False, **kw):
+        """A model made in Blender (blend.py, sculpt.Fig.blend). keep: it has few triangles already and keeps them all."""
+        f = s.cur['fig']
+        n = len(f.V)
+        f.blend(model, only, **kw)
+        if keep:
+            s.cur.setdefault('low', set()).update(range(n, len(f.V)))
+        return s
+
     def body(s, fig, p, at=(0, 0, 0), yaw=0.0, k=1.0):
         """A figure frozen in a pose (pose.py) becomes part of this mesh."""
         G = pose.solve(fig, p)
@@ -284,7 +293,7 @@ class Thing:
         s.joint = {b: R @ x[1] * k + np.array(at, float) for b, x in G.items()}       # where its joints came to be: for chains
         i = 0
         g = s.cur['fig']
-        for v0, c, f, t, m in zip(fig.V, fig.C, fig.F, fig.T, fig.M):
+        for v0, c, f, t, m, u in zip(fig.V, fig.C, fig.F, fig.T, fig.M, fig.U):
             n = len(v0)
             o = g.n
             g.V.append(V[i:i + n] @ R.T * k + np.array(at, float))
@@ -294,6 +303,7 @@ class Thing:
             g.F.append(f - i + o)
             g.T.append(t * 0)
             g.M.append(m)
+            g.U.append(u)
             g.n += n
             i += n
         return s
@@ -315,12 +325,16 @@ class Thing:
             if not f.n:
                 continue
             ids = np.repeat(np.arange(len(f.V)), [len(v) for v in f.V])
+            has_uv = any(u is not None for u in f.U)
+            U = np.concatenate([u if u is not None else np.zeros((len(v), 2)) for u, v in zip(f.U, f.V)]) if has_uv else None
             V, N, C, F, M = (np.concatenate(x) for x in (f.V, f.N, f.C, f.F, f.M))
             low = np.isin(ids, list(p.get('low', ())))[F[:, 0]]
             F = np.concatenate([F[~low], F[low]])                     # the sculpted first, then what has few triangles already
             thin = int(low.sum())
             used = np.unique(F)
             V, N, C, M = (x[used] for x in (V, N, C, M))
+            if has_uv:
+                U = U[used]
             F = np.searchsorted(used, F)
             g = (C @ [.3, .59, .11])[:, None]
             C = np.clip((g + (C - g) * s.grade[0]) * s.grade[1], 0, 1)
@@ -331,8 +345,11 @@ class Thing:
                 B = R @ euler(rot) @ R.T
                 poses.append([B.round(5).tolist(), (R @ (p['pivot'] + np.array(off, float)) * s.size).round(5).tolist()])
             limit = max(int((s.tris - lows) * (len(F) - thin) / max(total - lows, 1)), 60)
-            out.append(dict(name=p['name'], only=p['only'], poses=poses, verts=len(V), faces=len(F), thin=thin, tris=limit))
-            blob += [V.astype(np.float32), N.astype(np.float32), C.astype(np.float32), M.astype(np.float32), F[:, [0, 2, 1]].astype(np.int32)]
+            part = dict(name=p['name'], only=p['only'], poses=poses, verts=len(V), faces=len(F), thin=thin, tris=limit)
+            if has_uv:
+                part['uv'] = True
+            out.append(part)
+            blob += [V.astype(np.float32), N.astype(np.float32), C.astype(np.float32), M.astype(np.float32)] + ([U.astype(np.float32)] if has_uv else []) + [F[:, [0, 2, 1]].astype(np.int32)]
         if s.nstates == 1 and any(p['only'] for p in out):
             s.nstates = 2                                                  # a part that only state 0 shows: taken, emptied, thrown over in state 1
         head = dict(name=s.name, parts=out, states=s.nstates, tris=s.tris, meta=dict(spin=s.spin, raw=s.raw),

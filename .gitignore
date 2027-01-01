@@ -19,7 +19,7 @@ tools/godot4/
 tools/chainner_models/
 tools/realesrgan/
 tools/cache/
-tools/__pycache__/
+__pycache__/
 # Built C++ helper binaries (source .cpp files ARE tracked)
 tools/export_cathedral_tiles
 tools/export_dungeon_tiles
@@ -46,6 +46,9 @@ godot_d1_3d/tools/
 # Proprietary Blizzard game data files
 *.mpq
 *.MPQ
+
+# Blender's older copies of a saved model
+*.blend[0-9]
 
 # Temporary and editor files
 .DS_Store

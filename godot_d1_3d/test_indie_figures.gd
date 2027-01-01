@@ -72,7 +72,8 @@ func _heroes() -> void:
 				_fail("class %d has %s in armour %d, not its own %s" % [cls, Hero.figure_id(cls, tier), tier, id])
 				continue
 			var d: IndieFigureData = Store.data(id)
-			if d.meta["class"] != CLASSES[cls] or int(d.meta["limit"]) > 12000:
+			var cap := 36000 if CLASSES[cls] == "warlock" else 12000   # his AAA budget (item 65); the rest keep theirs
+			if d.meta["class"] != CLASSES[cls] or int(d.meta["limit"]) > cap:
 				_fail("%s: class %s, limit %d" % [id, d.meta["class"], d.meta["limit"]])
 			if tier > 0:
 				continue

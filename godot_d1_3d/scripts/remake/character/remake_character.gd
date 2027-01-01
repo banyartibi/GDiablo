@@ -51,7 +51,12 @@ static func figure_id(cls: int, tier: int) -> String:
 func _init(cls: int = 0) -> void:
 	hero_class = cls
 	_moves = Store.data(figure_id(cls, 0))
-	_skin = Store.new_material()
+	var more := {}
+	if cls == WARLOCK:
+		more["aaa_hero"] = 1.0   # the AAA hero path is his alone so far (item 65)
+		more["use_detail"] = 1.0
+		more["detail_tex"] = load("res://assets/figures/detail_atlas.png")
+	_skin = Store.new_material([], more)
 	_item_skin = ItemKit.material().duplicate() as ShaderMaterial
 	super(_moves, _skin)
 	name = "RemakeCharacter"

@@ -4,6 +4,7 @@ extends SceneTree
 # simplified to the figure's triangle limit, with levels of detail. Run by scripts/bake_figures.sh, headless.
 #   godot4 --headless --path godot_d1_3d -s res://scripts/tools/pack_figures.gd -- [id ...]
 # An id "objects/<id>" is a level object (tools/figures/thing.py): still meshes, packed into assets/objects/<id>.res.
+# --to=<folder>: packs into that folder instead of assets/, for a draft (scripts/show_blend.sh).
 
 const Data = preload("res://scripts/remake/figures/figure_data.gd")
 const FMT := (Mesh.ARRAY_CUSTOM_RGBA_HALF << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT) \
@@ -14,9 +15,18 @@ const FMT_OBJECT := Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_S
 
 const PAINT_WEIGHT := 5.0
 
+var _to := "res://assets"
+
 func _initialize() -> void:
 	var dir := ProjectSettings.globalize_path("res://").path_join("../scratch/figures").simplify_path()
-	var ids := OS.get_cmdline_user_args()
+	var ids := PackedStringArray()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--to="):
+			_to = a.trim_prefix("--to=")
+			DirAccess.make_dir_recursive_absolute(_to.path_join("objects"))
+			DirAccess.make_dir_recursive_absolute(_to.path_join("figures"))
+		else:
+			ids.append(a)
 	if ids.is_empty():
 		for f in DirAccess.get_files_at(dir):
 			if f.ends_with(".json"):
@@ -51,6 +61,10 @@ func _pack(dir: String, id: String) -> bool:
 	var col: PackedFloat32Array = fl.call(3)
 	var tint: PackedFloat32Array = fl.call(4)
 	var mat: PackedFloat32Array = fl.call(4)
+	var has_uv := bool(head.get("uv", false))
+	var uvs := PackedFloat32Array()
+	if has_uv:
+		uvs = fl.call(2)
 	var wei: PackedFloat32Array = fl.call(4)
 	var bon := f.get_buffer(nv * 16).to_int32_array()
 	var idx := f.get_buffer(nf * 12).to_int32_array()
@@ -88,6 +102,9 @@ func _pack(dir: String, id: String) -> bool:
 	var m4 := PackedFloat32Array(); m4.resize(m * 4)
 	var ab := PackedInt32Array(); ab.resize(m * 4)
 	var aw := PackedFloat32Array(); aw.resize(m * 4)
+	var auv := PackedVector2Array()
+	if has_uv:
+		auv.resize(m)
 	for i in m:
 		var s := keep[i]
 		av[i] = v[s]
@@ -101,6 +118,8 @@ func _pack(dir: String, id: String) -> bool:
 			m4[i * 4 + k] = mat[s * 4 + k]
 			ab[i * 4 + k] = bon[s * 4 + k]
 			aw[i * 4 + k] = wei[s * 4 + k]
+		if has_uv:
+			auv[i] = Vector2(uvs[s * 2], uvs[s * 2 + 1])
 	var ai := PackedInt32Array()
 	ai.resize(base.size())
 	for i in base.size():
@@ -110,6 +129,8 @@ func _pack(dir: String, id: String) -> bool:
 	b[Mesh.ARRAY_VERTEX] = av
 	b[Mesh.ARRAY_NORMAL] = an
 	b[Mesh.ARRAY_COLOR] = ac
+	if has_uv:
+		b[Mesh.ARRAY_TEX_UV] = auv
 	b[Mesh.ARRAY_CUSTOM0] = c0
 	b[Mesh.ARRAY_CUSTOM1] = _bytes4(t4)
 	b[Mesh.ARRAY_CUSTOM2] = _bytes4(m4)
@@ -145,7 +166,7 @@ func _pack(dir: String, id: String) -> bool:
 	d.meta = head["meta"]
 	d.meta["triangles"] = base.size() / 3
 	d.meta["limit"] = int(head["tris"])
-	var err := ResourceSaver.save(d, "res://assets/figures/%s.res" % id, ResourceSaver.FLAG_COMPRESS)
+	var err := ResourceSaver.save(d, _to.path_join("figures/%s.res" % id), ResourceSaver.FLAG_COMPRESS)
 	print("  %s: %d triangles, %d points, %d coarser levels%s" % [id, base.size() / 3, m, lods.size(), "" if err == OK else " NOT SAVED"])
 	return err == OK
 
@@ -211,6 +232,10 @@ func _pack_object(dir: String, id: String) -> bool:
 		var nor: PackedFloat32Array = fl.call(3)
 		var col: PackedFloat32Array = fl.call(3)
 		var mat: PackedFloat32Array = fl.call(4)
+		var has_uv := bool(p.get("uv", false))
+		var uvs := PackedFloat32Array()
+		if has_uv:
+			uvs = fl.call(2)
 		var idx := f.get_buffer(int(p["faces"]) * 12).to_int32_array()
 		var v := PackedVector3Array()
 		var n := PackedVector3Array()
@@ -240,6 +265,9 @@ func _pack_object(dir: String, id: String) -> bool:
 		var an := PackedVector3Array(); an.resize(m)
 		var ac := PackedColorArray(); ac.resize(m)
 		var m4 := PackedFloat32Array(); m4.resize(m * 4)
+		var auv := PackedVector2Array()
+		if has_uv:
+			auv.resize(m)
 		for i in m:
 			var q := keep[i]
 			av[i] = v[q]
@@ -247,6 +275,8 @@ func _pack_object(dir: String, id: String) -> bool:
 			ac[i] = Color(col[q * 3], col[q * 3 + 1], col[q * 3 + 2])
 			for k in 4:
 				m4[i * 4 + k] = mat[q * 4 + k]
+			if has_uv:
+				auv[i] = Vector2(uvs[q * 2], uvs[q * 2 + 1])
 		var ai := PackedInt32Array()
 		ai.resize(base.size())
 		for i in base.size():
@@ -256,6 +286,8 @@ func _pack_object(dir: String, id: String) -> bool:
 		b[Mesh.ARRAY_VERTEX] = av
 		b[Mesh.ARRAY_NORMAL] = an
 		b[Mesh.ARRAY_COLOR] = ac
+		if has_uv:
+			b[Mesh.ARRAY_TEX_UV] = auv
 		b[Mesh.ARRAY_CUSTOM0] = _bytes4(m4)
 		b[Mesh.ARRAY_INDEX] = ai
 		var mesh := ArrayMesh.new()
@@ -270,6 +302,6 @@ func _pack_object(dir: String, id: String) -> bool:
 		d.flames.append({"at": Vector3(e["at"][0], e["at"][1], e["at"][2]), "size": Vector2(e["size"][0], e["size"][1]), "light": float(e["light"]), "only": PackedInt32Array(e["only"]),
 			"wind": float(e["wind"]), "heat": float(e["heat"])})
 	d.meta["triangles"] = all
-	var err := ResourceSaver.save(d, "res://assets/%s.res" % id, ResourceSaver.FLAG_COMPRESS)
+	var err := ResourceSaver.save(d, _to.path_join("%s.res" % id), ResourceSaver.FLAG_COMPRESS)
 	print("  %s: %d triangles in %d parts%s" % [id, all, d.parts.size(), "" if err == OK else " NOT SAVED"])
 	return err == OK

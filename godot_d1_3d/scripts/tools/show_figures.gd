@@ -5,13 +5,15 @@ extends SceneTree
 #   ... -s res://scripts/tools/show_figures.gd -- --list=<jobs.json> --out=<dir> [--k=3]
 # A job: {"id", "out", "dir", "table", "t", "keys": [[channel, [r,g,b], [r,g,b]], ...], "stone": bool}; or with "monster": <engine type> and
 # "state", or "hero": <RemakeCharacter state>, the game's own nodes are shown; "object": <level object kind>, "state", "turn" shows a
-# level object. --tall=n adds n original pixels on top of the box; with it the cell sits 36 above the lower edge.
+# level object, and with "file": <path of a packed .res> one that is not in the game (scripts/show_blend.sh). --tall=n adds n original pixels
+# on top of the box; with it the cell sits 36 above the lower edge.
 
 const Proj = preload("res://scripts/remake/remake_projection.gd")
 const Animator = preload("res://scripts/remake/character/remake_animator.gd")
 const Store = preload("res://scripts/remake/figures/figure_store.gd")
 const Body = preload("res://scripts/remake/figures/figure_body.gd")
 const Props = preload("res://scripts/remake/dungeon/cathedral_props.gd")
+const Objects = preload("res://scripts/remake/objects/object_store.gd")
 const BOX := Vector2i(160, 160)
 
 
@@ -78,6 +80,12 @@ func _initialize() -> void:
 func _make(job: Dictionary) -> Node3D:
 	if job.has("hero"):
 		return (load("res://scripts/tools/show_hero.gd") as GDScript).call("make", job)
+	if job.has("file"):
+		var o := Node3D.new()
+		Objects._data[&"draft"] = load(str(job["file"]))
+		Objects.fill(o, &"draft")
+		o.rotation.y = deg_to_rad(float(job.get("turn", 0.0)))
+		return o
 	if job.has("object"):
 		var o: Node3D = Props.build(StringName(str(job["object"])), 7, int(job.get("state", 0)))
 		o.rotation.y = deg_to_rad(float(job.get("turn", 0.0)))
@@ -87,8 +95,12 @@ func _make(job: Dictionary) -> Node3D:
 		push_error("no figure " + str(job["id"]))
 		return null
 	var h: Array = job.get("hide", [0, 0, 0, 0])
-	var body := Body.new(d, Store.new_material(job.get("keys", []), {"stone": 1.0 if bool(job.get("stone", false)) else 0.0,
-			"hide": Vector4(h[0], h[1], h[2], h[3])}))
+	var more := {"stone": 1.0 if bool(job.get("stone", false)) else 0.0,
+		"hide": Vector4(h[0], h[1], h[2], h[3]), "aaa_hero": 1.0 if bool(job.get("aaa", false)) else 0.0}
+	if bool(job.get("detail", false)):
+		more["use_detail"] = 1.0
+		more["detail_tex"] = load("res://assets/figures/detail_atlas.png")
+	var body := Body.new(d, Store.new_material(job.get("keys", []), more))
 	var parts := (str(job.get("table", "STAND")) + "||").split("|")
 	var a := Store.data(str(job["anims"])) if job.has("anims") else d   # a hero's tiers share the light one's tables
 	var pose := Animator.sample(a.table(parts[0], parts[1], parts[2] == "town"), float(job.get("t", 0.0)))

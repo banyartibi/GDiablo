@@ -17,9 +17,15 @@ uniform float stone = 0.0;          // 1: the whole figure as grey rock (the Gar
 uniform float glow_energy = 2.0;
 uniform vec4 hide = vec4(0.0);      // 1 hides: hair, the armour's own helmet, the quiver, the scabbard (the heroes)
 uniform float hood_down = 0.0;      // 1: no hood on the head, a helm or a crown is there (the Warlock)
+uniform float aaa_hero = 0.0;         // 1: the AAA hero path (finer grain, stronger metal, a rim in the floor's own light)
+uniform float use_detail = 0.0;       // 1: triplanar micro-detail from detail_tex (item 65, texture phase)
+uniform sampler2D detail_tex;         // 4x4 tiles, tile id = surface pattern; R height, G roughness, B albedo micro, A cavity
+uniform float detail_scale = 1.2;     // atlas tiles per unit
+uniform float detail_strength = 1.0;  // 0: flat; 1: as authored
 
 varying vec3 rp;
 varying vec4 mt;
+varying vec3 rnorm;
 
 float luma(vec3 c) {
 	return dot(c, vec3(0.30, 0.59, 0.11));
@@ -45,6 +51,7 @@ vec3 recolour(vec3 c, vec4 channel) {
 
 void vertex() {
 	rp = CUSTOM0.xyz;
+	rnorm = NORMAL;
 	COLOR.rgb = recolour(COLOR.rgb, CUSTOM1);
 	mt = CUSTOM2;
 	int part = int(CUSTOM2.w * 16.0 + 0.5);
@@ -53,7 +60,8 @@ void vertex() {
 }
 
 void fragment() {
-	int k = int(mt.w * 16.0 + 0.5);
+	int pid = int(mt.w * 16.0 + 0.5);
+	int k = pid;
 	k = k == 12 ? 1 : k == 15 ? 2 : k > 12 ? 3 : k;
 	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	float rough = mt.x;
@@ -64,7 +72,42 @@ void fragment() {
 		rough = mix(rough, 0.95, stone);
 		metal *= 1.0 - stone;
 	}
+	vec4 dt = vec4(0.5, 0.5, 0.5, 1.0);
+	if (use_detail > 0.5) {
+		vec3 on = normalize(rnorm);
+		vec3 w = pow(abs(on), vec3(6.0));
+		w /= (w.x + w.y + w.z + 1e-6);
+		vec2 toff = vec2(mod(float(pid), 4.0), floor(float(pid) / 4.0)) * 0.25;
+		vec2 uvx = rp.zy * detail_scale;
+		vec2 uvy = rp.xz * detail_scale;
+		vec2 uvz = rp.xy * detail_scale;
+		vec4 tx = texture(detail_tex, toff + (fract(uvx) * 0.94 + 0.03) * 0.25);
+		vec4 ty = texture(detail_tex, toff + (fract(uvy) * 0.94 + 0.03) * 0.25);
+		vec4 tz = texture(detail_tex, toff + (fract(uvz) * 0.94 + 0.03) * 0.25);
+		dt = tx * w.x + ty * w.y + tz * w.z;
+		float e = 0.004;
+		float bs = depth_of(k) * detail_scale * detail_strength;
+		vec2 gx = vec2(texture(detail_tex, toff + (fract(uvx + vec2(e, 0.0)) * 0.94 + 0.03) * 0.25).r - tx.r,
+				texture(detail_tex, toff + (fract(uvx + vec2(0.0, e)) * 0.94 + 0.03) * 0.25).r - tx.r) / e;
+		vec2 gy = vec2(texture(detail_tex, toff + (fract(uvy + vec2(e, 0.0)) * 0.94 + 0.03) * 0.25).r - ty.r,
+				texture(detail_tex, toff + (fract(uvy + vec2(0.0, e)) * 0.94 + 0.03) * 0.25).r - ty.r) / e;
+		vec2 gz = vec2(texture(detail_tex, toff + (fract(uvz + vec2(e, 0.0)) * 0.94 + 0.03) * 0.25).r - tz.r,
+				texture(detail_tex, toff + (fract(uvz + vec2(0.0, e)) * 0.94 + 0.03) * 0.25).r - tz.r) / e;
+		gx = clamp(gx, -10.0, 10.0);
+		gy = clamp(gy, -10.0, 10.0);
+		gz = clamp(gz, -10.0, 10.0);
+		float sx = sign(on.x), sy = sign(on.y), sz = sign(on.z);
+		vec3 acc = (vec3(sx, 0.0, 0.0) - (vec3(0.0, 0.0, sx) * gx.x + vec3(0.0, 1.0, 0.0) * gx.y) * bs) * w.x
+			+ (vec3(0.0, sy, 0.0) - (vec3(sy, 0.0, 0.0) * gy.x + vec3(0.0, 0.0, 1.0) * gy.y) * bs) * w.y
+			+ (vec3(0.0, 0.0, sz) - (vec3(sz, 0.0, 0.0) * gz.x + vec3(0.0, 1.0, 0.0) * gz.y) * bs) * w.z;
+		NORMAL = normalize(MODEL_NORMAL_MATRIX * normalize(acc));
+		c *= mix(vec3(1.0), clamp(dt.bbb * 2.0, 0.0, 2.0), 0.85);
+		c *= mix(1.0, dt.a, 0.8);
+	}
 	float g = grain(k, rp);
+	if (aaa_hero > 0.5) {
+		g = g * 0.55 + 0.45 * grain(k, rp * 3.7 + 11.0);
+	}
 	vec3 dpx = dFdx(VERTEX);
 	vec3 dpy = dFdy(VERTEX);
 	vec3 r1 = cross(dpy, NORMAL);
@@ -76,9 +119,12 @@ void fragment() {
 	// metal: a painted sky and ground in the reflection, there is no room to mirror (part of the colour, so the floor's light still rules)
 	float ry = reflect(-VIEW, NORMAL).y;
 	c *= mix(1.0, 0.55 + 1.9 * smoothstep(0.30, 0.62, ry) * (1.0 - 0.55 * smoothstep(0.70, 0.95, ry)) + 0.35 * smoothstep(-0.35, -0.75, ry), smoothstep(0.1, 0.4, metal));
-	ALBEDO = remake_light_map_apply(c, NODE_POSITION_WORLD);
-	ROUGHNESS = clamp(rough + (0.5 - g) * 0.22, 0.10, 1.0);
+	c *= mix(1.0, 0.80 + 0.55 * smoothstep(0.25, 0.9, ry), aaa_hero * smoothstep(0.1, 0.4, metal));
+	vec3 lit = remake_light_map_apply(c, NODE_POSITION_WORLD);
+	float rim = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 3.0);
+	ALBEDO = lit * (1.0 + rim * aaa_hero * 0.55);
+	ROUGHNESS = clamp(rough + (0.5 - g) * 0.22 + (use_detail > 0.5 ? (dt.g - 0.5) * 0.5 : 0.0), 0.10, 1.0);
 	METALLIC = metal;
 	SPECULAR = 0.4;
-	EMISSION = c * mt.z * glow_energy * (1.0 - stone);
+	EMISSION = c * mt.z * glow_energy * (1.0 + aaa_hero * 0.5) * (1.0 - stone);
 }

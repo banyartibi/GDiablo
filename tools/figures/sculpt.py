@@ -294,6 +294,7 @@ class Fig:
         s.par = parents
         s.bones = list(rest)
         s.V, s.N, s.C, s.W, s.F, s.T, s.M = [], [], [], [], [], [], []
+        s.U = []               # uv per piece (len(v) x 2), or None when the piece has none
         s.n = 0
         s.fine = []               # which of the pushed pieces are few triangles already: the packer keeps them as they are, in every level of detail
         s.anims = {}
@@ -301,8 +302,9 @@ class Fig:
         s.hoof = {}               # the ground point of a foot whose joint sits high (pose.solve)
         s.grade = (1.0, 1.0)      # saturation and gain of all the paint, set once against the original
 
-    def _push(s, v, n, c, w, f, t, m, fine=False):
+    def _push(s, v, n, c, w, f, t, m, fine=False, uv=None):
         s.fine.append(fine)
+        s.U.append(None if uv is None else np.asarray(uv, float))
         for lst, x in ((s.V, v), (s.N, n), (s.C, c), (s.W, w), (s.F, f + s.n), (s.T, t), (s.M, np.tile(np.array(m, float), (len(v), 1)))):
             lst.append(x)
         s.n += len(v)
@@ -498,6 +500,32 @@ class Fig:
         s._push(v, n, np.clip(cc, 0, 1), w, f, np.zeros((len(v), 4)), [rough, metal, 0, PATTERN[kind] / 16.0], True)
         return s
 
+    def blend(s, model, only=None, at=(0, 0, 0), rot=(0, 0, 0), k=1.0, keep=False, paint=None):
+        """A model made in Blender (blend.py). at, rot, k: where it goes, how it is turned and how large; keep: it keeps its triangles."""
+        import blend
+        R = euler(rot)
+        for p in blend.pick(model, only):
+            if p['kind'] not in PATTERN:
+                raise SystemExit('%s: no surface pattern "%s" (sculpt.PATTERN)' % (model, p['kind']))
+            v, n = p['v'] @ R.T * k + np.array(at, float), p['n'] @ R.T
+            w = np.zeros((len(v), len(s.bones)))
+            for i, g in enumerate(p['groups']):
+                if g in s.bones:
+                    w[:, s.bones.index(g)] = p['w'][:, i]
+            if p['bone'] or len(s.bones) == 1:
+                w[:] = 0
+                w[:, s.bones.index(p['bone']) if p['bone'] else 0] = 1
+            if w.sum(1).min() <= 0:
+                raise SystemExit('%s: %s has points that follow no bone' % (model, p['name']))
+            w /= w.sum(1, keepdims=True)
+            t = np.zeros((len(v), 4))
+            if p['tint'] >= 0:
+                t[:, p['tint']] = 1
+            c = paint_kind(p['kind'], v, n, p['c'], p['a'])
+            c = paint(v, n, c, p['a']) if paint else c
+            s._push(v, n, np.clip(c, 0, 1), w, p['f'], t, [p['rough'], p['metal'], p['glow'], PATTERN[p['kind']] / 16.0], keep, p.get('uv'))
+        return s
+
     def scale(s, k, poses=False):
         """The whole figure k times as large (after every part, before the animations); poses: their points grow with it."""
         s.size = k if poses else 1.0
@@ -511,15 +539,20 @@ class Fig:
         first = sorted(range(len(s.V)), key=lambda i: s.fine[i])           # the fine pieces last
         start = np.cumsum([0] + [len(v) for v in s.V])
         new = np.cumsum([0] + [len(s.V[i]) for i in first])
+        has_uv = any(u is not None for u in s.U)
+        U = np.concatenate([s.U[i] if s.U[i] is not None else np.zeros((len(s.V[i]), 2)) for i in first]) if has_uv else None
         V, N, C, W, T, M = (np.concatenate([x[i] for i in first]) for x in (s.V, s.N, s.C, s.W, s.T, s.M))
         FF = [s.F[i] - start[i] + new[k] for k, i in enumerate(first)]
         solid = len(s.V) - sum(s.fine)
         nv = new[solid]
-        F = uncovered(V[:nv], N[:nv], np.concatenate(FF[:solid]), np.repeat(np.arange(solid), np.diff(new)[:solid]), M[:nv, 3])
+        # a figure of kept pieces only (a Blender model with keep=True) has no solid piece to uncover
+        F = uncovered(V[:nv], N[:nv], np.concatenate(FF[:solid]), np.repeat(np.arange(solid), np.diff(new)[:solid]), M[:nv, 3]) if solid else np.empty((0, 3), int)
         fine = sum(len(f) for f in FF[solid:])
         F = np.concatenate([F] + FF[solid:])
         used = np.unique(F)
         V, N, C, W, T, M = (x[used] for x in (V, N, C, W, T, M))
+        if has_uv:
+            U = U[used]
         F = np.searchsorted(used, F)
         g = (C @ [.3, .59, .11])[:, None]
         C = np.clip((g + (C - g) * s.grade[0]) * s.grade[1], 0, 1)
@@ -530,10 +563,13 @@ class Fig:
         head = {'name': s.name, 'verts': len(V), 'faces': len(F), 'fine': fine, 'tris': s.tris, 'bones': s.bones,
                 'parents': [s.par[b] or '' for b in s.bones], 'rest': [s.rest[b].round(5).tolist() for b in s.bones],
                 'anims': s.anims, 'meta': s.meta}
+        if has_uv:
+            head['uv'] = True                     # without it the .json and the .bin are exactly as before
         with open(os.path.join(OUT, s.name + '.json'), 'w') as f:
             json.dump(head, f)
+        blob = (V, N, C, T, M) + ((U,) if has_uv else ()) + (w,)
         with open(os.path.join(OUT, s.name + '.bin'), 'wb') as f:
-            for x in (V, N, C, T, M, w):
+            for x in blob:
                 x.astype(np.float32).tofile(f)
             o.astype(np.int32).tofile(f)
             F[:, [0, 2, 1]].astype(np.int32).tofile(f)    # Godot's front faces are clockwise

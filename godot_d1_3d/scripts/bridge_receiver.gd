@@ -121,7 +121,7 @@ var upscaler_names = {   # by UpscalerMode (options.h), the Legacy look's
 
 var color_names = [
 	"Vanilla (1996 Classic 32-bit - UI Untouched - Default)",
-	"Dark Gothic (Deep OLED Slate Contrast)",
+	"Dark Gothic (Deep OLED Slate Contrast; Hell turns Hellish Crimson)",
 	"Hellish Crimson (Warm Blood-Amber)",
 	"Crypt Cyan (Gothic Cold Chill)",
 	"Desaturated Noir (Grimdark Film)"
@@ -669,7 +669,7 @@ func _setup_game_view():
 	var kept: Array = ArtStylePref.load_picture(current_brightness_pct, current_gamma_pct)
 	set_brightness(kept[0])
 	set_gamma_pct(kept[1])
-	brightness_material.set_shader_parameter("color_profile", current_color_profile)
+	brightness_material.set_shader_parameter("color_profile", effective_color_profile(current_color_profile, last_level_idx))
 	composite_rect.material = brightness_material
 
 	composite_rect.texture = game_view.get_texture()
@@ -864,11 +864,20 @@ func _apply_environment_glow():
 	env.set("glow_levels/4", 0.15)
 	env.set("glow_levels/5", 0)
 
+static func effective_color_profile(menu: int, level_idx: int) -> int:
+	# Dark Gothic follows the theme: in Hell it burns Hellish Crimson (owner 2027-01-01). The menu setting
+	# itself never changes, so leaving Hell restores Gothic without touching the options.
+	if menu == 1 and level_idx >= 13:
+		return 2
+	return menu
+
 func update_shader_params():
 	if brightness_material:
-		brightness_material.set_shader_parameter("color_profile", current_color_profile)
-		var is_town = (last_level_idx == 0) if last_level_idx != -999 else (diablo_bridge != null and diablo_bridge.has_method("get_current_level") and diablo_bridge.get_current_level() == 0)
-		brightness_material.set_shader_parameter("is_town", is_town)
+		var lvl := last_level_idx
+		if lvl == -999 and diablo_bridge != null and diablo_bridge.has_method("get_current_level"):
+			lvl = diablo_bridge.get_current_level()
+		brightness_material.set_shader_parameter("color_profile", effective_color_profile(current_color_profile, lvl))
+		brightness_material.set_shader_parameter("is_town", lvl == 0)
 		_apply_brightness()
 		_apply_gamma()
 
@@ -1072,6 +1081,7 @@ func _process_body(delta: float):
 					last_level_idx = cur_lvl
 					if brightness_material:
 						brightness_material.set_shader_parameter("is_town", cur_lvl == 0)
+						brightness_material.set_shader_parameter("color_profile", effective_color_profile(current_color_profile, cur_lvl))
 			# Modal dialog & menu overlay for the game view.
 			# It renders D1's authentic UI (pause/death/talk/store) with Godot Control nodes
 			# (scripts/ui/modal_root.gd); the world view does not need to rebuild. is_modal_active
