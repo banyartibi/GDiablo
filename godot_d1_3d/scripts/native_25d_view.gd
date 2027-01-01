@@ -398,7 +398,7 @@ var player_target_pos: Vector2 = Vector2.ZERO
 var time_accum: float = 0.0
 
 # Zoom Steps
-var zoom_levels = [0.75, 1.0, 1.25, 1.5, 2.0, 2.5]
+var zoom_levels = [0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
 var current_zoom_idx: int = 3 # Default: 1.5x
 var item_label_scale := 1.0 # larger on a phone, whose pixels are small
 var label_room = null # touch_label_room.gd on a phone: keeps those names out from under the controls
@@ -3403,7 +3403,7 @@ func update_ground_items(light_grid: PackedByteArray):
 					parts.emitting = false
 
 		# Ground item label (plan item 75): drawn at the screen's own resolution. The label lives in the zoomed 2D
-		# world, so a 12 px font was rasterised at 12 px and then stretched by the camera zoom (1.25x..2.5x), and its
+		# world, so a 12 px font was rasterised at 12 px and then stretched by the camera zoom (0.75x..5x), and its
 		# fractional screen position blurred it further. Now the font size is 12 x zoom, the label is scaled by 1/zoom
 		# (same size on screen as before), and its top-left corner lands on a whole screen pixel.
 		var lbl := item_label(node)

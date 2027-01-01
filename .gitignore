@@ -38,6 +38,7 @@ godot_d1_extension/build/
 godot_d1_extension/build_release/
 godot-cpp/build_release/
 *.import
+!assets/figures/vigil_skin.png.import
 # Stray Godot/Mesa shader cache (run_d1_godot3d.sh keeps its cache under tools/godot4/cache)
 godot_d1_3d/tools/
 # Old checksum file of the retired assets-v1 release packs

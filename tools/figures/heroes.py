@@ -225,84 +225,55 @@ def visor_helm(h, col, edge, size=1.0, crest=0.0, slit='T', kind='helm'):
 
 # ---- the Warrior ----------------------------------------------------------------------------------------------------
 WJ = dict(hip=.80, hw=.082, torso=.40, sh=.180, up=.218, fore=.212, spread=.40)
-SKIN = (.76, .52, .38)
-BROWN = (.15, .085, .05)
+# Measured MPFB joints, in game cells. All three Blender files use this rest pose.
+WX_REST = {'root': (0, 0, 0), 'hips': (0, .82425, -.00593), 'spine': (0, .90136, .02224), 'chest': (0, 1.13789, .04065),
+           'neck': (0, 1.32091, -.0132), 'head': (0, 1.40556, -.04127),
+           'upper_arm.L': (-.18161, 1.22885, -.0188), 'forearm.L': (-.32834, 1.06062, -.01688), 'hand.L': (-.44508, .9496, -.1816),
+           'thigh.L': (-.09637, .81945, .00336), 'shin.L': (-.13392, .44534, -.027), 'foot.L': (-.1724, .0635, -.01661),
+           'upper_arm.R': (.18161, 1.22885, -.0188), 'forearm.R': (.32834, 1.06062, -.01688), 'hand.R': (.44508, .9496, -.1816),
+           'thigh.R': (.09637, .81945, .00336), 'shin.R': (.13392, .44534, -.027), 'foot.R': (.1724, .0635, -.01661),
+           'grip.L': (-.4699, .91776, -.20027), 'grip.R': (.4699, .91776, -.20027), 'shield': (-.4699, .91776, -.20027)}
+WX_PAR = {'root': None, 'hips': 'root', 'spine': 'hips', 'chest': 'spine', 'neck': 'chest', 'head': 'neck',
+          'upper_arm.L': 'chest', 'forearm.L': 'upper_arm.L', 'hand.L': 'forearm.L',
+          'thigh.L': 'hips', 'shin.L': 'thigh.L', 'foot.L': 'shin.L',
+          'upper_arm.R': 'chest', 'forearm.R': 'upper_arm.R', 'hand.R': 'forearm.R',
+          'thigh.R': 'hips', 'shin.R': 'thigh.R', 'foot.R': 'shin.R',
+          'grip.L': 'hand.L', 'grip.R': 'hand.R', 'shield': 'hand.L'}
 
 
 def warrior(tier):
-    # a plate carrier's body: broader and heavier than the shared man (his dress was cut for it from the start)
-    h = man(Hero('warrior', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **WJ), .136, .102, .172, .116, .058, .049, .090, .060, .68)
-    r = h.r
-    BLUE, LEA, DLEA, CREAM, BOOT = (.165, .195, .31), (.45, .185, .10), (.21, .115, .075), (.66, .58, .40), (.47, .185, .095)
-    h.head(1.0, hair='long', hair_col=BROWN, stubble=.55, jaw=1.08, nose=1.06, brow=1.25, age=.7, eye=(.16, .10, .06), lips=(.48, .22, .18), white=(.84, .80, .72))
+    """Vigil • three fitted sets on the same anatomical rest pose."""
+    from scipy.spatial.transform import Rotation
+    from sculpt import PATTERN
+
+    f = Fig('hero_warrior_' + tier, {k: np.array(v, float) for k, v in WX_REST.items()}, WX_PAR, tris=36000)
+    f.blend('vigil_' + tier, keep=True)
+    for v, c, mt, uv in zip(f.V, f.C, f.M, f.U):
+        if uv is None or round(mt[0, 3] * 16) != PATTERN['skin']:
+            # Keep the baked contact shading while softening the default mottling.
+            c[:] = np.sqrt(c * np.maximum(.001, c.mean(axis=0)))
+            continue
+        uv[:, 1] = 1 - uv[:, 1]  # Blender UV origin to Godot
+        x, y, z = (v / .878).T
+        a = np.abs(x)
+        front = (z < -.085) & (a < .075)
+        brow = np.exp(-((y - 1.654 + .006 * np.cos(a * 80)) / .0045)**2) * (a > .008) * (a < .052)
+        beard = (y > 1.515) & (y < 1.554 + np.maximum(a - .021, 0) * 1.1)
+        lip = (a < .024) & (y > 1.573 - a*.21) & (y < 1.585 - a*.2)
+        c[:] = (1 - front * np.maximum.reduce([.82*brow, .44*beard, .54*lip]))[:, None]
+    f.meta = {'class': 'warrior', 'tier': tier, 'helmet': False, 'hair': True,
+              'scabbard': [[-.175, .83, -.03], [-.225, .42, .26]],
+              'albedo': 'res://assets/figures/vigil_skin.png',
+              'need': hero_poses.NEED if tier == 'l' else []}
     if tier == 'l':
-        h.layer('trousers', 'cloth', BLUE, .013, both(be(.90), ab(.30)), LEG, .85, folds=kit.folds(70, .004))
-        V = h.layer('vest', 'leather', LEA, .020, lambda p: np.maximum.reduce([.755 + .018 * np.abs(np.sin(p[..., 0] * 34 + p[..., 2] * 20)) - p[..., 1], p[..., 1] - 1.225 - .30 * np.abs(p[..., 0]) + .10 * (p[..., 2] < 0),
-                                                                            np.abs(p[..., 0]) - .192]), TRUNK, .55, paint=vest_paint(LEA, CREAM))
-        h.layer('strap', 'leather', DLEA, .030, both(band((0, 1.0, 0), (.62, .78, .0), .022), ab(.88), be(1.235)), TRUNK, .5, res=.8)
-        h.F.bake(kit.belt(r, .872, .163, .130, DLEA, .021, GOLD))
-        belt_studs(h, .872, .130, GOLD)
-        h.layer('shirt', 'cloth', CREAM, .009, both(along(r, 'upper_arm.R', 'forearm.R', -.6, 1.15), lambda p: .10 - p[..., 0]), ('chest', 'upper_arm.R', 'forearm.R'), .85, folds=kit.folds(95, .005))
-        h.layer('sleeve', 'mail', MAIL, .009, both(along(r, 'upper_arm.L', 'forearm.L', -.6, 1.7), lambda p: .10 + p[..., 0]), ('chest', 'upper_arm.L', 'forearm.L'), .45, .35)
-        h.pauldron('L', STEEL, .098, 3)
-        h.gloves(BOOT, .30, .011)
-        h.boots(BOOT, .40, .014, cuff=.088)
-        h.scabbard((-.165, .83, -.03), (-.215, .42, .26))
-        h.quiver('chest', (.05, 1.08, .185), (0, 0, 24))
-    elif tier == 'm':
-        SUR = (.20, .235, .47)
-        h.layer('mail', 'mail', MAIL, .012, both(be(.95), ab(.28)), LEG, .45, .35)
-        for S, s in SIDES:
-            h.layer('mailarm', 'mail', MAIL, .010, both(along(r, 'upper_arm.' + S, 'forearm.' + S, -.6, 1.9), lambda p, s=s: .10 - s * p[..., 0]), ('chest', 'upper_arm.' + S, 'forearm.' + S), .45, .35)
-            h.pauldron(S, STEEL, .100, 3)
-        t = both(ab(.80), lambda p: p[..., 1] - 1.235 - .2 * np.abs(p[..., 0]), lambda p: np.abs(p[..., 0]) - .185)
-        h.layer('surcoat', 'cloth', SUR, .024, t, TRUNK, .8, folds=kit.folds(40, .004, 14), edge=GOLD, w=.010)
-        h.F.bake(kit.belt(r, .872, .168, .136, DLEA, .021, GOLD))
-        belt_studs(h, .872, .136, GOLD)
-        P = skirt(r, 'tabard', 'cloth', SUR, .90, .52, .155, .185, .125, .150, rough=.8, open_front=0, fold=kit.pleats(9, .010, .85, .55))
-        q = P.cut
-        P.cut = lambda p, d: np.maximum(q(p, d), .52 + .16 * np.abs(np.abs(p[..., 0]) - .02) / .18 * 1.0 - p[..., 1])
-        P.paint = lambda v, n, c, a: np.where((v[:, 1:2] < .54 + .16 * np.abs(np.abs(v[:, 0:1]) - .02) / .18), np.array(GOLD) * (.7 + .5 * fbm(v * 40)[:, None]), c)
-        h.F.bake(P)
-        h.gloves(BOOT, .25, .013)
-        h.boots(BOOT, .42, .016, cuff=.092)
-        visor_helm(h, STEEL, BRIGHT)
-        h.scabbard((-.175, .83, -.03), (-.225, .42, .26))
-        h.quiver('chest', (.05, 1.08, .195), (0, 0, 24))
-    else:
-        h.layer('mail', 'mail', IRON, .010, both(be(.95), ab(.25)), LEG, .45, .35)
-        for S, s in SIDES:
-            t = both(along(r, 'thigh.' + S, 'shin.' + S, .10, .84), lambda p: p[..., 2] - .035)
-            h.layer('cuisse', 'metal', DARK, .026, t, ('thigh.' + S,), .30, .45, edge=BRIGHT)
-            K = Part('knee', 'metal', .3, .45, res=.7).el('shin.' + S, r['shin.' + S] + [0, .005, -.045], (.052, .058, .045), DARK, .01)
-            K.rc('shin.' + S, r['shin.' + S] + [0, .01, -.07], r['shin.' + S] + [s * .01, .035, -.115], .018, .003, BRIGHT, .006)
-            h.F.bake(K, ao=False)
-            h.layer('armplate', 'metal', DARK, .018, along(r, 'upper_arm.' + S, 'forearm.' + S, .25, .84), ('upper_arm.' + S,), .30, .45, edge=BRIGHT)
-            h.layer('mailarm', 'mail', IRON, .009, both(along(r, 'upper_arm.' + S, 'forearm.' + S, -.6, 1.4), lambda p, s=s: .10 - s * p[..., 0]), ('chest', 'upper_arm.' + S, 'forearm.' + S), .45, .35)
-            h.pauldron(S, DARK, .115, 3, spikes=3, lift=.006)
-        t = both(ab(.86), lambda p: p[..., 1] - 1.225 - .25 * np.abs(p[..., 0]), lambda p: np.abs(p[..., 0]) - .20)
-        h.layer('breastplate', 'metal', DARK, .030, t, TRUNK, .28, .45, edge=BRIGHT, lines=(.93, .99), paint=None)
-        T = skirt(r, 'tassets', 'metal', DARK, .885, .66, .168, .200, .140, .165, rough=.3, fold=lambda p: .006 * np.sin(np.arctan2(p[..., 0], -p[..., 2]) * 8), metal=.45)
-        T.paint = edged(lambda p: np.maximum(.66 - p[..., 1], p[..., 1] - .885), BRIGHT, .014, (.735, .81))
-        h.F.bake(T)
-        h.F.bake(kit.belt(r, .880, .180, .148, IRON, .018, BRIGHT))
-        belt_studs(h, .880, .148, BRIGHT)
-        h.gloves(DARK, .10, .018, 1.14, 'metal', .3, .45, BRIGHT)
-        h.boots(DARK, .40, .022, 'metal', .3, .45, edge=BRIGHT, sole=(.08, .08, .09), wd=.047)
-        visor_helm(h, IRON, BRIGHT, 1.0, crest=.8)
-        h.scabbard((-.190, .83, -.03), (-.235, .42, .26), (.12, .12, .14))
-        h.quiver('chest', (.05, 1.08, .20), (0, 0, 24))
-    return h.done(tier != 'l')
-
-
-def vest_paint(LEA, CREAM):
-    def paint(v, n, c, a):
-        x, y, z = v.T
-        seam = (np.abs(np.abs(x) - .095 - .15 * (y - 1.0)) < .0045)[:, None]
-        c = np.where(seam, c * .45, c)
-        lace = ((np.abs(x) < .03) & (np.abs(((y * 26) % 1) - .5) < .17) & (z < 0) & (y > .91))[:, None]
-        return np.where(lace, np.array(CREAM) * .75, c)
-    return paint
+        hero_poses.pose(f, 'warrior')
+        # Compensate for the lower chin of the anatomical head in upright poses.
+        lift = Rotation.from_euler('x', 11, degrees=True)
+        for key, table in f.anims.items():
+            if key.startswith(('STAND|', 'WALK|')):
+                for _, _, pose in table['keys']:
+                    pose['head'] = (Rotation.from_quat(pose.get('head', [0, 0, 0, 1])) * lift).as_quat().round(5).tolist()
+    return f
 
 
 for _t in 'lmh':

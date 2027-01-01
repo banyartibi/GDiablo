@@ -53,6 +53,7 @@ func _init(cls: int = 0) -> void:
 	_moves = Store.data(figure_id(cls, 0))
 	# Every hero on the AAA path (item 65): finer grain, micro-detail texture, full PBR metal. The warlock was first.
 	var more := {"aaa_hero": 1.0, "use_detail": 1.0, "detail_tex": load("res://assets/figures/detail_atlas.png")}
+	more.merge(Store.albedo_more(_moves))
 	_skin = Store.new_material([], more)
 	_item_skin = ItemKit.material().duplicate() as ShaderMaterial
 	super(_moves, _skin)

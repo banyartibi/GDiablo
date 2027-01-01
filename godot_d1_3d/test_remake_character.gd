@@ -71,6 +71,7 @@ func _gear(tier: int, stance: String, right := -1, left := -1, helm := -1) -> Re
 
 func _initialize() -> void:
 	await _test_default_warrior()
+	_test_warrior_skins()
 	_test_gear_state()
 	await _test_set_gear()
 	await _test_change_mid_action()
@@ -129,6 +130,27 @@ func _test_flail() -> void:
 		c.queue_free()
 		await process_frame
 	_pass("a flail: its ball hangs and swings, the Warlock has both hands on the shaft")
+
+func _test_warrior_skins() -> void:
+	var hero := RemakeCharacter.new(0)
+	var gear := RemakeGearState.from_bridge({})
+	var skin := hero.mesh.material_override as ShaderMaterial
+	var texture := skin.get_shader_parameter("albedo_tex") as Texture2D
+	if texture == null or skin.get_shader_parameter("use_albedo") != 1.0:
+		_fail("missing Warrior skin texture")
+	for tier in [1, 2, 0]:
+		gear.tier = tier
+		hero.set_gear(gear)
+		var d := hero.data_of_tier()
+		if hero.mesh.mesh != d.mesh or hero.data.bones != d.bones or hero.data.rests != d.rests:
+			_fail("Warrior armour %d no longer fits the shared skeleton" % tier)
+		if texture == null or d.meta.get("albedo") != texture.resource_path or not d.mesh.surface_get_format(0) & Mesh.ARRAY_FORMAT_TEX_UV:
+			_fail("Warrior armour %d lost the shared UV texture" % tier)
+		if d.mesh.surface_get_array_index_len(0) > 36000 * 3:
+			_fail("Warrior armour %d exceeds its triangle budget" % tier)
+	hero.free()
+	_pass("all three Warrior meshes share a textured skin and skeleton")
+
 
 func _test_default_warrior() -> void:
 	var c := RemakeCharacter.new(0)

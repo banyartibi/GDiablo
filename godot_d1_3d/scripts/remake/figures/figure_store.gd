@@ -77,6 +77,15 @@ static func material(id: String, variant: String = "", keys: Array = [], more: D
 	return m
 
 
+## Albedo texture params for a figure whose meta names one, else {} (vertex paint only).
+static func albedo_more(d: DefinitiveFigureData) -> Dictionary:
+	if d != null and d.meta.has("albedo"):
+		var tex: Texture2D = load(str(d.meta["albedo"]))
+		if tex != null:
+			return {"use_albedo": 1.0, "albedo_tex": tex}
+	return {}
+
+
 static func new_material(keys: Array = [], more: Dictionary = {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = SHADER

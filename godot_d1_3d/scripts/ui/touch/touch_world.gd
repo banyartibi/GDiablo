@@ -5,7 +5,8 @@ extends "res://scripts/ui/touch/touch_part.gd"
 
 const REACH_MM := 5.0
 const STILL_MM := 3.0
-const ZOOM := Vector2(1.0, 2.5)
+const ZOOM := Vector2(1.0, 5.0)
+const MAX_START_ZOOM := 2.5
 const ZOOM_STEP := 0.05          # labels are lettered anew for every zoom
 const START_HEIGHT := 640.0       # px of the 2D world from top to bottom: closer than on the PC, the same on every screen
 const LABEL_MM := 2.0            # how tall an item's name is written at that zoom
@@ -61,7 +62,7 @@ var _rest_until := 0
 
 
 static func start_zoom(p_screen: Vector2) -> float:
-	return clampf(snappedf(p_screen.y / START_HEIGHT, ZOOM_STEP), ZOOM.x, ZOOM.y)
+	return clampf(snappedf(p_screen.y / START_HEIGHT, ZOOM_STEP), ZOOM.x, MAX_START_ZOOM)
 
 
 func label_scale() -> float:

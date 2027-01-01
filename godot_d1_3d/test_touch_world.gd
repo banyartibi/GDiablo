@@ -298,6 +298,7 @@ func _initialize() -> void:
 func test_start_zoom() -> void:
 	_check(is_equal_approx(TouchWorld.start_zoom(Vector2(1280, 720)), 1.15), "a small screen shows as much of the level")
 	_check(is_equal_approx(TouchWorld.start_zoom(Vector2(2048, 1536)), 2.4), "and so does a tablet")
+	_check(TouchWorld.start_zoom(Vector2(3840, 2160)) == 2.5, "high-resolution screens keep their starting zoom")
 	_check(TouchWorld.start_zoom(Vector2(800, 480)) == TouchWorld.ZOOM.x, "within what two fingers can do")
 
 
@@ -415,7 +416,7 @@ func test_pinch() -> void:
 	_drag(2, a + Vector2(480, 0))
 	_check(absf(view.zoom - 2.4) < 0.03, "fingers apart by a fifth: closer by a fifth (%.2f)" % view.zoom)
 	_drag(2, a + Vector2(2000, 0))
-	_check(view.zoom == TouchWorld.ZOOM.y, "at most 2.5")
+	_check(view.zoom == 5.0, "pinch stops at 5x")
 	_drag(2, a + Vector2(40, 0))
 	_check(view.zoom == TouchWorld.ZOOM.x, "at least 1.0")
 	_finger(2, a + Vector2(40, 0), false)

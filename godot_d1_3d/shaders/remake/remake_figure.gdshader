@@ -20,12 +20,15 @@ uniform float hood_down = 0.0;      // 1: no hood on the head, a helm or a crown
 uniform float aaa_hero = 0.0;         // 1: the AAA hero path (finer grain, stronger glow; the metal is full PBR either way)
 uniform float use_detail = 0.0;       // 1: triplanar micro-detail from detail_tex (item 65, texture phase)
 uniform sampler2D detail_tex;         // 4x4 tiles, tile id = surface pattern; R height, G roughness, B albedo micro, A cavity
+uniform float use_albedo = 0.0;       // 1: UV-mapped skin, with quieter surface detail across the outfit
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform float detail_scale = 1.2;     // atlas tiles per unit
 uniform float detail_strength = 1.0;  // 0: flat; 1: as authored
 
 varying vec3 rp;
 varying vec4 mt;
 varying vec3 rnorm;
+varying vec2 auv;
 
 float luma(vec3 c) {
 	return dot(c, vec3(0.30, 0.59, 0.11));
@@ -52,6 +55,7 @@ vec3 recolour(vec3 c, vec4 channel) {
 void vertex() {
 	rp = CUSTOM0.xyz;
 	rnorm = NORMAL;
+	auv = UV;
 	COLOR.rgb = recolour(COLOR.rgb, CUSTOM1);
 	mt = CUSTOM2;
 	int part = int(CUSTOM2.w * 16.0 + 0.5);
@@ -64,6 +68,9 @@ void fragment() {
 	int k = pid;
 	k = k == 12 ? 1 : k == 15 ? 2 : k > 12 ? 3 : k;
 	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
+	if (use_albedo > 0.5 && pid == 0) {
+		c *= texture(albedo_tex, auv).rgb;
+	}
 	float rough = mt.x;
 	float metal = mt.y;
 	if (stone > 0.0) {
@@ -100,13 +107,25 @@ void fragment() {
 		vec3 acc = (vec3(sx, 0.0, 0.0) - (vec3(0.0, 0.0, sx) * gx.x + vec3(0.0, 1.0, 0.0) * gx.y) * bs) * w.x
 			+ (vec3(0.0, sy, 0.0) - (vec3(sy, 0.0, 0.0) * gy.x + vec3(0.0, 0.0, 1.0) * gy.y) * bs) * w.y
 			+ (vec3(0.0, 0.0, sz) - (vec3(sz, 0.0, 0.0) * gz.x + vec3(0.0, 1.0, 0.0) * gz.y) * bs) * w.z;
-		NORMAL = normalize(MODEL_NORMAL_MATRIX * normalize(acc));
+		if (use_albedo > 0.5) {
+			// Fragment normals are view-space. Keep the skinned base normal and
+			// transform only the local height gradient, without the axis weights.
+			float strength = k == 0 ? 0.06 : 0.24;
+			vec3 slope = acc - sign(on) * w;
+			NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * MODEL_NORMAL_MATRIX * (strength * slope));
+			dt = mix(vec4(0.5, 0.5, 0.5, 1.0), dt, strength);
+		} else {
+			NORMAL = normalize(MODEL_NORMAL_MATRIX * normalize(acc));
+		}
 		c *= mix(vec3(1.0), clamp(dt.bbb * 2.0, 0.0, 2.0), 0.85);
 		// dt.a, the detail cavity, is not multiplied into the colour: it reaches the surface as AO below
 	}
 	float g = grain(k, rp);
 	if (aaa_hero > 0.5) {
 		g = g * 0.55 + 0.45 * grain(k, rp * 3.7 + 11.0);
+	}
+	if (use_albedo > 0.5) {
+		g = mix(0.5, g, k == 0 ? 0.035 : 0.15);
 	}
 	vec3 dpx = dFdx(VERTEX);
 	vec3 dpy = dFdy(VERTEX);

@@ -100,6 +100,7 @@ func _make(job: Dictionary) -> Node3D:
 	if bool(job.get("detail", false)):
 		more["use_detail"] = 1.0
 		more["detail_tex"] = load("res://assets/figures/detail_atlas.png")
+	more.merge(Store.albedo_more(d))
 	var body := Body.new(d, Store.new_material(job.get("keys", []), more))
 	var parts := (str(job.get("table", "STAND")) + "||").split("|")
 	var a := Store.data(str(job["anims"])) if job.has("anims") else d   # a hero's tiers share the light one's tables

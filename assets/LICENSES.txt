@@ -1474,3 +1474,10 @@ tl::function_ref, tl::expected by Sy Brand, https://github.com/TartanLlama
 
 CC0 1.0: to the extent possible under law, the author has dedicated all copyright and related and neighboring rights to this software to
 the public domain worldwide. https://creativecommons.org/publicdomain/zero/1.0/
+
+====================================================================================================
+Warrior • Vigil
+The anatomical base was shaped with MakeHuman / MPFB. The skin texture in figures/vigil_skin.png
+was baked from Aksel Skin by Mindfront (CC0), with the discoloration around one eye corrected.
+https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+====================================================================================================
