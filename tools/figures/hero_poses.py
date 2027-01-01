@@ -134,7 +134,7 @@ def monk():
              lf=(-.09, .085, -.22), lfr=(4, 0, 0), lfp=(-.1, 0, -1), rf=(.17, .085, .06), rfr=(-40, 0, 0), rfp=(.5, 0, -1))
     W = put(S, at=(.02, .76, .0), hips=(-34, 0, 0), chest=(-8, 4, 0), head=(38, 0, 0), lf=(-.12, .085, -.34), rf=(.20, .09, .10), rfr=(-48, -10, 0))
     H = put(S, at=(-.04, .73, -.08), hips=(30, -10, 0), spine=(10, -6, 0), chest=(14, -4, 0), neck=(-4, 0, 0), head=(-34, 10, 0), rf=(.10, .085, -.34), rfr=(10, 0, 0), rfp=(.2, 0, -1), lf=(-.24, .10, .16), lfr=(30, -16, 0), lfp=(-.4, 0, -1))
-    sword = [put(S, rg=(.38, 1.26, .16), rhd=(-.70, .45, -.28), rhp=(.7, -.6, .4), lg=(-.10, 1.0, -.44)), put(W, rg=(.34, 1.42, -.04), rhd=(-.88, .12, .30), rhp=(.9, -.3, .3), lg=(-.04, 1.0, -.40)),
+    sword = [put(S, rg=(.34, 1.04, .08), rhd=(-.70, .45, -.28), rhp=(.7, -.6, .4), lg=(-.10, 1.0, -.44)), put(W, rg=(.34, 1.42, -.04), rhd=(-.88, .12, .30), rhp=(.9, -.3, .3), lg=(-.04, 1.0, -.40)),
              put(H, rg=(-.36, .74, -.30), rhd=(-.58, -.38, -.66), rhp=(.8, .3, -.2), lg=(-.34, 1.0, .16), lhp=(-.8, .2, .8)), put(H, hips=(40, -10, 0), rg=(-.42, .76, -.16), rhd=(-.9, -.2, -.1), rhp=(.8, .3, -.2), lg=(-.36, 1.0, .20), lhp=(-.8, .2, .8))]
     sh = dict(lg=(-.18, 1.04, -.46), sd=(-1, .05, -.5, 0, 1, 0), lhp=(-.8, -.6, .4))
     sword_shield = [put(sword[0], **sh), put(sword[1], lg=(.0, 1.02, -.42), sd=(0, .05, -1, 0, 1, 0), lhp=(-.8, -.6, .3)), put(sword[2], lg=(-.32, 1.0, .12), sd=(-.7, .1, .6, 0, 1, 0), lhp=(-.8, .2, .8)),
@@ -204,9 +204,20 @@ def warlock():
     return dict(base, stances=st, walk=walk_, cast=cast, town=town, long=('sword', 'flail'))
 
 
+def bard():
+    D = rogue()
+    # A fencer's guard, not the Rogue's low carry (owner, 2027-01-01: why does he hold his weapons down?
+    # this is not the Rogue). Sword high in front of the chest, point at the enemy; dagger forward under it.
+    guard_r = dict(rg=(.26, 1.10, -.30), rhd=(.12, .30, -.95), rhp=(.3, -1, .2))
+    guard_l = dict(lg=(-.25, .99, -.30), lhd=(-.18, .05, -.97), lhp=(-.4, -1, .2))
+    D['stances']['sword'][0] = put(D['stances']['sword'][0], **dict(guard_r, **guard_l))
+    D['stances']['sword_shield'][0] = put(D['stances']['sword_shield'][0], **guard_r)
+    return D
+
+
 # the key at which the blow lands in the baked table; RemakeAnimator stretches the engine's own frame to it
 KEY = .56
-SETS = {'warrior': (warrior, 1.0), 'barbarian': (warrior, 1.06), 'rogue': (rogue, 1.0), 'bard': (rogue, 1.0), 'sorcerer': (sorcerer, 1.0), 'monk': (monk, 1.0), 'warlock': (warlock, 1.0)}
+SETS = {'warrior': (warrior, 1.0), 'barbarian': (warrior, 1.06), 'rogue': (rogue, 1.0), 'bard': (bard, 1.0), 'sorcerer': (sorcerer, 1.0), 'monk': (monk, 1.0), 'warlock': (warlock, 1.0)}
 POINT = ('at', 'rg', 'lg', 'rf', 'lf')
 
 

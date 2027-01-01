@@ -103,14 +103,14 @@ def hand(P, r, S, size=1.0, col=(.7, .5, .4), kind='fist', claw=None, claw_col=(
     w, g = r[b], r['grip.' + S]
     k = size
     P.el(b, lerp(w, g, .52) + [0, .004 * k, 0], (.024 * k, .042 * k, .038 * k), col, .014 * k)
-    reach = (.80, .98, 1.04, .88)   # no two fingers the same length: index to little
+    reach = (.90, .98, 1.03, .94)   # fingers of differing lengths, near enough alike that the fist still closes on the grip as it was tuned
     for i in range(n):
         z = (-.040 + (.080 / max(n - 1, 1)) * i) * k
         lf = reach[i] if i < len(reach) else 1.0
         o = g + [s * .012 * k, .018 * k, z]
         if kind == 'fist':
-            P.rc(b, o, o + [0, -.032 * k * lf, 0], .0115 * k, .0105 * k, col, .0045 * k)
-            P.rc(b, o + [0, -.032 * k * lf, 0], o + [-s * .030 * k * lf, -.030 * k * lf, z * .14], .0105 * k, .009 * k, col, .0035 * k)
+            P.rc(b, o, o + [0, -.034 * k * lf, 0], .0125 * k, .0115 * k, col, .0045 * k)
+            P.rc(b, o + [0, -.034 * k * lf, 0], o + [-s * .026 * k * lf, -.040 * k * lf, z * .10], .0115 * k, .010 * k, col, .0035 * k)
         else:
             ln = 1.0 if kind == 'open' else 1.75
             spread = z * .55
@@ -119,8 +119,8 @@ def hand(P, r, S, size=1.0, col=(.7, .5, .4), kind='fist', claw=None, claw_col=(
             P.rc(b, o, q, .0110 * k, .0100 * k, col, .0045 * k).rc(b, q, t, .0100 * k, .008 * k, col, .0035 * k)
             if claw:
                 P.rc(b, t, t + [-s * .022 * k * claw, -.040 * k * claw, 0], .0085 * k, .0015, claw_col, .003)
-    o = g + [-s * .016 * k, .036 * k, -.040 * k]
-    P.rc(b, o, o + [-s * .006 * k, -.036 * k, -.006 * k], .013 * k, .0105 * k, col, .006 * k)
+    o = g + [-s * .010 * k, .045 * k, -.042 * k]
+    P.rc(b, o, o + [-s * .012 * k, -.040 * k, -.010 * k], .0135 * k, .0115 * k, col, .006 * k)
     if claw and kind != 'fist':
         P.rc(b, o + [-s * .012 * k, -.040 * k, -.010 * k], o + [-s * .024 * k, -.075 * k * claw ** .5, -.012 * k], .010 * k, .0015, claw_col, .003)
     return P
@@ -170,7 +170,7 @@ def head(P, r, size=1.0, skin=(.76, .52, .38), eye=(.10, .08, .06), jaw=1.0, nos
         P.el(bone, q(s * .031, .003, -.090), np.array([.017, .0095, .012]) * k, skin, .007 * k, op='-')
         P.el(bone, q(s * .031, .003, -.078), np.array([.0148, .0076, .0088]) * k, white, .002 * k)
         P.el(bone, q(s * .031, .003, -.0868), np.array([.0062, .0066, .004]) * k, eye, .001 * k)
-        P.el(bone, q(s * .031, .0085, -.081), np.array([.0148, .0052, .0078]) * k, skin, .0025 * k)   # the upper lid over the eye
+        P.el(bone, q(s * .031, .0095, -.081), np.array([.0148, .0042, .0078]) * k, skin, .0025 * k)   # the upper lid over the eye
         if ears:
             P.el(bone, q(s * .080, -.010, .008), np.array([.010, .026, .017]) * k, skin, .006 * k)
     return P
@@ -187,9 +187,8 @@ def face_paint(r, size, hair, stubble=.4, brows=True, bone='head'):
         if brows:
             b = (np.abs(p[:, 1:2] - .0245 - .10 * np.abs(np.abs(p[:, 0:1]) - .034)) < .0062) & (np.abs(np.abs(p[:, 0:1]) - .034) < .022) & (p[:, 2:3] < -.06)
             c = np.where(b, np.array(hair) * .8, c)
-        # the small darks a face is read by: shadow in the sockets, the nostrils, the line of the mouth
-        eye = (np.abs(np.abs(p[:, 0:1]) - .031) < .018) & (np.abs(p[:, 1:2] - .004) < .011) & (p[:, 2:3] < -.055)
-        c = np.where(eye, c * .80, c)
+        # the small darks a face is read by: the nostrils and the line of the mouth (never the eyeballs: the same
+        # paint covers them, and a darkened white reads as dirt on a menu portrait)
         nos = (np.abs(np.abs(p[:, 0:1]) - .008) < .0045) & (np.abs(p[:, 1:2] + .028) < .006) & (p[:, 2:3] < -.080)
         c = np.where(nos, c * .45, c)
         mouth = (np.abs(p[:, 1:2] + .0565) < .0032) & (np.abs(p[:, 0:1]) < .024) & (p[:, 2:3] < -.065)
