@@ -6,7 +6,7 @@ extends RefCounted
 # hit, the arrow release and the spell release land on the engine's action frame: the engine's progress
 # through the action is remapped piecewise-linearly so its action point meets the table's `action_key`.
 #
-# Tables (the figures' own, IndieFigureData): {"action_key": float, "keys": [[t, {bone: Quaternion}, root_offset], ...],
+# Tables (the figures' own, DefinitiveFigureData): {"action_key": float, "keys": [[t, {bone: Quaternion}, root_offset], ...],
 # "loop": bool, "length_key": float, "travel": float}. Key times run 0..1; the optional third element of a key is a
 # Vector3 offset of the first body bone from its rest position, in model space (default Vector3.ZERO): sample() lerps it
 # and returns it under the reserved pose key ROOT_KEY. `length_key` is the table's own duration in seconds, used when the

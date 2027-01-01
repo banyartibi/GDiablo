@@ -1,4 +1,4 @@
-"""Tileable micro-surface detail atlas for the Indie figures (item 65, texture phase): one 512px tile per surface
+"""Tileable micro-surface detail atlas for the Definitive figures (item 65, texture phase): one 512px tile per surface
 pattern of sculpt.PATTERN (tile id = pattern id), packed R=height, G=roughness variation, B=albedo micro (128 neutral),
 A=cavity (255 open). Everything is synthesized here from seeded noise, so it is the project's own art (Rule #12) and
 bit-deterministic. All features use integer counts per tile, so every tile wraps seamlessly.

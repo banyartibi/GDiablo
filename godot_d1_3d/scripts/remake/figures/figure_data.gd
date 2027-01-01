@@ -1,7 +1,7 @@
-class_name IndieFigureData
+class_name DefinitiveFigureData
 extends Resource
 
-# One baked Indie figure (assets/figures/<id>.res, written by scripts/tools/pack_figures.gd from tools/figures/): a
+# One baked Definitive figure (assets/figures/<id>.res, written by scripts/tools/pack_figures.gd from tools/figures/): a
 # skinned mesh with levels of detail, its skeleton and its animation tables in RemakeAnimator's format.
 # Table names: "STAND", "WALK", "ATTACK", ... or narrower "STAND|bow", "WALK||town" (action|stance|town).
 

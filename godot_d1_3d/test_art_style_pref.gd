@@ -1,6 +1,6 @@
 extends SceneTree
 
-# The stored look (plan item 90, Task 1): Legacy or Indie under its own key, the one-time move of the settings an
+# The stored look (plan item 90, Task 1): Legacy or Definitive under its own key, the one-time move of the settings an
 # older version stored, and the main menu's Visuals row (Settings > Definitive Edition), which lists the two looks.
 # Works on files in the cache folder only; the player's own diablo.ini and d1de_view.cfg are never opened.
 
@@ -23,10 +23,10 @@ func _stored(path: String, key: String) -> Variant:
 	return cfg.get_value("view", key, null)
 
 func _test_names() -> void:
-	if Pref.LEGACY != 0 or Pref.INDIE != 1 or Pref.CHOICES != [0, 1] or Pref.CHOICE_NAMES != ["Legacy", "Definitive Edition"]:
-		_fail("the two looks are 0 Legacy and 1 Indie")
-	if Pref.DEFAULT_STYLE != Pref.INDIE:
-		_fail("Indie is the default")
+	if Pref.LEGACY != 0 or Pref.DEFINITIVE != 1 or Pref.CHOICES != [0, 1] or Pref.CHOICE_NAMES != ["Legacy", "Definitive Edition"]:
+		_fail("the two looks are 0 Legacy and 1 Definitive")
+	if Pref.DEFAULT_STYLE != Pref.DEFINITIVE:
+		_fail("Definitive is the default")
 
 func _test_table() -> void:
 	# migrated_look(old art style or -1, Display Mode or -1) -> look
@@ -60,7 +60,7 @@ func _test_files(dir: String) -> void:
 		_fail("the move writes the new key and leaves the old one")
 	_write(cfg, "[view]\n\nart_style=4\n")
 	if Pref.load_style(cfg, ini) != 1:
-		_fail("a stored Remake becomes Indie")
+		_fail("a stored Remake becomes Definitive")
 	_write(ini, "[Definitive Edition]\nDisplay Mode=0\n")
 	if Pref.load_style(cfg, ini) != 1:
 		_fail("the settings move only once: a later change in diablo.ini changes nothing")
@@ -75,7 +75,7 @@ func _test_files(dir: String) -> void:
 		_fail("no config at all: old Legacy in diablo.ini still counts")
 	DirAccess.remove_absolute(cfg)
 	if Pref.load_style(cfg, dir.path_join("missing.ini")) != 1:
-		_fail("a new player starts in Indie")
+		_fail("a new player starts in Definitive")
 	if FileAccess.get_file_as_string(ini) != "[Definitive Edition]\nDisplay Mode=0\n":
 		_fail("diablo.ini is only read")
 

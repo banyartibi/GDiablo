@@ -2,7 +2,7 @@
 set -uo pipefail
 
 # R-5 HUD lag probe: load a Town save and measure frame times with the inventory closed / open, while drinking
-# 8 belt potions and while clicking the backpack, in the Legacy and Indie looks (godot_d1_3d/scripts/perf/probe_hud_lag.gd).
+# 8 belt potions and while clicking the backpack, in the Legacy and Definitive looks (godot_d1_3d/scripts/perf/probe_hud_lag.gd).
 #
 #   ./scripts/probe_hud_lag.sh                    # save 1 (Town), 30 s idle scenarios
 #   PROBE_SAVE=1 PROBE_SECS=30 ./scripts/probe_hud_lag.sh

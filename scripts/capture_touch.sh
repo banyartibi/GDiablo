@@ -7,7 +7,7 @@
 #   ./scripts/capture_touch.sh [out folder] [phone|small|wide|tablet ...]
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-OUT="${1:-scratch/indie_look/touch}"; shift || true
+OUT="${1:-scratch/definitive_look/touch}"; shift || true
 SHAPES=("$@"); [ ${#SHAPES[@]} -gt 0 ] || SHAPES=(phone small wide tablet)
 declare -A SIZE=([phone]=2772x1280 [small]=1280x720 [wide]=2520x1080 [tablet]=2048x1536)
 declare -A INCHES=([phone]=6.83 [small]=5.0 [wide]=6.8 [tablet]=11.0)

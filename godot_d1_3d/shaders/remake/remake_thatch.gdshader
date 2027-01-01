@@ -1,6 +1,6 @@
 shader_type spatial;
 
-// Indie's straw roofs, after the original's: long uneven stalks down the slope (UV u along the ridge, v down the slope), brown
+// Definitive's straw roofs, after the original's: long uneven stalks down the slope (UV u along the ridge, v down the slope), brown
 // with golden and pale ones between them. The vertex colour tints; its darker values are the cut edges and what lies in shade.
 
 #include "res://shaders/remake/remake_noise.gdshaderinc"

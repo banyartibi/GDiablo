@@ -83,7 +83,7 @@ func _run() -> void:
 		await _wait(0.5)
 
 	# The engine's own panel is never shown, so nothing of its strings may be exported, in either look.
-	for look in ["Indie", "Legacy", "Indie again"]:
+	for look in ["Definitive", "Legacy", "Definitive again"]:
 		await _wait(2.0)
 		var r := await _sweep()
 		_ok("%s: %d points swept, leaked: %s, hotkey lines: %d" % [look, r["points"], r["leaked"], r["hotkeys"]],

@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Plan item 104: the parts of the Indie Town drawn one at a time on the phone that cannot draw the whole. Engine-free.
+# Plan item 104: the parts of the Definitive Town drawn one at a time on the phone that cannot draw the whole. Engine-free.
 
 const LastRun = preload("res://scripts/platform/last_run.gd")
 const PictureTest = preload("res://scripts/platform/picture_test.gd")
@@ -100,7 +100,7 @@ func _test_short() -> void:
 	_check(t.text().count("#00 0199a5ac") == 1 and t.text().contains("STOPPED: glow, as box"), "the same end is told once: %s" % t.text().replace("\n", " | "))
 
 
-# Every program the Indie look draws 3D with is in a part of its own, or in one the first phone has drawn (2026-12-24).
+# Every program the Definitive look draws 3D with is in a part of its own, or in one the first phone has drawn (2026-12-24).
 func _test_materials() -> void:
 	var drawn := ["ground", "figure", "item", "wood", "leaves", "rock", "grass", "carved", "stone", "xray", "thatch", "shingles", "timber_plaster"]
 	var unused := ["crypt_flame", "foliage"]

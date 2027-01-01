@@ -56,7 +56,7 @@ func _initialize() -> void:
 	for style in view.ArtStyle.values():
 		view.set_art_style(style)
 		var lit: ShaderMaterial = view.char_lit_material
-		var atlas: ShaderMaterial = view.char_lit_remake_material   # Indie's own rendered characters
+		var atlas: ShaderMaterial = view.char_lit_remake_material   # Definitive's own rendered characters
 		for m in [lit, atlas]:
 			if m.shader == null or m.shader.resource_path != "res://shaders/entity_lit.gdshader":
 				_fail("style %d: lit material shader is %s" % [style, str(m.shader.resource_path if m.shader else null)])
@@ -80,7 +80,7 @@ func _initialize() -> void:
 		var g = lit.get_shader_parameter("gamma")
 		view._apply_palette_gamma(30)
 		if g_up == null or absf(float(g_up) - view.CHAR_LIT_GAMMA / 0.5) > 0.0001:
-			_fail("style %d: the gamma of Indie's own art at slider 80 should be %s, got %s" % [style, str(view.CHAR_LIT_GAMMA / 0.5), str(g_up)])
+			_fail("style %d: the gamma of Definitive's own art at slider 80 should be %s, got %s" % [style, str(view.CHAR_LIT_GAMMA / 0.5), str(g_up)])
 			return
 		if g == null or absf(float(g) - view.CHAR_LIT_GAMMA) > 0.0001:
 			_fail("style %d: 1x gamma should be %s, got %s" % [style, str(view.CHAR_LIT_GAMMA), str(g)])

@@ -1,7 +1,7 @@
 class_name RemakeCathedralProps
 extends RefCounted
 
-# The Indie level objects (plan item 94): what the dungeon layer places for the engine's objects, and what the set pieces and the
+# The Definitive level objects (plan item 94): what the dungeon layer places for the engine's objects, and what the set pieces and the
 # loading scenes are dressed with. build() returns a detached Node3D whose origin is the cell's middle on the floor (world
 # (x + 0.5, 0, y + 0.5) of cell (x, y)). All but the blood pools are sculpted models (RemakeObjectStore, assets/objects/), each after
 # its picture in the original; the engine light map darkens them, so what the engine leaves dark stays dark.

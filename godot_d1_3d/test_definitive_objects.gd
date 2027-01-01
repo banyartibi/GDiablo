@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Plan item 94 (docs/superpowers/specs/2026-12-23-indie-level-objects-design.md): every object type of the engine has an Indie model
+# Plan item 94 (docs/superpowers/specs/2026-12-23-indie-level-objects-design.md): every object type of the engine has a Definitive model
 # in every picture frame the engine can show; the frame decides state and direction; equal objects share meshes and one material.
 
 const Objects = preload("res://scripts/remake/dungeon/cathedral_objects.gd")
@@ -58,7 +58,7 @@ func _test_every_type() -> void:
 				_fail("type %d is a door" % t)
 			continue
 		if not Objects.BY_TYPE.has(t):
-			_fail("engine object type %d has no Indie model" % t)
+			_fail("engine object type %d has no Definitive model" % t)
 			continue
 		for f in range(1, int(FRAMES.get(t, 1)) + 1):
 			var l := _look(t, f)
@@ -308,5 +308,5 @@ func _initialize() -> void:
 	_test_fires()
 	_test_places()
 	_test_gone()
-	print("FAIL: test_indie_objects" if _failed else "ALL PASS: test_indie_objects")
+	print("FAIL: test_definitive_objects" if _failed else "ALL PASS: test_definitive_objects")
 	quit(1 if _failed else 0)

@@ -1,6 +1,6 @@
 extends SceneTree
 
-# The baked Indie figures (plan 2026-12-23-indie-figures.md): every file loads, stays within its triangle limit, stands on
+# The baked Definitive figures (plan 2026-12-23-indie-figures.md): every file loads, stays within its triangle limit, stands on
 # the floor in its stand and walk, has a table for every action the engine can ask for, and its strike lands on the key.
 
 const Store = preload("res://scripts/remake/figures/figure_store.gd")
@@ -19,7 +19,7 @@ func _fail(msg: String) -> void:
 	_failed = true
 
 # the mesh's lowest and highest point in a pose, skinned here (every 3rd point is enough)
-static func _span(d: IndieFigureData, pose: Dictionary) -> Vector2:
+static func _span(d: DefinitiveFigureData, pose: Dictionary) -> Vector2:
 	var body := Body.new(d)
 	body.apply_pose(pose)
 	var xf := body.posed()
@@ -71,8 +71,8 @@ func _heroes() -> void:
 			if Hero.figure_id(cls, tier) != id or not Store.has(id):
 				_fail("class %d has %s in armour %d, not its own %s" % [cls, Hero.figure_id(cls, tier), tier, id])
 				continue
-			var d: IndieFigureData = Store.data(id)
-			var cap := 36000 if CLASSES[cls] == "warlock" else 12000   # his AAA budget (item 65); the rest keep theirs
+			var d: DefinitiveFigureData = Store.data(id)
+			var cap := 36000   # the AAA budget (item 65) of every hero class since 2027-01-01
 			if d.meta["class"] != CLASSES[cls] or int(d.meta["limit"]) > cap:
 				_fail("%s: class %s, limit %d" % [id, d.meta["class"], d.meta["limit"]])
 			if tier > 0:
@@ -88,8 +88,8 @@ func _heroes() -> void:
 # He stands in his own way with what he can hold; the runes on his arms and his eyes glow in every armour, whoever else is lit from
 # outside; the hood is a thing a helm can take the place of.
 func _warlock() -> void:
-	var his: IndieFigureData = Store.data("hero_warlock_l")
-	var mage: IndieFigureData = Store.data("hero_sorcerer_l")
+	var his: DefinitiveFigureData = Store.data("hero_warlock_l")
+	var mage: DefinitiveFigureData = Store.data("hero_sorcerer_l")
 	for stance: String in ["unarmed", "sword", "axe", "staff", "bow", "sword_shield"]:
 		var own := not stance in ["bow", "sword_shield"]
 		for action: String in ["STAND|", "ATTACK|"]:
@@ -99,7 +99,7 @@ func _warlock() -> void:
 			if his.anims[action + stance]["action_key"] != mage.anims[action + stance]["action_key"]:
 				_fail("%s%s strikes at another time than the Sorcerer's" % [action, stance])
 	for tier: String in ["l", "m", "h"]:
-		var d: IndieFigureData = Store.data("hero_warlock_" + tier)
+		var d: DefinitiveFigureData = Store.data("hero_warlock_" + tier)
 		var a := d.mesh.surface_get_arrays(0)
 		var mat: PackedByteArray = a[Mesh.ARRAY_CUSTOM2]
 		var bone: PackedInt32Array = a[Mesh.ARRAY_BONES]
@@ -181,7 +181,7 @@ func _hood_down(tier: int) -> void:
 		c.free()
 
 func _check(id: String) -> void:
-	var d: IndieFigureData = Store.data(id)
+	var d: DefinitiveFigureData = Store.data(id)
 	if d == null or d.mesh == null:
 		_fail(id + " does not load")
 		return

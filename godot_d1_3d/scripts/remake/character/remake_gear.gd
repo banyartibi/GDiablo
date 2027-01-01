@@ -1,7 +1,7 @@
 class_name RemakeGearState
 extends RefCounted
 
-# What an Indie hero wears and holds (docs/superpowers/plans/2026-12-06-remake-heroes.md, Task 6), read from
+# What a Definitive hero wears and holds (docs/superpowers/plans/2026-12-06-remake-heroes.md, Task 6), read from
 # the engine's player state. The engine decides the gear (GEMINI.md Rule #8);
 # this only names the models RemakeCharacter shows:
 #   tier    RemakeEngineTables.ARMOUR_LIGHT / _MEDIUM / _HEAVY, from the gfx_num armour bits

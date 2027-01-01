@@ -14,7 +14,7 @@ func _tap_button(b: Control) -> void:
 func _play() -> void:
 	await _start(true)
 	var view = game.native_25d_instance
-	_check(await _until(func(): return view.indie_layer() != null, 60.0), "the level is there in the new look")
+	_check(await _until(func(): return view.definitive_layer() != null, 60.0), "the level is there in the new look")
 	touch.back()
 	_check(await _until(func(): return bridge.is_modal_active() and touch.rows.is_visible_in_tree(), 5.0), "the pause menu is open")
 	game.modal_root._open_options()
@@ -35,7 +35,7 @@ func _play() -> void:
 	var text: String = page.test.text()
 	print(text)
 	_check(not text.contains("not measured") and text.contains("level 2"), "every part is measured")
-	_check(touch.visible and view.indie_layer().viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS and game.game_view.use_hdr_2d, "the game is as it was")
+	_check(touch.visible and view.definitive_layer().viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS and game.game_view.use_hdr_2d, "the game is as it was")
 	await _tap_button(page.go_on)
 	_check(not game.has_node("SpeedTest"), "Continue goes on with the game")
 	FpsLine.path = "user://test_fps_line_engine.cfg"        # not the player's file

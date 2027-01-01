@@ -267,12 +267,12 @@ func refresh_values() -> void:
 
 # After every change that brings or takes rows: the look, the Definitive Effects, the upscaler.
 func _show_rows() -> void:
-	var indie: bool = not (brightness_host and brightness_host.has_method("get_graphics_style_label")) \
-			or brightness_host.get_graphics_style_label() == ArtStylePref.CHOICE_NAMES[ArtStylePref.INDIE]
+	var definitive: bool = not (brightness_host and brightness_host.has_method("get_graphics_style_label")) \
+			or brightness_host.get_graphics_style_label() == ArtStylePref.CHOICE_NAMES[ArtStylePref.DEFINITIVE]
 	var effects = _get_bridge_entry("Definitive Edition", "Definitive Effects")
 	var picture := _upscaler_3d()
 	for id in rows:
-		rows[id].visible = VisualRows.shows(id, indie, effects == null or bool(effects["bool_val"]), picture.x)
+		rows[id].visible = VisualRows.shows(id, definitive, effects == null or bool(effects["bool_val"]), picture.x)
 	if picture.x >= 0:
 		_opt_upscaler_3d_button.text = Upscaler3D.NAMES[picture.x]
 		_opt_quality_3d_button.text = Upscaler3D.QUALITY_NAMES[picture.y]

@@ -438,8 +438,8 @@ func _test_watch() -> void:
 	var d := _data()
 	d[1][9] = 1
 	d[0][9 * 2] = 4
-	for indie in [true, false]:
-		var look := "Definitive" if indie else "Legacy"
+	for definitive in [true, false]:
+		var look := "Definitive" if definitive else "Legacy"
 		var view = View.new()
 		root.add_child(view)
 		var bridge := MapBridge.new()
@@ -453,7 +453,7 @@ func _test_watch() -> void:
 		view.diablo_bridge = bridge
 		view._init_bridge_caps()
 		view.is_active = true
-		view.art_style = view.ArtStyle.INDIE if indie else view.ArtStyle.LEGACY
+		view.art_style = view.ArtStyle.DEFINITIVE if definitive else view.ArtStyle.LEGACY
 		view._remake_piece_heights[&"catacombs"] = d[0]
 		view._remake_piece_sol[&"catacombs"] = d[1]
 		view._remake_piece_til[&"catacombs"] = PackedInt32Array([8, 8, 8, 8])
@@ -461,14 +461,14 @@ func _test_watch() -> void:
 		var layer = view.remake_dungeon_layer
 		while layer != null and layer.building:
 			await process_frame
-		_check((layer != null) == indie and view.wall_sprites.has(Vector2i(30, 35)), "%s: a wall stands" % look)
+		_check((layer != null) == definitive and view.wall_sprites.has(Vector2i(30, 35)), "%s: a wall stands" % look)
 		var done := [0]
 		if layer != null:
 			layer.rebuilt.connect(func(): done[0] += 1)
 		view._watch_map(1.0)
 		await process_frame
 		_check(layer == null or not layer._rebuilding, "%s: nothing changed, nothing to do" % look)
-		if indie:                                     # owner, 2026-12-27: "why are there see-through walls, and at random?"
+		if definitive:                                     # owner, 2026-12-27: "why are there see-through walls, and at random?"
 			for i in 6:
 				view._update_remake_dungeon_layer(0.1, {"pos_x": 33.0, "pos_y": 35.0})
 			_check(layer._fade_now.is_empty() and layer._fade_target.is_empty(), "%s: no wall turns see-through, though the engine marks them" % look)
@@ -479,7 +479,7 @@ func _test_watch() -> void:
 			view._watch_map(1.0 / 60.0)
 		_check(bridge.asked >= 1 and bridge.asked <= 4, "%s: it looks a few times a second, not at every frame (%d)" % [look, bridge.asked])
 		_check(not view.wall_sprites.has(Vector2i(30, 35)) and view.tile_sprites.has(Vector2i(30, 35)), "%s: the original's wall is floor now" % look)
-		if indie:
+		if definitive:
 			var frames := 0
 			while done[0] == 0 and frames < 3000:
 				await process_frame

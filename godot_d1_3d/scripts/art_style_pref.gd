@@ -1,7 +1,7 @@
 extends RefCounted
 
 # The look the player picked with G (or in Options / Settings > Visuals), kept across restarts: Legacy, the 1996
-# pixels drawn and lit by Godot, or Indie, the project's own art (plan item 90). Godot-side, in user://, so no engine
+# pixels drawn and lit by Godot, or Definitive, the project's own art (plan item 90). Godot-side, in user://, so no engine
 # option holds it. Runs started with --script (suites, captures) neither read nor write it (-s / --script): they pick
 # their look themselves and must not inherit the player's.
 #
@@ -15,7 +15,7 @@ const PATH := "user://d1de_view.cfg"
 const SECTION := "view"
 const KEY := "look"
 const OLD_KEY := "art_style"
-## The Indie dungeons' floor mist (plan item 92): on unless the player switched it off.
+## The Definitive dungeons' floor mist (plan item 92): on unless the player switched it off.
 const MIST_KEY := "floor_mist"
 ## The picture's own brightness and gamma, in percent (bridge_receiver.gd). The engine keeps its palette's gamma itself.
 const BRIGHTNESS_KEY := "brightness"
@@ -24,11 +24,11 @@ const GAMMA_KEY := "gamma"
 const LABELS_KEY := "touch_labels_given"
 
 const LEGACY := 0
-const INDIE := 1
+const DEFINITIVE := 1
 ## The looks G switches between (native_25d_view.gd ArtStyle values) and their names in the menus.
 const CHOICES := [0, 1]
-const CHOICE_NAMES := ["Legacy", "Definitive Edition"]     # the second is Indie in the code (owner, 2026-12-24)
-const DEFAULT_STYLE := INDIE
+const CHOICE_NAMES := ["Legacy", "Definitive Edition"]     # Definitive everywhere (owner, 2027-01-01; it was Indie in code until then)
+const DEFAULT_STYLE := DEFINITIVE
 ## Nodes that apply a changed stored look live (bridge_receiver.gd apply_art_style_pref()).
 const GROUP := &"d1de_art_style"
 

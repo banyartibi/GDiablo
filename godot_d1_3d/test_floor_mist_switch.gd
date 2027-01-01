@@ -1,7 +1,7 @@
 @tool
 extends SceneTree
 
-# Plan item 92: the floor mist of the Indie dungeons (Cathedral, Catacombs) can be switched off in both menus. The
+# Plan item 92: the floor mist of the Definitive dungeons (Cathedral, Catacombs) can be switched off in both menus. The
 # choice is kept beside the look, in user://d1de_view.cfg, and never touches it.
 
 const Pref = preload("res://scripts/art_style_pref.gd")
@@ -36,7 +36,7 @@ func _initialize() -> void:
 	Pref.save_mist(false, FILE)
 	_check(not Pref.load_mist(FILE), "off is kept in the file")
 	_check(Pref.load_style(FILE, "user://none.ini") == Pref.LEGACY, "the look beside it is untouched")
-	Pref.save_style(Pref.INDIE, FILE)
+	Pref.save_style(Pref.DEFINITIVE, FILE)
 	_check(not Pref.load_mist(FILE), "a changed look leaves the mist as it was")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE))
 

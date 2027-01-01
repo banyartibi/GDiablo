@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sculpts the Indie figures and level objects (tools/figures/*.py, this project's own art) and packs them into
+# Sculpts the Definitive figures and level objects (tools/figures/*.py, this project's own art) and packs them into
 # assets/figures/*.res and assets/objects/*.res.
 # Processor only; about a minute for all of them. Needs numpy and scipy in the venv (requirements.txt).
 #   ./scripts/bake_figures.sh                 # every figure

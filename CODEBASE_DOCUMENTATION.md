@@ -2,7 +2,7 @@
 
 > How the game is built: architecture, source files, data flows, the bridge between the DevilutionX core and Godot. For playing it, see `README.md`.
 
-> **Words.** *Indie* is the look that the player reads as "Definitive Edition". Comments in the code cite *Rule #N*: these are the rules in §10. They also cite "plan item N", `STATUS_UPDATE.md` and specs in `docs/superpowers/`: these belong to the author's private work log and are not in the public repository.
+> **Words.** *Definitive Edition* is the look's name everywhere, code and docs included (owner, 2027-01-01; it was "Indie" in code until then, and older plans and log entries still say so). Comments in the code cite *Rule #N*: these are the rules in §10. They also cite "plan item N", `STATUS_UPDATE.md` and specs in `docs/superpowers/`: these belong to the author's private work log and are not in the public repository.
 
 ---
 
@@ -69,7 +69,7 @@ Godot's (sound, pads, window, cutscene sound) or a small module of its own:
 |  +-------------------------------------------------------------------------+  |
 |  | One game view: native_25d_view.gd (sprites sorted by depth, lit)        |  |
 |  |   +-------------------------------+   +-------------------------------+  |  |
-|  |   | LEGACY look                   |   | INDIE look (default)          |  |  |
+|  |   | LEGACY look                   |   | DEFINITIVE look (default)          |  |  |
 |  |   | the engine's 1x sprites and   | G | the project's own art: 3D     |  |  |
 |  |   | tile pieces, smoothed and lit |<->| Town and dungeons, atlas      |  |  |
 |  |   | by Godot                      |   | characters; the rest as Legacy|  |  |
@@ -109,15 +109,15 @@ Godot's (sound, pads, window, cutscene sound) or a small module of its own:
 
 ---
 
-## 3. 🎮 The Game View: Legacy and Indie Looks
+## 3. 🎮 The Game View: Legacy and Definitive Looks
 
-Since 2026-12-22 (plan item 90, stage 1) the game has one in-game view and two looks. **Legacy** is the 1996 pixels (the engine's own 1x sprites and tile pieces), drawn, smoothed and lit by Godot. **Indie** (default) is the project's own art, drawn by code and 3D; what Indie has not redrawn yet is drawn the Legacy way. The player switches with `G`, **Esc → Options → Visuals** or main menu → Settings → Definitive Edition → Visuals. The choice is `look` in `user://d1de_view.cfg` (0 Legacy, 1 Indie; `art_style_pref.gd`, which moves a player's older choice once). In code: `enum ArtStyle { LEGACY, INDIE }` in `native_25d_view.gd`, set through `set_art_style()`.
+Since 2026-12-22 (plan item 90, stage 1) the game has one in-game view and two looks. **Legacy** is the 1996 pixels (the engine's own 1x sprites and tile pieces), drawn, smoothed and lit by Godot. **Definitive** (default) is the project's own art, drawn by code and 3D; what Definitive has not redrawn yet is drawn the Legacy way. The player switches with `G`, **Esc → Options → Visuals** or main menu → Settings → Definitive Edition → Visuals. The choice is `look` in `user://d1de_view.cfg` (0 Legacy, 1 Definitive; `art_style_pref.gd`, which moves a player's older choice once). In code: `enum ArtStyle { LEGACY, DEFINITIVE }` in `native_25d_view.gd`, set through `set_art_style()`.
 
 The two display modes (the engine's own 1996 frame and the Definitive Edition view) **ended on 2026-12-22**: `DisplayMode`, `switch_display_mode()`, the `Display Mode` option, the `Ctrl+F12` key, the invisible `AI Tile Upscaler` option, the art styles HD 4x, HD 2x and Authentic 1996, and the 3D quad of the old frame with `d1_3d_material.gdshader` are gone. The project's own HUD shows in both looks; the engine's 1996 panel never shows. The engine copies its picture out only for a video and outside the game, where the main menu covers it (`apply_game_view()`).
 
 The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026-12-22 (item 90; see §3.3). The HD code (`hd_sprite_provider.gd`, `UpscalerModelConfig`), the HD tools and the HD gates are removed from the repository (2026-12-22); old HD folders may still be on a disk, but nothing reads them.
 
-**Indie after the original (item 92, first round, 2026-12-22).** The measure is the 1996 picture: `scripts/look_pairs.sh` shoots the same place in Legacy and Indie and `tools/look_colors.py` compares hue, saturation and brightness of floor, wall, liquid and plants.
+**Definitive after the original (item 92, first round, 2026-12-22).** The measure is the 1996 picture: `scripts/look_pairs.sh` shoots the same place in Legacy and Definitive and `tools/look_colors.py` compares hue, saturation and brightness of floor, wall, liquid and plants.
 * **Light:** the key light from above and, at High and Medium, the figures' light from the side (`_share_light()`; only heroes and monsters throw shadows in it, the mist shows them); the hero carries a shadow-casting lantern; a dungeon wall reads the engine's light map in front of its face and a part of its own cell's.
 * **Languages:** the game's language is the engine's ([Language] Code in `diablo.ini`). The project's own texts are written in English in the code and
   translated in `godot_d1_3d/texts/<code>.po`, one for each of the engine's 21 other languages (gettext; class names with `msgctxt "class"`).
@@ -151,7 +151,7 @@ The 3D sandbox (the old "Mode 2") was disabled on 2026-12-02 and removed on 2026
   What stands on a level's floor without being an object of the engine (the sarcophagi and the king's tomb in the Skeleton King's lair) is named in `cathedral_tiles.gd` (`"stands"`), collected by the builder (`furniture`) and placed with the set pieces.
 * **Level palettes** (`dungeon/level_palette.gd`): the engine draws one theme in up to four palettes (Hive 1-4, Hell, Cathedral 2-4). At level load `_remake_level_look()` averages the engine's commonest pieces per kind (floor, wall, mass, bone, pool) and hands the kit how far the level is from the one the theme was painted after; one material per palette, nothing measured per frame. `CAPTURE_MODE=palettes` prints the measured colours of the levels in `CAPTURE_LEVELS`.
 * **Town** is laid out by the engine's piece numbers (`town/town_layout.gd`: `_buildings()`, `TREE_PIECES`, `BOULDERS`, `RIVER_PIECES`, `WALL_PIECES`, `GRAVE_PIECES`; `_river_and_rocks()` for the river, its plank bridges and the rocks). `cottage_generator.gd` holds the nine buildings with their cells (`SPOTS`), `church_generator.gd` the Cathedral and the headstones, `entrance_generator.gd` the other five ways down, open and closed. If the nine buildings are not on their cells (a changed Town), the reader's older guess and `house_generator.gd` are used. `make_river_map()` draws the stream at the original's width along the middle of its cells. `town/ground_cover.gd` adds turf, leaves and pebbles.
-* **Pictures of the Town's places:** `DOORS_INDIE=1` with `LOOK_PLACES="door_cathedral,...,door_tavern,..."` (`capture_look_pairs.gd`, `DOORS`); `DOORS_OPEN=1` opens the Hellfire ways down.
+* **Pictures of the Town's places:** `DOORS_DEFINITIVE=1` with `LOOK_PLACES="door_cathedral,...,door_tavern,..."` (`capture_look_pairs.gd`, `DOORS`); `DOORS_OPEN=1` opens the Hellfire ways down.
 * **Globes:** `shaders/ui/ui_orb.gdshader` draws glass, liquid and ring; numbers and layout are unchanged.
 
 ### 3.1 The old Legacy mode (retired 2026-12-22)
@@ -177,7 +177,7 @@ The former Legacy display mode showed DevilutionX's own 2560x1440 frame on a `Qu
 
 ---
 
-### 3.4 Indie figures: heroes, townsfolk, monsters (`godot_d1_3d/scripts/remake/`, 2026-12-23)
+### 3.4 Definitive figures: heroes, townsfolk, monsters (`godot_d1_3d/scripts/remake/`, 2026-12-23)
 
 The engine decides everything (Rule #8); these files only draw and time it.
 
@@ -202,7 +202,7 @@ own); the figure shader samples it triplanar behind `use_detail` (warlock only s
 | `monster/monster_figure.gd` | One monster: engine modes, specials, fades, stone, smoke, corpse and blood pool |
 | `figures/figure_poses.gd` | Poses worked out once and shared by all monsters of a kind that stand in the same moment (plan item 99) |
 | `monster/monster_host.gd` | Spawns, moves and frees the monsters of a level; the engine's sprite shows until a figure is loaded |
-| `character/remake_character_atlas.gd` | Shared SubViewport that renders characters where there is no live Indie 3D world |
+| `character/remake_character_atlas.gd` | Shared SubViewport that renders characters where there is no live Definitive 3D world |
 | `character/remake_atlas_crowd.gd` | Dev-only `REMAKE_CROWD=<n>` stand-ins for the performance run |
 | `character/remake_light_map_sync.gd` | Keeps a 3D host's hero on the level's published light map |
 
@@ -210,10 +210,10 @@ own); the figure shader samples it triplanar behind `use_detail` (warlock only s
 (today the Town layer) gets the hero through `_remake_set_host_hero(host, cls)`; otherwise the atlas draws it as the player sprite on
 every other level (`char_lit_remake_material`, ground disc). The Cathedral layer joins by being returned from the same function.
 Dev env vars (never keys, Rule #7): `REMAKE_HERO_CLASS`, `REMAKE_HERO_ANY_CLASS`, `REMAKE_HERO_TRACE`, `REMAKE_CROWD`.
-Tests: `test_indie_figures`, `test_remake_engine_tables`, `_animator`, `_character`, `_character_atlas`, `_townsfolk`, `_monster_families`,
+Tests: `test_definitive_figures`, `test_remake_engine_tables`, `_animator`, `_character`, `_character_atlas`, `_townsfolk`, `_monster_families`,
 `_monster_figures`, `_monster_host`.
 
-### 3.5 Indie level objects (`godot_d1_3d/scripts/remake/objects/`, `dungeon/cathedral_objects.gd`, 2026-12-23)
+### 3.5 Definitive level objects (`godot_d1_3d/scripts/remake/objects/`, `dungeon/cathedral_objects.gd`, 2026-12-23)
 
 The engine decides type, place and state; these files only draw.
 
@@ -241,7 +241,7 @@ The engine decides type, place and state; these files only draw.
 **Liquids (item 95):** `dungeon/shore_kit.gd` builds a pool cell from two surfaces, the liquid and the bank (floor that ends in a ragged edge).
 The edge comes from noise at the place in the world, so neighbouring cells meet. `pool_at()` (level builder) says what a cell shows of a pool:
 where a stream turns over a corner, the two ground cells beside it carry a part of it, and beside rock the bank takes the rock foot's height. `cathedral_kit.gd` `liquid_material()` / `bank_material()`
-choose colours per theme; `clear_water()` cleans the Poisoned Water. Test: `test_indie_liquids`.
+choose colours per theme; `clear_water()` cleans the Poisoned Water. Test: `test_definitive_liquids`.
 
 **What a dungeon material may skip (item 97):** a material that covers the screen works out its pattern only where a picture shows it. In the
 sprites' depth view (`remake_depth_view(CAMERA_VISIBLE_LAYERS)`, `remake_view.gdshaderinc`) it writes black, after any `discard`, because only
@@ -265,7 +265,7 @@ paid twice, SSAO's normal pass runs the whole fragment code. Never compare the l
   `remake_dungeon_layer.gd` `rebuild()` builds the level anew beside the one on screen, with the same colours and seed, then takes its place.
   Below 70% equal pieces it is another dungeon and gets a layer of its own (`remake_same_dungeon()`). An object that stands in rock waits
   until its room opens (`_buried`).
-- **Solid walls, and who stands behind them** (item 118): in the Indie look no wall turns see-through; Legacy keeps the rule of 1996. `silhouette.gd`
+- **Solid walls, and who stands behind them** (item 118): in the Definitive look no wall turns see-through; Legacy keeps the rule of 1996. `silhouette.gd`
   has the shapes that show through a wall: the hero, his demons and a Golem blue, enemies red, townsfolk gold. A monster gets its shape
   (`monster_figure.gd` `set_shape()`) only where a wall may stand before it (`may_hide()`) and the engine says that the hero sees it. Only
   a wall counts, not another figure in front, his own weapon or a tree: the shader looks up the cell of what covers it (`walls_map`, `cover_of()`; in Town
@@ -275,7 +275,7 @@ paid twice, SSAO's normal pass runs the whole fragment code. Never compare the l
   `cathedral_kit.gd` `build_arcade()`, `build_bones()`, `build_inlay()`, `_fallen_face()` (neighbouring fallen cells are one hole). A quest
   room the engine changes has two `.dun` files: `cathedral_set_pieces.gd` `two_states()`. Test: `test_remake_catacombs_rooms`.
 
-Tests: `test_indie_objects`, `test_remake_cathedral_props`, `test_remake_cathedral_set_pieces`, `test_remake_dungeon_layer`.
+Tests: `test_definitive_objects`, `test_remake_cathedral_props`, `test_remake_cathedral_set_pieces`, `test_remake_dungeon_layer`.
 
 **How far the hero sees** (item 118): `engine/sight.hpp`. `_pLightRad` is what his items give (10 without any); the view's zoom adds to it for the
 one who plays here (`SetZoomSight()`), never writes over it. Everything that lights the hero asks `SightOf()`. Tests: `test_sight.cpp`, `test_light_radius_engine`.
@@ -458,7 +458,7 @@ a `.gdignore` in them so Godot does not scan them. You can delete them.
 
 **Art styles.** `G` switches two looks. **Legacy** is the engine's own pixels. A level piece is the engine's own
 picture of the level shown (Rule #1), with light maps the core works out from its pixels, scaled in the tile
-shader with sharp bilinear. **Indie** is the code-drawn art in `scripts/remake/`, live in Town and Cathedral
+shader with sharp bilinear. **Definitive** is the code-drawn art in `scripts/remake/`, live in Town and Cathedral
 levels 1-4 so far (`scripts/remake/town/`, `scripts/remake/dungeon/`; every hero is code-drawn:
 `scripts/remake/character/`). What it has not redrawn yet is drawn the Legacy way.
 
@@ -574,7 +574,7 @@ This section lists the core methods only. About 225 methods are bound; the autho
 ## 6. 🎨 Modern Diablo: Definitive Edition (D1DE) User Interface
 
 R-5 (2026-12-06) replaced the gothic modern
-HUD. Since 2026-12-22 both looks (Legacy and Indie) show this one minimal HUD, and the engine's factory 1996
+HUD. Since 2026-12-22 both looks (Legacy and Definitive) show this one minimal HUD, and the engine's factory 1996
 panel never shows. Since 0.3.0 the PC's bar and windows are of stone and metal (plan item 145, spec
 `docs/superpowers/specs/2026-12-28-pc-stone-hud-design.md`); root `scenes/ui/hud_root.tscn` (`scripts/ui/hud_root.gd`):
 
@@ -653,7 +653,7 @@ The keys are those at first. The player changes them in main menu → Settings �
 | **[B]** | Open / close the spellbook |
 | **[S]** | Open / close the Speedbook spell strip |
 | **[Tab]** | The map: small, big, none |
-| **[G]** | The look: switches between Legacy (1996 pixels, smoothed) and Indie (our own art, code-drawn; what is not redrawn yet is drawn the Legacy way); see §3 |
+| **[G]** | The look: switches between Legacy (1996 pixels, smoothed) and Definitive (our own art, code-drawn; what is not redrawn yet is drawn the Legacy way); see §3 |
 | *(no key)* | Both looks show the R-5 HUD; the engine's factory 1996 panel never shows. The `[H]` switch was retired on 2026-12-06 |
 | **[F1] - [F8]** | Use belt slot 1–8 |
 | **[1] - [4]** | Quick-cast the bound skills; without one the Speedbook opens for that place (with the Speedbook open and a spell hovered: bind it to that slot) |
@@ -739,7 +739,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   `godot.log`): the graphics card and its driver, `LastRun.step()` for each part of a level's building, and every 15 s the memory left, the
   graphics memory and the frame rate. Each line is flushed at once (item 116).
 * `scripts/platform/last_run.gd` (item 104): a mark while the game is in front, `LastRun.step()` in the log during a load, and after a crash `touch_crash_note.gd` before the engine starts. In a dry run
-* `scripts/platform/picture_test.gd` (item 104): the parts of the Indie Town drawn one at a time, for a phone whose graphics driver ends the app; the course is kept in a file beside the mark. Page: `scripts/ui/touch/touch_picture_test.gd`, from the crash note.
+* `scripts/platform/picture_test.gd` (item 104): the parts of the Definitive Town drawn one at a time, for a phone whose graphics driver ends the app; the course is kept in a file beside the mark. Page: `scripts/ui/touch/touch_picture_test.gd`, from the crash note.
 * `scripts/render_brand.sh`: GDiablo's own emblem (a horn, a wing, a gold G before a steel D in a ring), traced by `tools/brand/emblem.cpp` with the HUD's tracer (`tools/hud/`), no picture read,
   and the app's icon made of it (whole and Android's two layers, `tools/brand/icons.py`).
   on the PC only with `D1DE_LAST_RUN=1`.
@@ -813,7 +813,7 @@ SOAK_SYSTEM=windows ./scripts/soak_warlock.sh  # the soak with the picture on, i
   on both renderers. `./scripts/probe_fight.sh` measures it: 40 monsters and many spells on a test hero's level (`FIGHT_SPLIT=1`: part by part; `FIGHT_LONG=8`: the worst
   frames). "Show FPS" on Long also shows what holds a phone up: processor, video card, resolution of the 3D picture, the longest frame (`fps_line.gd`).
 * **The loading screen** (`_update_loading_screen()` in `bridge_receiver.gd`, plan items 60, 71, 100) covers every load of the engine, also the one that starts a game, and in
-  Indie the building of the level after it. Indie shows a picture by `get_loading_level()` (`remake/loading/remake_loading_screen.gd`), Legacy the black screen. The eight pictures are
+  Definitive the building of the level after it. Definitive shows a picture by `get_loading_level()` (`remake/loading/remake_loading_screen.gd`), Legacy the black screen. The eight pictures are
   staged and rendered by `./scripts/render_remake_loading_screens.sh` (`loading_portrait_scene.gd`, `loading_town_scene.gd`); its head says how to bake the monsters finer for it.
 * **Under the Loading screen** a new dungeon level draws once what a fight can bring on (`fx/fx_rehearsal.gd`, `rehearse()` of the dungeon layer): a video
   card works out how to draw a thing at its first use, which held the game up for 60 to 140 ms. A new kind of effect or material belongs in there.
@@ -855,7 +855,7 @@ Each of these was learned from a real fault. Comments in the code cite them by n
 | #2 | `dSpecial` means archways, open doorways and column tops in Cathedral, Catacombs and Crypt only (in Town it orders tree leaves). `get_special_texture()` returns null elsewhere. `tools/verify_pbr_invariants.py` checks #1 and #2. |
 | #3 | Cathedral pieces 180 and 185 to 188 (the Butcher's room) are 4-row walls, 64x128 px. |
 | #4 | The engine's pictures carry the gamma already; the project's own art gets it once. A gamma change goes to the Godot post-process and to the engine. Characters are lit like the floor under them, with no tint and no lift, and have one ground shadow. |
-| #5 | One game view, two looks (Legacy and Indie). Both keep working. |
+| #5 | One game view, two looks (Legacy and Definitive). Both keep working. |
 | #6 | The engine runs in its own thread. Reads of its state take `ScopedBridgeStateLock` and ask `IsBridgeSafeToRead()`; changes go through the action queue. After a C++ change: rebuild and play through level changes. |
 | #7 | Debug toggles exist only behind `D1DE_DEBUG_KEYS=1`. Effects are set in the menu, never by a key. |
 | #8 | Movement, collision, monsters and items are decided by the engine. Godot draws what it says. |

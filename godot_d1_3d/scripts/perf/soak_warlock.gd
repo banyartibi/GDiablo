@@ -113,7 +113,7 @@ func _level(level: int) -> void:
 	var seen := {}
 	for i in SPELLS.size() * 2:
 		if i == SPELLS.size():
-			_picture(level, "indie")
+			_picture(level, "definitive")
 			view.set_art_style(view.ArtStyle.LEGACY)
 		bridge.dev_debug_command(FILL, 0)
 		bridge.bind_spell_hotkey(SPELLS[i % SPELLS.size()], 1, 1)
@@ -126,7 +126,7 @@ func _level(level: int) -> void:
 					seen[int(m["pact"])] = true
 			await process_frame
 	_picture(level, "legacy")
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	bridge.set_ui_panels(0, 0)
 	await _wait(0.5)
 	var state: Dictionary = bridge.get_pact_state()

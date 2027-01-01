@@ -1,6 +1,6 @@
 shader_type spatial;
 
-// The Indie level objects (tools/figures/thing.py, assets/objects/): one material for all of them. Vertex data: COLOR the
+// The Definitive level objects (tools/figures/thing.py, assets/objects/): one material for all of them. Vertex data: COLOR the
 // painted colour, CUSTOM0 roughness, metal, glow, surface pattern / 16. The grain follows the object's own space, so equal
 // objects look equal at every place. The engine light map rules: no tint, no lift (engine invariant #4).
 
@@ -44,13 +44,14 @@ void fragment() {
 	NORMAL = dot(bent, bent) > 1e-18 ? normalize(bent) : NORMAL;     // det is 0 where a triangle covers a corner of the pixel only
 	c *= 0.80 + 0.40 * g;
 	float metal = mt.y;
-	float ry = reflect(-VIEW, NORMAL).y;     // a painted sky and ground in the metal, there is no room to mirror
-	c *= mix(1.0, 0.55 + 1.9 * smoothstep(0.30, 0.62, ry) * (1.0 - 0.55 * smoothstep(0.70, 0.95, ry)) + 0.35 * (1.0 - smoothstep(-0.75, -0.35, ry)), smoothstep(0.1, 0.4, metal));
+	// Full PBR, always on: no sky painted into the metal; the layers' lights and dim sky reflect for real.
 	float light = remake_light_sample_wall(world_pos, normalize(world_normal), 0.4);
 	ALBEDO = c * light;
 	ROUGHNESS = clamp(mt.x + (0.5 - g) * 0.22, 0.06, 1.0);
 	METALLIC = metal;
-	SPECULAR = 0.4 * light;
+	SPECULAR = 0.5 * light;   // no glints where the engine says it is dark
+	AO = clamp(0.70 + 0.50 * g, 0.0, 1.0);
+	AO_LIGHT_AFFECT = 0.6;
 	EMISSION = c * mt.z * glow_energy * light;
 #ifdef REMAKE_OBJECT_FADE
 	ALPHA = mix(1.0, fade_alpha, clamp(fade, 0.0, 1.0));

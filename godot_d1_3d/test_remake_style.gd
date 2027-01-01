@@ -186,8 +186,8 @@ func _initialize() -> void:
 		_fail("no Definitive Edition view")
 		return
 
-	if view.get_art_style() != view.ArtStyle.INDIE:
-		_fail("the view should start in Indie")
+	if view.get_art_style() != view.ArtStyle.DEFINITIVE:
+		_fail("the view should start in Definitive")
 		return
 	# no game running: not Town, no layer
 	if view._remake_town_active() or (view.remake_layer != null and is_instance_valid(view.remake_layer)):
@@ -255,7 +255,7 @@ func _initialize() -> void:
 	view._init_bridge_caps()
 	if not _depth_cut_off(view):
 		return
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	view.is_active = true
 	view.pending_dungeon_rebuild = false
 	var lvl_expect := {-1: false, 0: false, 1: true, 2: true, 3: true, 4: true, 5: false, 9: false, 17: false}
@@ -278,7 +278,7 @@ func _initialize() -> void:
 	if view._remake_dungeon_active():
 		_fail("the Cathedral layer is Remake only")
 		return
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	view.is_active = false
 	if view._remake_dungeon_active():
 		_fail("an inactive view (Legacy) has no Cathedral layer")
@@ -367,7 +367,7 @@ func _initialize() -> void:
 		return
 	if not _depth_cut_off(view):
 		return
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	view._sync_remake_dungeon_layer(_piece_grid(1), _solid_for(_piece_grid(1)))
 	var fourth = view.remake_dungeon_layer
 	view.last_level_idx = 5
@@ -401,7 +401,7 @@ func _initialize() -> void:
 		_fail("a grid that decodes to no megatile must fail the build")
 		return
 	view.set_art_style(view.ArtStyle.LEGACY)
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	if view._remake_dungeon_failed_level != -1:
 		_fail("a style change should clear the failed level so G can retry")
 		return

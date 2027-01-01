@@ -1,6 +1,6 @@
 extends RefCounted
 
-## How finely the Indie look's 3D picture is drawn, as a part of the screen's own resolution (plan item 88). The
+## How finely the Definitive look's 3D picture is drawn, as a part of the screen's own resolution (plan item 88). The
 ## interface, the labels and the 2D sprites always have the full one. A phone has as many pixels as a PC and a tenth of its
 ## power. It starts at 0.7, half of the pixels, which on a hand-sized screen is hard to tell from 1.0, and then follows the
 ## time its graphics chip needs, so a weaker or a warm phone keeps its 60 frames. On the PC the player chooses (upscaler_3d.gd).

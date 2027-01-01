@@ -1,6 +1,6 @@
 shader_type spatial;
 
-// Every Indie item (plan item 93): one mesh, one shared material. The vertex colour is the paint (sRGB), UV2 its metal
+// Every Definitive item (plan item 93): one mesh, one shared material. The vertex colour is the paint (sRGB), UV2 its metal
 // and roughness, UV.x the pattern drawn over it (item_kit.gd PATTERNS). Grime, scratches and a dark outline give the flat
 // paint the strong contrast of the original pictures. Engine light map like the other Remake materials (Rule #4).
 
@@ -76,7 +76,7 @@ void fragment() {
 	c *= mix(1.15, 0.16, smoothstep(0.15, 0.95, edge)) * gain;
 	float light = remake_light_sample(world_pos);
 	ALBEDO = c * light;
-	METALLIC = metal * 0.75;   // a dungeon has no sky to mirror: a full metal reads black
+	METALLIC = metal;   // full metal: every Definitive layer gives it real lights and a dim sky to reflect
 	ROUGHNESS = clamp(UV2.y + 0.30 * (1.0 - grime) - 0.10, 0.08, 1.0);
 	SPECULAR = mix(0.18, 0.6, step(0.1, metal)) * light;   // paint and leather do not shine like plate
 	EMISSION = c * light * 0.06;

@@ -1,6 +1,6 @@
 extends RefCounted
 
-## Which part of the Indie Town's picture a phone cannot draw (plan item 104). A graphics driver that fails takes the whole
+## Which part of the Definitive Town's picture a phone cannot draw (plan item 104). A graphics driver that fails takes the whole
 ## app with it, so the course is kept in a file: a part that was begun and never ended is the one that stopped the app, and
 ## the next start goes on with the one after it. The page is touch_picture_test.gd. The PC only tests it.
 

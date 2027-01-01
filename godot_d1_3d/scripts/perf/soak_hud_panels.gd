@@ -7,7 +7,7 @@ extends SceneTree
 # (set_ui_panels(1, 1)), check the engine reports both, that the engine's screen mapping (the camera) does not
 # move, that a world click on the left of the screen (where the engine's invisible left panel sits) still
 # walks the hero, pick up a backpack item and change level with it held and both panels open, then
-# spellbook + inventory -> G twice (Legacy and back to Indie): panels and HUD stay.
+# spellbook + inventory -> G twice (Legacy and back to Definitive): panels and HUD stay.
 # Prints [SOAK] lines; a FAIL line means the soak failed.
 
 var ctrl = null

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Renders the baked Indie figures off-screen on the processor (xvfb + llvmpipe, no video card) for tools/figures/compare.py.
+# Renders the baked Definitive figures off-screen on the processor (xvfb + llvmpipe, no video card) for tools/figures/compare.py.
 # Arguments go to scripts/tools/show_figures.gd (--list=, --out=, --k=).
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -3,8 +3,8 @@ extends SceneTree
 # R-5 HUD lag probe (plan 2026-12-06-r5-new-hud.md, Tasks 1 and 8). Run through scripts/probe_hud_lag.sh
 # (engine libraries, save backup/restore, xvfb at 1920x1080, V-Sync off, no fps cap).
 #
-# Loads a Town save, then for each look (Legacy, Indie) runs the scenarios
-#   (dev env: PROBE_STYLE=indie, PROBE_IDLE_ONLY=1, PROBE_ANY_LEVEL=1 allows a dungeon save, PROBE_WARP=<level> with
+# Loads a Town save, then for each look (Legacy, Definitive) runs the scenarios
+#   (dev env: PROBE_STYLE=definitive, PROBE_IDLE_ONLY=1, PROBE_ANY_LEVEL=1 allows a dungeon save, PROBE_WARP=<level> with
 #   D1DE_DEV_WARP=1 warps there first; PROBE_RES=WxH in the .sh)
 #   idle_closed  PROBE_SECS s with every panel closed
 #   idle_open    PROBE_SECS s with the inventory open
@@ -178,8 +178,8 @@ func _process(delta: float) -> bool:
 			view = ctrl.native_25d_instance
 			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 			Engine.max_fps = 0
-			styles = [["legacy", view.ArtStyle.LEGACY], ["indie", view.ArtStyle.INDIE]]
-			var only := OS.get_environment("PROBE_STYLE")   # dev: one style only, by name (legacy or indie)
+			styles = [["legacy", view.ArtStyle.LEGACY], ["definitive", view.ArtStyle.DEFINITIVE]]
+			var only := OS.get_environment("PROBE_STYLE")   # dev: one style only, by name (legacy or definitive)
 			if only != "":
 				styles = styles.filter(func(st: Array) -> bool: return st[0] == only)
 			phase = "settle"

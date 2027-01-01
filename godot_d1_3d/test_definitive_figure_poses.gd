@@ -54,7 +54,7 @@ func _initialize() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("ALL PASS: test_indie_figure_poses")
+	print("ALL PASS: test_definitive_figure_poses")
 	quit(0)
 
 # `n` monsters attack, then stand: how many poses were worked out, and in how many frames the first one blended.

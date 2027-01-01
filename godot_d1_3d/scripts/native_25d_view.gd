@@ -24,10 +24,10 @@ var shared_radial_light_texture: GradientTexture2D = null
 
 # State tracking
 # The two looks (plan item 90, docs/superpowers/specs/2026-12-22-two-looks-design.md). Set only through
-# set_art_style(); G switches them. LEGACY: the 1996 pixels, drawn and lit by Godot. INDIE: the project's own art
+# set_art_style(); G switches them. LEGACY: the 1996 pixels, drawn and lit by Godot. DEFINITIVE: the project's own art
 # (the remake_* scripts, 3D layers and figures); whatever it has not redrawn yet is drawn the LEGACY way.
 # Until 2026-12-22 there were more (HD 4x, HD 2x, Enhanced 1x, Authentic 1996, Remake); the values are not the same.
-enum ArtStyle { LEGACY, INDIE }
+enum ArtStyle { LEGACY, DEFINITIVE }
 const ART_STYLE_NAMES := ["Legacy", "Definitive Edition"]
 const RemakeLightMapSync = preload("res://scripts/remake/character/remake_light_map_sync.gd")
 const RemakeTownLayer = preload("res://scripts/remake/town/remake_town_layer.gd")
@@ -91,7 +91,7 @@ var remake_layer_grid_hash := 0
 var remake_piece_stats: Dictionary = {}
 var _remake_retry_cooldown := 0.0
 var _remake_built_with_towners := false
-const DEFAULT_ART_STYLE := ArtStyle.INDIE
+const DEFAULT_ART_STYLE := ArtStyle.DEFINITIVE
 var art_style: int = DEFAULT_ART_STYLE
 var last_level_idx: int = -999
 var pending_dungeon_rebuild: bool = false
@@ -348,7 +348,7 @@ var _sprites_shown := false                            # the last answer of need
 var _remake_cut_sprites := {}                          # Sprite2D -> true: the sprites given a foot point since the engine's last step (needs_depth)
 var _cut_sprites_before := {}                          # and in the step before, whose turn in this one may still come
 var _remake_depth_cut_on := false                       # the sprite materials cut by the Cathedral layer's depth
-var palette_gamma: float = 1.0   # the engine's gamma exponent, for Indie's own art (_apply_palette_gamma)
+var palette_gamma: float = 1.0   # the engine's gamma exponent, for Definitive's own art (_apply_palette_gamma)
 var pbr_texture_cache: Dictionary = {} # piece_id -> CanvasTexture
 var pbr_special_cache: Dictionary = {} # special_id -> CanvasTexture
 
@@ -501,9 +501,9 @@ func setup_scene_hierarchy():
 
 # The G toggle: the other look.
 func next_art_style() -> int:
-	return ArtStyle.LEGACY if art_style == ArtStyle.INDIE else ArtStyle.INDIE
+	return ArtStyle.LEGACY if art_style == ArtStyle.DEFINITIVE else ArtStyle.DEFINITIVE
 
-# The Indie dungeons' floor mist (Options -> Floor Mist): the layer now on screen and every later one.
+# The Definitive dungeons' floor mist (Options -> Floor Mist): the layer now on screen and every later one.
 func set_floor_mist(on: bool) -> void:
 	RemakeDungeonLayer.mist_on = on
 	if remake_dungeon_layer != null:
@@ -516,12 +516,12 @@ func get_art_style() -> int:
 	return art_style
 
 func _remake_town_active() -> bool:
-	return art_style == ArtStyle.INDIE and is_active and is_town_level()
+	return art_style == ArtStyle.DEFINITIVE and is_active and is_town_level()
 
 func _remake_dungeon_active() -> bool:
-	return art_style == ArtStyle.INDIE and is_active and _remake_dungeon_theme() != &""
+	return art_style == ArtStyle.DEFINITIVE and is_active and _remake_dungeon_theme() != &""
 
-# The Remake dungeon band of the current level, or &"" where Indie has none yet (the Legacy way draws it):
+# The Remake dungeon band of the current level, or &"" where Definitive has none yet (the Legacy way draws it):
 # Cathedral levels 1-4 with dungeon type 1, Catacombs levels 5-8 with dungeon type 2 (spec 2026-12-13). The type
 # check keeps quest set levels of another type out (a bridge without get_dungeon_type keeps the level range).
 func _remake_dungeon_theme() -> StringName:
@@ -582,7 +582,7 @@ var remake_loading_hold := false
 ## True while Remake draws this level and its layer is not built yet (still to start, or building). A level whose
 ## build failed, or one Remake has no band for, is never pending.
 func remake_build_pending() -> bool:
-	if not is_active or art_style != ArtStyle.INDIE or diablo_bridge == null:
+	if not is_active or art_style != ArtStyle.DEFINITIVE or diablo_bridge == null:
 		return false
 	if _remake_town_active():
 		return pending_dungeon_rebuild or not _remake_layer_live() or remake_layer.building
@@ -634,7 +634,7 @@ func _remake_level_key() -> int:
 	return last_level_idx
 
 func set_art_style(style: int) -> void:
-	if style != ArtStyle.LEGACY and style != ArtStyle.INDIE:
+	if style != ArtStyle.LEGACY and style != ArtStyle.DEFINITIVE:
 		style = DEFAULT_ART_STYLE
 	if style == art_style:
 		return
@@ -862,7 +862,7 @@ func set_wet_floor(enabled: bool) -> void:
 
 func set_hdr_level(level: int) -> void:
 	current_hdr_level = clamp(level, 0, 3)
-	RemakeGlow.level = current_hdr_level   # Indie's 3D layers have their own environments
+	RemakeGlow.level = current_hdr_level   # Definitive's 3D layers have their own environments
 	if remake_layer != null and is_instance_valid(remake_layer):
 		remake_layer.set_glow_level(current_hdr_level)
 	if _remake_dungeon_layer_live():
@@ -1143,7 +1143,7 @@ func _character_materials() -> Array[ShaderMaterial]:
 		mats.append(char_lit_remake_material)
 	return mats
 
-# Indie's own art gets the engine's palette gamma; the engine's pictures already have it. gamma_pct is the Options
+# Definitive's own art gets the engine's palette gamma; the engine's pictures already have it. gamma_pct is the Options
 # slider value (DiabloBridge.get_gamma(), 30..100, higher = brighter); the engine stores
 # gammaCorrection = 130 - slider and applies pow(c, gammaCorrection / 100) (palette.cpp UpdateGamma /
 # ApplyGamma), so slider 100 is pow(c, 0.30) and slider 30 is pow(c, 1.0).
@@ -1488,7 +1488,7 @@ func _remake_layer_live() -> bool:
 	return remake_layer != null and is_instance_valid(remake_layer)
 
 ## The 3D picture on the screen, null in Legacy and while a level is built.
-func indie_layer() -> Node:
+func definitive_layer() -> Node:
 	for l in [remake_layer, remake_dungeon_layer]:
 		if l != null and is_instance_valid(l) and not l.building:
 			return l
@@ -2156,7 +2156,7 @@ func _remake_foot(item: Sprite2D, foot: Vector3) -> void:
 		item.set_instance_shader_parameter("foot_world", foot)
 		_remake_cut_sprites[item] = true
 
-# Whether one of these sprites is on the screen and so reads the depth picture. Most figures and objects of the Indie
+# Whether one of these sprites is on the screen and so reads the depth picture. Most figures and objects of the Definitive
 # look are 3D and hide theirs.
 func needs_depth(sprites: Array, screen: Rect2) -> bool:
 	for s in sprites:
@@ -2229,7 +2229,7 @@ func _remake_hero_class(player_pos: Dictionary) -> int:
 # Remake with no live Remake 3D world drawing the hero (_remake_hero_host() == null): every level but Town
 # today, and Town while its layer is not built. Every class: RemakeCharacter takes any HeroClass.
 func _remake_atlas_hero_wanted() -> bool:
-	return art_style == ArtStyle.INDIE and is_active and _remake_hero_host() == null
+	return art_style == ArtStyle.DEFINITIVE and is_active and _remake_hero_host() == null
 
 # Per frame, from update_player(). True when the hero was drawn from the atlas: player_sprite shows the hero's
 # slot (an AtlasTexture of its region, char_lit_remake_material: entity_lit, no tint, Rule #4), the feet on the
@@ -2537,7 +2537,7 @@ func update_player(delta: float, light_grid: PackedByteArray, player_pos: Dictio
 	# No tint: the lit material (entity_lit.gdshader) lights the hero from the floor's light map.
 	player_sprite.self_modulate = Color(1, 1, 1)
 
-# The monsters an Indie level has to look at: those on and around the screen. Once a second all of them, so the 3D
+# The monsters a Definitive level has to look at: those on and around the screen. Once a second all of them, so the 3D
 # figures of the others are loaded before they are met.
 const ALL_MONSTERS_S := 1.0
 var _all_monsters_clock := ALL_MONSTERS_S
@@ -2736,7 +2736,7 @@ func get_or_create_monster_node(m_id: int) -> Node2D:
 	monster_nodes[m_id] = m_root
 	return m_root
 
-# Lights of the 2D world. In the Indie look nearly everything is 3D and lit by its layer: they are worked out only while a
+# Lights of the 2D world. In the Definitive look nearly everything is 3D and lit by its layer: they are worked out only while a
 # sprite of the original stands on the screen (plan item 99).
 func update_torches(light_grid: PackedByteArray, player_pos: Dictionary):
 	if not diablo_bridge or not _has_active_lights:
@@ -3201,7 +3201,7 @@ func update_ground_items(light_grid: PackedByteArray):
 	var items: Array = diablo_bridge.get_active_items()
 	var seen_ids: Dictionary = {}
 	var has_light = (light_grid.size() >= 112 * 112)
-	# Plan items 74, 93: a live Indie layer draws the floor items in 3D; their 2D sprites hide, labels and beams stay.
+	# Plan items 74, 93: a live Definitive layer draws the floor items in 3D; their 2D sprites hide, labels and beams stay.
 	var item_layer = _remake_item_layer()
 	var remake_items: Array = []
 

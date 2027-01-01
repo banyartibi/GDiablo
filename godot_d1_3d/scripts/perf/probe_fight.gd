@@ -77,7 +77,7 @@ func _run() -> void:
 		return _end("the game did not start")
 	view = game.native_25d_instance
 	if not await _until(func(): return _layer() != null and _layer().rehearsed, 40.0):
-		return _end("no Indie picture came")
+		return _end("no Definitive picture came")
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = int(OS.get_environment("FIGHT_FPS"))
 	var level := int(OS.get_environment("FIGHT_QUALITY"))

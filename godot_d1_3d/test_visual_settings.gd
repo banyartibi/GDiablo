@@ -52,11 +52,11 @@ class Bridge extends Node:
 
 
 class Host extends Node:
-	var indie := false
+	var definitive := false
 	var picture := Vector2i(0, 0)
-	func get_graphics_style_label() -> String: return Pref.CHOICE_NAMES[1 if indie else 0]
+	func get_graphics_style_label() -> String: return Pref.CHOICE_NAMES[1 if definitive else 0]
 	func toggle_graphics_style() -> String:
-		indie = not indie
+		definitive = not definitive
 		return get_graphics_style_label()
 	func get_floor_mist() -> bool: return true
 	func toggle_floor_mist() -> bool: return true
@@ -87,8 +87,8 @@ func _grade_follows_theme() -> void:
 
 
 func _rules() -> void:
-	var shown := func(indie: bool, effects: bool, upscaler: int) -> Array:
-		return Rows.ORDER.filter(func(id): return Rows.shows(id, indie, effects, upscaler) and not id in ALWAYS)
+	var shown := func(definitive: bool, effects: bool, upscaler: int) -> Array:
+		return Rows.ORDER.filter(func(id): return Rows.shows(id, definitive, effects, upscaler) and not id in ALWAYS)
 	_check(ALWAYS.all(func(id): return id in Rows.ORDER and Rows.shows(id, true, false, -1) and Rows.shows(id, false, false, -1)), "six rows are always there")
 	_check(shown.call(false, true, Upscaler.FSR2) == ["Upscaler Mode"] + EFFECT_ROWS, "Legacy, effects on: %s" % [shown.call(false, true, Upscaler.FSR2)])
 	_check(shown.call(false, false, Upscaler.FSR2) == ["Upscaler Mode"], "Legacy, effects off: %s" % [shown.call(false, false, Upscaler.FSR2)])
@@ -206,7 +206,7 @@ func _panel() -> void:
 	press.call("Definitive Effects")
 	_check(shown.call() == ["Upscaler Mode"] + EFFECT_ROWS, "and back")
 	press.call("look")
-	_check(host.indie and shown.call() == ["upscaler", "mist"], "Definitive Edition: %s" % [shown.call()])
+	_check(host.definitive and shown.call() == ["upscaler", "mist"], "Definitive Edition: %s" % [shown.call()])
 	_check(text.call("upscaler") == "Native", "its picture is as it was: %s" % text.call("upscaler"))
 	press.call("upscaler")
 	_check(host.picture == Vector2i(Upscaler.FSR2, 0) and text.call("upscaler") == "AMD FSR 2" and shown.call() == ["upscaler", "quality_3d", "mist"], "FSR 2 brings its levels: %s" % [shown.call()])

@@ -1,7 +1,7 @@
 class_name RemakeMonsterFigure
 extends Node3D
 
-# One Indie monster (plan docs/superpowers/plans/2026-12-23-indie-figures.md, Task 4): its family's baked figure
+# One Definitive monster (plan docs/superpowers/plans/2026-12-23-indie-figures.md, Task 4): its family's baked figure
 # (assets/figures/<family>.res, sculpted in tools/figures/ after the original's sprite) in its type's or its own name's
 # colours, posed every frame from the engine's monster state. The engine decides the action, the frame, the cell and the
 # facing (engine invariant #8); this only mirrors them, so the strike pose stands on the engine's strike frame.
@@ -32,7 +32,7 @@ const POOL_GROWS := Vector2(0.78, 1.0)     # and how his blood spreads on the fl
 const VANISHING := [&"counselor"]          # their special movement shows them going, in smoke; the Hidden's coming
 
 var family: Dictionary = {}
-var body: IndieFigureBody = null
+var body: DefinitiveFigureBody = null
 var fade := 1.0
 var poses: Poses = null     # what the host's figures share; null: each works out its own
 

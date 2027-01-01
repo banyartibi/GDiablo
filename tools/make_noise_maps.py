@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The noise of the Indie materials, worked out once and kept as pictures (plan item 88).
+"""The noise of the Definitive materials, worked out once and kept as pictures (plan item 88).
 
 On a phone the materials read their value noise, fbm and Voronoi cells from these pictures instead of working them out
 in every pixel (shaders/remake/remake_noise.gdshaderinc, Mobile renderer only). Same formulas as there, other random

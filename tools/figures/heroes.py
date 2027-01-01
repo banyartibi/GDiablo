@@ -172,6 +172,19 @@ class Hero:
         return s.F
 
 
+def belt_studs(h, y, d, col):
+    """A row of small studs on the belt's front, clear of the buckle in the middle (the Warlock's max-out, for all)."""
+    xs = (-.105, -.070, -.035, .035, .070, .105)
+    h.F.gems('hips', [(x, y, -(d + .004)) for x in xs], [[[.009, 0, 0], [0, .009, 0], [0, 0, .009]]] * 6, col, 0, .3, .8)
+
+
+def hand_studs(h, col):
+    """Studs over the knuckles: on a bare hand rings, on a glove its own rivets."""
+    for S, s in SIDES:
+        e0 = h.r['hand.' + S]
+        h.F.gems('hand.' + S, [e0 + [dx, .025, -.055] for dx in (-.020, .020)], [[[.0075, 0, 0], [0, .0075, 0], [0, 0, .0075]]] * 2, col, 0, .35, .8)
+
+
 def man(h, w=.130, d=.098, chest=.165, cd=.112, arm=.054, fore=.046, thigh=.086, calf=.058, muscle=.55, neck=.052, col=(.76, .52, .38)):
     h.neck = neck
     kit.trunk(h.flesh, h.r, w, d, chest, cd, col=col, muscle=muscle, neck=neck)
@@ -217,16 +230,18 @@ BROWN = (.15, .085, .05)
 
 
 def warrior(tier):
-    h = man(Hero('warrior', tier, **WJ))
+    # a plate carrier's body: broader and heavier than the shared man (his dress was cut for it from the start)
+    h = man(Hero('warrior', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **WJ), .136, .102, .172, .116, .058, .049, .090, .060, .68)
     r = h.r
     BLUE, LEA, DLEA, CREAM, BOOT = (.165, .195, .31), (.45, .185, .10), (.21, .115, .075), (.66, .58, .40), (.47, .185, .095)
-    h.head(1.0, hair='long', hair_col=BROWN)
+    h.head(1.0, hair='long', hair_col=BROWN, stubble=.55, jaw=1.08, nose=1.06, brow=1.25, age=.7, eye=(.16, .10, .06), lips=(.48, .22, .18), white=(.84, .80, .72))
     if tier == 'l':
         h.layer('trousers', 'cloth', BLUE, .013, both(be(.90), ab(.30)), LEG, .85, folds=kit.folds(70, .004))
         V = h.layer('vest', 'leather', LEA, .020, lambda p: np.maximum.reduce([.755 + .018 * np.abs(np.sin(p[..., 0] * 34 + p[..., 2] * 20)) - p[..., 1], p[..., 1] - 1.225 - .30 * np.abs(p[..., 0]) + .10 * (p[..., 2] < 0),
                                                                             np.abs(p[..., 0]) - .192]), TRUNK, .55, paint=vest_paint(LEA, CREAM))
         h.layer('strap', 'leather', DLEA, .030, both(band((0, 1.0, 0), (.62, .78, .0), .022), ab(.88), be(1.235)), TRUNK, .5, res=.8)
         h.F.bake(kit.belt(r, .872, .163, .130, DLEA, .021, GOLD))
+        belt_studs(h, .872, .130, GOLD)
         h.layer('shirt', 'cloth', CREAM, .009, both(along(r, 'upper_arm.R', 'forearm.R', -.6, 1.15), lambda p: .10 - p[..., 0]), ('chest', 'upper_arm.R', 'forearm.R'), .85, folds=kit.folds(95, .005))
         h.layer('sleeve', 'mail', MAIL, .009, both(along(r, 'upper_arm.L', 'forearm.L', -.6, 1.7), lambda p: .10 + p[..., 0]), ('chest', 'upper_arm.L', 'forearm.L'), .45, .35)
         h.pauldron('L', STEEL, .098, 3)
@@ -243,6 +258,7 @@ def warrior(tier):
         t = both(ab(.80), lambda p: p[..., 1] - 1.235 - .2 * np.abs(p[..., 0]), lambda p: np.abs(p[..., 0]) - .185)
         h.layer('surcoat', 'cloth', SUR, .024, t, TRUNK, .8, folds=kit.folds(40, .004, 14), edge=GOLD, w=.010)
         h.F.bake(kit.belt(r, .872, .168, .136, DLEA, .021, GOLD))
+        belt_studs(h, .872, .136, GOLD)
         P = skirt(r, 'tabard', 'cloth', SUR, .90, .52, .155, .185, .125, .150, rough=.8, open_front=0, fold=kit.pleats(9, .010, .85, .55))
         q = P.cut
         P.cut = lambda p, d: np.maximum(q(p, d), .52 + .16 * np.abs(np.abs(p[..., 0]) - .02) / .18 * 1.0 - p[..., 1])
@@ -270,6 +286,7 @@ def warrior(tier):
         T.paint = edged(lambda p: np.maximum(.66 - p[..., 1], p[..., 1] - .885), BRIGHT, .014, (.735, .81))
         h.F.bake(T)
         h.F.bake(kit.belt(r, .880, .180, .148, IRON, .018, BRIGHT))
+        belt_studs(h, .880, .148, BRIGHT)
         h.gloves(DARK, .10, .018, 1.14, 'metal', .3, .45, BRIGHT)
         h.boots(DARK, .40, .022, 'metal', .3, .45, edge=BRIGHT, sole=(.08, .08, .09), wd=.047)
         visor_helm(h, IRON, BRIGHT, 1.0, crest=.8)
@@ -294,7 +311,7 @@ for _t in 'lmh':
 
 # ---- the Barbarian: the Warrior's stances, a raider's dress -----------------------------------------------------------
 def barbarian(tier):
-    h = Hero('barbarian', tier, **{k: v * 1.06 if k != 'spread' else v for k, v in dict(WJ, sh=.198, up=.222, fore=.214).items()})
+    h = Hero('barbarian', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **{k: v * 1.06 if k != 'spread' else v for k, v in dict(WJ, sh=.198, up=.222, fore=.214).items()})
     TAN, FUR, LEA, TROU, BOOT = (.72, .47, .33), (.36, .28, .20), (.30, .17, .10), (.27, .21, .15), (.25, .15, .09)
     man(h, .142, .108, .188, .128, .066, .056, .094, .064, .95, .062, TAN)
     r = h.r
@@ -304,7 +321,7 @@ def barbarian(tier):
         x, y = np.abs(v[:, 0]), v[:, 1]
         m = ((np.abs(x - .055 - .35 * (y - 1.15)) < .012) & (y > .98) & (y < 1.24) & (v[:, 2] < .0)) | ((np.abs(x - .105 - .25 * (y - 1.15)) < .008) & (y > 1.0) & (y < 1.22) & (v[:, 2] < 0))
         return np.where(m[:, None], np.array([.12, .22, .42]) * (.6 + .7 * fbm(v * 50)[:, None]), c)
-    h.head(1.04, hair='mane', hair_col=HAIR, beard=.07, skin=TAN, jaw=1.1, brow=1.3)
+    h.head(1.04, hair='mane', hair_col=HAIR, beard=.07, skin=TAN, jaw=1.1, brow=1.3, stubble=.6, nose=1.08, age=.5, eye=(.14, .08, .05), lips=(.44, .20, .16), white=(.82, .78, .70))
     if tier != 'h':
         h.layer('torso', 'skin', TAN, .0, ab(.82), TRUNK + ('neck',), .5, paint=woad)
     for S, s in SIDES:
@@ -319,6 +336,8 @@ def barbarian(tier):
     K = skirt(r, 'kilt', 'leather' if tier == 'l' else 'mail', LEA if tier == 'l' else MAIL, .93, .60, .160, .205, .130, .170, rough=.7, fold=lambda p: .010 * np.abs(np.sin(np.arctan2(p[..., 0], -p[..., 2]) * 9)), metal=0 if tier == 'l' else .3)
     h.F.bake(K)
     h.F.bake(kit.belt(r, .915, .166, .134, (.20, .11, .07), .030, (.62, .52, .34)))
+    belt_studs(h, .915, .134, (.62, .52, .34))
+    hand_studs(h, (.62, .50, .30))
     h.boots(BOOT, .44, .018, folds=lambda p: .010 * (fbm(p * np.array([30, 10, 30.])) - .5) * step(.30, .42, p[..., 1]), cuff=0, wd=.048, ln=.175)
     for S, s in SIDES:
         a = lerp(r['foot.' + S], r['shin.' + S], .86)
@@ -380,10 +399,10 @@ def guard(h, S, col, size, edge=None, kind='leather', metal=0.0, wide=1.0, rise=
 
 
 def rogue(tier):
-    h = woman(Hero('rogue', tier, **RJ))
+    h = woman(Hero('rogue', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **RJ))
     r = h.r
     RED, BOOT, ORG, HAIR = (.50, .14, .06), (.52, .17, .08), (.78, .30, .10), (.48, .11, .06)
-    h.head(.90, hair='tail', hair_col=HAIR, stubble=0, skin=FAIR, jaw=.86, nose=.75, brow=.6, lips=(.70, .24, .20))
+    h.head(.90, hair='tail', hair_col=HAIR, stubble=0, skin=FAIR, jaw=.88, nose=.86, brow=.8, eye=(.10, .18, .10), lips=(.70, .24, .20), white=(.88, .86, .80))
     bare = both(ab(.50), be(1.24))
     if tier == 'l':
         h.layer('skin', 'skin', FAIR, .0, bare, None, .55)
@@ -433,6 +452,8 @@ def rogue(tier):
         PL = Part('plume', 'helm', .8, res=.8).chain('head', [[0, o[1] + .115, .02, .012], [0, o[1] + .14, .08, .030], [0, o[1] + .06, .145, .036], [0, o[1] - .09, .165, .020], [0, o[1] - .16, .150, .004]], (.70, .12, .06), .02)
         PL.cut = lambda p, d: d + .006 * np.sin(p[..., 0] * 160 + p[..., 1] * 20)
         h.F.bake(PL)
+    belt_studs(h, .868, .102, GOLD)
+    hand_studs(h, (.72, .58, .30))
     BT = BOOT if tier != 'h' else (.30, .29, .28)
     if tier == 'h':
         h.boots(BT, .50, .015, 'metal', .3, .45, edge=GOLD, sole=(.6, .6, .62), wd=.036, ln=.145)
@@ -445,10 +466,10 @@ def rogue(tier):
 
 # ---- the Bard: the Rogue's stances, a duellist's dress ---------------------------------------------------------------
 def bard(tier):
-    h = woman(Hero('bard', tier, **RJ))
+    h = woman(Hero('bard', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **RJ))
     r = h.r
     WINE, GLD, HOSE, HAIR, BOOT = (.38, .07, .13), (.74, .54, .20), (.17, .14, .16), (.62, .40, .16), (.26, .15, .09)
-    h.head(.90, hair='long', hair_col=HAIR, stubble=0, skin=FAIR, jaw=.88, nose=.75, brow=.6, lips=(.70, .24, .22))
+    h.head(.90, hair='long', hair_col=HAIR, stubble=0, skin=FAIR, jaw=.88, nose=.86, brow=.75, eye=(.12, .12, .20), lips=(.70, .24, .22), white=(.88, .86, .80))
     h.layer('hose', 'cloth', HOSE, .006, both(be(.90), ab(.34)), LEG, .7)
     slash = lambda v, n, c, a: np.where((np.abs(((np.arctan2(v[:, 0:1], -v[:, 2:3]) * 4.0) % 1.0) - .5) < .10) & (v[:, 1:2] > .94) & (v[:, 1:2] < 1.16), np.array(GLD) * (.7 + .5 * fbm(v * 40)[:, None]), c)
     h.layer('doublet', 'cloth', WINE, .014, lambda p: np.maximum(.86 - p[..., 1], p[..., 1] - 1.225), TRUNK, .8, paint=slash)
@@ -467,6 +488,8 @@ def bard(tier):
     h.gloves(BOOT, .35, .010, .92)
     h.boots(BOOT, .47, .013, cuff=.074, wd=.036, ln=.145)
     h.F.bake(kit.belt(r, .880, .120, .100, (.20, .11, .07), .013, GLD))
+    belt_studs(h, .880, .100, GLD)
+    hand_studs(h, GLD)
     if tier == 'm':
         h.layer('mail', 'mail', MAIL, .018, lambda p: np.maximum.reduce([.99 - p[..., 1], p[..., 1] - 1.205]), TRUNK, .45, .35)
         for S, s in SIDES:
@@ -504,11 +527,11 @@ DARKSKIN = (.36, .20, .13)
 
 
 def sorcerer(tier):
-    h = man(Hero('sorcerer', tier, **SJ), .112, .086, .138, .094, .044, .037, .072, .047, .35, .046, DARKSKIN)
+    h = man(Hero('sorcerer', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **SJ), .112, .086, .138, .094, .044, .037, .072, .047, .35, .046, DARKSKIN)
     r = h.r
     RED, GREY, SHOE, BLK = (.82, .07, .05), (.62, .62, .62), (.48, .06, .06), (.17, .165, .165)
     BOOT = (.46, .19, .09)
-    h.head(.97, hair='short', hair_col=(.30, .30, .31), beard=None, stubble=.1, skin=DARKSKIN, jaw=.92, white=(.80, .78, .70), lips=(.30, .13, .11))
+    h.head(.97, hair='short', hair_col=(.30, .30, .31), beard=None, stubble=.1, skin=DARKSKIN, jaw=.92, nose=1.06, brow=1.35, age=.9, eye=(.48, .30, .07), white=(.80, .78, .70), lips=(.30, .13, .11))
     coat, legs, legkind = {'l': (RED, GREY, 'cloth'), 'm': (BLK, MAIL, 'mail'), 'h': (RED, MAIL, 'mail')}[tier]
     h.layer('legs', legkind, legs, .010, both(be(.90), ab(.12 if tier == 'l' else .3)), LEG, .8, .3 if legkind == 'mail' else 0, folds=kit.folds(60, .004) if tier == 'l' else None)
     v_neck = lambda p: np.where(p[..., 2] < 0, .055 * step(.98, 1.20, p[..., 1]) - np.abs(p[..., 0]), -1.0)
@@ -543,6 +566,8 @@ def sorcerer(tier):
         h.layer('plate', 'metal', (.24, .22, .22), .023, lambda p: np.maximum.reduce([.95 - p[..., 1], p[..., 1] - 1.19, np.where(p[..., 2] < 0, .032 - np.abs(p[..., 0]), -1), np.abs(p[..., 0]) - .15]), ('chest', 'spine'), .35, .45, edge=GOLD, w=.008)
     B = kit.belt(r, .892, .140, .114, GOLD if tier != 'h' else (.30, .05, .05), .026, (.30, .12, .06), thick=.014)
     h.F.bake(B)
+    belt_studs(h, .892, .114, GOLD)
+    hand_studs(h, GOLD)
     for x in (-.03, .035):
         Q = Part('sash', 'cloth', .8, res=.8).rc('hips', (x, .88, -.118), (x * 1.2, .72 - abs(x), -.128), .022, .018, (.12, .10, .10), .01)
         h.F.bake(Q)
@@ -567,10 +592,10 @@ UMBER = (.50, .205, .165)
 
 
 def monk(tier):
-    h = man(Hero('monk', tier, **MJ), .118, .092, .158, .106, .055, .045, .080, .052, .85, .052, UMBER)
+    h = man(Hero('monk', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **MJ), .118, .092, .158, .106, .055, .045, .080, .052, .85, .052, UMBER)
     r = h.r
     BLUE, CREAM, GREY = (.29, .34, .60), (.78, .68, .42), (.42, .43, .45)
-    h.head(.98, hair=None, stubble=0, skin=UMBER, brow=1.2, white=(.84, .80, .72), lips=(.42, .15, .12))
+    h.head(.98, hair=None, stubble=0, skin=UMBER, brow=1.2, jaw=1.02, nose=1.02, age=.8, eye=(.18, .12, .08), white=(.84, .80, .72), lips=(.42, .15, .12))
     o = r['head'] + np.array([0, .103, 0])
     Q = Part('topknot', 'hair', .5, res=.7).chain('head', [[0, o[1] + .095, .045, .022], [0, o[1] + .105, .085, .026], [0, o[1] + .03, .120, .024], [0, o[1] - .07, .125, .014], [0, o[1] - .13, .115, .003]], (.045, .04, .045), .015)
     h.F.bake(Q)
@@ -586,6 +611,8 @@ def monk(tier):
     P.cut = lambda p, d: np.maximum.reduce([d + .009 * np.sin(np.arctan2(np.abs(p[..., 0]) - .10, p[..., 2]) * 9 + 3 * np.sin(p[..., 1] * 9)) * step(.86, .6, p[..., 1]), .262 - p[..., 1], p[..., 1] - .885])
     h.F.bake(P)
     h.F.bake(kit.belt(r, .872, .140, .118, CREAM, .024, None, thick=.014))
+    belt_studs(h, .872, .118, (.62, .52, .34))
+    hand_studs(h, (.72, .58, .30))
     for x, y in ((-.030, .60), (.012, .54)):
         h.F.bake(Part('sash', 'cloth', .9, res=.8).rc('hips', (x, .865, -.122), (x * 1.5, y, -.150), .018, .020, CREAM, .008))
     if tier == 'l':
@@ -836,7 +863,7 @@ def capped(col, size):
 
 
 def warlock(tier):
-    # AAA budget (item 65): three times the triangles on a finer grid; the other classes stay at 12,000 until their turn.
+    # AAA budget (item 65): three times the triangles on a finer grid; since 2027-01-01 every hero class has it.
     # The heavy tier is the SDF tyrant, refined in its own system (the Blender trial read worse: boxes, not sculpt).
     h = man(Hero('warlock', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **LJ), .126, .096, .160, .110, .053, .046, .082, .055, .82, .052, ASHEN)
     r = h.r

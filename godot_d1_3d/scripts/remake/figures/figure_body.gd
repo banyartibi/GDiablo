@@ -1,4 +1,4 @@
-class_name IndieFigureBody
+class_name DefinitiveFigureBody
 extends Node3D
 
 # A baked figure in the scene: its skeleton and one skinned mesh. It has the calls of the old rigs (apply_pose,
@@ -9,15 +9,15 @@ const MOVER := 1            # that bone
 
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
 
-var data: IndieFigureData
+var data: DefinitiveFigureData
 var skeleton: Skeleton3D
 var mesh: MeshInstance3D
 var _names := PackedStringArray()
 var _kept := RID()          # a shared skeleton the mesh stands on instead of its own (figure_poses.gd)
 
 
-func _init(d: IndieFigureData, material: Material = null) -> void:
-	name = "IndieFigure"
+func _init(d: DefinitiveFigureData, material: Material = null) -> void:
+	name = "DefinitiveFigure"
 	data = d
 	skeleton = Skeleton3D.new()
 	skeleton.name = "Skeleton"
@@ -38,7 +38,7 @@ func _init(d: IndieFigureData, material: Material = null) -> void:
 
 
 ## Another body on the same skeleton (a hero's armour tiers share one).
-func show_mesh(d: IndieFigureData, material: Material) -> void:
+func show_mesh(d: DefinitiveFigureData, material: Material) -> void:
 	mesh.mesh = d.mesh
 	mesh.skin = d.skin
 	mesh.skeleton = NodePath("..")

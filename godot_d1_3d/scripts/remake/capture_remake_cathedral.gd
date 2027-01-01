@@ -146,7 +146,7 @@ func _warp(level: int) -> float:
 	var t1 := Time.get_ticks_usec()
 	var live_wait := 0.0
 	# not just any live layer: the previous level's stays live until the view's next grid sync replaces it
-	while level in LEVELS and view.art_style == view.ArtStyle.INDIE and (not _layer_live() or view._remake_dungeon_level != view._remake_level_key()) and view._remake_dungeon_failed_level != level and live_wait < 40.0:
+	while level in LEVELS and view.art_style == view.ArtStyle.DEFINITIVE and (not _layer_live() or view._remake_dungeon_level != view._remake_level_key()) and view._remake_dungeon_failed_level != level and live_wait < 40.0:
 		await _wait(0.1)
 		live_wait += 0.1
 	# Plan item 2: the build is sliced across frames; the shots wait for it to land.
@@ -179,7 +179,7 @@ func _watch_loading_hold(level: int) -> void:
 			var pending: bool = view.remake_build_pending()
 			var layer = view.remake_dungeon_layer if level > 0 else view.remake_layer
 			var built: bool = layer != null and is_instance_valid(layer) and not layer.building
-			var remake: bool = view.art_style == view.ArtStyle.INDIE
+			var remake: bool = view.art_style == view.ArtStyle.DEFINITIVE
 			print("[CAPTURE] loading-hold level=%d shown_s=%.2f hidden_at_s=%.2f pending_at_hide=%s layer_built=%s%s" % [
 				level, now - shown_at, now, str(pending), str(built),
 				"" if not remake or (built and not pending) else "  FAIL: the Loading screen went before the Remake layer was built"])
@@ -196,7 +196,7 @@ func _watch_loading_hold(level: int) -> void:
 # material anywhere (Godot draws those flat white), every 2D node still visible on a door cell, and a shot after
 # walking to the nearest door.
 func _capture_doors() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	for level in LEVELS:
 		await _warp(level)
 		await _wait(1.0)
@@ -286,7 +286,7 @@ func _walk_target() -> Vector2i:
 	return best
 
 func _capture_level(level: int) -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var t0 := Time.get_ticks_usec()
 	var build_s := await _warp(level)
 	await _sample(3.0)
@@ -310,7 +310,7 @@ func _capture_level(level: int) -> void:
 	await _wait(0.6)
 	_shot("l%d_enhanced_wide" % level)
 	view.camera.zoom = zoom
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var rebuild_s := await _warp_wait_layer()
 	print("[CAPTURE] level=%d relayer_s=%.2f" % [level, rebuild_s])
 	var tgt := _walk_target()
@@ -341,7 +341,7 @@ func _diagnose() -> void:
 	var env_lvl := OS.get_environment("CAPTURE_DIAG").to_int()
 	if env_lvl > 1:
 		diag_level = env_lvl
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _warp(diag_level)
 	await _wait(3.0)
 	var Reader = load("res://scripts/remake/dungeon/cathedral_reader.gd")
@@ -576,7 +576,7 @@ func _object_state(id: int) -> String:
 	return "gone"
 
 func _capture_objects() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _warp(1)
 	await _wait(3.0)
 	print("[CAPTURE] objects listed=%d drawn=%d layer=%s" % [bridge.get_active_objects().size(),
@@ -658,7 +658,7 @@ func _drop_hero_gold(amount: int) -> void:
 
 func _capture_gold() -> void:
 	var floor_items := OS.get_environment("CAPTURE_MODE") == "floor_items"
-	view.set_art_style(view.ArtStyle.LEGACY if floor_items else view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.LEGACY if floor_items else view.ArtStyle.DEFINITIVE)
 	await _dbg(4, 0)   # god mode: unattended
 	var lv: Array = [1] if floor_items else [13]
 	if OS.get_environment("CAPTURE_LEVELS") != "":
@@ -724,7 +724,7 @@ func _capture_gold() -> void:
 	_label_report("gold_enhanced_z2")
 	_shot("gold_enhanced_z2")
 	view.camera.zoom = zoom
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _wait(1.0)
 	print("[CAPTURE] done")
 	quit(0)
@@ -827,7 +827,7 @@ func _hop_to(goal: Vector2i, near: float, max_hops: int) -> float:
 	return _hero_cell().distance_to(Vector2(goal))
 
 func _remake_vs_enhanced(tag: String) -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _wait(1.5)
 	_shot(tag + "_remake")
 	var zoom: Vector2 = view.camera.zoom
@@ -842,11 +842,11 @@ func _remake_vs_enhanced(tag: String) -> void:
 	await _wait(0.8)
 	_shot(tag + "_enhanced_wide")
 	view.camera.zoom = zoom
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _wait(1.5)
 
 func _set_piece_level(level: int, kind: String) -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var build_s := await _warp(level)
 	await _wait(3.0)
 	var catacombs := level >= 5   # every band past the Cathedral is built from piece data
@@ -994,7 +994,7 @@ func _run() -> void:
 		await _capture_questmaps()
 		return
 	if OS.get_environment("CAPTURE_MODE") == "palettes":   # only visits the levels: the view prints each one's colours
-		view.set_art_style(view.ArtStyle.INDIE)
+		view.set_art_style(view.ArtStyle.DEFINITIVE)
 		for level in LEVELS:
 			await _warp(level)
 			await _wait_layer_built(level)
@@ -1023,7 +1023,7 @@ func _run() -> void:
 			int(bridge.get_set_level_num()) if bridge.has_method("get_set_level_num") else -99])
 	ctrl.hud.panels.close_all()
 	# the real stairs: Town -> level 1 through the Cathedral entrance trigger
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var down := Vector2i(-1, -1)
 	for t in bridge.get_level_triggers():
 		print("[CAPTURE] trigger %s" % [t])
@@ -1138,7 +1138,7 @@ func _lit_shot(tag: String) -> void:
 	RenderingServer.global_shader_parameter_set("remake_light_map_enabled", 1.0)
 
 func _capture_questmaps() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _dbg(4, 0)   # god mode: the caves' monsters killed the hero before the shots (2026-12-13)
 	# Anvil of Fury
 	await _dbg(2, 10)
@@ -1186,7 +1186,7 @@ func _capture_questmaps() -> void:
 # ---- CAPTURE_MODE=lair (2026-12-27): the Skeleton King's lair in both looks: a closed sarcophagus and the king's tomb, which are
 # part of the level's own pieces (cathedral_tiles.gd "stands").
 func _capture_lair() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _dbg(4, 0)
 	await _dbg(1, 1)
 	var t := 0.0
@@ -1205,7 +1205,7 @@ func _capture_lair() -> void:
 # ---- CAPTURE_MODE=niches (plan item 111) with CAPTURE_LEVELS=1,2,...: what stands in the Cathedral's wall niches, one of each kind and
 # edge, without the dark and in both looks; then one with the hero beside it. Prints how many a level has.
 func _capture_niches() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _dbg(4, 0)
 	var seen := {}
 	for level: int in LEVELS:
@@ -1234,7 +1234,7 @@ func _capture_niches() -> void:
 			view.set_art_style(view.ArtStyle.LEGACY)
 			await _wait(1.5)
 			_shot("l%d_%s_legacy" % [level, at[0]])
-			view.set_art_style(view.ArtStyle.INDIE)
+			view.set_art_style(view.ArtStyle.DEFINITIVE)
 			await _wait(0.5)
 		RenderingServer.global_shader_parameter_set("remake_light_map_enabled", 1.0)
 		view.camera_look_offset = Vector2.ZERO
@@ -1285,7 +1285,7 @@ func _wait_running(want: bool, limit: float = 30.0) -> void:
 		t += 0.25
 
 func _capture_newload() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var home: int = bridge.get_current_level()
 	var away := 2 if home != 2 else 3
 	await _newload_state("start_l%d" % home)
@@ -1354,7 +1354,7 @@ func _capture_sound() -> void:
 		print("[CAPTURE] done")
 		quit(0 if not spells.is_empty() else 1)
 		return
-	for style in [view.ArtStyle.LEGACY, view.ArtStyle.INDIE]:
+	for style in [view.ArtStyle.LEGACY, view.ArtStyle.DEFINITIVE]:
 		view.set_art_style(style)
 		await _wait(3.0)
 		for sp: Dictionary in spells:
@@ -1391,7 +1391,7 @@ const MonsterFamilies = preload("res://scripts/remake/monster/monster_families.g
 const MonsterHost = preload("res://scripts/remake/monster/monster_host.gd")
 
 func _capture_catacombs_monsters() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	# CAPTURE_MODE=band_monsters takes CAPTURE_LEVELS (the Caves: 9,10,11,12); catacombs_monsters is levels 5-8
 	var band_levels: Array = LEVELS if OS.get_environment("CAPTURE_MODE") == "band_monsters" else [5, 6, 7, 8]
 	for level in band_levels:
@@ -1472,7 +1472,7 @@ func _fade_report(tag: String, cells: Array) -> void:
 	print("[CAPTURE] hellfade %s front_walls=%s" % [tag, str(st)])
 
 func _capture_hellfade() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	if not (13 in LEVELS):   # CAPTURE_LEVELS=1: the doorway only
 		await _dbg(4, 0)
 		await _capture_hellfade_door()
@@ -1515,7 +1515,7 @@ func _capture_hellfade() -> void:
 	await _capture_hellfade_door()
 
 func _capture_hellfade_door() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _warp(1)
 	await _wait(1.5)
 	var door := _nearest_object([1, 2], false)
@@ -1633,7 +1633,7 @@ func _wait_layer_built(level: int) -> void:
 	await _wait(0.5)
 
 func _capture_stairs() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var dump := {}
 	var god := false
 	for level in LEVELS:
@@ -1689,7 +1689,7 @@ func _capture_stairs() -> void:
 # hellfade, so before/after compare), the whole level's pieces, engine solidity and layer cells to hell_cells.json,
 # then Remake vs HD 2x at the arrival spot and at the nearest tusk/pier cell.
 func _capture_helltusks() -> void:
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _warp(13)
 	await _wait(2.0)
 	await _sample(4.0)
@@ -1727,16 +1727,16 @@ func _capture_helltusks() -> void:
 			if pier.x < 0:
 				break
 			await _look_at_cell(pier)
-		for pair in [[view.ArtStyle.INDIE, "indie"], [view.ArtStyle.LEGACY, "legacy"]]:
+		for pair in [[view.ArtStyle.DEFINITIVE, "definitive"], [view.ArtStyle.LEGACY, "legacy"]]:
 			view.set_art_style(pair[0])
-			await _wait(3.0 if pair[0] == view.ArtStyle.INDIE else 4.0)
-			if pair[0] == view.ArtStyle.INDIE:
+			await _wait(3.0 if pair[0] == view.ArtStyle.DEFINITIVE else 4.0)
+			if pair[0] == view.ArtStyle.DEFINITIVE:
 				while _layer_live() and view.remake_dungeon_layer.building:
 					await _wait(0.2)
 				await _wait(1.0)
 			_shot("hell_%s_%s" % [spot, pair[1]])
 	view.camera_look_offset = Vector2.ZERO
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	print("[CAPTURE] done")
 	quit(0)
 
@@ -1764,7 +1764,7 @@ func _stairs_shots(level: int, kinds: Array, dump: Dictionary) -> void:
 				return
 			if _hero_cell().distance_to(Vector2(c)) > 12.0:
 				print("[CAPTURE] stairs: %s out of reach (hero %s)" % [tag, str(_hero_cell())])
-				view.set_art_style(view.ArtStyle.INDIE)   # Indie can still be looked at without the engine's light
+				view.set_art_style(view.ArtStyle.DEFINITIVE)   # Definitive can still be looked at without the engine's light
 				await _wait_layer_built(level)
 				await _look_at_cell(c)
 				await _lit_shot(tag)
@@ -1803,14 +1803,14 @@ func _stairs_pair(tag: String, c: Vector2i, level: int) -> void:
 			break
 		bridge.dismiss_qtext()
 		await _wait(0.5)
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _wait_layer_built(level)
 	await _look_at_cell(c)
 	_shot(tag + "_remake")
 	view.set_art_style(view.ArtStyle.LEGACY)
 	await _wait(3.0)
 	_shot(tag + "_legacy")
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _wait_layer_built(level)
 
 # ---- Hero clones (2026-12-16, the owner's test heroes): one copy of a hero per dungeon level, each saved standing on

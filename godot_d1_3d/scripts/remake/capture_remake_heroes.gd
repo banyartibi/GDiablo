@@ -9,7 +9,7 @@ extends SceneTree
 #   REMAKE_HERO_CLASS=<0..5> read by the view: forces that class (0 Warrior, 1 Rogue .. 5 Barbarian), dev only
 #   REMAKE_HERO_TRACE=1     the view logs [TRACE] when the animator passes the action key
 #
-# Loads the save, switches to the Indie look, waits for the level to settle,
+# Loads the save, switches to the Definitive look, waits for the level to settle,
 # shoots "stand" (full frame + a crop around the hero). On a dungeon level it then walks the hero to within ~3
 # tiles of the nearest visible monster, shoots "monster", and measures the mean luminance of the hero's, the
 # monster's and the floor's pixels (a sprite's pixels = those that differ from the same shot with it hidden).
@@ -178,7 +178,7 @@ func _process(delta: float) -> bool:
 				return false
 			wait -= delta
 			if wait <= 0.0:
-				view.set_art_style(view.ArtStyle.INDIE)
+				view.set_art_style(view.ArtStyle.DEFINITIVE)
 				phase = "build"
 				wait = 6.0
 		"build":

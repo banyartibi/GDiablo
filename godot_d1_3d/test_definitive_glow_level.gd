@@ -3,7 +3,7 @@ extends SceneTree
 
 # Owner, 2026-12-23: the Sorcerer's helm shone like a lamp, and "Engine HDR Glow" (0..3) changed nothing about it.
 # Two causes: the hero's lantern hangs half a metre above the helm, so its mirror image burned the plate out to white;
-# and the option only reached the main picture, while each Indie 3D layer has an environment of its own.
+# and the option only reached the main picture, while each Definitive 3D layer has an environment of its own.
 
 const Glow = preload("res://scripts/remake/remake_glow.gd")
 const Dungeon = preload("res://scripts/remake/dungeon/remake_dungeon_layer.gd")
@@ -80,5 +80,5 @@ func _initialize() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("ALL PASS: test_indie_glow_level")
+	print("ALL PASS: test_definitive_glow_level")
 	quit(0)

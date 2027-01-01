@@ -182,10 +182,10 @@ func _show_rows(top: bool) -> void:
 		return
 	var wanted: Array = [PICTURE, SOUND, GAME][tab]
 	var rows := []
-	var indie: bool = host == null or host.get_graphics_style_label() == ArtStylePref.CHOICE_NAMES[ArtStylePref.INDIE]
+	var definitive: bool = host == null or host.get_graphics_style_label() == ArtStylePref.CHOICE_NAMES[ArtStylePref.DEFINITIVE]
 	var effects := bool(_entries.get("Definitive Effects", {}).get("bool_val", true))
 	for w in wanted:
-		if not VisualRows.shows(w[0], indie, effects):      # it would do nothing in this look (plan item 144)
+		if not VisualRows.shows(w[0], definitive, effects):      # it would do nothing in this look (plan item 144)
 			continue
 		var row := _row(w[0], tr(w[1]))
 		if not row.is_empty():

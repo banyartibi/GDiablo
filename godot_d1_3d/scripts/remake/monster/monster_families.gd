@@ -1,7 +1,7 @@
 class_name RemakeMonsterFamilies
 extends RefCounted
 
-# The monster families of the Indie look: engine monster type (`_monster_id` index, DevilutionX monstdat.cpp) -> family (the
+# The monster families of the Definitive look: engine monster type (`_monster_id` index, DevilutionX monstdat.cpp) -> family (the
 # name of its figure, assets/figures/<family>.res), colour variant, and the engine's own animation data: frames[6] (stand,
 # walk, attack, hit, death, special) and the strike frames (animFrameNum, animFrameNumSpecial). The figures pose from these,
 # so a hit lands on the engine's frame (Rule #8: the engine decides, the figure mirrors). A type not listed keeps the

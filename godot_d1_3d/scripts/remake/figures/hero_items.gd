@@ -1,4 +1,4 @@
-class_name IndieHeroItems
+class_name DefinitiveHeroItems
 extends RefCounted
 
 # How the worn items sit on a hero: the item models of plan item 93 (item_models.gd, by the engine's _iCurs) in the

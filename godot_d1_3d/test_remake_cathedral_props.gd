@@ -2,7 +2,7 @@ extends SceneTree
 
 # The props facade (cathedral_props.gd): the same seed gives the same node, chests, sarcophagi and levers move their named part and
 # put it back, a broken barrel is low, wall kinds hang on the room face, every material follows the engine light map.
-# The sculpted models themselves (every kind and state, sizes, triangles, fires) are checked in test_indie_objects.gd.
+# The sculpted models themselves (every kind and state, sizes, triangles, fires) are checked in test_definitive_objects.gd.
 
 const PROPS_PATH := "res://scripts/remake/dungeon/cathedral_props.gd"
 const RemakeCathedralKit = preload("res://scripts/remake/dungeon/cathedral_kit.gd")

@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, blend_mix, shadows_disabled, cull_disabled, depth_draw_never;
 
-// The Indie fires: a quad that turns about its upright axis to the camera, 1 wide and 1 high with its foot on the node.
+// The Definitive fires: a quad that turns about its upright axis to the camera, 1 wide and 1 high with its foot on the node.
 // The node's y axis is the fire's (a wind leans it), its z scale against x is the heat (under 1: redder, no yellow heart).
 // Tongues of flame climb and tear off at the top; the original's colours: deep red, orange, a yellow heart.
 // It is a light source, so nothing shades it, but it fades with the engine light map like all else (invariant #4).

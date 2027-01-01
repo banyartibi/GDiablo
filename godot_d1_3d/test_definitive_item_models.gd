@@ -152,5 +152,5 @@ func _initialize() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("ALL PASS: test_indie_item_models")
+	print("ALL PASS: test_definitive_item_models")
 	quit(0)

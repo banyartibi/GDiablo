@@ -214,5 +214,5 @@ func _initialize() -> void:
 	_check(is_equal_approx(float(water.get_shader_parameter("clean")), 0.25), "when the quest is done it clears step by step")
 	Kit.water_clean = -1.0
 	Kit.set_theme(Kit.THEME_CATHEDRAL)
-	print("ALL PASS: test_indie_liquids" if not _failed else "FAILED")
+	print("ALL PASS: test_definitive_liquids" if not _failed else "FAILED")
 	quit(1 if _failed else 0)

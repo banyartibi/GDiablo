@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Pictures of the baked Indie figures in the game's projection, for tools/figures/compare.py. A 160x160 box of original
+# Pictures of the baked Definitive figures in the game's projection, for tools/figures/compare.py. A 160x160 box of original
 # pixels at --k times the size, the figure's cell in its middle, 16 pixels above the lower edge, as in the original's sprites.
 #   ... -s res://scripts/tools/show_figures.gd -- --list=<jobs.json> --out=<dir> [--k=3]
 # A job: {"id", "out", "dir", "table", "t", "keys": [[channel, [r,g,b], [r,g,b]], ...], "stone": bool}; or with "monster": <engine type> and

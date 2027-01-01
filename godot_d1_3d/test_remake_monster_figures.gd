@@ -1,6 +1,6 @@
 extends SceneTree
 
-# The Indie monsters on their baked figures (plan 2026-12-23-indie-figures.md, Task 4): every family has a figure; the
+# The Definitive monsters on their baked figures (plan 2026-12-23-indie-figures.md, Task 4): every family has a figure; the
 # strike pose stands on the engine's strike frame, a special attack on the special one; rising, eating, waking, healing
 # and vanishing follow the engine's frame in both directions; stone, colours, corpse and blood pool follow the original.
 
@@ -307,7 +307,7 @@ func _test_odd_frames() -> void:
 		f.free()
 
 # The highest point of a figure in a movement, and how far one bone turns in it.
-func _tallest(d: IndieFigureData, table: String) -> float:
+func _tallest(d: DefinitiveFigureData, table: String) -> float:
 	var arrays := d.mesh.surface_get_arrays(0)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var bind: PackedInt32Array = arrays[Mesh.ARRAY_BONES]

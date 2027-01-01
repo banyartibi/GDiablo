@@ -134,7 +134,7 @@ static func stop() -> void:
 
 static func _start() -> void:
 	if _task < 0:
-		_task = WorkerThreadPool.add_task(_work, false, "Indie item models")
+		_task = WorkerThreadPool.add_task(_work, false, "Definitive item models")
 
 
 static func _work() -> void:

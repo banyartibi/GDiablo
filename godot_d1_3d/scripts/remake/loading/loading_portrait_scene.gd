@@ -3,7 +3,7 @@ extends Node3D
 # Plan item 100: the staged picture behind a loading screen, one for every map, each with the map's chief monster (owner
 # 2026-12-24: "újra kéne generálni őket minden pályáról egy egy fő szörnyeteggel a képen"). Not the play view's angle: a low
 # camera close in front of the monster, light from behind it, fog, the map's own stone round it. All of it is drawn by code
-# from the Indie kit and the sculpted figures (no game art, Rule #12). Rendered once by capture_loading_screens.gd; the
+# from the Definitive kit and the sculpted figures (no game art, Rule #12). Rendered once by capture_loading_screens.gd; the
 # game only shows the picture.
 
 const Kit = preload("res://scripts/remake/dungeon/cathedral_kit.gd")

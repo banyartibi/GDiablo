@@ -1,6 +1,6 @@
 extends RefCounted
 
-# "Engine HDR Glow" (Options, 0..3) for the Indie 3D layers. Each layer renders with an environment of its own, which the
+# "Engine HDR Glow" (Options, 0..3) for the Definitive 3D layers. Each layer renders with an environment of its own, which the
 # main picture's glow (bridge_receiver.gd _apply_environment_glow) never reaches. Every layer names the glow its look was
 # approved with; that is step 1. The other steps keep the option's own proportions: 0 none, 2 and 3 stronger.
 

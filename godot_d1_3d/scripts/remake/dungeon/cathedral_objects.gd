@@ -1,7 +1,7 @@
 class_name RemakeCathedralObjects
 extends RefCounted
 
-# Which Indie model draws each engine object, in which state and turned which way (plan item 94). Data only: the dungeon layer
+# Which Definitive model draws each engine object, in which state and turned which way (plan item 94). Data only: the dungeon layer
 # places what look_of() says.
 #
 # Keys are the engine's _object_id integers (DevilutionX/Source/objdat.h, the order of AllObjects[] in objdat.cpp), the "type" field

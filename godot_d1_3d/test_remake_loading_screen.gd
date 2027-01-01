@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Plan items 71 and 100: the loading screens. Engine-free: every theme has its picture, the engine's word on where a load is
-# heading picks it (Indie only), and the receiver shows it on every load: between levels, and while a game is being started,
+# heading picks it (Definitive only), and the receiver shows it on every load: between levels, and while a game is being started,
 # when the engine does not call it a running game yet (until 2026-12-24 the main menu stood there, frozen).
 
 const L = preload("res://scripts/remake/loading/remake_loading_screen.gd")
@@ -21,8 +21,8 @@ class MockBridge extends Node:
 	func set_game_logic_hold(on: bool) -> void: held = on
 
 class MockView extends Node:
-	enum ArtStyle { LEGACY, INDIE }
-	var art_style := ArtStyle.INDIE
+	enum ArtStyle { LEGACY, DEFINITIVE }
+	var art_style := ArtStyle.DEFINITIVE
 	var is_active := true
 	var pending := false
 	var remake_loading_hold := false

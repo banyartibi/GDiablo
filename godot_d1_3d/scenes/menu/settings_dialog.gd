@@ -260,7 +260,7 @@ func _picture_entries(entries: Array) -> Array:
 	var effects := bool(by_key.get("Definitive Effects", {}).get("bool_val", true))
 	var out := []
 	for id in VisualRows.ORDER:
-		if not VisualRows.shows(id, _look == ArtStylePref.INDIE, effects, Upscaler3D.state().x):
+		if not VisualRows.shows(id, _look == ArtStylePref.DEFINITIVE, effects, Upscaler3D.state().x):
 			continue
 		if ours.has(id):
 			out.append({"ours": ours[id]})
@@ -386,14 +386,14 @@ func _input(event: InputEvent) -> void:
 		if lost != "":
 			status_label.text += "  -  " + tr("taken from: %s") % KeyMap.title(lost)
 
-## Visuals: the look G switches (Legacy or Indie; owner, 2026-12-15: the main menu's Definitive Edition settings
+## Visuals: the look G switches (Legacy or Definitive; owner, 2026-12-15: the main menu's Definitive Edition settings
 ## lacked it). Godot-side like G itself: stored by ArtStylePref, applied live by the GROUP's nodes.
 func _add_visuals_row() -> void:
 	_add_godot_row("look", "Visuals", tr("Visuals") + KeyMap.behind("look"), ArtStylePref.CHOICE_NAMES,
 		ArtStylePref.CHOICES.find(ArtStylePref.load_style()), _on_visuals_selected,
 		tr("The look of the game: Legacy (the original 1996 pixels) or Definitive Edition (our own art); its key switches it in the game too."))
 
-## Floor Mist (plan item 92): the damp mist over the Indie look's Cathedral and Catacombs floors.
+## Floor Mist (plan item 92): the damp mist over the Definitive look's Cathedral and Catacombs floors.
 func _add_mist_row() -> void:
 	_add_godot_row("mist", "FloorMist", tr("Floor Mist"), [tr("Off"), tr("On")],
 		1 if ArtStylePref.load_mist() else 0, _on_mist_selected,

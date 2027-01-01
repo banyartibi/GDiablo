@@ -31,7 +31,7 @@ class LookColors(unittest.TestCase):
         self.assertEqual(lc.sample(img, [[10, 10], [50, 50], [70, 70]]).tolist(), [50, 50, 50])
 
     def test_places_the_original_did_not_draw_do_not_count(self):
-        legacy, indie = flat((0, 0, 0)), flat((90, 80, 70))
+        legacy, definitive = flat((0, 0, 0)), flat((90, 80, 70))
         legacy[:, 20:] = (40, 30, 20)
         self.assertEqual(lc.drawn(legacy, [[10, 10], [30, 10]]), [[30, 10]])
         self.assertEqual(lc.drawn(legacy, [[10, 10]]), [])

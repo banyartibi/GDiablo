@@ -11,16 +11,16 @@ const ORDER := ["look", "Upscaler Mode", "upscaler", "quality_3d", "mist", "Defi
 
 
 ## `upscaler`: the 3D picture's (upscaler_3d.gd), below 0 where there is none to choose.
-static func shows(id: String, indie: bool, effects: bool, upscaler := -1) -> bool:
+static func shows(id: String, definitive: bool, effects: bool, upscaler := -1) -> bool:
 	match id:
 		"Upscaler Mode":               # smooths the 1996 pixels
-			return not indie
+			return not definitive
 		"Soft Torchlight", "Surface Relief Mode", "Wet Floor":
-			return not indie and effects
+			return not definitive and effects
 		"mist":
-			return indie
+			return definitive
 		"upscaler":
-			return indie and upscaler >= 0
+			return definitive and upscaler >= 0
 		"quality_3d":
-			return indie and upscaler == Upscaler3D.FSR2
+			return definitive and upscaler == Upscaler3D.FSR2
 	return true

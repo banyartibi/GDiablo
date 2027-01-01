@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Colours of the same places in the Legacy and the Indie look (plan item 92).
+"""Colours of the same places in the Legacy and the Definitive look (plan item 92).
 
 scripts/look_pairs.sh shoots every place in both looks and writes the screen points of its floor, walls and liquid.
 This prints, per place and surface, the median colour of both looks as hue (degrees), saturation (0..1) and
-brightness (0..255), and whether Indie is within the targets of the design:
+brightness (0..255), and whether Definitive is within the targets of the design:
 
   hue within 15 degrees (only where Legacy's saturation is above 0.15), saturation within 0.10, brightness within 25 %
 
-  look_colors.py <dir with *_legacy.png, *_indie.png, *.json>
+  look_colors.py <dir with *_legacy.png, *_definitive.png, *.json>
 """
 import colorsys
 import json
@@ -47,15 +47,15 @@ def describe(rgb: np.ndarray) -> tuple[float, float, float]:
     return hue * 360.0, sat, 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-def judge(legacy: tuple, indie: tuple) -> list[str]:
+def judge(legacy: tuple, definitive: tuple) -> list[str]:
     """What is outside the targets: any of "hue", "sat", "lum"."""
     out = []
-    turn = abs(legacy[0] - indie[0]) % 360.0
+    turn = abs(legacy[0] - definitive[0]) % 360.0
     if legacy[1] > HUE_FROM_SAT and min(turn, 360.0 - turn) > HUE_MAX:
         out.append("hue")
-    if abs(legacy[1] - indie[1]) > SAT_MAX:
+    if abs(legacy[1] - definitive[1]) > SAT_MAX:
         out.append("sat")
-    if abs(legacy[2] - indie[2]) > LUM_MAX * max(legacy[2], 1.0):
+    if abs(legacy[2] - definitive[2]) > LUM_MAX * max(legacy[2], 1.0):
         out.append("lum")
     return out
 
@@ -66,17 +66,17 @@ def main() -> int:
         return 2
     folder = pathlib.Path(sys.argv[1])
     print(f"{'place':<11}{'surface':<9}{'n':>4}  {'legacy rgb':<13}{'hue':>4}{'sat':>6}{'lum':>5}   "
-          f"{'indie rgb':<13}{'hue':>4}{'sat':>6}{'lum':>5}  outside")
+          f"{'definitive rgb':<13}{'hue':>4}{'sat':>6}{'lum':>5}  outside")
     for meta in sorted(folder.glob("*.json")):
         place = meta.stem
         info = json.loads(meta.read_text())
         pics = {}
-        for look in ("legacy", "indie"):
+        for look in ("legacy", "definitive"):
             with Image.open(folder / f"{place}_{look}.png") as im:
                 pics[look] = np.asarray(im.convert("RGB"), dtype=np.float64)
         for surface, points in info["surfaces"].items():
             points = drawn(pics["legacy"], points)
-            a, b = sample(pics["legacy"], points), sample(pics["indie"], points)
+            a, b = sample(pics["legacy"], points), sample(pics["definitive"], points)
             if a is None or b is None:
                 print(f"{place:<11}{surface:<9}   0")
                 continue

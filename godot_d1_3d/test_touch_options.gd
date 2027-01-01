@@ -10,14 +10,14 @@ var options
 
 
 class Host extends RefCounted:
-	var indie := true
+	var definitive := true
 	var mist := true
 	var brightness := 100
 	var gamma := 50
 	var kept := 0
-	func get_graphics_style_label() -> String: return "Definitive Edition" if indie else "Legacy"
+	func get_graphics_style_label() -> String: return "Definitive Edition" if definitive else "Legacy"
 	func toggle_graphics_style() -> String:
-		indie = not indie
+		definitive = not definitive
 		return get_graphics_style_label()
 	func get_floor_mist() -> bool: return mist
 	func toggle_floor_mist() -> bool:
@@ -171,9 +171,9 @@ func _test_every_row() -> void:
 	await _open_in_menu()
 	await _press(options, "Picture")
 	await _tap_row("Visuals")
-	_check(not host.indie and options.list.rows[_row("Visuals")]["value"] == "Legacy", "Visuals: Legacy")
+	_check(not host.definitive and options.list.rows[_row("Visuals")]["value"] == "Legacy", "Visuals: Legacy")
 	await _tap_row("Visuals")
-	_check(host.indie, "and back")
+	_check(host.definitive, "and back")
 	var titles_now := func() -> Array: return options.list.rows.map(func(r): return r["text"])
 	_check("Floor Mist" in titles_now.call() and not "Wet Floor" in titles_now.call(), "Definitive Edition: the mist, no wet floor: %s" % [titles_now.call()])
 	await _tap_row("Floor Mist")

@@ -1,7 +1,7 @@
 class_name RemakeProjection
 extends RefCounted
 
-# The Diablo projection for the Indie look's 3D cameras.
+# The Diablo projection for the Definitive look's 3D cameras.
 #
 # 1 world unit = 1 cell. Cell (x, y) is world (x, 0, y); the engine draws it at screen
 # ((x - y) * 32, (x + y) * 16) world pixels (native_25d_view.gd tile_pos). That is a 2:1 dimetric view:

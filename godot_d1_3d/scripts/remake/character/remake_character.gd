@@ -1,7 +1,7 @@
 class_name RemakeCharacter
 extends "res://scripts/remake/figures/figure_body.gd"
 
-# An Indie hero (plan docs/superpowers/plans/2026-12-23-indie-figures.md): the class's baked figure for the worn armour
+# A Definitive hero (plan docs/superpowers/plans/2026-12-23-indie-figures.md): the class's baked figure for the worn armour
 # tier (assets/figures/hero_<class>_<l|m|h>.res, one skeleton for the three), the worn weapon, shield and helm as the item
 # models of plan item 93, and a RemakeAnimator that follows the engine's player state through the figure's own tables.
 # Host-agnostic: a 3D world (Town, dungeon) or the shared atlas viewport adds it as a child and calls drive() every
@@ -31,7 +31,7 @@ var gear: RemakeGearState = null          # the gear shown now (this character's
 var animator := RemakeAnimator.new()
 var last_out: Dictionary = {}               # the animator's result of the last drive() (read-only for dev traces: action_key_passed, action)
 
-var _moves: IndieFigureData = null         # the light tier: its tables serve all three
+var _moves: DefinitiveFigureData = null         # the light tier: its tables serve all three
 var _scratch := RemakeGearState.new()
 var _skin: ShaderMaterial = null
 var _item_skin: ShaderMaterial = null
@@ -51,11 +51,8 @@ static func figure_id(cls: int, tier: int) -> String:
 func _init(cls: int = 0) -> void:
 	hero_class = cls
 	_moves = Store.data(figure_id(cls, 0))
-	var more := {}
-	if cls == WARLOCK:
-		more["aaa_hero"] = 1.0   # the AAA hero path is his alone so far (item 65)
-		more["use_detail"] = 1.0
-		more["detail_tex"] = load("res://assets/figures/detail_atlas.png")
+	# Every hero on the AAA path (item 65): finer grain, micro-detail texture, full PBR metal. The warlock was first.
+	var more := {"aaa_hero": 1.0, "use_detail": 1.0, "detail_tex": load("res://assets/figures/detail_atlas.png")}
 	_skin = Store.new_material([], more)
 	_item_skin = ItemKit.material().duplicate() as ShaderMaterial
 	super(_moves, _skin)
@@ -205,7 +202,7 @@ func _arrange() -> void:
 	_skin.set_shader_parameter("hood_down", 1.0 if helm_on else 0.0)
 
 
-func data_of_tier() -> IndieFigureData:
+func data_of_tier() -> DefinitiveFigureData:
 	var d := Store.data(figure_id(hero_class, gear.tier if gear != null else 0))
 	return d if d != null else _moves
 

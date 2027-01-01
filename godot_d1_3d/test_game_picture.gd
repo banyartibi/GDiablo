@@ -15,7 +15,7 @@ var _fails := 0
 class Look:
 	extends Node2D
 	var layer: Node = null
-	func indie_layer() -> Node:
+	func definitive_layer() -> Node:
 		return layer
 
 

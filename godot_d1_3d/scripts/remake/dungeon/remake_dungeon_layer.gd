@@ -425,7 +425,19 @@ func _build_environment(theme: StringName = Kit.THEME_CATHEDRAL) -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = HELL_AMBIENT_COLOR if theme == Kit.THEME_HELL else AMBIENT_COLOR
 	env.ambient_light_energy = AMBIENT_ENERGY
-	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	# Full PBR, always on: a dim cold sky that is never drawn (the background stays black) but gives every
+	# metal and wet surface something real to reflect, as the approved style frame has it
+	# (cathedral_style_frame.gd). Without it a full metal reads black, so the shaders painted a sky into
+	# the albedo; with it they set METALLIC honestly and Godot's lights and this sky do the reflecting.
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.10, 0.12, 0.16)
+	sky_mat.sky_horizon_color = Color(0.12, 0.13, 0.16)
+	sky_mat.ground_horizon_color = Color(0.06, 0.065, 0.08)
+	sky_mat.ground_bottom_color = Color(0.03, 0.03, 0.04)
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.volumetric_fog_enabled = false
 	# the approved style frame's grade (cathedral_style_frame.gd)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC

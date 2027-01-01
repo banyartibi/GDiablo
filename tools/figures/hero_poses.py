@@ -34,7 +34,7 @@ def draw(at, tilt=(0, 1, 0)):
 
 
 def warrior():
-    S = dict(at=(.04, .735, 0), hips=(-66, -5, 0), spine=(-6, -6, 0), chest=(-6, -4, 0), neck=(10, -4, 0), head=(40, 0, 0), rg=(.30, .86, .06), lg=(.36, .77, -.42),
+    S = dict(at=(.04, .735, 0), hips=(-66, -5, 0), spine=(-6, -6, 0), chest=(-6, -4, 0), neck=(10, -4, 0), head=(40, 0, 0), rg=(.28, .82, .02), lg=(.30, .76, -.38),
              rhp=(.1, -.8, 1), lhp=(-.3, -1, -.1), lf=(.06, .085, -.31), lfr=(-32, 0, 0), lfp=(.45, 0, -1), rf=(.04, .085, .30), rfr=(-74, 0, 0), rfp=(1, 0, -.35))
     W = put(S, at=(.05, .69, .05), hips=(-74, -4, -4), spine=(-8, 0, -4), chest=(-10, 0, -4), head=(52, 0, 0), lf=(-.02, .085, -.40), rf=(.06, .085, .28))
     H = put(S, at=(.12, .66, -.10), hips=(-34, -16, 0), spine=(4, -10, 0), chest=(10, -10, 0), neck=(4, 4, 0), head=(14, 14, 0), lf=(-.02, .085, -.44), lfr=(-8, 0, 0), lfp=(0, 0, -1), rf=(.36, .10, .32),
@@ -61,15 +61,17 @@ def warrior():
     staff = [put(S, rhp=(.3, -.8, .6), lhp=(-.3, -1, .1), **pole((.21, .65, -.79), (.68, 1.06, .69), .60, .27)), put(W, rhp=(.5, -.7, .7), lhp=(-.3, -.8, -.4), **pole((.42, 1.04, -.80), (.42, 1.02, .80), .66, .32)),
              put(A, at=(.06, .69, -.04), hips=(-20, -6, 0), rhp=(.7, -.3, .8), lhp=(-.9, .1, .3), **pole((.25, .56, .50), (-.51, 1.40, -.90), .36, .68)),
              put(A, at=(.06, .69, -.04), hips=(-10, -6, 0), rhp=(.7, -.3, .8), lhp=(-.9, .1, .3), **pole((.35, .66, .46), (-.75, 1.10, -.80), .36, .68))]
-    walk_ = dict(at=(.02, .77, 0), hips=(-14, -4, 0), spine=(-2, -3, 0), chest=(-2, -3, 0), neck=(2, 2, 0), head=(12, 4, 0), lf=(-.10, .085, 0), rf=(.10, .085, 0), lfp=(-.1, 0, -1), rfp=(.1, 0, -1))
+    walk_ = dict(at=(.02, .77, 0), hips=(-18, -4, 0), spine=(-2, -3, 0), chest=(-2, -3, 0), neck=(2, 2, 0), head=(10, 4, 0), lf=(-.10, .085, 0), rf=(.10, .085, 0), lfp=(-.1, 0, -1), rfp=(.1, 0, -1))
     cast = dict(put(walk_, lf=(-.12, .085, -.14), rf=(.12, .085, .08), lfr=(10, 0, 0), rfr=(-24, 0, 0)), rg=(.24, 1.12, -.42), rhd=(0, 1, -.05), rhp=(.8, -.8, .2), lg=(-.30, .98, -.30), sd=(-.3, 0, -1, 0, 1, 0), lhp=(-.8, -.6, .4))
-    return dict(k=1.0, stances=dict(unarmed=fists, unarmed_shield=bash, sword=sword, sword_shield=sword_shield, bow=bow, axe=axe, staff=staff), walk=walk_, cast=cast, die='back',
+    # his own gait (the Barbarian shares it): shorter steps, lower foot lift, a heavier bob and shoulder roll under the plate
+    gait = dict(stride=.50, lift=.068, bob=.034, sway=.012, lean=3, twist=6)
+    return dict(k=1.0, stances=dict(unarmed=fists, unarmed_shield=bash, sword=sword, sword_shield=sword_shield, bow=bow, axe=axe, staff=staff), walk=walk_, cast=cast, gait=gait, die='back',
                 town=dict(walk_, at=(0, .785, 0), hips=(0, 0, 0), spine=(0, -2, 0), chest=(0, -2, 0), head=(0, 0, 0), rg=(.31, .72, -.05), lg=(-.31, .72, -.05), rhp=(.5, 0, 1), lhp=(-.5, 0, 1),
                           lf=(-.10, .085, -.05), rf=(.12, .085, .04), lfr=(12, 0, 0), rfr=(-18, 0, 0)))
 
 
 def rogue():
-    S = dict(at=(.03, .815, 0), hips=(-28, 0, 3), spine=(0, 0, -3), chest=(4, 2, -2), neck=(4, 0, 0), head=(16, -2, 0), rg=(.26, .72, -.02), lg=(-.18, .74, -.20), rhp=(.5, 0, 1), lhp=(-.7, 0, .8),
+    S = dict(at=(.03, .815, 0), hips=(-28, 0, 3), spine=(0, 0, -3), chest=(4, 2, -2), neck=(4, 0, 0), head=(16, -2, 0), rg=(.24, .70, -.04), lg=(-.18, .74, -.20), rhp=(.5, 0, 1), lhp=(-.7, 0, .8),
              lf=(-.07, .085, -.18), lfr=(4, 0, 0), lfp=(-.1, 0, -1), rf=(.12, .085, .16), rfr=(-44, 0, 0), rfp=(.5, 0, -1))
     W = put(S, at=(.03, .74, .0), hips=(-40, 0, 0), chest=(-10, 6, 0), head=(44, -4, 0), lf=(-.08, .085, -.42), lfr=(0, 0, 0), rf=(.24, .10, .20), rfr=(-50, -14, 0))
     H = put(S, at=(.04, .69, -.12), hips=(16, -14, 0), spine=(8, -10, 0), chest=(14, -10, 0), neck=(-4, 6, 0), head=(-24, 14, 0), lf=(-.08, .085, -.45), rf=(.22, .11, .20), rfr=(-20, -20, 0))
@@ -101,7 +103,7 @@ def rogue():
 
 
 def sorcerer():
-    S = dict(at=(.0, .80, .04), hips=(-10, -2, 0), spine=(0, -2, 0), chest=(0, -4, 0), neck=(0, -4, 0), head=(6, 0, 0), rg=(.38, .72, -.06), lg=(-.12, .82, -.40), rhp=(.6, .1, 1), lhp=(-.8, -.2, .6),
+    S = dict(at=(.0, .80, .04), hips=(-10, -2, 0), spine=(0, -2, 0), chest=(0, -4, 0), neck=(0, -4, 0), head=(6, 0, 0), rg=(.30, .70, -.10), lg=(-.16, .78, -.34), rhp=(.6, .1, 1), lhp=(-.8, -.2, .6),
              lf=(-.08, .085, -.24), lfr=(6, 0, 0), lfp=(-.1, 0, -1), rf=(.13, .085, .04), rfr=(-20, 0, 0), rfp=(.3, 0, -1))
     W = put(S, at=(.06, .74, -.06), hips=(-34, 0, 0), chest=(-12, 6, 0), head=(34, 0, 0), lf=(-.04, .085, -.44), rf=(.24, .10, .14), rfr=(-46, -14, 0))
     H = put(S, at=(.04, .72, -.18), hips=(14, -16, 0), spine=(8, -10, 0), chest=(12, -10, 0), neck=(-4, 4, 0), head=(-20, 18, 0), lf=(-.04, .085, -.52), rf=(.18, .11, .10), rfr=(-20, -22, 0))
@@ -128,7 +130,7 @@ def sorcerer():
 
 
 def monk():
-    S = dict(at=(.02, .79, .02), hips=(-26, 0, 0), spine=(0, -2, 0), chest=(2, 0, 0), neck=(4, 0, 0), head=(18, 0, 0), rg=(.22, 1.02, -.26), lg=(.04, .98, -.50), rhp=(.8, -.6, .4), lhp=(-.8, -.6, .3),
+    S = dict(at=(.02, .79, .02), hips=(-26, 0, 0), spine=(0, -2, 0), chest=(2, 0, 0), neck=(4, 0, 0), head=(18, 0, 0), rg=(.20, .94, -.24), lg=(-.02, .92, -.42), rhp=(.8, -.6, .4), lhp=(-.8, -.6, .3),
              lf=(-.09, .085, -.22), lfr=(4, 0, 0), lfp=(-.1, 0, -1), rf=(.17, .085, .06), rfr=(-40, 0, 0), rfp=(.5, 0, -1))
     W = put(S, at=(.02, .76, .0), hips=(-34, 0, 0), chest=(-8, 4, 0), head=(38, 0, 0), lf=(-.12, .085, -.34), rf=(.20, .09, .10), rfr=(-48, -10, 0))
     H = put(S, at=(-.04, .73, -.08), hips=(30, -10, 0), spine=(10, -6, 0), chest=(14, -4, 0), neck=(-4, 0, 0), head=(-34, 10, 0), rf=(.10, .085, -.34), rfr=(10, 0, 0), rfp=(.2, 0, -1), lf=(-.24, .10, .16), lfr=(30, -16, 0), lfp=(-.4, 0, -1))
@@ -228,7 +230,8 @@ def pose(F, cls):
         for f in ('rfr', 'lfr'):
             w[f] = (0, 0, 0)
         armed = name not in ('unarmed',)
-        table(F, 'WALK|' + name, walk(w, stride=.55, lift=.09, bob=.022, twist=5 if armed else 9, swing=.03 if armed else .12), sub=1, loop=True)
+        g = D.get('gait', {})
+        table(F, 'WALK|' + name, walk(w, stride=g.get('stride', .55), lift=g.get('lift', .09), bob=g.get('bob', .022), twist=g.get('twist', 5) if armed else 9, swing=.03 if armed else .12, lean=g.get('lean', 0), sway=g.get('sway', 0.0)), sub=1, loop=True)
         c = put(S, **sc(D['cast']))
         if name in ('unarmed', 'unarmed_shield'):
             c.pop('rhd', None)
@@ -247,7 +250,8 @@ def pose(F, cls):
     F.meta['town_hand'] = {'axe': 'L', 'staff': 'R' if cls in ('sorcerer', 'warlock') else 'L', 'bow': 'L', 'mace': 'R', 'mace_shield': 'R'}
     for name, (st, wk) in town_holds(cls, k).items():
         table(F, 'STAND|%s|town' % name, breathe(put(T, **st), 1.2, .006), sub=3, loop=True, length=3.4)
-        table(F, 'WALK|%s|town' % name, walk(put(T, **wk), stride=.55, lift=.09, bob=.022, twist=8, swing=.15 if name == '' else .07), sub=1, loop=True)
+        g = D.get('gait', {})
+        table(F, 'WALK|%s|town' % name, walk(put(T, **wk), stride=g.get('stride', .55), lift=g.get('lift', .09), bob=g.get('bob', .022), twist=8, swing=.15 if name == '' else .07, sway=g.get('sway', 0.0)), sub=1, loop=True)
     table(F, 'DEATH', fall(sc(D['stances']['unarmed'][0]), D['die'], flat=.11 * k, spread=.34 * k, legs=.33 * k))
 
 

@@ -4,7 +4,7 @@ extends SceneTree
 # needs-local: godot_d1_3d/bin/libdiablo.linux.template_debug.x86_64.so
 # (the main scene only creates its view when the engine library is built; scripts/run_tests.sh skips this suite without it)
 
-# Plan item 90: the game has two looks, Legacy (the 1996 pixels drawn and lit by Godot) and Indie (the project's own
+# Plan item 90: the game has two looks, Legacy (the 1996 pixels drawn and lit by Godot) and Definitive (the project's own
 # art), and one switch between them, G. The main scene is loaded without starting the engine.
 
 const Pref = preload("res://scripts/art_style_pref.gd")
@@ -50,7 +50,7 @@ class FakeLevel extends Node:
 	func get_object_sprite_data(_id: int) -> Dictionary: return _picture(96, 128)
 	func get_missile_sprite_data(_id: int) -> Dictionary: return _picture(32, 40)
 
-# Two of everything: 1 is drawn by the Indie layer in 3D, 2 is not. It notes for which of them a picture is asked.
+# Two of everything: 1 is drawn by the Definitive layer in 3D, 2 is not. It notes for which of them a picture is asked.
 class CountingLevel extends FakeLevel:
 	var asked := []
 	func _two(d: Dictionary, x: String, px := "") -> Array:
@@ -139,7 +139,7 @@ func _initialize() -> void:
 	_test_view_basics(view, "at the start")
 	_test_switch(main_node, view)
 	_test_layers(view)
-	for look in [Pref.LEGACY, Pref.INDIE]:
+	for look in [Pref.LEGACY, Pref.DEFINITIVE]:
 		view.set_art_style(look)
 		_test_view_basics(view, "in " + Pref.CHOICE_NAMES[look])
 	_test_one_source(view)
@@ -151,27 +151,27 @@ func _initialize() -> void:
 	quit(1 if _failed else 0)
 
 func _test_names(view) -> void:
-	_check(view.ArtStyle == {"LEGACY": 0, "INDIE": 1}, "the view knows two looks")
+	_check(view.ArtStyle == {"LEGACY": 0, "DEFINITIVE": 1}, "the view knows two looks")
 	_check(view.ART_STYLE_NAMES == Pref.CHOICE_NAMES, "the view and the menu use the same names")
-	_check(view.DEFAULT_ART_STYLE == Pref.DEFAULT_STYLE and view.get_art_style() == Pref.INDIE, "the game starts in Indie")
+	_check(view.DEFAULT_ART_STYLE == Pref.DEFAULT_STYLE and view.get_art_style() == Pref.DEFINITIVE, "the game starts in Definitive")
 
 func _test_switch(main_node, view) -> void:
 	var seen := [main_node.cycle_art_style(), main_node.cycle_art_style()]
-	_check(seen == [Pref.LEGACY, Pref.INDIE], "G goes Indie, Legacy, Indie (got %s)" % str(seen))
+	_check(seen == [Pref.LEGACY, Pref.DEFINITIVE], "G goes Definitive, Legacy, Definitive (got %s)" % str(seen))
 	view.set_art_style(Pref.LEGACY)
 	view.set_art_style(99)
-	_check(view.get_art_style() == Pref.INDIE, "an unknown look is the default")
+	_check(view.get_art_style() == Pref.DEFINITIVE, "an unknown look is the default")
 	var labels := [main_node.toggle_graphics_style(), main_node.toggle_graphics_style()]
 	_check(labels == ["Legacy", "Definitive Edition"], "the Visuals option goes the same way and names the look (got %s)" % str(labels))
 
-# Indie's own 3D layers belong to Indie only.
+# Definitive's own 3D layers belong to Definitive only.
 func _test_layers(view) -> void:
 	view.is_active = true
 	view.last_level_idx = 0
 	view.set_art_style(Pref.LEGACY)
-	_check(not view._remake_town_active() and not view.remake_build_pending(), "Legacy never builds the Indie town")
-	view.set_art_style(Pref.INDIE)
-	_check(view._remake_town_active(), "Indie draws its own town")
+	_check(not view._remake_town_active() and not view.remake_build_pending(), "Legacy never builds the Definitive town")
+	view.set_art_style(Pref.DEFINITIVE)
+	_check(view._remake_town_active(), "Definitive draws its own town")
 	view.is_active = false
 	view.last_level_idx = -999
 
@@ -230,7 +230,7 @@ func _test_legacy_sprites(view) -> void:
 	view.diablo_bridge = real
 	view.last_level_idx = -999
 	view._init_bridge_caps()
-	view.set_art_style(Pref.INDIE)
+	view.set_art_style(Pref.DEFINITIVE)
 	fake.free()
 
 # One view in the game for both looks, and the main menu outside it; the old display modes are gone.
@@ -304,7 +304,7 @@ func _test_rehearsal(view) -> void:
 	var layer := FakeLayer.new()
 	view.diablo_bridge = CountingLevel.new()
 	view._init_bridge_caps()
-	view.set_art_style(Pref.INDIE)
+	view.set_art_style(Pref.DEFINITIVE)
 	view.is_active = true
 	view.last_level_idx = 2
 	view.pending_dungeon_rebuild = false
@@ -331,13 +331,13 @@ func _test_rehearsal(view) -> void:
 	view._init_bridge_caps()
 	layer.free()
 
-# Plan item 88: what the Indie layer draws in 3D costs nothing in 2D: no picture is asked for a sprite that is hidden, and
+# Plan item 88: what the Definitive layer draws in 3D costs nothing in 2D: no picture is asked for a sprite that is hidden, and
 # none for a monster off the screen. When the layer goes, the sprites are back.
 func _test_no_hidden_work(view) -> void:
 	var real = view.diablo_bridge
 	var fake := CountingLevel.new()
 	var layer := FakeLayer.new()
-	view.set_art_style(Pref.INDIE)
+	view.set_art_style(Pref.DEFINITIVE)
 	_forget_sprites(view)
 	view.diablo_bridge = fake
 	view._init_bridge_caps()
@@ -380,7 +380,7 @@ func _test_one_game_view(main_node, view) -> void:
 	var real = main_node.diablo_bridge
 	var fake := FakeBridge.new()
 	main_node.diablo_bridge = fake
-	for look in [Pref.LEGACY, Pref.INDIE]:
+	for look in [Pref.LEGACY, Pref.DEFINITIVE]:
 		var name: String = Pref.CHOICE_NAMES[look]
 		view.set_art_style(look)
 		fake.in_game = true

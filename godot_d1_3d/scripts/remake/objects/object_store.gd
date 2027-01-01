@@ -1,7 +1,7 @@
 class_name RemakeObjectStore
 extends RefCounted
 
-# The baked Indie level objects (assets/objects/<id>.res) as scene nodes. All of them share one material and equal objects share
+# The baked Definitive level objects (assets/objects/<id>.res) as scene nodes. All of them share one material and equal objects share
 # their meshes. A node built here follows the props' state metas (cathedral_props.gd): META_STATES the states a part shows in,
 # META_POSES its transform per state.
 

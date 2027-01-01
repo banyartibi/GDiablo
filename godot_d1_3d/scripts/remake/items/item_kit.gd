@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Mesh builder of the Indie items (plan item 93). A part is written where it is seen in the item's bag picture: x to the
+# Mesh builder of the Definitive items (plan item 93). A part is written where it is seen in the item's bag picture: x to the
 # right, y DOWN, 28 units to a bag cell; depth z towards the viewer. commit() gives one mesh in cells, centred on the
 # picture, +Y up, +Z to the viewer. The basic shape is the loft: stations [x, y, half width, half depth(, z)] along a
 # path, joined by one section. Rule #12: shapes are written by hand here, nothing is read from the original art.

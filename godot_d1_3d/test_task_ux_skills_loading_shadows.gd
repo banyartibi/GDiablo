@@ -2,16 +2,16 @@ extends SceneTree
 
 # Plan item 60: the parts of native_25d_view the Loading screen hold reads.
 class FakeRemakeView extends Node:
-	enum ArtStyle { LEGACY, INDIE }
+	enum ArtStyle { LEGACY, DEFINITIVE }
 	var is_active := true
-	var art_style: int = ArtStyle.INDIE
+	var art_style: int = ArtStyle.DEFINITIVE
 	var pending := true
 	var remake_loading_hold := false
 	func remake_build_pending() -> bool:
 		return pending
 	func set_remake_loading_hold(on: bool) -> void:
 		remake_loading_hold = on
-	func indie_layer() -> Node:      # no 3D picture: the game view keeps the screen's size
+	func definitive_layer() -> Node:      # no 3D picture: the game view keeps the screen's size
 		return null
 
 # ==============================================================================
@@ -240,7 +240,7 @@ func _run_tests():
 	assert(receiver.loading_label.get_theme_color("font_color").is_equal_approx(Color(0.851, 0.149, 0.102, 1.0)), "Font color must be authentic Diablo Red #d9261a")
 
 	if receiver.native_25d_instance != null:   # none in a checkout without the engine library (GitHub's checks)
-		receiver.native_25d_instance.art_style = receiver.native_25d_instance.ArtStyle.LEGACY   # Indie holds the screen: Test 2b
+		receiver.native_25d_instance.art_style = receiver.native_25d_instance.ArtStyle.LEGACY   # Definitive holds the screen: Test 2b
 	# Test 2a: At Main Menu (not in-game), Loading screen MUST remain hidden even if bridge is not ready
 	var old_running = bridge.is_game_running()
 	bridge._level_loading = true
@@ -256,7 +256,7 @@ func _run_tests():
 	assert(receiver.loading_layer.visible == false, "Loading screen layer must hide when level loading completes")
 	print("  -> PASS: Red Loading... screen triggers accurately on level transition without blocking main menu")
 
-	# Test 2b (plan item 60): in Indie the screen stays up after the load while the view's layer is still building,
+	# Test 2b (plan item 60): in Definitive the screen stays up after the load while the view's layer is still building,
 	# with the view told to build in long slices; it hides once the build is done. Legacy hides it at once.
 	var fake_view := FakeRemakeView.new()
 	var old_view = receiver.native_25d_instance
@@ -266,14 +266,14 @@ func _run_tests():
 	bridge._level_loading = false
 	for i in 30:   # 0.48 s, past the minimum hold
 		receiver._process(0.016)
-	assert(receiver.loading_layer.visible == true, "Indie: the Loading screen stays up while the layer builds")
-	assert(bridge._logic_held == true, "Indie: the engine's game logic waits while the screen covers the build (item 63)")
-	assert(fake_view.remake_loading_hold == true, "Indie: the view is told the screen covers the build")
+	assert(receiver.loading_layer.visible == true, "Definitive: the Loading screen stays up while the layer builds")
+	assert(bridge._logic_held == true, "Definitive: the engine's game logic waits while the screen covers the build (item 63)")
+	assert(fake_view.remake_loading_hold == true, "Definitive: the view is told the screen covers the build")
 	fake_view.pending = false
 	receiver._process(0.016)
-	assert(receiver.loading_layer.visible == false, "Indie: the Loading screen hides once the layer is built")
-	assert(bridge._logic_held == false, "Indie: the game logic goes on once the layer is built (item 63)")
-	assert(fake_view.remake_loading_hold == false, "Indie: the view goes back to short slices")
+	assert(receiver.loading_layer.visible == false, "Definitive: the Loading screen hides once the layer is built")
+	assert(bridge._logic_held == false, "Definitive: the game logic goes on once the layer is built (item 63)")
+	assert(fake_view.remake_loading_hold == false, "Definitive: the view goes back to short slices")
 	fake_view.art_style = FakeRemakeView.ArtStyle.LEGACY
 	fake_view.pending = true
 	bridge._level_loading = true
@@ -285,7 +285,7 @@ func _run_tests():
 	assert(bridge._hold_calls == 2, "the hold is sent on change only: once on, once off (got %d)" % bridge._hold_calls)
 	receiver.native_25d_instance = old_view
 	fake_view.free()
-	print("  -> PASS: Indie holds the Loading screen until its layer is built (plan item 60)")
+	print("  -> PASS: Definitive holds the Loading screen until its layer is built (plan item 60)")
 
 	print("\n==================================================================")
 	print("  ALL 2 TESTS PASSED WITH 100% SUCCESS!")

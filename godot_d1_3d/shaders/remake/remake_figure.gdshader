@@ -1,9 +1,9 @@
 shader_type spatial;
 
-// The Indie figures (tools/figures/): one shader for skin, cloth, leather, metal, mail, hair, bone, fur, scales, rock.
+// The Definitive figures (tools/figures/): one shader for skin, cloth, leather, metal, mail, hair, bone, fur, scales, rock.
 // Vertex data: COLOR the painted colour, CUSTOM0 the resting position (the grain sticks to the body while it moves),
 // CUSTOM1 how much each recolour channel applies, CUSTOM2 roughness, metal, glow, surface pattern / 16.
-// Engine light map like the other Indie materials: no tint of brightness, no lift (engine invariant #4).
+// Engine light map like the other Definitive materials: no tint of brightness, no lift (engine invariant #4).
 
 #include "res://shaders/remake/remake_light_map.gdshaderinc"
 #include "res://shaders/remake/remake_figure_grain.gdshaderinc"
@@ -17,7 +17,7 @@ uniform float stone = 0.0;          // 1: the whole figure as grey rock (the Gar
 uniform float glow_energy = 2.0;
 uniform vec4 hide = vec4(0.0);      // 1 hides: hair, the armour's own helmet, the quiver, the scabbard (the heroes)
 uniform float hood_down = 0.0;      // 1: no hood on the head, a helm or a crown is there (the Warlock)
-uniform float aaa_hero = 0.0;         // 1: the AAA hero path (finer grain, stronger metal, a rim in the floor's own light)
+uniform float aaa_hero = 0.0;         // 1: the AAA hero path (finer grain, stronger glow; the metal is full PBR either way)
 uniform float use_detail = 0.0;       // 1: triplanar micro-detail from detail_tex (item 65, texture phase)
 uniform sampler2D detail_tex;         // 4x4 tiles, tile id = surface pattern; R height, G roughness, B albedo micro, A cavity
 uniform float detail_scale = 1.2;     // atlas tiles per unit
@@ -102,7 +102,7 @@ void fragment() {
 			+ (vec3(0.0, 0.0, sz) - (vec3(sz, 0.0, 0.0) * gz.x + vec3(0.0, 1.0, 0.0) * gz.y) * bs) * w.z;
 		NORMAL = normalize(MODEL_NORMAL_MATRIX * normalize(acc));
 		c *= mix(vec3(1.0), clamp(dt.bbb * 2.0, 0.0, 2.0), 0.85);
-		c *= mix(1.0, dt.a, 0.8);
+		// dt.a, the detail cavity, is not multiplied into the colour: it reaches the surface as AO below
 	}
 	float g = grain(k, rp);
 	if (aaa_hero > 0.5) {
@@ -116,15 +116,15 @@ void fragment() {
 	vec3 bent = abs(det) * NORMAL - sign(det) * (dFdx(g) * r1 + dFdy(g) * r2) * depth_of(k);
 	NORMAL = dot(bent, bent) > 1e-18 ? normalize(bent) : NORMAL;     // det is 0 where a triangle covers a corner of the pixel only
 	c *= 0.80 + 0.40 * g;
-	// metal: a painted sky and ground in the reflection, there is no room to mirror (part of the colour, so the floor's light still rules)
-	float ry = reflect(-VIEW, NORMAL).y;
-	c *= mix(1.0, 0.55 + 1.9 * smoothstep(0.30, 0.62, ry) * (1.0 - 0.55 * smoothstep(0.70, 0.95, ry)) + 0.35 * smoothstep(-0.35, -0.75, ry), smoothstep(0.1, 0.4, metal));
-	c *= mix(1.0, 0.80 + 0.55 * smoothstep(0.25, 0.9, ry), aaa_hero * smoothstep(0.1, 0.4, metal));
+	// Full PBR, always on: the albedo stays the bare paint, lit only by the engine's light map (Rule #4).
+	// Metals reflect the layers' real lights and the dim sky of their environment; no sky is painted into
+	// the colour any more, and the edge light a fresnel reflection gives comes from those same lights.
 	vec3 lit = remake_light_map_apply(c, NODE_POSITION_WORLD);
-	float rim = pow(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 3.0);
-	ALBEDO = lit * (1.0 + rim * aaa_hero * 0.55);
+	ALBEDO = lit;
 	ROUGHNESS = clamp(rough + (0.5 - g) * 0.22 + (use_detail > 0.5 ? (dt.g - 0.5) * 0.5 : 0.0), 0.10, 1.0);
 	METALLIC = metal;
-	SPECULAR = 0.4;
+	SPECULAR = 0.5;
+	AO = clamp((0.70 + 0.50 * g) * (use_detail > 0.5 ? mix(1.0, dt.a, 0.85) : 1.0), 0.0, 1.0);
+	AO_LIGHT_AFFECT = 0.6;
 	EMISSION = c * mt.z * glow_energy * (1.0 + aaa_hero * 0.5) * (1.0 - stone);
 }

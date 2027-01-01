@@ -4,7 +4,7 @@ set -uo pipefail
 # Plan items 71 and 100: render the loading pictures (one per level theme and the Skeleton King's, each with its chief
 # monster) off-screen at 2560x1200, on a private headless Wayland compositor (scripts/lib/offscreen_run.sh; never the
 # desktop). One Godot run per picture (the kit's theme and material caches are per process). Everything is drawn by code
-# from the Indie kit and the sculpted figures, so the PNGs hold no game art (Rule #12) and are committed:
+# from the Definitive kit and the sculpted figures, so the PNGs hold no game art (Rule #12) and are committed:
 #   godot_d1_3d/assets/remake/loading/<name>.png   (assets/ is the repo-root folder the Godot project links to)
 #
 #   scripts/render_remake_loading_screens.sh                 # all eight

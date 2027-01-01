@@ -148,7 +148,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 How it works inside (threads, the bridge between the core and Godot, the renderers, the art made by code) is in
-[CODEBASE_DOCUMENTATION.md](CODEBASE_DOCUMENTATION.md). In code and there the Definitive Edition look is called *Indie*.
+[CODEBASE_DOCUMENTATION.md](CODEBASE_DOCUMENTATION.md). In code and there the Definitive Edition look is called *Definitive*.
 
 ## Support
 

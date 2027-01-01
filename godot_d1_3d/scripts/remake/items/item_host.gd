@@ -1,6 +1,6 @@
 extends Node3D
 
-# The floor items of the Indie look in 3D (plan items 74 and 93): gold as heaps of coins (gold_pile.gd), everything else
+# The floor items of the Definitive look in 3D (plan items 74 and 93): gold as heaps of coins (gold_pile.gd), everything else
 # as its own model (item_models.gd), in the size, the lie and the fall of the original (item_floor.gd). One node per engine
 # item id. The engine places, drops, lists and picks up every item (GEMINI.md Rule #8); this only draws. draws() tells the
 # view which 2D sprites to hide; labels and loot beams stay 2D.

@@ -60,7 +60,7 @@ func _run() -> void:
 	await process_frame
 	_check("the replaced hero is freed on a class change", not is_instance_valid(hero_b))
 
-	# Town in Indie, G to Legacy, another level, G back to Indie: the Town layer freed the hero with itself, and the
+	# Town in Definitive, G to Legacy, another level, G back to Definitive: the Town layer freed the hero with itself, and the
 	# call must still run to its end (the light sync is the last thing it sets)
 	view._remake_host_hero.free()
 	view._remake_light_sync = LightSyncSpy.new()

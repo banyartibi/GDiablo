@@ -1,6 +1,6 @@
 extends RefCounted
 
-# How an item lies on the floor of the Indie look and how it falls there (plan item 93). The engine knows 43 kinds of
+# How an item lies on the floor of the Definitive look and how it falls there (plan item 93). The engine knows 43 kinds of
 # floor pictures (items.cpp ItemCAnimTbl) and drops each with its own animation; here each kind says how the model lies,
 # how big the original is at rest and how its fall runs. Sizes and heights are in the original's pixels (a cell is 64x32).
 

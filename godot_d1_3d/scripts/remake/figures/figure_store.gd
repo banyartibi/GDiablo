@@ -1,4 +1,4 @@
-class_name IndieFigureStore
+class_name DefinitiveFigureStore
 extends RefCounted
 
 # The baked figures: loaded once, on ResourceLoader's threads, and the materials they share. A figure asked for before
@@ -8,7 +8,7 @@ const DIR := "res://assets/figures/"
 const MAX_KEYS := 12      # as in the shader
 const SHADER := preload("res://shaders/remake/remake_figure.gdshader")
 
-static var _data: Dictionary = {}        # id -> IndieFigureData
+static var _data: Dictionary = {}        # id -> DefinitiveFigureData
 static var _state: Dictionary = {}       # id -> 0 no such file, 1 loading
 static var _materials: Dictionary = {}   # "id|variant" -> ShaderMaterial
 static var _light_map: Texture2D = null
@@ -50,13 +50,13 @@ static func ready(id: String) -> bool:
 			_data[id] = ResourceLoader.load_threaded_get(path_of(id))
 			return true
 		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			push_error("Indie figure %s does not load" % id)
+			push_error("Definitive figure %s does not load" % id)
 			_state[id] = 0
 	return false
 
 
 ## The figure now, waiting for the file if need be (heroes, menus, tests); null when there is none.
-static func data(id: String) -> IndieFigureData:
+static func data(id: String) -> DefinitiveFigureData:
 	if not _data.has(id) and has(id):
 		if int(_state.get(id, 0)) == 1:
 			_data[id] = ResourceLoader.load_threaded_get(path_of(id))

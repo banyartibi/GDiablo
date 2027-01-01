@@ -10,10 +10,10 @@ extends RefCounted
 #   "column": a pier or pillar at the cell's north corner,
 #   "floor":  the cell's floor kind,
 #   "object": true where the engine's cell is solid because an object stands on it: nothing is built there.
-#   "stands": the Indie object (cathedral_props.gd) that is part of the level's own pieces and no object of the engine: it is placed
+#   "stands": the Definitive object (cathedral_props.gd) that is part of the level's own pieces and no object of the engine: it is placed
 #             in the middle of this cell and may reach over its neighbours, which are "object" cells too.
 #   "apse":   true where the wall's arch is a deep vaulted niche (megatiles 107..112), not a blind one.
-#   "wall_thing": the Indie object (cathedral_props.gd) that stands in that niche or hangs on that wall, in the middle of the arch; on the
+#   "wall_thing": the Definitive object (cathedral_props.gd) that stands in that niche or hangs on that wall, in the middle of the arch; on the
 #             first cell of the two (the original's pieces have it painted on: a stone cross, a stone knight, two burial slabs).
 #   "wall_variant": &"breach_a", &"breach_b": the two halves of the wall that is broken through into the Dark Passage (megatile 206, plan
 #             item 158); an &"arch" for it is a way through. `BLOCK`: the six megatiles behind it are earth up to the walls' height.

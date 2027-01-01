@@ -1,13 +1,13 @@
 extends "res://scripts/remake/capture_remake_cathedral.gd"
 
-# The same place in the Legacy and the Indie look, for tools/look_colors.py (plan item 92). Run through
+# The same place in the Legacy and the Definitive look, for tools/look_colors.py (plan item 92). Run through
 # scripts/look_pairs.sh (off-screen, on a copy of the saves).
 #
 #   LOOK_PLACES="town,village,cathedral,catacombs,caves,hell,hive,crypt"   which places (default all)
 #   LOOK_PLACES="door_cathedral,door_catacombs,door_caves,door_hell,door_hive,door_crypt"   Town's ways down (never in the default)
-#   LOOK_ONLY_INDIE=1   no Legacy shot: the pictures of an earlier run are the measure
+#   LOOK_ONLY_DEFINITIVE=1   no Legacy shot: the pictures of an earlier run are the measure
 #
-# Per place: <place>_indie.png, <place>_legacy.png without the HUD, and <place>.json with the GPU time of the Indie
+# Per place: <place>_definitive.png, <place>_legacy.png without the HUD, and <place>.json with the GPU time of the Definitive
 # view and the screen points of its surfaces: floor, wall and liquid in a dungeon; grass, path, cobble, water and tree in
 # Town. Only cells the engine lights well count, so both looks are measured where there is something to see.
 
@@ -45,7 +45,7 @@ func _pair(place: String) -> void:
 	var level: int = LEVEL_OF[place]
 	LEVELS = [level]
 	view.camera_look_offset = Vector2.ZERO
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	if bridge.get_current_level() != level:
 		if await _warp(level) < 0.0:
 			return
@@ -55,16 +55,16 @@ func _pair(place: String) -> void:
 		await _walk_to(_square_cell())
 	await _sample(3.0)
 	var surfaces := _town_surfaces() if level == 0 else _dungeon_surfaces()
-	_save("%s_indie" % place)
+	_save("%s_definitive" % place)
 	var info := {"gpu_ms": _median(gpu_ms), "zoom": view.camera.zoom.x, "surfaces": surfaces}
 	var f := FileAccess.open("%s/%s.json" % [out_dir, place], FileAccess.WRITE)
 	f.store_string(JSON.stringify(info))
 	f.close()
-	if OS.get_environment("LOOK_ONLY_INDIE") == "":
+	if OS.get_environment("LOOK_ONLY_DEFINITIVE") == "":
 		view.set_art_style(view.ArtStyle.LEGACY)
 		await _wait(2.5)
 		_save("%s_legacy" % place)
-		view.set_art_style(view.ArtStyle.INDIE)
+		view.set_art_style(view.ArtStyle.DEFINITIVE)
 	var counts := ""
 	for s in surfaces:
 		counts += " %s=%d" % [s, surfaces[s].size()]
@@ -76,7 +76,7 @@ func _door(place: String) -> void:
 	if bridge.get_current_level() != 0 and await _warp(0) < 0.0:   # a hero saved in a dungeon goes to Town first
 		return
 	view.camera_look_offset = Vector2.ZERO
-	view.set_art_style(view.ArtStyle.INDIE)
+	view.set_art_style(view.ArtStyle.DEFINITIVE)
 	await _wait_built(0)
 	ctrl.hud.visible = false
 	var solid: PackedByteArray = bridge.get_dungeon_solidity_grid()
@@ -94,18 +94,18 @@ func _door(place: String) -> void:
 				if Vector2(c).distance_to(Vector2(at)) > 4.0 and solid[y * GRID + x] == 1 and _hero_cell().distance_to(Vector2(c)) < best:
 					best = _hero_cell().distance_to(Vector2(c))
 					stand = c
-	if OS.get_environment("DOORS_INDIE") != "1":   # Legacy draws only what is near the hero; Indie draws the whole Town
+	if OS.get_environment("DOORS_DEFINITIVE") != "1":   # Legacy draws only what is near the hero; Definitive draws the whole Town
 		await _hop_to(stand, 1.0, 40)
 	await _look_at_cell(at)
-	if OS.get_environment("DOORS_OPEN") == "1":   # no save has the Hive or the Crypt open: show Indie's open state anyway
+	if OS.get_environment("DOORS_OPEN") == "1":   # no save has the Hive or the Crypt open: show Definitive's open state anyway
 		_open_door(place.trim_prefix("door_"))
 		await _wait(1.0)
-	_save("%s_indie" % place)
-	if OS.get_environment("DOORS_INDIE") != "1":
+	_save("%s_definitive" % place)
+	if OS.get_environment("DOORS_DEFINITIVE") != "1":
 		view.set_art_style(view.ArtStyle.LEGACY)
 		await _wait(2.5)
 		_save("%s_legacy" % place)
-		view.set_art_style(view.ArtStyle.INDIE)
+		view.set_art_style(view.ArtStyle.DEFINITIVE)
 	print("[CAPTURE] pair %s hero=%s stand=%s" % [place, str(_hero_cell()), str(stand)])
 
 func _open_door(kind: String) -> void:
@@ -145,7 +145,7 @@ func _add(points: Array, p: Vector3) -> void:
 func _dungeon_surfaces() -> Dictionary:
 	var out := {"floor": [], "wall": [], "liquid": []}
 	if not _layer_live():
-		print("[CAPTURE] FAIL: no Indie layer on level %d" % bridge.get_current_level())
+		print("[CAPTURE] FAIL: no Definitive layer on level %d" % bridge.get_current_level())
 		return out
 	var cells: Array = view.remake_dungeon_layer._cells
 	var light: PackedByteArray = bridge.get_dungeon_light_grid()

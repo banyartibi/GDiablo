@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Plan item 93: every item on the floor of the Indie look is its own 3D model (item_host.gd). The engine still places,
+# Plan item 93: every item on the floor of the Definitive look is its own 3D model (item_host.gd). The engine still places,
 # drops and picks up the items; the host only shows them where they are, in the original's size and with its fall.
 
 const ItemHost = preload("res://scripts/remake/items/item_host.gd")
@@ -35,7 +35,7 @@ func _settle(h: Node3D, items: Array, frames := 400) -> int:
 	return -1
 
 
-## The picture's size on the screen in original pixels, seen by the Indie camera.
+## The picture's size on the screen in original pixels, seen by the Definitive camera.
 func _seen(n: Node3D) -> Rect2:
 	var mi: MeshInstance3D = n.get_node("Body")
 	var r := Rect2()
@@ -174,7 +174,7 @@ func _run() -> void:
 	if _failed:
 		quit(1)
 		return
-	print("ALL PASS: test_indie_floor_items")
+	print("ALL PASS: test_definitive_floor_items")
 	quit(0)
 
 

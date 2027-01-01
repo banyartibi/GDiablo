@@ -293,7 +293,7 @@ func _test_floor_under_structure() -> void:
 	Kit.set_theme(Kit.THEME_CATHEDRAL)
 	print("  every cell of a room has its floor, the wall and pier cells too: %d" % want)
 
-# Item 92: the original draws the solid rock behind the walls as a dark surface of its own. Indie left it out, and it
+# Item 92: the original draws the solid rock behind the walls as a dark surface of its own. Definitive left it out, and it
 # showed as black holes and black fields between the rooms. Hell has its lava sea there.
 func _test_solid_mass() -> void:
 	var Kit = load("res://scripts/remake/dungeon/cathedral_kit.gd")

@@ -75,7 +75,7 @@ func _run() -> void:
 		return _fail("the game did not start")
 	var view = game.native_25d_instance
 	if not await _until(func(): return _layer(view) != null, 90.0):
-		return _fail("no Indie picture came")
+		return _fail("no Definitive picture came")
 	_load_ms = Time.get_ticks_msec() - start
 	await _wait(5.0)
 	_out = FileAccess.open(base + ".csv", FileAccess.WRITE)

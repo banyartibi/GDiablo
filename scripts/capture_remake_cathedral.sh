@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# Remake Cathedral in the real game: load a Town save, warp to levels 1-4 (dev warp, D1DE_DEV_WARP=1), shoot Indie vs Legacy,
+# Remake Cathedral in the real game: load a Town save, warp to levels 1-4 (dev warp, D1DE_DEV_WARP=1), shoot Definitive vs Legacy,
 # walk, soak Town -> Cathedral -> Hell (Rule #6). Script: godot_d1_3d/scripts/remake/capture_remake_cathedral.gd
 #
 #   ./scripts/capture_remake_cathedral.sh              # save 1 (Town)

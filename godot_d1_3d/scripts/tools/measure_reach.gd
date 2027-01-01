@@ -34,7 +34,7 @@ static func ids() -> PackedStringArray:
 
 ## Out from where it stands and up: calm, in any other movement, and as it lies in the end. Rounded up to 0.01.
 static func measure(id: String) -> PackedFloat32Array:
-	var d: IndieFigureData = load(DIR + id + ".res")
+	var d: DefinitiveFigureData = load(DIR + id + ".res")
 	var moves := d
 	if d.anims.is_empty():                # a hero's armour: the light one's movements
 		moves = load(DIR + id.left(-1) + "l.res")

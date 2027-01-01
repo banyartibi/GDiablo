@@ -10,7 +10,7 @@ extends SceneTree
 # CAPTURE_MODE=church (R-10 / R-7): after the build, reports the entrance states and the church / entrance
 # nodes, walks to the church door and captures it at noon (near and wide), at night, and in the Legacy look.
 #
-# Loads the save, switches to the Indie look, then captures the Town at
+# Loads the save, switches to the Definitive look, then captures the Town at
 # morning, noon, dusk and night, walks the hero four cells east (DiabloBridge.walk_to_tile) capturing mid-walk
 # and after, and prints [CAPTURE] lines with the GPU frame time of the game view at 1440p.
 
@@ -164,7 +164,7 @@ func _process(delta: float) -> bool:
 					quit(1)
 					return false
 				_shot("before_enhanced")
-				view.set_art_style(view.ArtStyle.INDIE)
+				view.set_art_style(view.ArtStyle.DEFINITIVE)
 				phase = "build"
 				wait = 4.0
 		"build":
@@ -265,7 +265,7 @@ func _process(delta: float) -> bool:
 		"legacy":
 			wait -= delta
 			if wait <= 0.0:
-				view.set_art_style(view.ArtStyle.INDIE)
+				view.set_art_style(view.ArtStyle.DEFINITIVE)
 				phase = "back"
 				wait = 4.0
 		"back":

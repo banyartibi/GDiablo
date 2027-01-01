@@ -55,7 +55,7 @@ const LOADING_HOLD_MIN_S := 0.25
 const LOADING_HOLD_MAX_S := 20.0
 var _loading_hold_s := 0.0
 var _loading_hold_armed := false
-# Plan items 71 and 100: in the Indie look the loading screen shows the picture of where the load is heading.
+# Plan items 71 and 100: in the Definitive look the loading screen shows the picture of where the load is heading.
 const RemakeLoadingScreen = preload("res://scripts/remake/loading/remake_loading_screen.gd")
 const LOADING_FADE_S := 0.2
 const LOADING_RED := Color(0.851, 0.149, 0.102)   # the 1996 screen's #d9261a
@@ -66,7 +66,7 @@ var _ld_path := ""
 var _ld_textures := {}              # path -> Texture2D (at most a few MB each, loaded on first use)
 var _engine_hold_sent := false   # plan item 63: the last game-logic hold sent to the engine
 
-# The game's one view (since plan item 90, 2026-12-22): both looks, Legacy and Indie, are drawn by it.
+# The game's one view (since plan item 90, 2026-12-22): both looks, Legacy and Definitive, are drawn by it.
 var native_25d_scene = preload("res://scenes/views/native_25d_view.tscn")
 var native_25d_instance = null
 
@@ -468,9 +468,9 @@ func setup_loading_screen():
 	loading_label.add_theme_constant_override("shadow_offset_y", 3)
 	loading_layer.add_child(loading_label)
 
-## The Indie look (the picture, "Loading..." in the lower right corner) or the classic black screen. Indie keeps its label while
+## The Definitive look (the picture, "Loading..." in the lower right corner) or the classic black screen. Definitive keeps its label while
 ## no picture is known yet (a saved game being opened).
-func _apply_loading_look(path: String, indie: bool) -> void:
+func _apply_loading_look(path: String, definitive: bool) -> void:
 	_ld_path = path
 	var tex: Texture2D = null
 	if path != "":
@@ -481,17 +481,17 @@ func _apply_loading_look(path: String, indie: bool) -> void:
 	loading_image.visible = tex != null
 	loading_image.modulate.a = 0.0
 	_ld_fade = 0.0
-	loading_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM if indie else VERTICAL_ALIGNMENT_CENTER
-	loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if indie else HORIZONTAL_ALIGNMENT_CENTER
-	loading_label.offset_bottom = -40.0 if indie else 0.0
-	loading_label.offset_right = -72.0 if indie else 0.0
-	loading_label.add_theme_font_size_override("font_size", 40 if indie else 44)
-	loading_label.add_theme_color_override("font_color", LOADING_BONE if indie else LOADING_RED)
+	loading_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM if definitive else VERTICAL_ALIGNMENT_CENTER
+	loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if definitive else HORIZONTAL_ALIGNMENT_CENTER
+	loading_label.offset_bottom = -40.0 if definitive else 0.0
+	loading_label.offset_right = -72.0 if definitive else 0.0
+	loading_label.add_theme_font_size_override("font_size", 40 if definitive else 44)
+	loading_label.add_theme_color_override("font_color", LOADING_BONE if definitive else LOADING_RED)
 	loading_label.add_theme_color_override("font_outline_color", Color(0.04, 0.02, 0.02))
-	loading_label.add_theme_constant_override("outline_size", 10 if indie else 0)
+	loading_label.add_theme_constant_override("outline_size", 10 if definitive else 0)
 
 ## The loading screen, every frame. It covers the engine's load, also the one that starts a game, when the engine does not
-## call it a running game yet and the main menu would stand there (plan item 100); and in Indie the building of the new
+## call it a running game yet and the main menu would stand there (plan item 100); and in Definitive the building of the new
 ## level after it (plan item 60), at least LOADING_HOLD_MIN_S, so the view has seen the new level, and at most
 ## LOADING_HOLD_MAX_S, so a stuck build never keeps the player out of the game.
 func _update_loading_screen(delta: float) -> void:
@@ -499,23 +499,23 @@ func _update_loading_screen(delta: float) -> void:
 	var is_ingame: bool = diablo_bridge.is_game_running()
 	var to: Vector2i = diablo_bridge.get_loading_level()
 	var is_loading: bool = diablo_bridge.is_level_loading() if is_ingame else to.x != -1
-	var indie: bool = nv != null and int(nv.art_style) == int(nv.ArtStyle.INDIE)
+	var definitive: bool = nv != null and int(nv.art_style) == int(nv.ArtStyle.DEFINITIVE)
 	var engine_hold := false
 	if is_loading:
 		if not _loading_hold_armed or _loading_hold_s > 0.0 and to.x != -1:   # a new load
-			_apply_loading_look("", indie)
+			_apply_loading_look("", definitive)
 			_loading_hold_s = 0.0
 			_loading_hold_armed = true
-		var path := RemakeLoadingScreen.image_path(indie, to)
+		var path := RemakeLoadingScreen.image_path(definitive, to)
 		if path != "" and path != _ld_path:
-			_apply_loading_look(path, indie)
+			_apply_loading_look(path, definitive)
 			if LastRun.speaks():
-				LastRun.step("the engine loads %s, %s, screen %s" % [path.get_file().get_basename(), "Indie" if indie else "Legacy", get_viewport().get_visible_rect().size])
+				LastRun.step("the engine loads %s, %s, screen %s" % [path.get_file().get_basename(), "Definitive" if definitive else "Legacy", get_viewport().get_visible_rect().size])
 	elif _loading_hold_armed:
 		_loading_hold_s += delta
 		var waits: bool = _loading_hold_s < LOADING_HOLD_MIN_S
 		if is_ingame:
-			waits = indie and bool(nv.is_active) and _loading_hold_s < LOADING_HOLD_MAX_S and (waits or nv.remake_build_pending())
+			waits = definitive and bool(nv.is_active) and _loading_hold_s < LOADING_HOLD_MAX_S and (waits or nv.remake_build_pending())
 			engine_hold = waits   # plan item 63: the engine's own load is over; only the Remake build holds the screen
 		_loading_hold_armed = waits
 		is_loading = waits
@@ -679,7 +679,7 @@ func _setup_game_view():
 ## many. It still counts in the screen's pixels. Legacy keeps them all: its tiles are drawn in the game view itself.
 func _size_game_view(screen: Vector2i) -> void:
 	var part := 1.0
-	if native_25d_instance != null and native_25d_instance.indie_layer() != null:
+	if native_25d_instance != null and native_25d_instance.definitive_layer() != null:
 		part = QualityLevel.value(&"flat")
 	var px := Vector2i((Vector2(screen) * part).ceil())
 	if game_view.size == px:
@@ -802,7 +802,7 @@ func set_fps_line(line: int) -> void:
 
 ## The phone's Options -> Picture -> Speed Test (plan item 88, stage 5).
 func can_test_speed() -> bool:
-	return touch_hud != null and native_25d_instance != null and native_25d_instance.indie_layer() != null
+	return touch_hud != null and native_25d_instance != null and native_25d_instance.definitive_layer() != null
 
 func start_speed_test() -> void:
 	if not can_test_speed():
@@ -811,7 +811,7 @@ func start_speed_test() -> void:
 	layer.name = "SpeedTest"
 	layer.layer = 160
 	var page = load("res://scripts/ui/touch/touch_speed_test.gd").new()
-	page.test = load("res://scripts/platform/speed_test.gd").new(native_25d_instance.indie_layer(), game_view, touch_hud, "level %d" % diablo_bridge.get_current_level())
+	page.test = load("res://scripts/platform/speed_test.gd").new(native_25d_instance.definitive_layer(), game_view, touch_hud, "level %d" % diablo_bridge.get_current_level())
 	page.may_run = func() -> bool: return not diablo_bridge.is_modal_active()
 	page.done.connect(layer.queue_free)
 	layer.add_child(page)
@@ -819,7 +819,7 @@ func start_speed_test() -> void:
 	if diablo_bridge.is_modal_active():
 		touch_hud.back()               # the pause menu the options were opened from
 
-# Esc -> Options -> Floor Mist (Indie's Cathedral and Catacombs).
+# Esc -> Options -> Floor Mist (Definitive's Cathedral and Catacombs).
 func get_floor_mist() -> bool:
 	return native_25d_instance == null or native_25d_instance.get_floor_mist()
 
