@@ -1,6 +1,5 @@
 """The heroes' stances and blows, placed by points measured on the original's sprites (pose.M: pixels right of and above the
-cell's middle, seen from the front and from the left). Stances that share a body: mace = sword, and a shield only moves the
-left arm."""
+cell's middle, seen from the front and from the left). A mace shares the sword tables except for the Warrior’s dungeon walk."""
 import numpy as np
 
 from pose import M, breathe, fall, hit, put, table, walk
@@ -221,6 +220,27 @@ SETS = {'warrior': (warrior, 1.0), 'barbarian': (warrior, 1.06), 'rogue': (rogue
 POINT = ('at', 'rg', 'lg', 'rf', 'lf')
 
 
+def warrior_carry(keys, stance):
+    """The walking torso faces forward. Keep both elbows beside it, with the shield leading."""
+    for phase, s in keys:
+        step = np.cos(2 * np.pi * phase)  # left foot forward, right arm forward
+        x, y, _ = s['at']
+        if stance.endswith('_shield'):
+            s.update(lg=(x - .285, y + .175, -.355 + .025 * step), lhp=(-.55, -1, .6),
+                     lhd=(0, 1, -.15), sd=(-.38, .08, -1, 0, 1, 0))
+        else:
+            s.update(lg=(x - .29, y - .035, -.15 + .095 * step), lhp=(-.55, -.2, 1))
+        if stance.startswith('unarmed'):
+            s.update(rg=(x + .29, y - .035, -.055 - .095 * step), rhp=(.55, -.2, 1))
+        else:
+            # The heavier head stays closer to vertical. Let the blade follow the stride.
+            mace = stance.startswith('mace')
+            travel = .042 if mace else .065
+            direction = (.17, 1, -.36 + .05 * step) if mace else (.34, .89, -.48 + .09 * step)
+            s.update(rg=(x + .30, y + .105 + .016 * step, -.195 - travel * step),
+                     rhp=(.5, -1, .9), rhd=direction)
+
+
 def pose(F, cls):
     make, k = SETS[cls]
     D = make()
@@ -242,7 +262,15 @@ def pose(F, cls):
             w[f] = (0, 0, 0)
         armed = name not in ('unarmed',)
         g = D.get('gait', {})
-        table(F, 'WALK|' + name, walk(w, stride=g.get('stride', .55), lift=g.get('lift', .09), bob=g.get('bob', .022), twist=g.get('twist', 5) if armed else 9, swing=.03 if armed else .12, lean=g.get('lean', 0), sway=g.get('sway', 0.0)), sub=1, loop=True)
+        steps = walk(w, stride=g.get('stride', .55), lift=g.get('lift', .09), bob=g.get('bob', .022), twist=g.get('twist', 5) if armed else 9, swing=.03 if armed else .12, lean=g.get('lean', 0), sway=g.get('sway', 0.0))
+        if cls == 'warrior' and name in ('sword', 'sword_shield', 'unarmed_shield'):
+            if name.startswith('sword'):
+                club = name.replace('sword', 'mace')
+                club_steps = [(t, dict(s)) for t, s in steps]
+                warrior_carry(club_steps, club)
+                table(F, 'WALK|' + club, club_steps, sub=1, loop=True)
+            warrior_carry(steps, name)
+        table(F, 'WALK|' + name, steps, sub=1, loop=True)
         c = put(S, **sc(D['cast']))
         if name in ('unarmed', 'unarmed_shield'):
             c.pop('rhd', None)

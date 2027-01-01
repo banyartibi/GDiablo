@@ -72,6 +72,7 @@ func _gear(tier: int, stance: String, right := -1, left := -1, helm := -1) -> Re
 func _initialize() -> void:
 	await _test_default_warrior()
 	_test_warrior_skins()
+	_test_warrior_walk()
 	_test_gear_state()
 	await _test_set_gear()
 	await _test_change_mid_action()
@@ -150,6 +151,42 @@ func _test_warrior_skins() -> void:
 			_fail("Warrior armour %d exceeds its triangle budget" % tier)
 	hero.free()
 	_pass("all three Warrior meshes share a textured skin and skeleton")
+
+
+func _test_warrior_walk() -> void:
+	var hero := RemakeCharacter.new(0)
+	var sk := hero.skeleton
+	for stance: String in ["sword", "mace", "sword_shield", "mace_shield", "unarmed_shield"]:
+		var walk := hero.library("WALK", stance, false)
+		var prev := Vector3.ZERO
+		for i in 33:  # include the seam between consecutive strides
+			hero.apply_pose(RemakeAnimator.sample(walk, i / 32.0))
+			var bones := hero.posed()
+			var hips := bones[sk.find_bone("hips")].origin
+			var shield := bones[sk.find_bone("shield")]
+			var hand := bones[sk.find_bone("grip.R")]
+			var tip := -hand.basis.z
+			if stance.ends_with("_shield") and (shield.origin.x > hips.x - 0.18 or shield.origin.z > -0.22 or shield.basis.z.z < 0.75):
+				_fail("%s frame %d lost the left guard" % [stance, i])
+			if stance.begins_with("unarmed"):
+				continue
+			if hand.origin.x < hips.x + 0.18 or hand.origin.z > -0.08 or tip.z > -0.2 or tip.y < 0.65:
+				_fail("%s frame %d lost the right grip" % [stance, i])
+			if stance.begins_with("mace") and tip.y < 0.90:
+				_fail("the mace needs its upright carry")
+			if i > 0 and prev.distance_to(hand.origin) > 0.035:
+				_fail("%s frame %d wrist jumped" % [stance, i])
+			prev = hand.origin
+	var handle := 0.0
+	var club := Items.in_hand(66)
+	for v: Vector3 in Items.held_mesh(66).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		var p := club * v
+		if absf(p.z) < 0.04:
+			handle = maxf(handle, Vector2(p.x, p.y).length())
+	if handle < 0.015 or handle > 0.033:
+		_fail("club handle radius at the fist is %.3f" % handle)
+	hero.free()
+	_pass("Warrior walk keeps the shield left and carries sword and mace in the right fist")
 
 
 func _test_default_warrior() -> void:

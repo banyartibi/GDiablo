@@ -400,6 +400,9 @@ var time_accum: float = 0.0
 # Zoom Steps
 var zoom_levels = [0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
 var current_zoom_idx: int = 3 # Default: 1.5x
+# The names of the things on the floor and of the townsmen keep the screen size they have at this zoom (the
+# default 1.5x) at every camera zoom, the wheel's steps and a phone's pinch alike: font, padding, border, shadow.
+const LABEL_REF_ZOOM := 1.5
 var item_label_scale := 1.0 # larger on a phone, whose pixels are small
 var label_room = null # touch_label_room.gd on a phone: keeps those names out from under the controls
 var names_on: CanvasLayer = null # screen_names.gd on a phone: the names lie on the screen itself; null: each on its thing, in this view
@@ -1568,7 +1571,7 @@ func _update_remake_layer(delta: float, player_pos: Dictionary) -> void:
 	var z: float = camera.zoom.x if camera else 1.0
 	var cam_pos: Vector2 = camera.position if camera else Vector2.ZERO
 	remake_layer.names_on = names_on
-	remake_layer.name_px = 12.0 * z * item_label_scale if item_label_scale > 1.0 else 0.0   # as _style_item_label()
+	remake_layer.name_px = phone_name_px()   # as _style_item_label(); 0 on a PC: the Town layer sizes them from the screen height
 	remake_layer.update(delta, cam_pos, z, Vector2i(get_viewport().get_visible_rect().size), hero)
 	_remake_trace(_remake_host_hero, hero)
 
@@ -3402,18 +3405,15 @@ func update_ground_items(light_grid: PackedByteArray):
 				if parts:
 					parts.emitting = false
 
-		# Ground item label (plan item 75): drawn at the screen's own resolution. The label lives in the zoomed 2D
-		# world, so a 12 px font was rasterised at 12 px and then stretched by the camera zoom (0.75x..5x), and its
-		# fractional screen position blurred it further. Now the font size is 12 x zoom, the label is scaled by 1/zoom
-		# (same size on screen as before), and its top-left corner lands on a whole screen pixel.
+		# Style in screen pixels. Camera zoom only affects placement and world-to-screen conversion.
 		var lbl := item_label(node)
 		if lbl and iname != "":
 			var z: float = camera.zoom.x if camera else 1.0
-			var style_key := "%s|%d|%.3f" % [iname, quality, z]
+			var style_key := "%s|%d|%.3f" % [iname, quality, item_label_scale]
 			if lbl.get_meta(&"style_key", "") != style_key:
 				lbl.set_meta(&"style_key", style_key)
 				_style_item_label(lbl, iname, quality, z)
-			var sz = lbl.get_combined_minimum_size()   # screen px (the label is drawn at 1/z)
+			var sz = lbl.get_combined_minimum_size()   # screen pixels
 			lbl.size = sz
 
 			# Anchor the label directly above the floor diamond and ground item sprite (matching DevilutionX)
@@ -3459,6 +3459,10 @@ func _snap_item_labels() -> void:
 			lbl.visible = false
 		if not node.visible or lbl == null or not lbl.visible or not lbl.has_meta(&"at"):
 			continue
+		# Zoom can change without a restyle. Only world-space labels need compensation.
+		var want := Vector2.ONE if names_on != null else Vector2.ONE / z
+		if lbl.scale != want:
+			lbl.scale = want
 		var at: Vector2 = lbl.get_meta(&"at")
 		if camera:
 			var screen := (node.global_position + at - camera.position) * z + half
@@ -3523,14 +3527,15 @@ func _remake_item_layer():
 		return null
 	return layer
 
-# A floor item's label at screen resolution (plan item 75): every size is z times the 12 px design, and the label
-# is drawn at 1/z, so it covers the same screen area as before with glyphs rasterised at their screen size.
+# A floor item's label at screen resolution (plan item 75): every size is LABEL_REF_ZOOM times the 12 px design
+# (times the phone's item_label_scale), whatever the camera zoom, and the label is drawn at 1/zoom, so it covers the
+# same screen area at every zoom with glyphs rasterised at their screen size.
 func _style_item_label(lbl: Label, iname: String, quality: int, z: float) -> void:
 	lbl.text = iname
 	lbl.add_theme_font_override("font", FONT_UI)
 	lbl.scale = Vector2.ONE / z if names_on == null else Vector2.ONE
-	z *= item_label_scale
-	lbl.add_theme_font_size_override("font_size", maxi(int(round(12.0 * z)), 8))
+	var s := LABEL_REF_ZOOM * item_label_scale
+	lbl.add_theme_font_size_override("font_size", maxi(int(round(12.0 * s)), 8))
 	lbl.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # 1:1 on screen; the glyphs' own antialiasing stays
 
 	var quality_col: Color
@@ -3543,29 +3548,34 @@ func _style_item_label(lbl: Label, iname: String, quality: int, z: float) -> voi
 
 	lbl.add_theme_color_override("font_color", quality_col)
 	lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
-	lbl.add_theme_constant_override("shadow_outline_size", maxi(int(round(2.0 * z)), 1))
-	lbl.add_theme_constant_override("shadow_offset_x", maxi(int(round(z)), 1))
-	lbl.add_theme_constant_override("shadow_offset_y", maxi(int(round(z)), 1))
+	lbl.add_theme_constant_override("shadow_outline_size", maxi(int(round(2.0 * s)), 1))
+	lbl.add_theme_constant_override("shadow_offset_x", maxi(int(round(s)), 1))
+	lbl.add_theme_constant_override("shadow_offset_y", maxi(int(round(s)), 1))
 
 	var style = StyleBoxFlat.new()
 	style.bg_color = Color(0.06, 0.05, 0.08, 0.88)
-	var bw := maxi(int(round(z)), 1)
+	var bw := maxi(int(round(s)), 1)
 	style.border_width_left = bw
 	style.border_width_top = bw
 	style.border_width_right = bw
 	style.border_width_bottom = bw
 	style.border_color = quality_col.lerp(Color(0.25, 0.22, 0.20, 0.8), 0.35)
-	var cr := int(round(3.0 * z))
+	var cr := int(round(3.0 * s))
 	style.corner_radius_top_left = cr
 	style.corner_radius_top_right = cr
 	style.corner_radius_bottom_left = cr
 	style.corner_radius_bottom_right = cr
-	style.content_margin_left = round(7.0 * z)
-	style.content_margin_right = round(7.0 * z)
-	style.content_margin_top = round(3.0 * z)
-	style.content_margin_bottom = round(3.0 * z)
+	style.content_margin_left = round(7.0 * s)
+	style.content_margin_right = round(7.0 * s)
+	style.content_margin_top = round(3.0 * s)
+	style.content_margin_bottom = round(3.0 * s)
 	lbl.add_theme_stylebox_override("normal", style)
 	lbl.reset_size()
+
+## The townsmen's font size on a phone, that of the things on the floor; 0 on a PC, where the Town layer sizes
+## them from the screen height instead (remake_town_layer.gd NAME_SIZE).
+func phone_name_px() -> float:
+	return 12.0 * LABEL_REF_ZOOM * item_label_scale if item_label_scale > 1.0 else 0.0
 
 # Milestone 4: Corpses & Fallen Monsters on the Floor
 func update_corpses(light_grid: PackedByteArray):

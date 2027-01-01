@@ -18,7 +18,7 @@ const BLADES := {
 	67: [0.5, 2.45, 0.55, 0.05], 68: [0.47, 2.4, 0.47, 0.15], 70: [0.52, 2.05, 0.5, 0.25], 72: [0.28, 2.5, 0.55, 0.1, EDGE_RIGHT],
 	110: [1.47, 2.45, 0.05, 0.02], 134: [1.45, 2.65, 0.52, 0.1], 160: [1.4, 2.45, 0.45, 0.2], 161: [1.37, 2.6, 0.42, 0.08],
 	200: [0.48, 2.65, 0.48, 0.08], 206: [1.48, 2.4, 0.3, 0.1],
-	59: [0.48, 2.35, 0.48, 0.15], 63: [0.5, 2.35, 0.5, 0.5], 66: [0.48, 2.1, 0.48, 0.2], 106: [0.68, 2.4, 0.72, 0.3, EDGE_RIGHT],
+	59: [0.5, 2.35, 0.5, 0.15], 63: [0.5, 2.35, 0.5, 0.5], 66: [0.5, 2.32, 0.5, 0.2], 106: [0.68, 2.4, 0.72, 0.3, EDGE_RIGHT],
 	131: [0.38, 2.3, 0.38, 0.8], 162: [1.6, 2.6, 0.1, 0.1],
 }
 # icurs -> [lower end x, y, upper end x, y(, edge)]: what two hands hold; the right hand's place along it is given below
@@ -137,6 +137,31 @@ static func on_head(icurs: int, middle := 0.105, size := 1.0) -> Transform3D:
 	var e: Array = HELMS[icurs]
 	var b := Basis(Vector3.RIGHT, -deg_to_rad(e[4])) * Basis(Vector3.UP, PI)
 	return Transform3D(Basis.IDENTITY, Vector3(0, middle * size, 0)) * _placed(b, float(e[0]) * size, Vector3(e[1], e[2], e[3]))
+
+
+static var _club: ArrayMesh
+
+## The bag model has four full-width rods all the way through the fist. Gather them
+## into a wrapped handle for the worn club, centred at (14, 65) in the 28 x 84 frame.
+static func held_mesh(icurs: int) -> ArrayMesh:
+	if icurs != 66:
+		return Models.mesh(icurs)
+	if _club == null:
+		var k := Models.Kit.new(1, 3)
+		k.ink("wood")
+		k.loft([[14, 6, 4, 4], [14, 8, 7, 6], [14, 20, 7.5, 6.5], [14, 40, 4.5, 4],
+				[14, 54, 2.4, 2.4], [14, 77, 2.2, 2.2]], {"sides": 9, "curve": 2})
+		k.haft(14, 54, 14, 75, 2.5, ["darkwood", "brown"], 10, 0.12)
+		k.haft(14, 75, 14, 78, 3.2, ["iron"])
+		for y: float in [12, 32, 48]:
+			var r := 7.6 if y == 12 else (6.2 if y == 32 else 3.7)
+			k.haft(14, y, 14, y + 2, r, ["dark", "iron"], 2)
+			k.ink("brass")
+			for a in 6:
+				var d := Vector2.from_angle(a * TAU / 6) * r
+				k.ball(14 + d.x, y + 1, 0.8, 0.8, 0.8, d.y)
+		_club = Models.Kit.mesh_of(k.arrays())
+	return _club
 
 
 ## A helm's mesh as it is worn: the bag picture's dark filling left out.

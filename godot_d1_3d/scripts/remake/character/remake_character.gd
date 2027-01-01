@@ -133,7 +133,7 @@ func _hold(slot: String, icurs: int, wait: bool) -> void:
 		ItemModels.request(icurs)
 		_wanted[slot] = icurs
 		return
-	var m := Items.helm_mesh(icurs) if slot == HELM else ItemModels.mesh(icurs)
+	var m := Items.helm_mesh(icurs) if slot == HELM else Items.held_mesh(icurs)
 	if m == null:
 		return
 	var mi := MeshInstance3D.new()
