@@ -333,8 +333,9 @@ func apply_vitals(hp: int, max_hp: int, mana: int, max_mana: int) -> void:
 func apply_xp(level: int, xp: int, next_xp: int, stat_points: int) -> void:
 	level_label.text = tr("Level %d") % level
 	_write(level_label, _rect_of(&"level").get_center(), 15.0, 132.0 * _s)
-	xp_line.set_ratio(float(xp) / float(next_xp) if next_xp > 0 else 0.0)
-	xp_line.tooltip_text = tr("Experience %d / %d") % [xp, next_xp]
+	xp_line.set_ratio(XpLevels.ratio(level, xp, next_xp))
+	var shown := XpLevels.shown_span(level, xp, next_xp)
+	xp_line.tooltip_text = tr("Experience %d / %d") % [shown.x, shown.y]
 	level_up_button.visible = stat_points > 0
 	level_up_button.text = tr("+ Level up (%d)") % stat_points
 	_fit_level_up()

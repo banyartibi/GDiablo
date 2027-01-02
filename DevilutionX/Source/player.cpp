@@ -632,6 +632,7 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 			ev.targetId = monster.getId();
 			ev.tileX = monster.position.tile.x;
 			ev.tileY = monster.position.tile.y;
+			ev.tick = GetGameTick();
 			PushCombatEvent(ev);
 			return false;
 		}
@@ -2445,6 +2446,7 @@ void NextPlrLevel(Player &player)
 	ev.tileX = player.position.tile.x;
 	ev.tileY = player.position.tile.y;
 	ev.newLevel = player._pLevel;
+	ev.tick = GetGameTick();
 	PushCombatEvent(ev);
 	player._pMaxLvl++;
 
@@ -2699,6 +2701,7 @@ void StartPlrBlock(Player &player, Direction dir)
 	ev.targetId = player.getId();
 	ev.tileX = player.position.tile.x;
 	ev.tileY = player.position.tile.y;
+	ev.tick = GetGameTick();
 	PushCombatEvent(ev);
 
 	PlaySfxLoc(IS_ISWORD, player.position.tile);
@@ -2913,9 +2916,12 @@ void ApplyPlrDamage(DamageType damageType, Player &player, int dam, int minHP /*
 		ev.tileX = player.position.tile.x;
 		ev.tileY = player.position.tile.y;
 		ev.damage = std::max(1, totalDamage >> 6);
+		ev.damageRaw = totalDamage;
+		ev.targetHpRaw = player._pHitPoints;
 		ev.targetHp = std::max(0, (player._pHitPoints - totalDamage) >> 6);
 		ev.targetMaxHp = std::max(1, player._pMaxHP >> 6);
 		ev.damageType = static_cast<int32_t>(damageType);
+		ev.tick = GetGameTick();
 		PushCombatEvent(ev);
 	}
 	if (totalDamage > 0 && player.pManaShield) {

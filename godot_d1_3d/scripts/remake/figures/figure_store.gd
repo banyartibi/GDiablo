@@ -77,13 +77,60 @@ static func material(id: String, variant: String = "", keys: Array = [], more: D
 	return m
 
 
-## Albedo texture params for a figure whose meta names one, else {} (vertex paint only).
+## Albedo texture params for a figure whose meta names one, else {} (vertex paint only). The full-PBR armour and
+## emissive slots ride along (pbr_more): a figure without those meta keys gets no new params and renders as before.
 static func albedo_more(d: DefinitiveFigureData) -> Dictionary:
-	if d != null and d.meta.has("albedo"):
-		var tex: Texture2D = load(str(d.meta["albedo"]))
-		if tex != null:
-			return {"use_albedo": 1.0, "albedo_tex": tex}
-	return {}
+	var more := {}
+	var tex := _meta_tex(d, "albedo")
+	if tex != null:
+		more = {"use_albedo": 1.0, "albedo_tex": tex}
+	more.merge(pbr_more(d))
+	return more
+
+
+static func _meta_tex(d: DefinitiveFigureData, key: String) -> Texture2D:
+	if d != null and d.meta.has(key):
+		return load(str(d.meta[key])) as Texture2D
+	return null
+
+
+## Armour-atlas and emissive params from the figure's pbr_* meta (contract scratch/pbr/pipeline/contract.md §1, §4):
+## each slot is bound only when its file loads, so a missing map disables only its own slot.
+static func pbr_more(d: DefinitiveFigureData) -> Dictionary:
+	var more := {}
+	var alb := _meta_tex(d, "pbr_albedo")
+	if alb != null:
+		more["use_pbr_albedo"] = 1.0
+		more["armour_albedo_tex"] = alb
+	var nor := _meta_tex(d, "pbr_normal")
+	if nor != null:
+		more["use_pbr_normal"] = 1.0
+		more["armour_normal_tex"] = nor
+	var rgh := _meta_tex(d, "pbr_roughness")
+	if rgh != null:
+		more["use_pbr_rough"] = 1.0
+		more["armour_rough_tex"] = rgh
+	var emi := _meta_tex(d, "pbr_emissive")
+	if emi != null:
+		more["use_emissive"] = 1.0
+		more["emissive_tex"] = emi
+	var skin_emi := _meta_tex(d, "skin_emissive")
+	if skin_emi != null:
+		more["use_skin_emissive"] = 1.0
+		more["skin_emissive_tex"] = skin_emi
+	return more
+
+
+## Rebinds the pbr/emissive slots of a shared hero material to figure d (the worn armour tier changed; the skin maps
+## are shared across tiers and stay bound from albedo_more). Slots d does not name are turned off again.
+static func apply_pbr(m: ShaderMaterial, d: DefinitiveFigureData) -> void:
+	if m == null:
+		return
+	var more := pbr_more(d)
+	for flag: String in ["use_pbr_albedo", "use_pbr_normal", "use_pbr_rough", "use_emissive", "use_skin_emissive"]:
+		m.set_shader_parameter(flag, float(more.get(flag, 0.0)))
+	for k: String in more:
+		m.set_shader_parameter(k, more[k])
 
 
 static func new_material(keys: Array = [], more: Dictionary = {}) -> ShaderMaterial:

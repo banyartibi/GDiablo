@@ -82,7 +82,7 @@ func set_target(summary: Dictionary) -> void:
 
 func set_xp(level: int, xp: int, next_xp: int) -> void:
 	level_text = tr("Level %d") % level
-	xp_part = clampf(float(xp) / next_xp, 0.0, 1.0) if next_xp > 0 else 0.0
+	xp_part = XpLevels.ratio(level, xp, next_xp)
 	_text.queue_redraw()
 
 

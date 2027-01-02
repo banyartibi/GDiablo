@@ -5,6 +5,8 @@ extends Node2D
 # with 144Hz smooth camera, Godot 2D Y-sorting, and dynamic PointLight2D lighting.
 
 const FloorItemPlacement = preload("res://scripts/floor_item_placement.gd")
+const CombatLogic = preload("res://scripts/logic/d1_combat_logic.gd")
+const PathLogic = preload("res://scripts/logic/d1_path_logic.gd")
 
 var diablo_bridge = null
 var is_active: bool = false
@@ -120,6 +122,30 @@ var _gate_native: bool = false
 var _gate_canary: int = 0
 var logic_authority = null  # injected in tests; otherwise the /root/logic_authority autoload
 var transition_logic = preload("res://scripts/logic/d1_level_transition_logic.gd").new()
+# Shadow combat mirror state (P3-2 slice 1): raw (64ths) HP tracked from the monster data this
+# view already fetches, chained by D1CombatLogic between fetches. AUTH_SHADOW only: it records
+# divergences, it never changes what the engine does.
+var _combat_state: Dictionary = CombatLogic.new_state()
+# C-RNG-1 measurement support (test-side only, read by combat_soak_probe): proven-minimum
+# attributable LCG rolls per engine tick, counted from the drained events themselves.
+# Rules proven at the push sites: CombatMiss = the melee hit roll (player.cpp GenerateRnd(100)
+# before the event); DamageToMonster of Physical type = hit roll + damage roll, +1 more when
+# the event's own is_crit flag proves the crit roll also ran (failed crit rolls and the
+# conditional item/Hellfire extra rolls stay unattributed - this is a lower bound). All other
+# event types: 0 proven here (their rolls happen on paths not tied to the push site).
+var _combat_attr_rolls := {}
+# Shadow pathfinding mirror state (P3-4 slice 1): each monster's last tile (from the monster data
+# this view already fetches) and one cached cost-distance field to the hero's tile. AUTH_SHADOW
+# only, computed solely while parity validation is on; the engine still chooses every step.
+var _path_last_tile := {}
+var _path_pending: Array = []
+var _path_last_plan := {}
+var _path_seen_plan := {}
+var _path_last_fetch_tick := {}
+var _path_plan_occ := {}
+var _path_last_future := {}
+var _path_unknown_future := {}
+var _path_prev_flush_tiles := {}
 var _has_game_running: bool = false
 var _has_dungeon_grid: bool = false
 var _has_player_sprite: bool = false
@@ -133,6 +159,11 @@ var _has_active_corpses: bool = false
 var _has_active_missiles: bool = false
 var _has_lit_bytes := false
 var _has_visual_events: bool = false
+var _has_combat_events: bool = false
+var _has_stage_plan: bool = false
+var _pf_submitted := {}
+var _has_player_hp: bool = false
+var _has_player_hp_raw: bool = false
 var _has_object_sprite: bool = false
 var _has_ground_item_sprite: bool = false
 var _has_corpse_sprite: bool = false
@@ -201,6 +232,10 @@ func _init_bridge_caps():
 	_has_active_missiles = diablo_bridge.has_method("get_active_missiles")
 	_has_lit_bytes = diablo_bridge.has_method("lit_bytes")
 	_has_visual_events = diablo_bridge.has_method("poll_visual_events")
+	_has_combat_events = diablo_bridge.has_method("poll_combat_events")
+	_has_stage_plan = diablo_bridge.has_method("stage_plan_step")
+	_has_player_hp = diablo_bridge.has_method("get_player_hp")
+	_has_player_hp_raw = diablo_bridge.has_method("get_player_hp_raw")
 	_has_object_sprite = diablo_bridge.has_method("get_object_sprite_data")
 	_has_checkpoint = diablo_bridge.has_method("get_checkpoint")
 	_has_ground_item_sprite = diablo_bridge.has_method("get_ground_item_sprite_data")
@@ -1072,6 +1107,9 @@ func _process(delta: float):
 	pt = _perf_section(1, pt)
 	_update_remake_dungeon_layer(delta, frame_player_pos, frame_light_grid)
 	pt = _perf_section(2, pt)
+	# Combat mirror drain (P3-2 slice 1): before update_monsters, so the tracked HP it compares
+	# against is last frame's pre-hit reading; update_monsters refreshes the track right after.
+	_drain_combat_events()
 	update_monsters(delta, frame_light_grid)
 	pt = _perf_section(3, pt)
 	update_torches(frame_light_grid, frame_player_pos)
@@ -2567,6 +2605,361 @@ func _hero_figure() -> Node:
 func _shown_monster(id: int) -> Variant:
 	return remake_dungeon_layer.monster_host.figures.get(id) if _monsters_in_3d.has(id) and _remake_dungeon_layer_live() else monster_nodes.get(id)
 
+func _combat_auth() -> Node:
+	if logic_authority == null and is_inside_tree():
+		logic_authority = get_node_or_null("/root/logic_authority")
+	if logic_authority == null:
+		logic_authority = preload("res://scripts/logic/d1_logic_authority.gd").new()
+	return logic_authority
+
+
+## P3-2 slice 1: drain the engine's combat events once a frame and let the shadow mirror check
+## each one (post-roll HP arithmetic, classification/consistency, exp/level delta) through
+## D1LogicAuthority.record. The mirror never decides anything: the engine already applied every
+## event it reports. The queue is drained even at AUTH_CPP / with validation off so it cannot
+## fill and silently drop, at the cost of one locked swap per frame.
+func _drain_combat_events() -> void:
+	if not _has_combat_events or diablo_bridge == null:
+		return
+	var auth = _combat_auth()
+	var events: Array = diablo_bridge.poll_combat_events()
+	if auth != null and auth.get_authority("combat") == auth.AUTH_CPP:
+		return
+	for ev in events:
+		if ev is not Dictionary:
+			continue
+		var ev_tick := int(ev.get("tick", -1))
+		if ev_tick >= 0:
+			var attr_rolls := 0
+			match int(ev.get("type", 0)):
+				6:  # CombatMiss: melee hit roll (player.cpp)
+					attr_rolls = 1
+				1:  # DamageToMonster: melee (Physical) hit + damage rolls, crit roll when flagged
+					if int(ev.get("damage_type", -1)) == 0:
+						attr_rolls = 2 + (1 if bool(ev.get("is_crit", false)) else 0)
+			if attr_rolls > 0:
+				_combat_attr_rolls[ev_tick] = int(_combat_attr_rolls.get(ev_tick, 0)) + attr_rolls
+		var native_result: Dictionary = CombatLogic.mirror_event(ev, _combat_state)
+		if native_result.is_empty():
+			continue  # first sight: the mirror only seeded its tracked state from this event
+		var cpp_result := _combat_cpp_result(ev)
+		var ok: bool = auth.record("combat", native_result, cpp_result, CombatLogic.signature(ev), {
+			"source_id": int(ev.get("source_id", -1)),
+			"target_id": int(ev.get("target_id", -1)),
+			"type": int(ev.get("type", 0)),
+			"tile": str(ev.get("tile", "")),
+			"event_tick": int(ev.get("tick", -1)),
+		})
+		if not ok and auth.is_validation_enabled():
+			print("[PARITY] combat MISMATCH native=%s cpp=%s ev=%s" % [native_result, cpp_result, ev])
+	# Resync the hero's tracked HP after the drain (heals and level-ups land here), so the next
+	# frame's DamageToPlayer pre-hit value is a fresh bridge read, not a stale chain.
+	if _has_player_hp_raw:
+		_combat_state["player_hp_raw"] = int(diablo_bridge.get_player_hp_raw())
+	elif _has_player_hp:
+		_combat_state["player_hp_raw"] = int(diablo_bridge.get_player_hp()) << 6
+
+
+## The engine side of the comparison, read straight off the raw event fields. The consistency
+## flag is recomputed here from those fields (not via D1CombatLogic), so the mirror's
+## classification is checked against an independent reading of the same push-site guarantees.
+func _combat_cpp_result(ev: Dictionary) -> Dictionary:
+	return {
+		"target_hp": int(ev.get("target_hp", 0)),
+		"damage": int(ev.get("damage", 0)),
+		"damage_raw": int(ev.get("damage_raw", 0)),
+		"target_hp_raw": int(ev.get("target_hp_raw", -1)),
+		"is_crit": bool(ev.get("is_crit", false)),
+		"damage_type": int(ev.get("damage_type", 0)),
+		"exp_gained": int(ev.get("exp_gained", 0)),
+		"new_level": int(ev.get("new_level", 0)),
+		"consistent": _combat_cpp_consistent(ev),
+	}
+
+
+func _combat_cpp_consistent(ev: Dictionary) -> bool:
+	var damage := int(ev.get("damage", 0))
+	var target_hp := int(ev.get("target_hp", 0))
+	var target_max := int(ev.get("target_max_hp", 0))
+	var crit := bool(ev.get("is_crit", false))
+	match int(ev.get("type", 0)):
+		1, 2:
+			var ok := damage >= 1 and target_max >= 1 and target_hp >= 0 and target_hp <= target_max
+			return ok and (int(ev.get("type", 0)) == 1 or not crit)
+		3:
+			return target_hp == 0 and damage == 0 and int(ev.get("exp_gained", 0)) >= 0 and not crit
+		4:
+			return target_hp == 0
+		5, 6:
+			return damage == 0 and not crit
+		7:
+			return int(ev.get("new_level", 0)) >= 1 and not crit
+	return false
+
+
+## P3-4: remember each monster's discrete engine tile from the row this view already fetched
+## (slice 2: tile_x/tile_y instead of the interpolated pos_x/pos_y, so a changed tile is exactly
+## one engine step, never a mid-animation rounding flip). The hero's own minions chase other
+## targets, so their steps are tracked but never recorded.
+
+
+func _track_monster_tile(m_id: int, m: Dictionary) -> void:
+	# Discrete engine tile (slice-2 exposure), not the rounded interpolated position: a step
+	# registers exactly when the engine tile flips, never halfway through the walk animation.
+	var tile := PathLogic.row_tile(m)
+	var prev_fetch_tick := int(_path_last_fetch_tick.get(m_id, -1))
+	_path_last_fetch_tick[m_id] = PathLogic.row_tick_now(m)
+	var prev: Variant = _path_last_tile.get(m_id)
+	_path_last_tile[m_id] = tile
+	# Walking monsters also occupy their future tile in the engine (dMonster[future] != 0);
+	# the row exposes no future tile, but pos_x/pos_y interpolate tile->future, so the sign
+	# of (pos - tile) per axis is the future delta whenever progress is non-zero.
+	if bool(m.get("is_walking", false)):
+		var fdx := int(signf(float(m.get("pos_x", tile.x)) - float(tile.x)))
+		var fdy := int(signf(float(m.get("pos_y", tile.y)) - float(tile.y)))
+		if fdx != 0 or fdy != 0:
+			_path_last_future[m_id] = tile + Vector2i(fdx, fdy)
+			_path_unknown_future.erase(m_id)
+		else:
+			_path_last_future.erase(m_id)
+			_path_unknown_future[m_id] = true
+	else:
+		_path_last_future.erase(m_id)
+		_path_unknown_future.erase(m_id)
+	# Remember the plan in effect BEFORE this row: a fast walk animation can complete tile
+	# flip + next AiPlanWalk within one engine tick, so the flip row may already carry the
+	# NEXT plan. The seen plan (fetched during the walk) is what executed this step.
+	var seen_prev: Dictionary = (_path_seen_plan.get(m_id, {}) as Dictionary).duplicate()
+	if PathLogic.row_plan_valid(m):
+		_path_seen_plan[m_id] = {"tick": PathLogic.row_plan_tick(m), "from": PathLogic.row_plan_from(m), "dir": PathLogic.row_plan_dir(m), "jitter": PathLogic.row_plan_jitter(m)}
+		# P-0 planner occupancy snapshot at first sighting of this plan: the engine planned
+		# against the occupancy of the plan tick, so the replica must not use flip-time
+		# occupancy (other monsters walk on meanwhile). Captured at the sighting fetch,
+		# which for near-rect monsters is within a tick of the plan tick.
+		var occ_stored: Dictionary = _path_plan_occ.get(m_id, {})
+		if int(occ_stored.get("tick", -1)) != PathLogic.row_plan_tick(m):
+			# Occupancy itself is captured at flush (below), when every row of this fetch
+			# has landed: a mid-loop copy would mix two ticks' monster tiles.
+			_path_plan_occ[m_id] = {"tick": PathLogic.row_plan_tick(m), "pending": true, "fetch_tick": int(m.get("tick_now", -1)), "dest": PathLogic.row_target(m) if PathLogic.row_has_target(m) else Vector2i(-1, -1)}
+	if _path_seen_plan.has(m_id):
+		var sp: Dictionary = _path_seen_plan[m_id]
+		if PathLogic.walk_mode_mismatch(sp["dir"] as Vector2i, tile, sp["from"] as Vector2i, int(m.get("mode", 0))):
+			_path_seen_plan.erase(m_id)
+	# The row's current plan dies the same way: a fetch on planFrom in any mode other than
+	# the plan walk's own variant means the plan walk ended without an observed flip
+	# (aborted by damage/petrify, or its flip landed intra-tick composed with the next
+	# walk's start), so consume the plan identity - a later steering flip from planFrom
+	# must not be judged against the stale row plan (seen-plan erasure above does not cover
+	# the row path). Southward plans are exempt by construction: their tile already flipped
+	# at walk start, so tile != planFrom here.
+	if PathLogic.row_plan_valid(m) and PathLogic.walk_mode_mismatch(PathLogic.row_plan_dir(m), tile, PathLogic.row_plan_from(m), int(m.get("mode", 0))):
+		_path_last_plan[m_id] = PathLogic.row_plan_tick(m)
+	if prev == null or prev == tile or bool(m.get("is_own", false)):
+		return
+	# Judged after the fetch loop (the row is this fetch's, so its plan fields describe the
+	# engine state right after the step). The row carries the monster's own target, goal and
+	# last AiPlanWalk execution (slice 2c).
+	_path_pending.append([m_id, prev, tile, m, seen_prev, prev_fetch_tick])
+
+
+func _flush_path_pending() -> void:
+	var flush_changed: Array = []
+	for ch_id in _path_last_tile.keys():
+		if not _path_prev_flush_tiles.has(ch_id) or _path_prev_flush_tiles[ch_id] != _path_last_tile[ch_id]:
+			flush_changed.append(int(ch_id))
+	_path_prev_flush_tiles = _path_last_tile.duplicate()
+	for occ_id in _path_plan_occ.keys():
+		var occ_entry: Dictionary = _path_plan_occ[occ_id]
+		if bool(occ_entry.get("pending", false)):
+			occ_entry["occ"] = _path_last_tile.duplicate()
+			occ_entry["fut"] = _path_last_future.duplicate()
+			occ_entry["hero"] = diablo_bridge.get_player_tile_pos()
+			occ_entry["changed"] = flush_changed.duplicate()
+			occ_entry["fresh"] = _path_last_fetch_tick.duplicate()
+			occ_entry["unkfut"] = _path_unknown_future.keys()
+			occ_entry["pending"] = false
+	if _path_pending.is_empty():
+		return
+	var pending := _path_pending
+	_path_pending = []
+	for step in pending:
+		_observe_monster_step(int(step[0]), step[1], step[2], step[3], step[4], int(step[5]))
+
+
+## Shadow pathfinding check for one observed step (slice 2c, plan-execution semantics): judge
+## ONLY steps that execute a fresh AiPlanWalk plan - the row carries the plan the engine last
+## executed (start tile, walked direction with RandomWalk jitter already applied, jitter flag,
+## plan tick and age). The step is recorded iff PathLogic.plan_judgeable (valid plan, fresh,
+## started exactly on the observed from-tile, not judged before by planTick identity); the
+## expectation is entered direction == walked plan direction. Steps without a fresh plan are
+## steering/avoidance between plan ticks (AiPlanPath gate + type-AI walks) and are never
+## judged - that exclusion is the proven scope, not a tolerance. Validation-on only, outside
+## Town, never decides anything.
+func _observe_monster_step(m_id: int, from_tile: Vector2i, to_tile: Vector2i, row: Dictionary, seen_prev: Dictionary, prev_fetch_tick: int) -> void:
+	if is_town_level():
+		return
+	var auth = _combat_auth()
+	if auth == null or not auth.is_validation_enabled() or auth.get_authority("pathfinding") == auth.AUTH_CPP:
+		return
+	var last_tick := int(_path_last_plan.get(m_id, -1))
+	# Judge against the row's current plan, else the plan seen during the walk (a fast walk
+	# animation can flip the tile and store the NEXT plan within one engine tick, so the flip
+	# row already carries the successor plan - the seen plan is the one that executed).
+	var src: Dictionary = {}
+	if PathLogic.plan_judgeable(row, from_tile, last_tick):
+		src = row
+	elif not seen_prev.is_empty():
+		var now := PathLogic.row_tick_now(row)
+		var pseudo := {
+			"plan_valid": true,
+			"plan_from_x": (seen_prev["from"] as Vector2i).x,
+			"plan_from_y": (seen_prev["from"] as Vector2i).y,
+			"plan_dir_x": (seen_prev["dir"] as Vector2i).x,
+			"plan_dir_y": (seen_prev["dir"] as Vector2i).y,
+			"plan_jitter": bool(seen_prev["jitter"]),
+			"plan_age": now - int(seen_prev["tick"]) if now >= 0 else -1,
+			"plan_tick": int(seen_prev["tick"]),
+		}
+		if PathLogic.plan_judgeable(pseudo, from_tile, last_tick):
+			src = pseudo
+	if src.is_empty():
+		return
+	var plan_dir := PathLogic.row_plan_dir(src)
+	var jitter := PathLogic.row_plan_jitter(src)
+	# Sampling guards (see D1PathLogic.fetch_gap_ok / south_start_ambiguous): between two
+	# fetches at most one tile flip may hide, and a same-tick southward start-flip after an
+	# end-flip step makes the observed flip a composed two-step jump. Neither is judged.
+	if not PathLogic.fetch_gap_ok(prev_fetch_tick, PathLogic.row_tick_now(row)):
+		return
+	if PathLogic.south_start_ambiguous(int(row.get("mode", -1)), plan_dir):
+		return
+	var native_result: Dictionary = PathLogic.plan_step(from_tile, to_tile, plan_dir, jitter)
+	if native_result.is_empty():
+		return  # sampled two steps at once (1 Hz off-rect fetch): not a single step, not judged
+	# P-0 planner parity (shadow only): the Godot FindPath replica's first step from planFrom
+	# to the row target vs the engine's planned direction, recorded under its own signature
+	# family. Scoped to non-jittered executions - there the stored walked direction IS the
+	# planned first step; jittered executions keep only the executed-step record (the
+	# RandomWalk coin flips are unobservable in principle). Snapshot limits are documented
+	# on D1PathLogic.find_path_first_step.
+	if not jitter and PathLogic.row_has_target(row) and _step_solidity_grid.size() >= PathLogic.GRID_W * PathLogic.GRID_H:
+		# Destination at plan time (sighting snapshot hero tile), not the flip-fetch target:
+		# the hero walks on during the walk animation, and the engine planned toward the
+		# enemyPosition of the plan tick.
+		var pf_snap_pre: Dictionary = _path_plan_occ.get(m_id, {})
+		var pf_dest := PathLogic.row_target(row)
+		if int(pf_snap_pre.get("tick", -999)) == PathLogic.row_plan_tick(src) and (pf_snap_pre.get("dest", Vector2i(-1, -1)) as Vector2i).x >= 0:
+			pf_dest = pf_snap_pre["dest"]
+		var pf_occupied := PackedByteArray()
+		pf_occupied.resize(PathLogic.GRID_W * PathLogic.GRID_H)
+		pf_occupied.fill(0)
+		var occ_snap: Dictionary = _path_plan_occ.get(m_id, {})
+		var occ_tiles: Dictionary = occ_snap.get("occ", _path_last_tile) if int(occ_snap.get("tick", -999)) == PathLogic.row_plan_tick(src) else _path_last_tile
+		var occ_futs: Dictionary = occ_snap.get("fut", {}) if int(occ_snap.get("tick", -999)) == PathLogic.row_plan_tick(src) else _path_last_future
+		for mid_v in occ_tiles.keys():
+			if int(mid_v) == m_id:
+				continue
+			var ot: Vector2i = occ_tiles[mid_v]
+			if ot.x >= 0 and ot.y >= 0 and ot.x < PathLogic.GRID_W and ot.y < PathLogic.GRID_H:
+				pf_occupied[ot.y * PathLogic.GRID_W + ot.x] = 1
+		for mid_v2 in occ_futs.keys():
+			if int(mid_v2) == m_id:
+				continue
+			var ft: Vector2i = occ_futs[mid_v2]
+			if ft.x >= 0 and ft.y >= 0 and ft.x < PathLogic.GRID_W and ft.y < PathLogic.GRID_H:
+				pf_occupied[ft.y * PathLogic.GRID_W + ft.x] = 1
+		pf_occupied[from_tile.y * PathLogic.GRID_W + from_tile.x] = 1
+		var hero_tile: Vector2i = occ_snap.get("hero", diablo_bridge.get_player_tile_pos()) if int(occ_snap.get("tick", -999)) == PathLogic.row_plan_tick(src) else diablo_bridge.get_player_tile_pos()
+		if hero_tile.x >= 0 and hero_tile.y >= 0 and hero_tile.x < PathLogic.GRID_W and hero_tile.y < PathLogic.GRID_H:
+			pf_occupied[hero_tile.y * PathLogic.GRID_W + hero_tile.x] = 1
+		var pf_solid := PackedByteArray()
+		pf_solid.resize(PathLogic.GRID_W * PathLogic.GRID_H)
+		pf_solid.fill(0)
+		var pf_can_open := PathLogic.can_open_door_type(int(row.get("type", -1)))
+		if _has_active_objects:
+			for o in diablo_bridge.get_active_objects():
+				if not bool(o.get("solid", false)):
+					continue
+				if pf_can_open and str(o.get("category", "")) == "DOOR":
+					continue
+				var ot2 := Vector2i(int(o.get("tile_x", -1)), int(o.get("tile_y", -1)))
+				if ot2.x >= 0 and ot2.y >= 0 and ot2.x < PathLogic.GRID_W and ot2.y < PathLogic.GRID_H:
+					pf_solid[ot2.y * PathLogic.GRID_W + ot2.x] = 1
+		# Plan-time-exact scope: judge the planner only when the sighting snapshot provably
+		# equals the engine occupancy at the plan tick (tile-level replay proved that
+		# otherwise a single flipped/missing monster tile changes the outcome):
+		# - the sighting fetch is the first fetch after the plan tick (the engine tick
+		#   counter increments at tick end, so its tick_now reads plan_tick + 1 - the
+		#   end-of-plan-tick state, exactly what the changed-set condition below guards);
+		# - no higher-id monster changed tile since the previous fetch (the engine
+		#   processes monsters in id order within a tick, so later flips are not - and
+		#   must not be - in the planner's snapshot);
+		# - every monster tile near the route was fetched in the sighting fetch;
+		# - no walking monster near the route has an unknown (zero anim progress) future.
+		var pf_exact: bool = int(occ_snap.get("tick", -999)) == PathLogic.row_plan_tick(src) and int(occ_snap.get("fetch_tick", -998)) == PathLogic.row_plan_tick(src) + 1
+		if pf_exact:
+			for ch_v in occ_snap.get("changed", []):
+				if int(ch_v) > m_id:
+					pf_exact = false
+					break
+		if pf_exact:
+			var ex0 := mini(from_tile.x, pf_dest.x) - 1
+			var ex1 := maxi(from_tile.x, pf_dest.x) + 1
+			var ey0 := mini(from_tile.y, pf_dest.y) - 1
+			var ey1 := maxi(from_tile.y, pf_dest.y) + 1
+			var fresh_snap: Dictionary = occ_snap.get("fresh", {})
+			for mid_v3 in occ_tiles.keys():
+				if int(mid_v3) == m_id:
+					continue
+				var mt: Vector2i = occ_tiles[mid_v3]
+				if mt.x >= ex0 and mt.x <= ex1 and mt.y >= ey0 and mt.y <= ey1 and int(fresh_snap.get(mid_v3, -1)) != int(occ_snap.get("fetch_tick", -2)):
+					pf_exact = false
+					break
+			if pf_exact:
+				for uf_v in occ_snap.get("unkfut", []):
+					var uf_tile: Variant = occ_tiles.get(int(uf_v))
+					if uf_tile != null:
+						var uft: Vector2i = uf_tile
+						if uft.x >= ex0 and uft.x <= ex1 and uft.y >= ey0 and uft.y <= ey1:
+							pf_exact = false
+							break
+		var replica: Dictionary = PathLogic.find_path_first_step(_step_solidity_grid, pf_solid, pf_occupied, from_tile, pf_dest)
+		if pf_exact:
+			var pf_found: bool = bool(replica["found"])
+			var pf_first: Vector2i = replica["first"]
+			var pf_match: bool = pf_found and pf_first == plan_dir
+			var pf_sig_delta: Vector2i = pf_first if pf_found else plan_dir
+			var pf_ok: bool = auth.record("pathfinding", {"plan_match": pf_match}, {"plan_match": true},
+				PathLogic.signature_planmatch(pf_sig_delta, int(replica["length"])), {
+					"monster_id": m_id,
+					"from": str(from_tile),
+					"goal": str(pf_dest),
+					"plan_tick": PathLogic.row_plan_tick(src),
+					"plan_dir": str(plan_dir),
+					"replica_first": str(pf_first),
+					"replica_found": pf_found,
+					"replica_length": int(replica["length"]),
+					"level": last_level_idx,
+				})
+			if not pf_ok:
+				print("[PARITY] pathfinding planmatch MISMATCH replica=%s monster=%d from=%s goal=%s" % [replica, m_id, from_tile, pf_dest])
+	_path_last_plan[m_id] = PathLogic.row_plan_tick(src)
+	var ok: bool = auth.record("pathfinding", native_result, {"plan_match": true, "jitter": jitter},
+		PathLogic.signature_plan(to_tile - from_tile, jitter), {
+			"monster_id": m_id,
+			"from": str(from_tile),
+			"to": str(to_tile),
+			"goal": str(PathLogic.row_target(row)),
+			"goal_mode": PathLogic.row_goal(row),
+			"plan_tick": PathLogic.row_plan_tick(src),
+			"plan_age": PathLogic.row_plan_age(src),
+			"plan_jitter": jitter,
+			"level": last_level_idx,
+		})
+	if not ok:
+		print("[PARITY] pathfinding MISMATCH native=%s monster=%d from=%s to=%s plan_dir=%s jitter=%s" % [native_result, m_id, from_tile, to_tile, plan_dir, jitter])
+
+
 func update_monsters(delta: float, light_grid: PackedByteArray):
 	if not diablo_bridge or not _has_monster_data:
 		return
@@ -2608,6 +3001,23 @@ func update_monsters(delta: float, light_grid: PackedByteArray):
 		var m_id = m.get("id", -1)
 		var is_alive = m.get("is_alive", true)
 		var is_visible = m.get("is_visible", true)
+		# Combat mirror track (P3-2 slice 1): the HP in this already-fetched row is the pre-hit
+		# value for the next drained event; a dead monster's id leaves the track (ids are reused).
+		if m_id >= 0:
+			if is_alive:
+				if m.has("hp_raw"):
+					_combat_state["hp_raw"][m_id] = int(m["hp_raw"])
+				_track_monster_tile(m_id, m)
+			else:
+				(_combat_state["hp_raw"] as Dictionary).erase(m_id)
+				_path_last_tile.erase(m_id)
+				_path_last_plan.erase(m_id)
+				_path_seen_plan.erase(m_id)
+				_path_last_fetch_tick.erase(m_id)
+				_path_plan_occ.erase(m_id)
+				_pf_submitted.erase(m_id)
+				_path_last_future.erase(m_id)
+				_path_unknown_future.erase(m_id)
 		if m_id < 0 or not is_alive or not is_visible:
 			if monster_nodes.has(m_id) and is_instance_valid(monster_nodes[m_id]):
 				monster_nodes[m_id].visible = false
@@ -2717,6 +3127,98 @@ func update_monsters(delta: float, light_grid: PackedByteArray):
 	pact_marks.host_of = _shown_monster
 	pact_marks.himself = _hero_figure
 	pact_marks.update(_pact_state, monsters, delta)
+	_flush_path_pending()
+	_stage_fresh_submissions(monsters)
+
+
+## P-1 staging shadow, fresher submission (measurement only, nothing consumed): on every
+## fetch, for each pursuing monster in Stand mode (goal Normal/Move/Attack with a valid
+## target), recompute the replica's next-plan first step from the freshest snapshot
+## (current tiles + future tiles + hero, solid objects, firewall/lightning-wall missile
+## tiles as the observable IsTileSafe projection) and stage it through the bridge queue
+## when the (from, dir, goal) triple changed since the last submission for that monster.
+## The engine validates + counts it at the next AiPlanWalk; FindPath still decides.
+## The judged pf_exact planner record above is untouched by this (separate semantics).
+func _stage_fresh_submissions(monsters: Array) -> void:
+	if not _has_stage_plan or diablo_bridge == null:
+		return
+	if _step_solidity_grid.size() < PathLogic.GRID_W * PathLogic.GRID_H:
+		return
+	var occ := PackedByteArray()
+	occ.resize(PathLogic.GRID_W * PathLogic.GRID_H)
+	occ.fill(0)
+	for mid_v in _path_last_tile.keys():
+		var ot: Vector2i = _path_last_tile[mid_v]
+		if ot.x >= 0 and ot.y >= 0 and ot.x < PathLogic.GRID_W and ot.y < PathLogic.GRID_H:
+			occ[ot.y * PathLogic.GRID_W + ot.x] = 1
+	for mid_v2 in _path_last_future.keys():
+		var ft: Vector2i = _path_last_future[mid_v2]
+		if ft.x >= 0 and ft.y >= 0 and ft.x < PathLogic.GRID_W and ft.y < PathLogic.GRID_H:
+			occ[ft.y * PathLogic.GRID_W + ft.x] = 1
+	var hero_tile: Vector2i = diablo_bridge.get_player_tile_pos()
+	if hero_tile.x >= 0 and hero_tile.y >= 0 and hero_tile.x < PathLogic.GRID_W and hero_tile.y < PathLogic.GRID_H:
+		occ[hero_tile.y * PathLogic.GRID_W + hero_tile.x] = 1
+	var solid_all := PackedByteArray()
+	solid_all.resize(PathLogic.GRID_W * PathLogic.GRID_H)
+	solid_all.fill(0)
+	var solid_no_doors := PackedByteArray()
+	solid_no_doors.resize(PathLogic.GRID_W * PathLogic.GRID_H)
+	solid_no_doors.fill(0)
+	if _has_active_objects:
+		for o in diablo_bridge.get_active_objects():
+			if not bool(o.get("solid", false)):
+				continue
+			var ot2 := Vector2i(int(o.get("tile_x", -1)), int(o.get("tile_y", -1)))
+			if ot2.x < 0 or ot2.y < 0 or ot2.x >= PathLogic.GRID_W or ot2.y >= PathLogic.GRID_H:
+				continue
+			solid_all[ot2.y * PathLogic.GRID_W + ot2.x] = 1
+			if str(o.get("category", "")) != "DOOR":
+				solid_no_doors[ot2.y * PathLogic.GRID_W + ot2.x] = 1
+	if _has_active_missiles:
+		# Observable IsTileSafe projection: FireWall (5) / LightningWall (58) missile tiles carry
+		# the dFlags the engine's IsTileSafe rejects (per-monster fear by resistance is not
+		# observable; immune monsters get a conservative dir - acceptance is unaffected).
+		for ms in diablo_bridge.get_active_missiles():
+			var mtype := int(ms.get("type", -1))
+			if mtype != 5 and mtype != 58:
+				continue
+			var mt := Vector2i(int(ms.get("tile_x", -1)), int(ms.get("tile_y", -1)))
+			if mt.x >= 0 and mt.y >= 0 and mt.x < PathLogic.GRID_W and mt.y < PathLogic.GRID_H:
+				solid_all[mt.y * PathLogic.GRID_W + mt.x] = 1
+				solid_no_doors[mt.y * PathLogic.GRID_W + mt.x] = 1
+	for m in monsters:
+		if not (m is Dictionary):
+			continue
+		var m_id := int(m.get("id", -1))
+		if m_id < 0 or not bool(m.get("is_alive", true)) or bool(m.get("is_own", false)):
+			continue
+		var goal := int(m.get("goal", 0))
+		if goal != 1 and goal != 4 and goal != 5:  # MonsterGoal Normal / Move / Attack
+			continue
+		if not PathLogic.row_has_target(m):
+			continue
+		# Next plan starts at the tile the monster will stand on: its current tile when
+		# Stand, its future tile while walking (AiPlanWalk runs again after the walk ends,
+		# so a walking monster's next-plan from-tile is its future tile).
+		var from_tile: Vector2i
+		if int(m.get("mode", -1)) == 0 and not bool(m.get("is_walking", false)):
+			from_tile = PathLogic.row_tile(m)
+		else:
+			var fut_v: Variant = _path_last_future.get(m_id)
+			if fut_v == null:
+				continue
+			from_tile = fut_v
+		var dest := PathLogic.row_target(m)
+		var solid_mask: PackedByteArray = solid_no_doors if PathLogic.can_open_door_type(int(m.get("type", -1))) else solid_all
+		var rep: Dictionary = PathLogic.find_path_first_step(_step_solidity_grid, solid_mask, occ, from_tile, dest)
+		if not bool(rep["found"]):
+			continue
+		var ndir: Vector2i = rep["first"]
+		var triple := [from_tile, ndir, dest]
+		if _pf_submitted.get(m_id) == triple:
+			continue
+		_pf_submitted[m_id] = triple
+		diablo_bridge.stage_plan_step(m_id, from_tile.x, from_tile.y, ndir.x, ndir.y, int(m.get("tick_now", -1)), dest.x, dest.y)
 
 func get_or_create_monster_node(m_id: int) -> Node2D:
 	if monster_nodes.has(m_id) and is_instance_valid(monster_nodes[m_id]):

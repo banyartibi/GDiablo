@@ -80,8 +80,8 @@ class MockBridge extends RefCounted:
 	func get_player_item_flags() -> int: return 0
 	func get_player_class() -> int: return 0
 	func get_player_level() -> int: return 4
-	func get_player_xp() -> int: return 500
-	func get_player_next_xp() -> int: return 1000
+	func get_player_xp() -> int: return 10264
+	func get_player_next_xp() -> int: return 12489
 	func get_character_info() -> Dictionary: return {"stat_pts": stat_pts}.merged(info)
 	var inventory := 1
 	func get_inventory_version() -> int: return inventory
@@ -531,6 +531,11 @@ func _initialize() -> void:
 	check("level-up button visible with stat points", hud.bar.level_up_button.visible)
 	check("level label", hud.bar.level_label.text.contains("4"))
 	check("xp line ratio", absf(hud.bar.xp_line.ratio - 0.5) < 0.001)
+	check("xp tooltip shows within-level numbers", hud.bar.xp_line.tooltip_text == "Experience 2224 / 4449")
+	hud.bar.apply_xp(30, 15871031, 20066900, 0)
+	check("xp mid-level progress", hud.bar.xp_line.tooltip_text == "Experience 300000 / 4495869" and absf(hud.bar.xp_line.ratio - 300000.0 / 4495869.0) < 0.000001)
+	hud.bar.apply_xp(50, 1310707109, 1310707109, 0)
+	check("xp full at max level", hud.bar.xp_line.ratio == 1.0)
 
 	# enemy bar
 	check("enemy bar hidden without target", not hud.bar.enemy_bar.visible)

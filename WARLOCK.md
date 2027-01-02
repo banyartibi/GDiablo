@@ -263,6 +263,7 @@ Nothing changes for them.
 
 | Version | What changed for him |
 |---|---|
+| **0.7.2** | Looks only: rebuilt in Blender as the second full-PBR hero - open horned helmet, visible bearded face, red-black armour with pink energy, glowing eyes. No number, spell, rule or item changed. |
 | **0.6.6** | Looks only, a correction to 0.6.5: his fist closes on the grip as it was tuned again, and his eyes are no longer darkened by the face shading. No number, spell, rule or item changed. |
 | **0.6.5** | Looks only: his face and hands were refined with every hero's (eyes with lids, shaded sockets and mouth, fingers of different lengths), and his metal now reflects the game's real lights. No number, spell, rule or item changed. |
 | **0.6.3** | Bound demons no longer hold up *Poisoned Water Supply*: when only they are left in the cavern, the water is clean (before: they counted as enemies, and one had to blow them up). When his life is too little for a spell he says "That would kill me", no longer that he has not enough mana. |

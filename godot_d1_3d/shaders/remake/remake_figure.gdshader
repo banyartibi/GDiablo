@@ -22,6 +22,17 @@ uniform float use_detail = 0.0;       // 1: triplanar micro-detail from detail_t
 uniform sampler2D detail_tex;         // 4x4 tiles, tile id = surface pattern; R height, G roughness, B albedo micro, A cavity
 uniform float use_albedo = 0.0;       // 1: UV-mapped skin, with quieter surface detail across the outfit
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform float use_pbr_albedo = 0.0;   // 1: armour albedo (pbr_* meta; contract scratch/pbr/pipeline/contract.md), off: byte-identical vertex paint
+uniform float use_pbr_normal = 0.0;   // 1: armour normal, per-slot so a missing map disables only its own slot
+uniform float use_pbr_rough = 0.0;    // 1: armour roughness (absolute)
+uniform sampler2D armour_albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D armour_normal_tex : filter_linear_mipmap, repeat_disable;
+uniform sampler2D armour_rough_tex : filter_linear_mipmap, repeat_disable;
+uniform float armour_normal_strength = 1.0;
+uniform float use_emissive = 0.0;     // 1: emissive_tex in armour UV space (covered patterns); the vertex glow term stays as fallback
+uniform sampler2D emissive_tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform float use_skin_emissive = 0.0;  // 1: skin_emissive_tex in skin UV space (pid 0, e.g. glowing eyes)
+uniform sampler2D skin_emissive_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform float detail_scale = 1.2;     // atlas tiles per unit
 uniform float detail_strength = 1.0;  // 0: flat; 1: as authored
 
@@ -32,6 +43,11 @@ varying vec2 auv;
 
 float luma(vec3 c) {
 	return dot(c, vec3(0.30, 0.59, 0.11));
+}
+
+// The patterns whose UVs point into the armour atlas (contract §3); bone/fur/scales/rock/wood/hood stay procedural.
+bool pbr_covered(int pid) {
+	return pid == 1 || pid == 2 || pid == 3 || pid == 4 || pid == 5 || pid == 11 || pid == 12 || pid == 13 || pid == 14;
 }
 
 vec3 recolour(vec3 c, vec4 channel) {
@@ -68,10 +84,48 @@ void fragment() {
 	int k = pid;
 	k = k == 12 ? 1 : k == 15 ? 2 : k > 12 ? 3 : k;
 	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
-	if (use_albedo > 0.5 && pid == 0) {
+	bool uv_ok = auv.x >= 0.0 && auv.y >= 0.0;   // (-1, -1) sentinel: the piece has no UVs, no map here (contract §3)
+	bool covered = pbr_covered(pid);
+	if (use_albedo > 0.5 && pid == 0 && uv_ok) {
 		c *= texture(albedo_tex, auv).rgb;
 	}
+	if (use_pbr_albedo > 0.5 && covered && uv_ok) {
+		c *= texture(armour_albedo_tex, auv).rgb;   // multiplier detail around the paint, like the skin map
+	}
 	float rough = mt.x;
+	if (use_pbr_rough > 0.5 && covered && uv_ok) {
+		rough = texture(armour_rough_tex, auv).r;   // absolute roughness; grain/detail modulation below still applies
+	}
+	vec3 emap = vec3(0.0);
+	if (uv_ok && pid == 0 && use_skin_emissive > 0.5) {
+		emap = texture(skin_emissive_tex, auv).rgb;
+	} else if (uv_ok && covered && use_emissive > 0.5) {
+		emap = texture(emissive_tex, auv).rgb;
+	}
+	if (use_pbr_normal > 0.5 && covered && uv_ok) {
+		// tangent-space normal via the per-pixel derivative frame (the packed mesh carries no tangents).
+		// The production import is two-channel (BC5 / EAC-RG, compress/normal_map=1): sampled .b carries no baked Z,
+		// so rebuild it from xy. And Y flips: the pipeline flips V (heroes.py), so this frame's +v runs against
+		// Blender's baked green-up (verified bake-side, scratch/pbr/bake/mirror_check.log) — decode must flip it back.
+		vec2 txy = texture(armour_normal_tex, auv).rg * 2.0 - 1.0;
+		txy.x *= armour_normal_strength;
+		txy.y *= -armour_normal_strength;
+		vec3 tn = vec3(txy, sqrt(clamp(1.0 - dot(txy, txy), 0.0, 1.0)));
+		vec3 qx = dFdx(VERTEX);   // fragment VERTEX is in view space, like NORMAL
+		vec3 qy = dFdy(VERTEX);
+		vec2 tx = dFdx(auv);
+		vec2 ty = dFdy(auv);
+		float det = tx.x * ty.y - ty.x * tx.y;
+		if (abs(det) > 1e-8) {
+			vec3 nn = normalize(NORMAL);
+			vec3 t1 = normalize((qx * ty.y - qy * tx.y) / det);
+			vec3 t2 = normalize((qy * tx.x - qx * ty.x) / det);
+			t1 = normalize(t1 - nn * dot(t1, nn));
+			t2 = normalize(t2 - nn * dot(t2, nn));
+			t2 = normalize(t2 - t1 * dot(t2, t1));
+			NORMAL = normalize(t1 * tn.x + t2 * tn.y + nn * tn.z);
+		}
+	}
 	float metal = mt.y;
 	if (stone > 0.0) {
 		c = mix(c, vec3(0.16, 0.16, 0.17) * (0.55 + 0.9 * n3(rp * 14.0)) * (0.55 + 1.5 * luma(c)), stone);
@@ -145,5 +199,5 @@ void fragment() {
 	SPECULAR = 0.5;
 	AO = clamp((0.70 + 0.50 * g) * (use_detail > 0.5 ? mix(1.0, dt.a, 0.85) : 1.0), 0.0, 1.0);
 	AO_LIGHT_AFFECT = 0.6;
-	EMISSION = c * mt.z * glow_energy * (1.0 + aaa_hero * 0.5) * (1.0 - stone);
+	EMISSION = (c * mt.z + emap) * glow_energy * (1.0 + aaa_hero * 0.5) * (1.0 - stone);   // emap is 0 without an emissive map: the vertex glow alone, as before
 }

@@ -343,7 +343,11 @@ enum class D1BridgeActionType : int {
 	TravelToCheckpoint = 67,
 	CloseCheckpointList = 68,
 	// A click on a skill's picture on the PC's bar: the pointer is there, so it goes at the nearest enemy. arg1 = the place, as for CastAtNearest.
-	CastFromBar = 69
+	CastFromBar = 69,
+	// P-1 staging shadow: Godot submits its replica's next-step plan direction for a monster;
+	// the drain arms it per-monster and AiPlanWalk only VALIDATES + COUNTS it in this slice
+	// (no consumption - the engine's FindPath+RandomWalk still decides the step).
+	StagePlanStep = 70
 };
 
 void PushBridgeAction(D1BridgeActionType type, int arg1 = 0, int arg2 = 0, int arg3 = 0, int arg4 = 0);
@@ -376,6 +380,56 @@ uint32_t GetLastBridgeActionSeed();
 uint32_t GetLastBridgeActionEndSeed();
 int GetLastBridgeActionType();
 uint64_t GetLastBridgeActionSeq();
+
+// Tick-boundary RNG observability (C-RNG-1, read-only): the LCG state at the start of the
+// last completed GameLogic tick and after its CountGameTick, plus the tick number, published
+// atomically by the engine thread (same pattern as the job seeds above). The Godot side can
+// count LCG steps per tick from the pair and check whether the tick-boundary stream is
+// reproducible natively. GameLogic() holds the bridge lock for the whole tick, so these are
+// captured on the engine thread at the tick boundaries; reading them needs no lock.
+// A Godot-staged monster plan decision (P-1 staging shadow, read-only measurement): the
+// replica's predicted first step for the monster's NEXT plan, with the state it was
+// computed against (from tile, goal tile, decision tick) for revalidation at AiPlanWalk.
+struct D1StagedPlanStep {
+	int32_t monsterId = -1;
+	int32_t fromX = 0;
+	int32_t fromY = 0;
+	int32_t dirDx = 0;
+	int32_t dirDy = 0;
+	int32_t planTick = 0;
+	int32_t goalX = 0;
+	int32_t goalY = 0;
+};
+
+// Staging-shadow counters (P-1 phase 1): per-process totals, incremented on the engine
+// thread at the drain (submitted) and at AiPlanWalk (outcomes / no_staged).
+struct D1StagedPlanStats {
+	uint64_t submitted = 0;
+	uint64_t wouldAccept = 0;
+	uint64_t discardExpired = 0;
+	uint64_t discardFromMismatch = 0;
+	uint64_t discardGoalMismatch = 0;
+	uint64_t discardNotStand = 0;
+	uint64_t discardNotAccessible = 0;
+	uint64_t noStaged = 0;
+};
+void PushStagedPlanStep(const D1StagedPlanStep &step);
+// Engine-thread staging store: takes (and disarms) the staged decision for a monster.
+bool TakeStagedPlanStep(int monsterId, D1StagedPlanStep &out);
+// Outcome codes: 0 wouldAccept, 1 expired, 2 fromMismatch, 3 goalMismatch, 4 notStand, 5 notAccessible.
+void CountStagedPlanOutcome(int outcome);
+void CountStagedPlanNoStaged();
+D1StagedPlanStats GetStagedPlanStats();
+
+struct D1TickRngPair {
+	uint32_t tick = 0;
+	uint32_t startSeed = 0;
+	uint32_t endSeed = 0;
+	bool valid = false;
+};
+void CaptureTickStartRng();
+void PublishTickEndRng();
+D1TickRngPair GetLastTickRngPair();
 
 // --- Native item-use authority (Task 2 Step 5) ---------------------------------------------
 // The Godot logic layer (godot_d1_3d/scripts/logic/d1_item_logic.gd) mirrors UseItem() and can
@@ -531,12 +585,24 @@ struct D1CombatEvent {
 	int32_t tileX = 0;
 	int32_t tileY = 0;
 	int32_t damage = 0;
+	// The raw (64ths) damage as applied, for the Godot combat mirror: damage and targetHp are
+	// display values (>> 6), and the remainder lost there is exactly what the mirror needs to
+	// reproduce targetHp bit-exactly. Read-only exposure (P3-2 raw slice); the engine still decides.
+	int32_t damageRaw = 0;
+	// The target's raw (64ths) HP before this hit, as read at the push site. Monster rows cannot
+	// supply it exactly: ProcessMonsters regenerates HP every tick, so a row snapshot is already
+	// stale by the time its next hit lands. The event's own pre-hit value keeps the mirror's
+	// post-hit arithmetic bit-exact regardless of regeneration between hits. Read-only (P3-2 raw slice).
+	int32_t targetHpRaw = -1;
 	int32_t targetHp = 0;
 	int32_t targetMaxHp = 0;
 	int32_t damageType = 0;
 	bool isCrit = false;
 	int32_t expGained = 0;
 	int32_t newLevel = 0;
+	// Tick number (GetGameTick) at the push site: lets the Godot side attribute this event's
+	// rolls to a specific engine tick (C-RNG-1 measurement, read-only).
+	uint32_t tick = 0;
 };
 
 void PushCombatEvent(const D1CombatEvent &event);
@@ -733,6 +799,9 @@ struct D1MonsterEntityData {
 	float posY = 0.0f;
 	int dir = 0;
 	int hp = 0;
+	// Raw hitPoints in 64ths, mirroring the hero's playerHpRaw: the combat mirror chains raw HP
+	// between events and needs the remainder the display hp (>> 6) drops. Read-only (P3-2 raw slice).
+	int hpRaw = 0;
 	int maxHp = 0;
 	bool isAlive = true;
 	bool isWalking = false;
@@ -742,6 +811,36 @@ struct D1MonsterEntityData {
 	bool isOwn = false; // fights for a player: a Golem, a Warlock's demon
 	char action[16] = { 0 };
 	float hpPct = 1.0f;
+	// Discrete engine tile (position.tile), unlike the interpolated render posX/posY. Read-only.
+	int tileX = -1;
+	int tileY = -1;
+	// The monster's current enemyPosition, exposed for the Godot pathfinding mirror (P3-4 slice 2).
+	// Validity: the monster is active (activeForTicks > 0 — before its first UpdateEnemy scan it
+	// carries NO_ENEMY-less ability flags and the (0,0) spawn default in enemyPosition, which must
+	// not be judged) and has an enemy (!(flags & MFLAG_NO_ENEMY), set by UpdateEnemy every tick
+	// before the monster acts). targetX/targetY are -1 when hasTarget is false. Read-only.
+	int targetX = -1;
+	int targetY = -1;
+	bool hasTarget = false;
+	// MonsterGoal (monster.h: None=0, Normal=1, Retreat=2, Healing=3, Move=4, Attack=5,
+	// Inquiring=6, Talking=7): AiPlanPath only ever executes FindPath plans for Normal/Move/
+	// Attack, so the mirror scopes its judging to those goals. Read-only (P3-4 slice 2b).
+	int goal = 0;
+	// Last AiPlanWalk execution (P3-4 slice 2c): the direction RandomWalk actually walked
+	// (jitter already applied), its jitter flag, the plan start tile, the plan tick (identity:
+	// each plan can be judged at most once) and the plan age in game ticks at read time (-1
+	// when planValid is false). planFrom/planAge are -1 when invalid. Read-only.
+	bool planValid = false;
+	int planFromX = -1;
+	int planFromY = -1;
+	int planDirX = 0;
+	int planDirY = 0;
+	bool planJitter = false;
+	int planAge = -1;
+	uint32_t planTick = 0;
+	// Game tick at read time, so the mirror can age a plan it saw in an earlier row (the
+	// current row may already carry the next plan). Read-only (P3-4 slice 2c).
+	uint32_t tickNow = 0;
 };
 
 struct D1PlayerEntityData {

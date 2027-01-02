@@ -245,6 +245,18 @@ struct Monster { // note: missing field _mAFNum
 	uint8_t levelType;
 	MonsterMode mode;
 	uint8_t pathCount;
+	/**
+	 * @brief Outcome of the last AiPlanWalk, for the read-only bridge exposure (P3-4 slice 2c):
+	 * the direction RandomWalk actually walked (jitter already applied), whether jitter changed
+	 * the planned direction, the tile the plan started from and its game tick. Written only at
+	 * the AiPlanWalk site; the planning computation itself is unchanged.
+	 */
+	int8_t planDirX = 0;
+	int8_t planDirY = 0;
+	bool planJitter = false;
+	bool planValid = false;
+	uint32_t planTick = 0;
+	WorldTilePosition planFrom { 0, 0 };
 	/** Direction faced by monster (direction enum) */
 	Direction direction;
 	/** The current target of the monster. An index in to either the player or monster array based on the _meflag value. */

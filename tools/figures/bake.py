@@ -23,6 +23,15 @@ def registry():
     return out
 
 
+def _check_maps(fig):
+    """Warns when a map named in the meta (skin/armour/emissive, pipeline contract §1) is not on disk yet."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'godot_d1_3d')
+    for key, val in fig.meta.items():
+        if isinstance(val, str) and val.startswith('res://assets/figures/') and val.endswith('.png'):
+            if not os.path.exists(os.path.join(root, val[len('res://'):])):  # res://assets/... is godot_d1_3d/assets/...
+                print('WARNING %s: %s (%s) not baked yet, the slot falls back to vertex paint' % (fig.name, key, val), flush=True)
+
+
 def one(a):
     name, draft = a
     m, fn = registry()[name]
@@ -36,6 +45,7 @@ def one(a):
     for key, e in fig.anims.items():
         if key.split('|')[0] in ('WALK', 'CHARGE'):
             e['travel'] = pose.travel(fig, key)
+    _check_maps(fig)
     fig.save()
     return name
 

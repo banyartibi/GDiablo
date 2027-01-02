@@ -34,6 +34,7 @@ private:
 		const Variant pos_y = "pos_y";
 		const Variant dir = "dir";
 		const Variant hp = "hp";
+		const Variant hp_raw = "hp_raw";
 		const Variant max_hp = "max_hp";
 		const Variant is_alive = "is_alive";
 		const Variant is_walking = "is_walking";
@@ -45,6 +46,19 @@ private:
 		const Variant is_own = "is_own";
 		const Variant tile_x = "tile_x";
 		const Variant tile_y = "tile_y";
+		const Variant target_x = "target_x";
+		const Variant target_y = "target_y";
+		const Variant has_target = "has_target";
+		const Variant goal = "goal";
+		const Variant plan_valid = "plan_valid";
+		const Variant plan_from_x = "plan_from_x";
+		const Variant plan_from_y = "plan_from_y";
+		const Variant plan_dir_x = "plan_dir_x";
+		const Variant plan_dir_y = "plan_dir_y";
+		const Variant plan_jitter = "plan_jitter";
+		const Variant plan_age = "plan_age";
+		const Variant plan_tick = "plan_tick";
+		const Variant tick_now = "tick_now";
 		const Variant width = "width";
 		const Variant height = "height";
 		const Variant light_flag = "light_flag";
@@ -236,6 +250,9 @@ public:
 	// Execution counter of drained bridge jobs: proves a pushed job actually ran on the engine
 	// thread (poll until it increments instead of guessing with a fixed sleep).
 	int get_last_action_seq() const;
+	Dictionary get_last_tick_rng() const;
+	void stage_plan_step(int monster_id, int from_x, int from_y, int dir_dx, int dir_dy, int plan_tick, int goal_x, int goal_y);
+	Dictionary get_staged_plan_stats() const;
 	void cancel_targeting_cursor();
 	Ref<ImageTexture> get_cursor_texture(int curs_id);
 	Array get_player_durability_warnings() const;

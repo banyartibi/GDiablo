@@ -72,6 +72,7 @@ func _gear(tier: int, stance: String, right := -1, left := -1, helm := -1) -> Re
 func _initialize() -> void:
 	await _test_default_warrior()
 	_test_warrior_skins()
+	_test_warlock_emissive()
 	_test_warrior_walk()
 	_test_gear_state()
 	await _test_set_gear()
@@ -149,8 +150,47 @@ func _test_warrior_skins() -> void:
 			_fail("Warrior armour %d lost the shared UV texture" % tier)
 		if d.mesh.surface_get_array_index_len(0) > 36000 * 3:
 			_fail("Warrior armour %d exceeds its triangle budget" % tier)
+		# full PBR (contract scratch/pbr/pipeline/contract.md): the armour maps follow the worn tier, the Warrior has no emissive
+		var pbr := {"use_pbr_albedo": "armour_albedo_tex", "use_pbr_normal": "armour_normal_tex", "use_pbr_rough": "armour_rough_tex"}
+		var meta_keys := {"armour_albedo_tex": "pbr_albedo", "armour_normal_tex": "pbr_normal", "armour_rough_tex": "pbr_roughness"}
+		for flag: String in pbr:
+			var bound := skin.get_shader_parameter(pbr[flag]) as Texture2D
+			if skin.get_shader_parameter(flag) != 1.0 or bound == null or bound.resource_path != str(d.meta.get(meta_keys[pbr[flag]], "")):
+				_fail("Warrior armour %d does not carry its %s map" % [tier, flag])
+		if skin.get_shader_parameter("use_emissive") != 0.0 or skin.get_shader_parameter("use_skin_emissive") != 0.0 or d.meta.has("pbr_emissive") or d.meta.has("skin_emissive"):
+			_fail("Warrior armour %d gained an emissive slot it must not have" % tier)
 	hero.free()
 	_pass("all three Warrior meshes share a textured skin and skeleton")
+
+
+func _test_warlock_emissive() -> void:
+	# The Blender Warlock (2027-01-02): the emissive maps own the glow (eyes, crystal, runes, cracks), the armour
+	# atlas follows the worn tier, and the skin albedo is bound since its bake. Warrior must stay emissive-free (checked there).
+	var hero := RemakeCharacter.new(6)
+	var gear := RemakeGearState.from_bridge({})
+	var skin := hero.mesh.material_override as ShaderMaterial
+	for tier in [1, 2, 0]:
+		gear.tier = tier
+		hero.set_gear(gear)
+		var d := hero.data_of_tier()
+		if skin.get_shader_parameter("use_albedo") != 1.0 or not d.meta.has("albedo"):
+			_fail("Warlock armour %d: skin albedo is not on" % tier)
+		var albedo := skin.get_shader_parameter("albedo_tex") as Texture2D
+		if albedo == null or albedo.resource_path != str(d.meta.get("albedo", "")):
+			_fail("Warlock armour %d: skin albedo not bound" % tier)
+		for flag: String in ["use_pbr_albedo", "use_pbr_normal", "use_pbr_rough", "use_emissive"]:
+			if skin.get_shader_parameter(flag) != 1.0:
+				_fail("Warlock armour %d: %s is not on" % [tier, flag])
+		if skin.get_shader_parameter("use_skin_emissive") != 1.0:
+			_fail("Warlock armour %d: skin emissive (eyes) is not on" % tier)
+		var bound := skin.get_shader_parameter("emissive_tex") as Texture2D
+		var bound_skin := skin.get_shader_parameter("skin_emissive_tex") as Texture2D
+		if bound == null or bound.resource_path != str(d.meta.get("pbr_emissive", "")):
+			_fail("Warlock armour %d: emissive map does not follow the tier" % tier)
+		if bound_skin == null or bound_skin.resource_path != str(d.meta.get("skin_emissive", "")):
+			_fail("Warlock armour %d: skin emissive map is not bound" % tier)
+	hero.free()
+	_pass("the Warlock carries emissive eyes and armour glow in every tier, over a skin albedo")
 
 
 func _test_warrior_walk() -> void:

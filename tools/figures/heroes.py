@@ -248,7 +248,11 @@ def warrior(tier):
 
     f = Fig('hero_warrior_' + tier, {k: np.array(v, float) for k, v in WX_REST.items()}, WX_PAR, tris=36000)
     f.blend('vigil_' + tier, keep=True)
+    # the armour atlas patterns (pipeline contract §3): their UVs flip like the skin's, and sample the armour maps
+    pbr_pids = {PATTERN[k] for k in ('metal', 'cloth', 'leather', 'mail', 'hair', 'plain', 'helm', 'quiver', 'scabbard')}
     for v, c, mt, uv in zip(f.V, f.C, f.M, f.U):
+        if uv is not None and round(mt[0, 3] * 16) in pbr_pids:
+            uv[:, 1] = 1 - uv[:, 1]  # Blender UV origin to Godot, armour atlas included
         if uv is None or round(mt[0, 3] * 16) != PATTERN['skin']:
             # Keep the baked contact shading while softening the default mottling.
             c[:] = np.sqrt(c * np.maximum(.001, c.mean(axis=0)))
@@ -264,6 +268,10 @@ def warrior(tier):
     f.meta = {'class': 'warrior', 'tier': tier, 'helmet': False, 'hair': True,
               'scabbard': [[-.175, .83, -.03], [-.225, .42, .26]],
               'albedo': 'res://assets/figures/vigil_skin.png',
+              # full-PBR armour atlas (scratch/pbr/pipeline/contract.md §1); no emissive content on the Warrior
+              'pbr_albedo': 'res://assets/figures/vigil_armour_%s.png' % tier,
+              'pbr_normal': 'res://assets/figures/vigil_armour_%s_normal.png' % tier,
+              'pbr_roughness': 'res://assets/figures/vigil_armour_%s_rough.png' % tier,
               'need': hero_poses.NEED if tier == 'l' else []}
     if tier == 'l':
         hero_poses.pose(f, 'warrior')
@@ -278,6 +286,38 @@ def warrior(tier):
 
 for _t in 'lmh':
     FIGURES['hero_warrior_' + _t] = (lambda t=_t: warrior(t))
+
+
+def warlock(tier):
+    """Ashen Cantor • the Blender figure (scratch/warlock/HANDOFF.md, scratch/warlock/pbr/HANDOFF.md): the Warrior's
+    WX_REST/WX_PAR skeleton, full-PBR armour atlas plus emissive maps and a skin albedo. The sculpted predecessor
+    is warlock_sculpt() below, superseded 2027-01-02."""
+    from sculpt import PATTERN
+
+    f = Fig('hero_warlock_' + tier, {k: np.array(v, float) for k, v in WX_REST.items()}, WX_PAR, tris=36000)
+    f.blend('warlock_' + tier, keep=True)
+    pbr_pids = {PATTERN[k] for k in ('metal', 'cloth', 'leather', 'mail', 'hair', 'plain', 'helm', 'quiver', 'scabbard')}
+    for v, c, mt, uv in zip(f.V, f.C, f.M, f.U):
+        pid = round(mt[0, 3] * 16)
+        if uv is not None and pid != PATTERN['skin']:
+            # as on the Warrior: quiet the baked mottling, the armour maps carry the detail
+            c[:] = np.sqrt(c * np.maximum(.001, c.mean(axis=0)))
+        if uv is not None and (pid == PATTERN['skin'] or pid in pbr_pids):
+            ok = (uv[:, 0] >= 0) & (uv[:, 1] >= 0)   # the MPFB undergarment faces carry (-1, -1): never flipped, shader falls back
+            uv[ok, 1] = 1 - uv[ok, 1]  # Blender UV origin to Godot, skin and armour atlas alike
+        if uv is not None and pid == PATTERN['skin']:
+            c[(uv[:, 0] >= 0) & (uv[:, 1] >= 0)] = 1.0  # identity where the albedo maps (Warrior convention); invalid faces keep paint for the fallback
+    f.meta = {'class': 'warlock', 'tier': tier, 'helmet': True, 'hair': False,
+              'albedo': 'res://assets/figures/warlock_skin.png',
+              'skin_emissive': 'res://assets/figures/warlock_skin_emissive.png',
+              'pbr_albedo': 'res://assets/figures/warlock_armour_%s.png' % tier,
+              'pbr_normal': 'res://assets/figures/warlock_armour_%s_normal.png' % tier,
+              'pbr_roughness': 'res://assets/figures/warlock_armour_%s_rough.png' % tier,
+              'pbr_emissive': 'res://assets/figures/warlock_armour_%s_emissive.png' % tier,
+              'need': hero_poses.NEED if tier == 'l' else []}
+    if tier == 'l':
+        hero_poses.pose(f, 'warlock')
+    return f
 
 
 # ---- the Barbarian: the Warrior's stances, a raider's dress -----------------------------------------------------------
@@ -833,7 +873,8 @@ def capped(col, size):
     return make
 
 
-def warlock(tier):
+def warlock_sculpt(tier):
+    # The sculpted Warlock, superseded by the Blender warlock() above (2027-01-02); kept as the record of the design.
     # AAA budget (item 65): three times the triangles on a finer grid; since 2027-01-01 every hero class has it.
     # The heavy tier is the SDF tyrant, refined in its own system (the Blender trial read worse: boxes, not sculpt).
     h = man(Hero('warlock', tier, tris=36000, h={'l': .0064, 'm': .0074, 'h': .0052}[tier], **LJ), .126, .096, .160, .110, .053, .046, .082, .055, .82, .052, ASHEN)

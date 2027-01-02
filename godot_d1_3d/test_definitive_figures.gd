@@ -85,8 +85,8 @@ func _heroes() -> void:
 		_warlock()
 	_weapon_sizes()
 
-# He stands in his own way with what he can hold; the runes on his arms and his eyes glow in every armour, whoever else is lit from
-# outside; the hood is a thing a helm can take the place of.
+# He stands in his own way with what he can hold. The Blender Warlock (2027-01-02) glows by emissive map, not vertex glow:
+# the exported glow is zero so the maps cannot double it, and the open horned helm (pattern 12) takes the hood's place.
 func _warlock() -> void:
 	var his: DefinitiveFigureData = Store.data("hero_warlock_l")
 	var mage: DefinitiveFigureData = Store.data("hero_sorcerer_l")
@@ -103,18 +103,25 @@ func _warlock() -> void:
 		var a := d.mesh.surface_get_arrays(0)
 		var mat: PackedByteArray = a[Mesh.ARRAY_CUSTOM2]
 		var bone: PackedInt32Array = a[Mesh.ARRAY_BONES]
-		var glow := {}
-		var hood := 0
+		var helm := 0
+		var beard := 0
+		var glow_points := 0
 		for i in mat.size() / 4:
-			if mat[i * 4 + 2] > 100:
-				var b: String = d.bones[bone[i * 4]]
-				glow[b] = int(glow.get(b, 0)) + 1
-			hood += int(roundi(mat[i * 4 + 3] * 16.0 / 255.0) == 15)
-		for b: String in ["forearm.L", "forearm.R", "head"]:
-			if int(glow.get(b, 0)) < 12:
-				_fail("hero_warlock_%s: %d points glow on %s" % [tier, glow.get(b, 0), b])
-		if hood < 100:
-			_fail("hero_warlock_%s has no hood (%d points)" % [tier, hood])
+			var pattern := roundi(mat[i * 4 + 3] * 16.0 / 255.0)
+			helm += int(pattern == 12)   # the open horned helm (pid 12), crystal included
+			beard += int(pattern == 11 and d.bones[bone[i * 4]] == "head")   # beard/brows are plain: the hair hide cannot take them
+			glow_points += int(mat[i * 4 + 2] > 100)
+		if helm < 100:
+			_fail("hero_warlock_%s has no horned helm (%d points)" % [tier, helm])
+		if beard < 12:
+			_fail("hero_warlock_%s: only %d beard points on the head" % [tier, beard])
+		if glow_points != 0:
+			_fail("hero_warlock_%s: %d points carry vertex glow (the emissive maps own the glow now)" % [tier, glow_points])
+		if d.meta.get("helmet") != true or d.meta.get("hair") != false or not d.meta.has("albedo"):
+			_fail("hero_warlock_%s: helmet/hair/albedo meta is not the Blender contract" % tier)
+		for key: String in ["albedo", "pbr_albedo", "pbr_normal", "pbr_roughness", "pbr_emissive", "skin_emissive"]:
+			if not d.meta.has(key) or load(str(d.meta[key])) == null:
+				_fail("hero_warlock_%s: map %s missing or unloadable" % [tier, key])
 		_hood_down("lmh".find(tier))
 
 # The bag pictures are stout, so that they read when small. In the hands (owner, 2026-12-26: "why is that axe so brutally

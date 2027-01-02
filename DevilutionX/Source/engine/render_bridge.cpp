@@ -234,6 +234,8 @@ struct D1BridgeJob {
 	// Native item-use decision travelling with this job (see D1NativeItemEffect in the header).
 	// Empty for every action the native layer does not decide.
 	std::optional<D1NativeItemEffect> nativeEffect;
+	// Godot-staged plan decision travelling with a StagePlanStep job (P-1 staging shadow).
+	std::optional<D1StagedPlanStep> stagedPlan;
 };
 std::mutex g_BridgeJobMutex;
 std::vector<D1BridgeJob> g_BridgeJobs;
@@ -248,6 +250,20 @@ std::string g_BridgeDevClassRules;
 // the fallback counter, so that one is atomic.
 std::optional<D1NativeItemEffect> g_NativeItemEffect;
 std::atomic<int> g_NativeItemFallbacks{0};
+
+// P-1 staging shadow: per-monster staged plan decisions (engine thread only: armed by the
+// job drain, taken by AiPlanWalk - both run on the engine thread, so no lock is needed).
+// The counters are atomics read lock-free from Godot (same pattern as the item fallbacks).
+static D1StagedPlanStep g_StagedPlans[MaxMonsters];
+static bool g_StagedPlanArmed[MaxMonsters] = {};
+std::atomic<uint64_t> g_StagedPlanSubmitted{0};
+std::atomic<uint64_t> g_StagedPlanWouldAccept{0};
+std::atomic<uint64_t> g_StagedPlanDiscardExpired{0};
+std::atomic<uint64_t> g_StagedPlanDiscardFromMismatch{0};
+std::atomic<uint64_t> g_StagedPlanDiscardGoalMismatch{0};
+std::atomic<uint64_t> g_StagedPlanDiscardNotStand{0};
+std::atomic<uint64_t> g_StagedPlanDiscardNotAccessible{0};
+std::atomic<uint64_t> g_StagedPlanNoStaged{0};
 
 // LCG state snapshot taken at the moment a queued job is executed on the engine thread.
 // The native logic layer must predict with the seed the C++ engine actually had when the action
@@ -264,6 +280,19 @@ std::atomic<int> g_BridgeLastActionType{-1};
 // the engine thread, instead of guessing with a fixed sleep (belt counts come from the frame
 // snapshot and are not reliable in headless mode).
 std::atomic<uint64_t> g_BridgeLastActionSeq{0};
+
+// Tick-boundary RNG pair of the last completed GameLogic tick (C-RNG-1). Written only by
+// PublishTickEndRng on the engine thread; read lock-free from Godot, coherence via the seq
+// counter (same release/acquire pairing as the job seeds). The pending start values are
+// engine-thread only: CaptureTickStartRng overwrites them at every GameLogic entry, so a
+// held/rejected GameLogic call (which never reaches PublishTickEndRng) publishes nothing.
+std::atomic<uint32_t> g_LastTickRngTick{0};
+std::atomic<uint32_t> g_LastTickRngStartSeed{0};
+std::atomic<uint32_t> g_LastTickRngEndSeed{0};
+std::atomic<uint64_t> g_LastTickRngSeq{0};
+static uint32_t g_PendingTickRngTick = 0;
+static uint32_t g_PendingTickRngStartSeed = 0;
+static bool g_PendingTickRngValid = false;
 
 // The engine's own thread. 8 MB of stack is what Linux gives every thread; Android gives about 1 MB (plan item 88).
 host::Thread g_DiabloThread;
@@ -512,6 +541,39 @@ uint64_t GetLastBridgeActionSeq()
 	return g_BridgeLastActionSeq.load(std::memory_order_acquire);
 }
 
+void CaptureTickStartRng()
+{
+	g_PendingTickRngTick = GetGameTick();
+	g_PendingTickRngStartSeed = GetLCGEngineState();
+	g_PendingTickRngValid = true;
+}
+
+void PublishTickEndRng()
+{
+	if (!g_PendingTickRngValid)
+		return;
+	g_PendingTickRngValid = false;
+	g_LastTickRngTick.store(g_PendingTickRngTick, std::memory_order_relaxed);
+	g_LastTickRngStartSeed.store(g_PendingTickRngStartSeed, std::memory_order_relaxed);
+	g_LastTickRngEndSeed.store(GetLCGEngineState(), std::memory_order_relaxed);
+	g_LastTickRngSeq.fetch_add(1, std::memory_order_release);
+}
+
+D1TickRngPair GetLastTickRngPair()
+{
+	D1TickRngPair pair;
+	const uint64_t seqBefore = g_LastTickRngSeq.load(std::memory_order_acquire);
+	if (seqBefore == 0)
+		return pair;
+	pair.tick = g_LastTickRngTick.load(std::memory_order_relaxed);
+	pair.startSeed = g_LastTickRngStartSeed.load(std::memory_order_relaxed);
+	pair.endSeed = g_LastTickRngEndSeed.load(std::memory_order_relaxed);
+	if (g_LastTickRngSeq.load(std::memory_order_acquire) != seqBefore)
+		return D1TickRngPair{}; // torn read: caller polls again
+	pair.valid = true;
+	return pair;
+}
+
 bool ConsumeNativeItemEffect(int miscId, D1NativeItemEffect &out)
 {
 	if (!g_NativeItemEffect)
@@ -526,6 +588,55 @@ bool ConsumeNativeItemEffect(int miscId, D1NativeItemEffect &out)
 	out = *g_NativeItemEffect;
 	g_NativeItemEffect.reset();
 	return true;
+}
+
+void PushStagedPlanStep(const D1StagedPlanStep &step)
+{
+	D1BridgeJob job;
+	job.type = D1BridgeActionType::StagePlanStep;
+	job.stagedPlan = step;
+	std::lock_guard<std::mutex> lock(g_BridgeJobMutex);
+	g_BridgeJobs.push_back(job);
+}
+
+bool TakeStagedPlanStep(int monsterId, D1StagedPlanStep &out)
+{
+	if (monsterId < 0 || monsterId >= static_cast<int>(MaxMonsters) || !g_StagedPlanArmed[monsterId])
+		return false;
+	g_StagedPlanArmed[monsterId] = false;
+	out = g_StagedPlans[monsterId];
+	return true;
+}
+
+void CountStagedPlanOutcome(int outcome)
+{
+	switch (outcome) {
+	case 0: g_StagedPlanWouldAccept.fetch_add(1, std::memory_order_relaxed); break;
+	case 1: g_StagedPlanDiscardExpired.fetch_add(1, std::memory_order_relaxed); break;
+	case 2: g_StagedPlanDiscardFromMismatch.fetch_add(1, std::memory_order_relaxed); break;
+	case 3: g_StagedPlanDiscardGoalMismatch.fetch_add(1, std::memory_order_relaxed); break;
+	case 4: g_StagedPlanDiscardNotStand.fetch_add(1, std::memory_order_relaxed); break;
+	default: g_StagedPlanDiscardNotAccessible.fetch_add(1, std::memory_order_relaxed); break;
+	}
+}
+
+void CountStagedPlanNoStaged()
+{
+	g_StagedPlanNoStaged.fetch_add(1, std::memory_order_relaxed);
+}
+
+D1StagedPlanStats GetStagedPlanStats()
+{
+	D1StagedPlanStats s;
+	s.submitted = g_StagedPlanSubmitted.load(std::memory_order_relaxed);
+	s.wouldAccept = g_StagedPlanWouldAccept.load(std::memory_order_relaxed);
+	s.discardExpired = g_StagedPlanDiscardExpired.load(std::memory_order_relaxed);
+	s.discardFromMismatch = g_StagedPlanDiscardFromMismatch.load(std::memory_order_relaxed);
+	s.discardGoalMismatch = g_StagedPlanDiscardGoalMismatch.load(std::memory_order_relaxed);
+	s.discardNotStand = g_StagedPlanDiscardNotStand.load(std::memory_order_relaxed);
+	s.discardNotAccessible = g_StagedPlanDiscardNotAccessible.load(std::memory_order_relaxed);
+	s.noStaged = g_StagedPlanNoStaged.load(std::memory_order_relaxed);
+	return s;
 }
 
 int GetNativeItemFallbacks()
@@ -822,6 +933,19 @@ void PollGodotBridgeInput()
 				// As a click does: a monster that talks is walked up to with ATTACKID (CMD_TALKXY is for the townsmen).
 				const bool shoot = MyPlayer->UsesRangedWeapon() && !CanTalkToMonst(Monsters[monsterId]);
 				NetSendCmdParam1(true, shoot ? CMD_RATTACKID : CMD_ATTACKID, static_cast<uint16_t>(monsterId));
+			}
+			break;
+		}
+		case D1BridgeActionType::StagePlanStep: {
+			// P-1 staging shadow: arm the submitted decision per monster (no consumption this
+			// slice - AiPlanWalk only validates + counts it; FindPath still decides the step).
+			if (job.stagedPlan.has_value()) {
+				const int mid = job.stagedPlan->monsterId;
+				if (mid >= 0 && mid < static_cast<int>(MaxMonsters)) {
+					g_StagedPlans[mid] = *job.stagedPlan;
+					g_StagedPlanArmed[mid] = true;
+					g_StagedPlanSubmitted.fetch_add(1, std::memory_order_relaxed);
+				}
 			}
 			break;
 		}
@@ -3806,6 +3930,7 @@ std::vector<D1MonsterEntityData> GetActiveMonstersData()
 			med.dir = static_cast<int>(towner.dir);   // the NPC's table facing (plan item 5, R-6)
 			med.mode = 0;
 			med.hp = 100;
+			med.hpRaw = 100 << 6;
 			med.maxHp = 100;
 			med.isAlive = true;
 			med.isWalking = false;
@@ -3820,6 +3945,9 @@ std::vector<D1MonsterEntityData> GetActiveMonstersData()
 
 			med.posX = static_cast<float>(towner.position.x);
 			med.posY = static_cast<float>(towner.position.y);
+			med.tileX = towner.position.x;
+			med.tileY = towner.position.y;
+			// Towners have no enemy: hasTarget stays false, target stays -1 (struct defaults).
 			med.isVisible = true;
 
 			result.push_back(med);
@@ -3844,10 +3972,30 @@ std::vector<D1MonsterEntityData> GetActiveMonstersData()
 		med.dir = static_cast<int>(m.direction);
 		med.mode = static_cast<int>(m.mode);
 		med.hp = m.hitPoints >> 6;
+		med.hpRaw = m.hitPoints;
 		med.maxHp = m.maxHitPoints >> 6;
 		med.isAlive = (m.hitPoints > 0 || m.mode == MonsterMode::Death);
 		med.isWalking = m.isWalking();
 		med.isOwn = m.isPlayerMinion();
+		med.tileX = m.position.tile.x;
+		med.tileY = m.position.tile.y;
+		med.goal = static_cast<int>(m.goal);
+		med.hasTarget = m.activeForTicks > 0 && (m.flags & MFLAG_NO_ENEMY) == 0;
+		if (med.hasTarget) {
+			med.targetX = m.enemyPosition.x;
+			med.targetY = m.enemyPosition.y;
+		}
+		med.tickNow = GetGameTick();
+		med.planValid = m.planValid;
+		if (m.planValid) {
+			med.planFromX = m.planFrom.x;
+			med.planFromY = m.planFrom.y;
+			med.planDirX = m.planDirX;
+			med.planDirY = m.planDirY;
+			med.planJitter = m.planJitter;
+			med.planTick = m.planTick;
+			med.planAge = static_cast<int>(GetGameTick() - m.planTick);
+		}
 		med.animFrame = m.animInfo.sprites ? m.animInfo.getFrameToUseForRendering() : 0;
 		med.hpPct = (m.maxHitPoints > 0) ? std::clamp(static_cast<float>(m.hitPoints) / static_cast<float>(m.maxHitPoints), 0.0f, 1.0f) : 0.0f;
 

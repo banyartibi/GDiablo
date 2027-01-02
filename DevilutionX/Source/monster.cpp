@@ -1751,16 +1751,64 @@ bool IsTileAccessible(const Monster &monster, Point position)
 
 bool AiPlanWalk(Monster &monster)
 {
+	// P-1 staging shadow (measurement only, no consumption): if Godot staged a predicted
+	// next-plan direction for this monster, validate it against the live plan state and
+	// count the outcome. The step below still comes from FindPath+RandomWalk unchanged.
+	// Expiry uses the P-0 plan-age window (32 ticks): older decisions no longer describe
+	// this monster's next plan. MonstCheckDoors already ran in AiPlanPath for door types.
+	{
+		D1StagedPlanStep stagedStep;
+		if (TakeStagedPlanStep(monster.getId(), stagedStep)) {
+			int outcome;
+			if (static_cast<int>(GetGameTick()) - stagedStep.planTick > 32)
+				outcome = 1; // expired
+			else if (monster.mode != MonsterMode::Stand)
+				outcome = 4; // not Stand
+			else if (Point(stagedStep.fromX, stagedStep.fromY) != monster.position.tile)
+				outcome = 2; // from mismatch
+			else if (Point(stagedStep.goalX, stagedStep.goalY) != monster.enemyPosition)
+				outcome = 3; // goal mismatch
+			else if (!IsTileAccessible(monster, Point(stagedStep.fromX + stagedStep.dirDx, stagedStep.dirDy)))
+				outcome = 5; // target tile not accessible			else
+				outcome = 0; // would accept
+			CountStagedPlanOutcome(outcome);
+		} else {
+			CountStagedPlanNoStaged();
+		}
+	}
 	int8_t path[MaxPathLength];
 
 	/** Maps from walking path step to facing direction. */
 	const Direction plr2monst[9] = { Direction::South, Direction::NorthEast, Direction::NorthWest, Direction::SouthEast, Direction::SouthWest, Direction::North, Direction::East, Direction::South, Direction::West };
 
 	if (FindPath([&monster](Point position) { return IsTileAccessible(monster, position); }, monster.position.tile, monster.enemyPosition, path) == 0) {
+		monster.planValid = false;
 		return false;
 	}
 
-	RandomWalk(monster, plr2monst[path[0]]);
+	const auto planFrom = monster.position.tile;
+	const Direction plannedDir = plr2monst[path[0]];
+	RandomWalk(monster, plannedDir);
+
+	// Record the executed step for the bridge (P3-4 slice 2c; storage only, the computation
+	// above is unchanged). RandomWalk may jitter to a neighbouring direction when the planned
+	// tile is not DirOK; Walk has set position.future to the tile actually being walked to
+	// (position.tile flips only at animation end, in the Move* mode handlers).
+	monster.planFrom = planFrom;
+	monster.planTick = GetGameTick();
+	if (monster.isWalking()) {
+		// Delta from the plan start tile: WalkSouthwards has already moved position.tile to
+		// the destination, so future - tile would wrongly read (0,0) for southward walks.
+		const int walkedDx = monster.position.future.x - planFrom.x;
+		const int walkedDy = monster.position.future.y - planFrom.y;
+		const auto plannedTile = planFrom + plannedDir;
+		monster.planDirX = static_cast<int8_t>(walkedDx);
+		monster.planDirY = static_cast<int8_t>(walkedDy);
+		monster.planJitter = walkedDx != plannedTile.x - planFrom.x || walkedDy != plannedTile.y - planFrom.y;
+		monster.planValid = true;
+	} else {
+		monster.planValid = false;
+	}
 	return true;
 }
 
@@ -3685,10 +3733,13 @@ void ApplyMonsterDamage(DamageType damageType, Monster &monster, int damage)
 	ev.tileX = monster.position.tile.x;
 	ev.tileY = monster.position.tile.y;
 	ev.damage = damPts;
+	ev.damageRaw = damage;
+	ev.targetHpRaw = monster.hitPoints;
 	ev.targetHp = curHp;
 	ev.targetMaxHp = maxHp;
 	ev.damageType = static_cast<int32_t>(damageType);
 	ev.isCrit = isCrit;
+	ev.tick = GetGameTick();
 	PushCombatEvent(ev);
 
 	monster.hitPoints -= damage;
@@ -3811,6 +3862,7 @@ void MonsterDeath(Monster &monster, Direction md, bool sendmsg)
 	ev.targetHp = 0;
 	ev.targetMaxHp = std::max(1, monster.maxHitPoints >> 6);
 	ev.expGained = monster.isPlayerMinion() ? 0 : monster.exp(sgGameInitInfo.nDifficulty);
+	ev.tick = GetGameTick();
 	PushCombatEvent(ev);
 
 	// Native Godot 3D Combat Death Gore Burst

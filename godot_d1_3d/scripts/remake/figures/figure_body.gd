@@ -8,6 +8,7 @@ const ROOT_KEY := "_root"   # pose key: the first body bone's offset from its re
 const MOVER := 1            # that bone
 
 const QualityLevel = preload("res://scripts/platform/quality_level.gd")
+const FigureStore = preload("res://scripts/remake/figures/figure_store.gd")  # not "Store": RemakeCharacter already names its own
 
 var data: DefinitiveFigureData
 var skeleton: Skeleton3D
@@ -39,6 +40,8 @@ func _init(d: DefinitiveFigureData, material: Material = null) -> void:
 
 ## Another body on the same skeleton (a hero's armour tiers share one).
 func show_mesh(d: DefinitiveFigureData, material: Material) -> void:
+	if material is ShaderMaterial:   # the armour maps are per tier; rebind them with the mesh (figure_store.apply_pbr)
+		FigureStore.apply_pbr(material as ShaderMaterial, d)
 	mesh.mesh = d.mesh
 	mesh.skin = d.skin
 	mesh.skeleton = NodePath("..")

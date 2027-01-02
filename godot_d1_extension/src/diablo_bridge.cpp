@@ -158,6 +158,9 @@ void DiabloBridge::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_last_action_end_seed"), &DiabloBridge::get_last_action_end_seed);
 	ClassDB::bind_method(D_METHOD("get_last_action_type"), &DiabloBridge::get_last_action_type);
 	ClassDB::bind_method(D_METHOD("get_last_action_seq"), &DiabloBridge::get_last_action_seq);
+	ClassDB::bind_method(D_METHOD("get_last_tick_rng"), &DiabloBridge::get_last_tick_rng);
+	ClassDB::bind_method(D_METHOD("stage_plan_step", "monster_id", "from_x", "from_y", "dir_dx", "dir_dy", "plan_tick", "goal_x", "goal_y"), &DiabloBridge::stage_plan_step);
+	ClassDB::bind_method(D_METHOD("get_staged_plan_stats"), &DiabloBridge::get_staged_plan_stats);
 	ClassDB::bind_method(D_METHOD("cancel_targeting_cursor"), &DiabloBridge::cancel_targeting_cursor);
 	ClassDB::bind_method(D_METHOD("get_cursor_texture", "curs_id"), &DiabloBridge::get_cursor_texture);
 	ClassDB::bind_method(D_METHOD("get_player_durability_warnings"), &DiabloBridge::get_player_durability_warnings);
@@ -1404,6 +1407,7 @@ Array DiabloBridge::get_active_monsters_data(const Rect2 &near) const {
 		md[keys_.pos_y] = m.posY;
 		md[keys_.dir] = m.dir;
 		md[keys_.hp] = m.hp;
+		md[keys_.hp_raw] = m.hpRaw;
 		md[keys_.max_hp] = m.maxHp;
 		md[keys_.is_alive] = m.isAlive;
 		md[keys_.is_walking] = m.isWalking;
@@ -1413,6 +1417,21 @@ Array DiabloBridge::get_active_monsters_data(const Rect2 &near) const {
 		md[keys_.action] = String::utf8(m.action);
 		md[keys_.hp_pct] = m.hpPct;
 		md[keys_.is_own] = m.isOwn;
+		md[keys_.tile_x] = m.tileX;
+		md[keys_.tile_y] = m.tileY;
+		md[keys_.target_x] = m.targetX;
+		md[keys_.target_y] = m.targetY;
+		md[keys_.has_target] = m.hasTarget;
+		md[keys_.goal] = m.goal;
+		md[keys_.plan_valid] = m.planValid;
+		md[keys_.plan_from_x] = m.planFromX;
+		md[keys_.plan_from_y] = m.planFromY;
+		md[keys_.plan_dir_x] = m.planDirX;
+		md[keys_.plan_dir_y] = m.planDirY;
+		md[keys_.plan_jitter] = m.planJitter;
+		md[keys_.plan_age] = m.planAge;
+		md[keys_.plan_tick] = int64_t(m.planTick);
+		md[keys_.tick_now] = int64_t(m.tickNow);
 		arr.push_back(md);
 	}
 	return arr;
@@ -2122,12 +2141,15 @@ Array DiabloBridge::poll_combat_events() {
 		d["target_id"] = ev.targetId;
 		d["tile"] = Vector2i(ev.tileX, ev.tileY);
 		d["damage"] = ev.damage;
+		d["damage_raw"] = ev.damageRaw;
+		d["target_hp_raw"] = ev.targetHpRaw;
 		d["target_hp"] = ev.targetHp;
 		d["target_max_hp"] = ev.targetMaxHp;
 		d["damage_type"] = ev.damageType;
 		d["is_crit"] = ev.isCrit;
 		d["exp_gained"] = ev.expGained;
 		d["new_level"] = ev.newLevel;
+		d["tick"] = static_cast<int64_t>(ev.tick);
 		arr.append(d);
 	}
 	return arr;
@@ -2404,6 +2426,48 @@ int DiabloBridge::get_last_action_type() const {
 
 int DiabloBridge::get_last_action_seq() const {
 	return static_cast<int>(devilution::GetLastBridgeActionSeq());
+}
+
+Dictionary DiabloBridge::get_last_tick_rng() const {
+	// Tick-boundary seed pair of the last completed engine tick (C-RNG-1, read-only, atomic).
+	// Keys: tick (the tick that ran), startSeed (LCG state at its start), endSeed (state after
+	// CountGameTick), valid (false when no tick has completed yet or the read was torn).
+	Dictionary d;
+	const auto pair = devilution::GetLastTickRngPair();
+	d["tick"] = static_cast<int64_t>(pair.tick);
+	d["startSeed"] = static_cast<int64_t>(pair.startSeed);
+	d["endSeed"] = static_cast<int64_t>(pair.endSeed);
+	d["valid"] = pair.valid;
+	return d;
+}
+
+void DiabloBridge::stage_plan_step(int monster_id, int from_x, int from_y, int dir_dx, int dir_dy, int plan_tick, int goal_x, int goal_y) {
+	// P-1 staging shadow: route through the bridge job queue like every mutator; the drain arms
+	// the decision on the engine thread and AiPlanWalk currently only validates + counts it.
+	devilution::D1StagedPlanStep step;
+	step.monsterId = monster_id;
+	step.fromX = from_x;
+	step.fromY = from_y;
+	step.dirDx = dir_dx;
+	step.dirDy = dir_dy;
+	step.planTick = plan_tick;
+	step.goalX = goal_x;
+	step.goalY = goal_y;
+	devilution::PushStagedPlanStep(step);
+}
+
+Dictionary DiabloBridge::get_staged_plan_stats() const {
+	const auto s = devilution::GetStagedPlanStats();
+	Dictionary d;
+	d["submitted"] = static_cast<int64_t>(s.submitted);
+	d["would_accept"] = static_cast<int64_t>(s.wouldAccept);
+	d["discard_expired"] = static_cast<int64_t>(s.discardExpired);
+	d["discard_from_mismatch"] = static_cast<int64_t>(s.discardFromMismatch);
+	d["discard_goal_mismatch"] = static_cast<int64_t>(s.discardGoalMismatch);
+	d["discard_not_stand"] = static_cast<int64_t>(s.discardNotStand);
+	d["discard_not_accessible"] = static_cast<int64_t>(s.discardNotAccessible);
+	d["no_staged"] = static_cast<int64_t>(s.noStaged);
+	return d;
 }
 
 void DiabloBridge::cancel_targeting_cursor() {

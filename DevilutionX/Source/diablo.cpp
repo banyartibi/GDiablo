@@ -1394,6 +1394,8 @@ void UpdateMonsterLights()
 void GameLogic()
 {
 	ScopedBridgeStateLock bridgeLock;
+	// C-RNG-1: remember the tick-start LCG state (read-only observability; see CaptureTickStartRng).
+	CaptureTickStartRng();
 	// Plan item 63: Godot's Loading screen still covers the Remake build of the new level; the world waits for it.
 	if (IsBridgeGameLogicHeld()) {
 		return;
@@ -1441,6 +1443,8 @@ void GameLogic()
 
 	plrctrls_after_game_logic();
 	CountGameTick();
+	// C-RNG-1: publish the completed tick's (start, end) seed pair atomically for Godot polling.
+	PublishTickEndRng();
 }
 
 void TimeoutCursor(bool bTimeout)

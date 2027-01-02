@@ -340,8 +340,12 @@ func test_enemy() -> void:
 
 
 func test_experience() -> void:
-	hud.model.xp_changed.emit(5, 50, 200, 0)
+	hud.model.xp_changed.emit(1, 500, 2000, 0)
 	_check(is_equal_approx(touch.status.xp_part, 0.25), "a quarter of the way")
+	hud.model.xp_changed.emit(30, 15871031, 20066900, 0)
+	_check(is_equal_approx(touch.status.xp_part, 300000.0 / 4495869.0), "within-level progress on level 30")
+	hud.model.xp_changed.emit(50, 1310707109, 1310707109, 0)
+	_check(touch.status.xp_part == 1.0, "full at max level")
 	hud.model.xp_changed.emit(50, 50, 0, 0)
 	_check(touch.status.xp_part == 0.0, "nothing left to reach")
 

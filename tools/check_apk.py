@@ -32,7 +32,8 @@ CORE_ZIP = "assets/core_assets.zip"
 # written by build_android.sh: the version, the commit and the day, nothing else
 BUILD_ID = "assets/build_id.txt"
 SETTINGS = "assets/project.binary"
-BUILD_ID_TEXT = re.compile(rb"^\d+\.\d+\.\d+, [0-9a-f]{7,40}, \d{4}-\d\d-\d\d\n$")
+# Three numbers for a public version, a fourth (internal) one while the build is internal-only.
+BUILD_ID_TEXT = re.compile(rb"^\d+\.\d+\.\d+(?:\.\d+)?, [0-9a-f]{7,40}, \d{4}-\d\d-\d\d\n$")
 
 
 def res_path(tracked: str) -> str:
@@ -115,8 +116,10 @@ def self_test() -> int:
         fails.append(f"let through: {sorted(set(wrong) - set(check(wrong, tracked)))}")
     if check_core(["hu.gmo", "diabdat.mpq"], tracked) != ["core_assets.zip: diabdat.mpq"]:
         fails.append("the engine's own zip is not looked into")
-    if (check_build_id(b"0.1.0, 97335ed, 2026-12-24\n") or not check_build_id(b"MPQ\x1a") or not check_build_id(b"97335ed, 2026-12-24\n")
-            or not check_build_id(b"0.1.0, 97335ed, 2026-12-24\nmore\n")):
+    if (check_build_id(b"0.1.0, 97335ed, 2026-12-24\n") or check_build_id(b"0.1.0.1, 97335ed, 2026-12-24\n")
+            or not check_build_id(b"MPQ\x1a") or not check_build_id(b"97335ed, 2026-12-24\n")
+            or not check_build_id(b"0.1.0, 97335ed, 2026-12-24\nmore\n")
+            or not check_build_id(b"0.1.0.1.2, 97335ed, 2026-12-24\n")):
         fails.append("the package's id is not looked into")
     source = 'bind_method(D_METHOD("tick"), &B::tick); bind_method(D_METHOD("frame_read", "n"), &B::frame_read);'
     if check_engine(b"\0tick\0frame_read\0", source) or len(check_engine(b"\0tick\0frame_reader\0", source)) != 1:

@@ -133,6 +133,25 @@ func _init() -> void:
 	check("parity recorded", auth.report()["inventory_item_use"]["checks"], 1)
 	auth.record("level_transition", tr.snapshot()["state"], Transition.STATE_LOADED)
 	check("transition parity", auth.report()["level_transition"]["mismatches"], 0)
+	# A state file written before "combat" was registered has no combat entry anywhere: loading
+	# it must keep the AUTH_SHADOW default and the other subsystems' evidence, not abort.
+	var old_path := "user://parity_old_state_test.json"
+	var old_file := FileAccess.open(old_path, FileAccess.WRITE)
+	old_file.store_string(JSON.stringify({
+		"version": 2, "revision": 7,
+		"authority": {"inventory_item_use": 1, "level_transition": 1, "rng": 1},
+		"checks": {"inventory_item_use": 5, "level_transition": 0, "rng": 0},
+		"mismatches": {"inventory_item_use": 0, "level_transition": 0, "rng": 0},
+		"seen": {"inventory_item_use": {"case_a": true}, "level_transition": {}, "rng": {}},
+		"log": [],
+	}))
+	old_file.close()
+	var auth_old = Authority.new()
+	check("old state file loads", auth_old.load_state(old_path), true)
+	check("combat defaults from old file", auth_old.get_authority("combat"), Authority.AUTH_SHADOW)
+	check("old evidence kept", auth_old.report()["inventory_item_use"]["checks"], 5)
+	check("old file report complete", auth_old.report().has("combat"), true)
+	DirAccess.remove_absolute(old_path)
 
 	# --- 5. Native item-use handover payload ---
 	# The payload shape must match D1NativeItemEffect (DevilutionX/Source/engine/render_bridge.hpp)

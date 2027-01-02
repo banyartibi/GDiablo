@@ -52,7 +52,8 @@ def warrior():
             put(A, hips=(10, -16, 0), rg=(.44, .86, .10), rhp=(.6, -.4, 1), lg=(-.28, 1.08, -.50), sd=(-1, .1, -.5, 0, 1, 0), lhp=(-.8, -.6, .4)),
             put(A, hips=(16, -14, 0), rg=(.44, .84, .12), rhp=(.6, -.4, 1), lg=(-.40, 1.04, -.34), sd=(-1, .1, -.2, 0, 1, 0), lhp=(-.8, -.6, .4))]
     D = put(S, hips=(-74, 0, 0), spine=(-6, 0, 0), chest=(-6, 0, 0), neck=(20, 0, 0), head=(56, 0, 0), at=(.06, .74, .03))
-    bow = [put(S, rg=(.34, .95, .34), **bow_low((.06, .74, -.40), (1, .10, -.12), (.1, .9, .4))), put(D, rg=(.24, 1.34, .10), rhp=(.4, .2, 1), **draw((.22, 1.06, -.62))),
+    # bow carried: the right fist hangs by the body, not held out back like an empty sword grip
+    bow = [put(S, rg=(.25, .84, .0), **bow_low((.06, .74, -.40), (1, .10, -.12), (.1, .9, .4))), put(D, rg=(.24, 1.34, .10), rhp=(.4, .2, 1), **draw((.22, 1.06, -.62))),
            put(D, rg=(.24, 1.13, .20), rhp=(.3, .1, 1), **draw((.22, 1.12, -.66))), put(D, rg=(.30, 1.20, .30), rhp=(.3, .1, 1), **draw((.22, 1.12, -.66)))]
     chop = put(S, at=(.10, .62, -.16), hips=(-40, -30, 0), spine=(0, -16, 0), chest=(4, -14, 0), neck=(0, 10, 0), head=(16, 24, 0), lf=(-.02, .085, -.44), lfr=(-14, 0, 0), lfp=(.1, 0, -1), rf=(.22, .10, .34), rfr=(-60, -10, 0))
     axe = [put(S, rhp=(.6, -.6, .8), **pole((.38, .72, -.50), (.42, 1.02, .50), .66, .20)), put(W, chest=(-10, 10, 0), rhp=(.8, .4, .4), lhp=(-.6, .6, -.6), **pole((.32, 1.62, -.22), (.30, 1.04, .74), .46, .12)),
@@ -199,6 +200,11 @@ def warlock():
     cast = dict(put(walk_, at=(.0, .77, -.02), hips=(14, -8, 0), chest=(8, -8, 0), head=(-18, 18, 0), lf=(-.12, .085, -.24), rf=(.15, .085, .14), rfr=(-30, 0, 0)), rg=(.10, 1.30, -.62), rhd=(0, 1, -.15), rhp=(.9, -.6, .2),
                 lg=(-.40, .92, .02), sd=(-.7, 0, -.7, 0, 1, 0), lhp=(-.8, -.2, .9))
     st = dict(base['stances'], unarmed=fists, sword=sword, axe=axe, staff=staff, flail=flail)
+    # the Blender torso is broader than the Sorcerer's: his inherited bow stand puts a limb 0.024 into the chest
+    # capsule at walk start on the new body; carry the left grip a hand's breadth further forward (only adaptation)
+    bow0 = dict(st['bow'][0])
+    bow0['lg'] = (bow0['lg'][0], bow0['lg'][1], bow0['lg'][2] - .04)
+    st['bow'] = [bow0] + st['bow'][1:]
     town = dict(base['town'], at=(0, .800, .01), spine=(0, -6, 0), chest=(0, -9, 0), head=(0, 14, 0), rg=(.31, .75, -.10), lg=(-.31, .75, -.10), lf=(-.10, .085, -.06), rf=(.11, .085, .04))
     return dict(base, stances=st, walk=walk_, cast=cast, town=town, long=('sword', 'flail'))
 

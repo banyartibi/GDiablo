@@ -540,7 +540,9 @@ class Fig:
         start = np.cumsum([0] + [len(v) for v in s.V])
         new = np.cumsum([0] + [len(s.V[i]) for i in first])
         has_uv = any(u is not None for u in s.U)
-        U = np.concatenate([s.U[i] if s.U[i] is not None else np.zeros((len(s.V[i]), 2)) for i in first]) if has_uv else None
+        # pieces without UVs get (-1, -1): the shader's "no map here" sentinel (scratch/pbr/pipeline/contract.md §3);
+        # (0, 0) stays a usable corner of a real island
+        U = np.concatenate([s.U[i] if s.U[i] is not None else np.full((len(s.V[i]), 2), -1.0) for i in first]) if has_uv else None
         V, N, C, W, T, M = (np.concatenate([x[i] for i in first]) for x in (s.V, s.N, s.C, s.W, s.T, s.M))
         FF = [s.F[i] - start[i] + new[k] for k, i in enumerate(first)]
         solid = len(s.V) - sum(s.fine)

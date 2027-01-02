@@ -13,7 +13,7 @@ const AUTH_CPP := 0
 const AUTH_SHADOW := 1
 const AUTH_NATIVE := 2
 
-const SUBSYSTEMS := ["inventory_item_use", "level_transition", "rng"]
+const SUBSYSTEMS := ["inventory_item_use", "level_transition", "rng", "combat", "pathfinding"]
 
 ## Consecutive clean parity checks required before a subsystem can be promoted.
 const PROMOTION_THRESHOLD := 200
@@ -255,8 +255,11 @@ func _read_state(path: String) -> bool:
 	var seen_src = data.get("seen", {})
 	if typeof(seen_src) == TYPE_DICTIONARY:
 		for s in SUBSYSTEMS:
+			# A state file written before a subsystem was registered has no entry for it: keep
+			# the _init default instead of indexing a missing key (which aborts the load and
+			# silently drops the whole saved evidence).
 			if typeof(seen_src.get(s, {})) == TYPE_DICTIONARY:
-				seen[s] = seen_src[s]
+				seen[s] = seen_src.get(s, {})
 	var entries = data.get("log", [])
 	if typeof(entries) == TYPE_ARRAY:
 		log = entries.slice(maxi(0, entries.size() - LOG_CAP))
